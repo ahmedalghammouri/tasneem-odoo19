@@ -1,0 +1,405 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_tasneem_setup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 17:45+0000\n"
+"PO-Revision-Date: 2026-11-29 17:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_model_year_2025
+msgid "2025"
+msgstr "2025"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_model_year_2026
+msgid "2026"
+msgstr "2026"
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_accountant
+msgid "Accountant"
+msgstr "محاسب"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_branch_ahsa
+msgid "Al Ahsa"
+msgstr "الأحساء"
+
+#. module: industry360_tasneem_setup
+#: model:crm.team,name:industry360_tasneem_setup.crm_team_ahsa
+msgid "Al Ahsa Showroom"
+msgstr "معرض الأحساء"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_branch_khobar
+msgid "Al Khobar"
+msgstr "الخبر"
+
+#. module: industry360_tasneem_setup
+#: model:crm.team,name:industry360_tasneem_setup.crm_team_khobar
+msgid "Al Khobar Showroom"
+msgstr "معرض الخبر"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_colour_black
+msgid "Black"
+msgstr "أسود"
+
+#. module: industry360_tasneem_setup
+#: model:crm.lost.reason,name:industry360_tasneem_setup.lost_reason_competitor
+msgid "Bought another brand"
+msgstr "اشترى علامة تجارية أخرى"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.plan,name:industry360_tasneem_setup.analytic_plan_branch
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_branch_manager
+msgid "Branch Manager"
+msgstr "مدير الفرع"
+
+#. module: industry360_tasneem_setup
+#. odoo-python
+#: code:addons/industry360_tasneem_setup/models/inter_branch.py:0
+msgid "Choose another branch."
+msgstr "اختر فرعاً آخر."
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute,name:industry360_tasneem_setup.attr_colour
+msgid "Colour"
+msgstr "اللون"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.plan,name:industry360_tasneem_setup.analytic_plan_department
+msgid "Department"
+msgstr "القسم"
+
+#. module: industry360_tasneem_setup
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_setup.view_branch_transfer_wizard_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_account_journal__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_product_template__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_finance
+#: model:hr.department,name:industry360_tasneem_setup.dept_finance
+msgid "Finance"
+msgstr "المالية"
+
+#. module: industry360_tasneem_setup
+#: model:crm.lost.reason,name:industry360_tasneem_setup.lost_reason_financing
+msgid "Financing rejected"
+msgstr "رُفض التمويل"
+
+#. module: industry360_tasneem_setup
+#: model:crm.stage,name:industry360_tasneem_setup.crm_stage_financing_deposit
+msgid "Financing/Deposit"
+msgstr "التمويل/العربون"
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_general_manager
+msgid "General Manager"
+msgstr "المدير العام"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_hr
+#: model:hr.department,name:industry360_tasneem_setup.dept_hr
+msgid "HR"
+msgstr "الموارد البشرية"
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_hr_officer
+msgid "HR Officer"
+msgstr "أخصائي موارد بشرية"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_branch_head_office
+msgid "Head Office"
+msgstr "المركز الرئيسي"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_account_journal__id
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__id
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_product_template__id
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_stock_lot__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_tasneem_setup
+#: model:account.fiscal.position,name:industry360_tasneem_setup.fiscal_position_inter_branch_ahs
+#: model:account.fiscal.position,name:industry360_tasneem_setup.fiscal_position_inter_branch_khb
+msgid "Inter-Branch (no VAT - PENDING ACCOUNTANT)"
+msgstr "بين الفروع (بدون ضريبة - بانتظار اعتماد المحاسب)"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_account_journal__i360_inter_branch
+msgid "Inter-Branch Journal"
+msgstr "دفتر بين الفروع"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_inter_branch_purchases_ahs
+msgid "Inter-Branch Purchases (AHS)"
+msgstr "مشتريات بين الفروع (AHS)"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_inter_branch_purchases_khb
+msgid "Inter-Branch Purchases (KHB)"
+msgstr "مشتريات بين الفروع (KHB)"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_inter_branch_sales_ahs
+msgid "Inter-Branch Sales (AHS)"
+msgstr "مبيعات بين الفروع (AHS)"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_inter_branch_sales_khb
+msgid "Inter-Branch Sales (KHB)"
+msgstr "مبيعات بين الفروع (KHB)"
+
+#. module: industry360_tasneem_setup
+#: model_terms:account.fiscal.position,note:industry360_tasneem_setup.fiscal_position_inter_branch_ahs
+#: model_terms:account.fiscal.position,note:industry360_tasneem_setup.fiscal_position_inter_branch_khb
+msgid ""
+"Inter-branch transfer at cost. VAT treatment pending approval by the "
+"accountant."
+msgstr "تحويل بين الفروع بالتكلفة. المعالجة الضريبية بانتظار اعتماد المحاسب."
+
+#. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_account_journal
+msgid "Journal"
+msgstr "الدفتر"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__lot_id
+msgid "Lot"
+msgstr "رقم الهيكل"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_management
+#: model:hr.department,name:industry360_tasneem_setup.dept_management
+msgid "Management"
+msgstr "الإدارة"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute,name:industry360_tasneem_setup.attr_model_year
+msgid "Model Year"
+msgstr "سنة الصنع"
+
+#. module: industry360_tasneem_setup
+#: model:crm.lost.reason,name:industry360_tasneem_setup.lost_reason_no_response
+msgid "No response from customer"
+msgstr "لا رد من العميل"
+
+#. module: industry360_tasneem_setup
+#. odoo-python
+#: code:addons/industry360_tasneem_setup/models/inter_branch.py:0
+msgid "Only an available vehicle can be transferred (status: %s)."
+msgstr "يمكن تحويل المركبة المتاحة فقط (الحالة: %s)."
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_pdi_inspector
+msgid "PDI Inspector"
+msgstr "فاحص PDI"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_trim_premium
+msgid "Premium"
+msgstr "فاخرة"
+
+#. module: industry360_tasneem_setup
+#: model:crm.lost.reason,name:industry360_tasneem_setup.lost_reason_price
+msgid "Price too high"
+msgstr "السعر مرتفع"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_sales
+#: model:hr.department,name:industry360_tasneem_setup.dept_sales
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_sales_consultant
+msgid "Sales Consultant"
+msgstr "مستشار مبيعات"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_tasneem_setup
+#: model:product.template,name:industry360_tasneem_setup.product_sample_pickup_c
+msgid "Sample Pickup C"
+msgstr "Sample Pickup C"
+
+#. module: industry360_tasneem_setup
+#: model:product.template,name:industry360_tasneem_setup.product_sample_suv_a
+msgid "Sample SUV A"
+msgstr "Sample SUV A"
+
+#. module: industry360_tasneem_setup
+#: model:product.template,name:industry360_tasneem_setup.product_sample_sedan_b
+msgid "Sample Sedan B"
+msgstr "Sample Sedan B"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_service
+#: model:hr.department,name:industry360_tasneem_setup.dept_service
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_colour_silver
+msgid "Silver"
+msgstr "فضي"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__source_company_id
+msgid "Source Company"
+msgstr "الشركة المرسلة"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_trim_standard
+msgid "Standard"
+msgstr "قياسية"
+
+#. module: industry360_tasneem_setup
+#: model_terms:res.company,sign_terms:industry360_tasneem_setup.company_branch_ahsa
+#: model_terms:res.company,sign_terms:industry360_tasneem_setup.company_branch_khobar
+#: model_terms:res.company,sign_terms_html:industry360_tasneem_setup.company_branch_ahsa
+#: model_terms:res.company,sign_terms_html:industry360_tasneem_setup.company_branch_khobar
+msgid "Terms &amp; Conditions"
+msgstr "الشروط والأحكام"
+
+#. module: industry360_tasneem_setup
+#: model:crm.stage,name:industry360_tasneem_setup.crm_stage_test_drive
+msgid "Test Drive"
+msgstr "تجربة قيادة"
+
+#. module: industry360_tasneem_setup
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_setup.view_branch_transfer_wizard_form
+msgid ""
+"The vehicle is sold to the other branch at its current cost (no VAT, pending the\n"
+"                    accountant) and stays in transit until the receiving branch validates its receipt."
+msgstr "تُباع المركبة للفرع الآخر بتكلفتها الحالية (بدون ضريبة، بانتظار اعتماد\n                    المحاسب) وتبقى قيد النقل حتى يصدّق الفرع المستلم الإيصال."
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__dest_company_id
+msgid "To Branch"
+msgstr "إلى الفرع"
+
+#. module: industry360_tasneem_setup
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_setup.view_branch_transfer_wizard_form
+msgid "Transfer"
+msgstr "تحويل"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_industry360_branch_transfer_wizard
+msgid "Transfer a Vehicle to Another Branch"
+msgstr "تحويل مركبة إلى فرع آخر"
+
+#. module: industry360_tasneem_setup
+#. odoo-python
+#: code:addons/industry360_tasneem_setup/models/transfer_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_setup.view_branch_transfer_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_setup.view_production_lot_form_inherit_i360_branch_transfer
+msgid "Transfer to Branch"
+msgstr "تحويل إلى فرع"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute,name:industry360_tasneem_setup.attr_trim
+msgid "Trim"
+msgstr "الفئة"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,help:industry360_tasneem_setup.field_account_journal__i360_inter_branch
+msgid "Used only for transfers between branches; never sent to ZATCA."
+msgstr "يُستخدم للتحويلات بين الفروع فقط؛ ولا يُرسل إلى هيئة الزكاة والضريبة والجمارك."
+
+#. module: industry360_tasneem_setup
+#. odoo-python
+#: code:addons/industry360_tasneem_setup/models/inter_branch.py:0
+#: code:addons/industry360_tasneem_setup/models/transfer_wizard.py:0
+msgid "Vehicle %s is not in stock."
+msgstr "المركبة %s غير موجودة في المخزون."
+
+#. module: industry360_tasneem_setup
+#: model:crm.lost.reason,name:industry360_tasneem_setup.lost_reason_availability
+msgid "Vehicle not available"
+msgstr "المركبة غير متاحة"
+
+#. module: industry360_tasneem_setup
+#: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_warehouse
+#: model:hr.department,name:industry360_tasneem_setup.dept_warehouse
+msgid "Warehouse"
+msgstr "المستودع"
+
+#. module: industry360_tasneem_setup
+#: model:product.attribute.value,name:industry360_tasneem_setup.attr_colour_white
+msgid "White"
+msgstr "أبيض"
+
+#. module: industry360_tasneem_setup
+#: model:hr.job,name:industry360_tasneem_setup.job_warehouse_keeper
+msgid "Yard / Warehouse Keeper"
+msgstr "أمين الساحة / المستودع"
+
+#. module: industry360_tasneem_setup
+#: model_terms:res.company,sign_terms:industry360_tasneem_setup.company_branch_ahsa
+#: model_terms:res.company,sign_terms:industry360_tasneem_setup.company_branch_khobar
+#: model_terms:res.company,sign_terms_html:industry360_tasneem_setup.company_branch_ahsa
+#: model_terms:res.company,sign_terms_html:industry360_tasneem_setup.company_branch_khobar
+msgid "Your conditions..."
+msgstr "شروطك..."

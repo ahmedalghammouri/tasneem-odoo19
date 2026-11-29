@@ -1,6 +1,29 @@
 from odoo import api, models
 
 
+class CrmStage(models.Model):
+    _inherit = 'crm.stage'
+
+    @api.model
+    def _i360_set_arabic_stage_names(self):
+        """The dealership pipeline renames CRM's own stages (records of the crm module), so their
+        Arabic names come from crm's translation of the old English names. Set the Arabic names
+        of the renamed stages explicitly when Arabic is active."""
+        if not self.env['res.lang']._lang_get('ar_001'):
+            return True
+        names = {
+            'crm.stage_lead1': 'عميل محتمل',
+            'crm.stage_lead2': 'مؤهل',
+            'crm.stage_lead3': 'عرض سعر',
+            'crm.stage_lead4': 'تم الفوز',
+        }
+        for xmlid, name in names.items():
+            stage = self.env.ref(xmlid, raise_if_not_found=False)
+            if stage:
+                stage.with_context(lang='ar_001').name = name
+        return True
+
+
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
