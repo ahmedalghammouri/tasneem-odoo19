@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vehicle_reservation_user,vehicle.reservation.user,model_industry360_vehicle_reservation,group_vehicle_user,1,1,1,0
+access_vehicle_reservation_manager,vehicle.reservation.manager,model_industry360_vehicle_reservation,group_vehicle_manager,1,1,1,1
+access_vin_correction_log_user,vin.correction.log.user,model_industry360_vin_correction_log,group_vehicle_user,1,0,0,0
+access_vin_correction_log_stock,vin.correction.log.stock,model_industry360_vin_correction_log,stock.group_stock_user,1,0,0,0
+access_vin_correction_wizard_corrector,vin.correction.wizard.corrector,model_industry360_vin_correction_wizard,group_vin_corrector,1,1,1,0
+access_reservation_cancel_wizard_user,reservation.cancel.wizard.user,model_industry360_reservation_cancel_wizard,group_vehicle_user,1,1,1,0
+access_stock_lot_vehicle_user,stock.lot.vehicle.user,stock.model_stock_lot,group_vehicle_user,1,0,0,0

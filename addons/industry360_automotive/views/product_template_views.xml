@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.industry360.vehicle</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[field[@name='is_storable']]" position="after">
+                <field name="is_vehicle" invisible="type != 'consu'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.industry360.vehicle</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='services']" position="before">
+                <filter string="Vehicles" name="i360_vehicles" domain="[('is_vehicle', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

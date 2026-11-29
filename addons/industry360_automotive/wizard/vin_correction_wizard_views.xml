@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vin_correction_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.vin.correction.wizard.form</field>
+        <field name="model">industry360.vin.correction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Correct VIN">
+                <group>
+                    <field name="lot_id" readonly="1"/>
+                    <field name="current_vin"/>
+                    <field name="new_vin" placeholder="17 characters, no I, O or Q"/>
+                    <field name="reason" placeholder="Why is the VIN being corrected?"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Correct VIN" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

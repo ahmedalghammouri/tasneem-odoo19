@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vin_correction_log_list" model="ir.ui.view">
+        <field name="name">industry360.vin.correction.log.list</field>
+        <field name="model">industry360.vin.correction.log</field>
+        <field name="arch" type="xml">
+            <list string="VIN Corrections" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="lot_id"/>
+                <field name="old_vin"/>
+                <field name="new_vin"/>
+                <field name="reason"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vin_correction_log_form" model="ir.ui.view">
+        <field name="name">industry360.vin.correction.log.form</field>
+        <field name="model">industry360.vin.correction.log</field>
+        <field name="arch" type="xml">
+            <form string="VIN Correction" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="lot_id"/>
+                            <field name="old_vin"/>
+                            <field name="new_vin"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <field name="reason"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vin_correction_log" model="ir.actions.act_window">
+        <field name="name">VIN Corrections Log</field>
+        <field name="res_model">industry360.vin.correction.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
