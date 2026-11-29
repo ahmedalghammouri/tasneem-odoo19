@@ -13,9 +13,13 @@
                     <button name="action_i360_release_hold" type="object" string="Release Hold"
                             invisible="commercial_state != 'on_hold'"
                             groups="industry360_automotive.group_vehicle_manager"/>
-                    <button name="action_i360_mark_ready" type="object" string="Ready for Handover"
+                    <button name="action_i360_ready_for_handover" type="object" string="Ready for Handover"
+                            class="btn-primary" invisible="commercial_state != 'reserved'"/>
+                    <button name="action_i360_open_handover_override" type="object" string="Override Checks"
                             invisible="commercial_state != 'reserved'"
                             groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_i360_new_pdi" type="object" string="New Inspection"
+                            invisible="commercial_state in ('delivered', 'incoming')"/>
                     <button name="action_i360_open_vin_correction" type="object" string="Correct VIN"
                             groups="industry360_automotive.group_vin_corrector"/>
                     <field name="commercial_state" widget="statusbar"
@@ -57,6 +61,25 @@
                                 <field name="partner_id"/>
                                 <field name="user_id"/>
                                 <field name="date_expiry"/>
+                                <field name="state" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Inspections" name="i360_pdis">
+                        <field name="i360_needs_pdi" readonly="1"/>
+                        <field name="pdi_ids" readonly="1">
+                            <list>
+                                <field name="date"/>
+                                <field name="inspector_id"/>
+                                <field name="open_issue_count"/>
+                                <field name="state" widget="badge"/>
+                            </list>
+                        </field>
+                        <field name="handover_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="recipient_name"/>
+                                <field name="handover_datetime"/>
                                 <field name="state" widget="badge"/>
                             </list>
                         </field>

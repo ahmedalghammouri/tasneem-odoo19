@@ -1,0 +1,94 @@
+from odoo import fields, models, tools
+
+
+class VinMarginReport(models.Model):
+    """Margin per sold vehicle.
+
+    Revenue: posted customer invoice and credit note lines of the VIN's order line
+    (company currency, credit notes subtract).
+    Cost: value of the VIN's receipt move(s) from the supplier, which in Odoo 19
+    includes landed costs, even those validated after the sale.
+    Delivery value: value Odoo put on the delivery move at delivery time, shown for
+    comparison (it does not change when a landed cost is added later).
+    """
+    _name = 'industry360.vin.margin.report'
+    _description = 'Vehicle Margin by VIN'
+    _auto = False
+    _order = 'lot_id desc'
+
+    lot_id = fields.Many2one('stock.lot', string='VIN', readonly=True)
+    product_id = fields.Many2one('product.product', string='Vehicle Model', readonly=True)
+    company_id = fields.Many2one('res.company', string='Company', readonly=True)
+    currency_id = fields.Many2one('res.currency', string='Currency', readonly=True)
+    sale_order_id = fields.Many2one('sale.order', string='Sales Order', readonly=True)
+    partner_id = fields.Many2one('res.partner', string='Customer', readonly=True)
+    commercial_state = fields.Char(string='Commercial Status', readonly=True)
+    revenue = fields.Monetary(string='Revenue', readonly=True, currency_field='currency_id')
+    cost = fields.Monetary(string='Vehicle Cost', readonly=True, currency_field='currency_id')
+    margin = fields.Monetary(string='Margin', readonly=True, currency_field='currency_id')
+    margin_percent = fields.Float(string='Margin %', readonly=True, aggregator='avg')
+    delivery_value = fields.Monetary(string='Value at Delivery', readonly=True, currency_field='currency_id')
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(f"""
+            CREATE OR REPLACE VIEW {self._table} AS (
+                WITH res AS (
+                    SELECT DISTINCT ON (r.lot_id) r.lot_id, r.sale_line_id, r.sale_order_id
+                      FROM industry360_vehicle_reservation r
+                     WHERE r.sale_line_id IS NOT NULL AND r.state IN ('active', 'converted')
+                  ORDER BY r.lot_id, r.id DESC
+                ),
+                rev AS (
+                    SELECT res.lot_id,
+                           -SUM(aml.balance) / NULLIF(MAX(sol.product_uom_qty), 0) AS revenue
+                      FROM res
+                      JOIN sale_order_line sol ON sol.id = res.sale_line_id
+                      JOIN sale_order_line_invoice_rel rel ON rel.order_line_id = sol.id
+                      JOIN account_move_line aml ON aml.id = rel.invoice_line_id
+                      JOIN account_move am ON am.id = aml.move_id
+                     WHERE am.state = 'posted' AND am.move_type IN ('out_invoice', 'out_refund')
+                  GROUP BY res.lot_id
+                ),
+                cost AS (
+                    SELECT sml.lot_id,
+                           SUM(sm.value * sml.quantity / NULLIF(sm.quantity, 0)) AS cost
+                      FROM stock_move_line sml
+                      JOIN stock_move sm ON sm.id = sml.move_id
+                      JOIN stock_location src ON src.id = sm.location_id
+                     WHERE sm.state = 'done' AND src.usage = 'supplier' AND sml.lot_id IS NOT NULL
+                  GROUP BY sml.lot_id
+                ),
+                delivered AS (
+                    SELECT sml.lot_id,
+                           SUM(sm.value * sml.quantity / NULLIF(sm.quantity, 0)) AS delivery_value
+                      FROM stock_move_line sml
+                      JOIN stock_move sm ON sm.id = sml.move_id
+                      JOIN stock_location dest ON dest.id = sm.location_dest_id
+                     WHERE sm.state = 'done' AND dest.usage = 'customer' AND sml.lot_id IS NOT NULL
+                  GROUP BY sml.lot_id
+                )
+                SELECT l.id AS id,
+                       l.id AS lot_id,
+                       l.product_id,
+                       so.company_id,
+                       c.currency_id,
+                       res.sale_order_id,
+                       so.partner_id,
+                       l.commercial_state,
+                       COALESCE(rev.revenue, 0) AS revenue,
+                       COALESCE(cost.cost, 0) AS cost,
+                       COALESCE(rev.revenue, 0) - COALESCE(cost.cost, 0) AS margin,
+                       CASE WHEN COALESCE(rev.revenue, 0) <> 0
+                            THEN (rev.revenue - COALESCE(cost.cost, 0)) / rev.revenue * 100
+                       END AS margin_percent,
+                       COALESCE(delivered.delivery_value, 0) AS delivery_value
+                  FROM stock_lot l
+                  JOIN res ON res.lot_id = l.id
+                  JOIN sale_order so ON so.id = res.sale_order_id
+                  JOIN res_company c ON c.id = so.company_id
+             LEFT JOIN rev ON rev.lot_id = l.id
+             LEFT JOIN cost ON cost.lot_id = l.id
+             LEFT JOIN delivered ON delivered.lot_id = l.id
+            )
+        """)

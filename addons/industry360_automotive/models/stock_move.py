@@ -6,10 +6,39 @@ class StockMove(models.Model):
     _inherit = 'stock.move'
 
     def _action_done(self, cancel_backorder=False):
+        self = self | self._i360_split_vehicle_receipts()
         self._i360_check_reserved_lots()
         moves = super()._action_done(cancel_backorder=cancel_backorder)
         moves._i360_update_vehicle_states()
         return moves
+
+    def _i360_split_vehicle_receipts(self):
+        """Give each received vehicle its own stock move.
+
+        Odoo 19 values lots of a shared move pro rata and lands costs on moves, so one
+        move per VIN keeps each vehicle's purchase price and landed costs separate.
+        Uses the standard move split; quantities and the purchase line link are kept.
+        """
+        new_moves = self.env['stock.move']
+        for move in self:
+            if move.state in ('done', 'cancel', 'draft') or not move.product_id.is_vehicle \
+                    or move.location_id.usage != 'supplier':
+                continue
+            lines = move.move_line_ids.filtered(lambda ml: ml.quantity and (ml.lot_id or ml.lot_name))
+            original_lines = move.move_line_ids
+            for line in lines[1:]:
+                vals_list = move._split(line.quantity_product_uom)
+                if not vals_list:
+                    continue
+                new_move = self.env['stock.move'].create(vals_list)
+                new_move._action_confirm(merge=False)
+                line.move_id = new_move
+                # Drop any line the confirmation generated: the VIN line is the only one.
+                (new_move.move_line_ids - original_lines).unlink()
+                new_move.picked = move.picked
+                new_moves |= new_move
+            (move.move_line_ids - original_lines).unlink()
+        return new_moves
 
     def _i360_check_reserved_lots(self):
         """A vehicle sold on an order can only leave with the VIN reserved for that order line."""
@@ -57,6 +86,7 @@ class StockMove(models.Model):
                 received |= lot
         received._i360_set_commercial_state('available')
         returned._i360_set_commercial_state('on_hold')
+        returned._i360_on_customer_return()
         if delivered:
             delivered._i360_set_commercial_state('delivered')
             reservations = self.env['industry360.vehicle.reservation'].sudo().search([

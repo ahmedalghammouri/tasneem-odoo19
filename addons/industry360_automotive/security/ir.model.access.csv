@@ -9,3 +9,12 @@ access_stock_lot_vehicle_user,stock.lot.vehicle.user,stock.model_stock_lot,group
 access_vehicle_financing_user,vehicle.financing.user,model_industry360_vehicle_financing,group_vehicle_user,1,1,1,0
 access_vehicle_financing_manager,vehicle.financing.manager,model_industry360_vehicle_financing,group_vehicle_manager,1,1,1,1
 access_reserve_vin_wizard_user,reserve.vin.wizard.user,model_industry360_reserve_vin_wizard,group_vehicle_user,1,1,1,0
+access_pdi_template_user,pdi.template.user,model_industry360_pdi_template,group_vehicle_user,1,0,0,0
+access_pdi_template_manager,pdi.template.manager,model_industry360_pdi_template,group_vehicle_manager,1,1,1,1
+access_pdi_template_item_user,pdi.template.item.user,model_industry360_pdi_template_item,group_vehicle_user,1,0,0,0
+access_pdi_template_item_manager,pdi.template.item.manager,model_industry360_pdi_template_item,group_vehicle_manager,1,1,1,1
+access_vehicle_pdi_user,vehicle.pdi.user,model_industry360_vehicle_pdi,group_vehicle_user,1,1,1,0
+access_vehicle_pdi_line_user,vehicle.pdi.line.user,model_industry360_vehicle_pdi_line,group_vehicle_user,1,1,1,1
+access_vehicle_handover_user,vehicle.handover.user,model_industry360_vehicle_handover,group_vehicle_user,1,1,1,0
+access_handover_override_wizard_manager,handover.override.wizard.manager,model_industry360_handover_override_wizard,group_vehicle_manager,1,1,1,0
+access_vin_margin_report_manager,vin.margin.report.manager,model_industry360_vin_margin_report,group_vehicle_manager,1,0,0,0

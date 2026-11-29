@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_pdi_form" model="ir.ui.view">
+        <field name="name">industry360.vehicle.pdi.form</field>
+        <field name="model">industry360.vehicle.pdi</field>
+        <field name="arch" type="xml">
+            <form string="Pre-Delivery Inspection">
+                <header>
+                    <button name="action_start" type="object" string="Start" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_pass" type="object" string="Pass" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_fail" type="object" string="Fail" invisible="state != 'in_progress'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,passed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="lot_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="template_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="inspector_id" readonly="state in ('passed', 'failed')"/>
+                            <field name="date"/>
+                            <field name="open_issue_count"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'in_progress'">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section"/>
+                            <field name="name" readonly="1"/>
+                            <field name="result" widget="radio" options="{'horizontal': true}"/>
+                            <field name="note"/>
+                            <field name="resolved" invisible="result != 'issue'"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vehicle_pdi_list" model="ir.ui.view">
+        <field name="name">industry360.vehicle.pdi.list</field>
+        <field name="model">industry360.vehicle.pdi</field>
+        <field name="arch" type="xml">
+            <list string="Inspections">
+                <field name="name"/>
+                <field name="lot_id"/>
+                <field name="inspector_id"/>
+                <field name="date"/>
+                <field name="open_issue_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'passed'"
+                       decoration-danger="state == 'failed'" decoration-info="state == 'in_progress'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_vehicle_pdi" model="ir.actions.act_window">
+        <field name="name">Pre-Delivery Inspections</field>
+        <field name="res_model">industry360.vehicle.pdi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_pdi_template_form" model="ir.ui.view">
+        <field name="name">industry360.pdi.template.form</field>
+        <field name="model">industry360.pdi.template</field>
+        <field name="arch" type="xml">
+            <form string="PDI Checklist">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="item_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pdi_template" model="ir.actions.act_window">
+        <field name="name">PDI Checklists</field>
+        <field name="res_model">industry360.pdi.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

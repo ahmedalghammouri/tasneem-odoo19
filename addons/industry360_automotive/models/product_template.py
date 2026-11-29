@@ -17,6 +17,7 @@ class ProductTemplate(models.Model):
             if template.is_vehicle:
                 template.is_storable = True
                 template.tracking = 'serial'
+                template.lot_valuated = True
 
     @api.constrains('is_vehicle', 'tracking')
     def _check_vehicle_tracking(self):
@@ -26,6 +27,14 @@ class ProductTemplate(models.Model):
                     'Vehicle product "%(product)s" must be tracked by unique serial number (VIN).',
                     product=template.display_name,
                 ))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            # Each vehicle keeps its own cost (valuation by serial number).
+            if vals.get('is_vehicle') and vals.get('tracking') == 'serial':
+                vals.setdefault('lot_valuated', True)
+        return super().create(vals_list)
 
     def write(self, vals):
         if vals.get('is_vehicle'):

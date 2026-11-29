@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="pdi_template_standard" model="industry360.pdi.template">
+        <field name="name">Standard New Vehicle PDI</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="pdi_item_vin_match" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">10</field>
+        <field name="section">Documents</field>
+        <field name="name">VIN on chassis and windscreen matches the system</field>
+    </record>
+    <record id="pdi_item_documents" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">20</field>
+        <field name="section">Documents</field>
+        <field name="name">Owner manual, warranty booklet and service book present</field>
+    </record>
+    <record id="pdi_item_body" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">30</field>
+        <field name="section">Exterior</field>
+        <field name="name">Body panels and paint free of damage</field>
+    </record>
+    <record id="pdi_item_glass" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">40</field>
+        <field name="section">Exterior</field>
+        <field name="name">Glass, mirrors and lights intact</field>
+    </record>
+    <record id="pdi_item_tyres" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">50</field>
+        <field name="section">Exterior</field>
+        <field name="name">Tyre pressure and condition, spare wheel and tools</field>
+    </record>
+    <record id="pdi_item_interior" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">60</field>
+        <field name="section">Interior</field>
+        <field name="name">Seats, trim and carpets clean and undamaged</field>
+    </record>
+    <record id="pdi_item_electrics" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">70</field>
+        <field name="section">Interior</field>
+        <field name="name">Infotainment, A/C, windows and central locking work</field>
+    </record>
+    <record id="pdi_item_warnings" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">80</field>
+        <field name="section">Interior</field>
+        <field name="name">No warning lights on the dashboard</field>
+    </record>
+    <record id="pdi_item_fluids" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">90</field>
+        <field name="section">Mechanical</field>
+        <field name="name">Engine oil, coolant, brake and washer fluid levels</field>
+    </record>
+    <record id="pdi_item_battery" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">100</field>
+        <field name="section">Mechanical</field>
+        <field name="name">Battery charge and terminals</field>
+    </record>
+    <record id="pdi_item_road_test" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">110</field>
+        <field name="section">Road test</field>
+        <field name="name">Short road test: brakes, steering, noises</field>
+    </record>
+    <record id="pdi_item_fuel" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">120</field>
+        <field name="section">Handover preparation</field>
+        <field name="name">Fuel level and final wash</field>
+    </record>
+    <record id="pdi_item_keys" model="industry360.pdi.template.item">
+        <field name="template_id" ref="pdi_template_standard"/>
+        <field name="sequence">130</field>
+        <field name="section">Handover preparation</field>
+        <field name="name">All keys present and working</field>
+    </record>
+</odoo>

@@ -2,8 +2,12 @@ from . import res_company
 from . import product_template
 from . import stock_lot
 from . import stock_move
+from . import stock_landed_cost
 from . import vin_correction_log
 from . import vehicle_reservation
 from . import vehicle_financing
+from . import vehicle_pdi
+from . import vehicle_handover
 from . import sale_order
 from . import account
+from . import vin_margin_report
