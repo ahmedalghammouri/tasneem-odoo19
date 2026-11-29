@@ -6,14 +6,14 @@
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
             <div class="page i360_doc">
-                <h2>Vehicle Quotation <span t-field="order.name"/></h2>
+                <h2>Vehicle Quotation <span dir="ltr" t-field="order.name"/></h2>
                 <div class="i360_box">
-                    <strong>Customer:</strong> <span t-field="order.partner_id.name"/><br/>
+                    <strong>Customer:</strong> <span dir="auto" t-field="order.partner_id.name"/><br/>
                     <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date'}"/><br/>
                     <strong>Valid until:</strong> <span t-field="order.validity_date"/><br/>
                     <t t-set="expiry" t-value="order._i360_reservation_expiry()"/>
                     <t t-if="expiry"><strong>Vehicle reserved until:</strong> <span t-out="expiry" t-options="{'widget': 'datetime'}"/><br/></t>
-                    <strong>Salesperson:</strong> <span t-field="order.user_id.name"/>
+                    <strong>Salesperson:</strong> <span dir="auto" t-field="order.user_id.name"/>
                 </div>
                 <t t-call="industry360_automotive_reports.i360_vehicle_table">
                     <t t-set="lines" t-value="order.order_line.filtered(lambda l: not l.display_type)"/>
@@ -38,16 +38,16 @@
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
             <div class="page i360_doc">
-                <h2>Vehicle Sales Agreement <span t-field="order.name"/></h2>
+                <h2>Vehicle Sales Agreement <span dir="ltr" t-field="order.name"/></h2>
                 <div class="row">
                     <div class="col-6 i360_box">
                         <strong>Seller</strong><br/>
-                        <span t-field="order.company_id.name"/>
+                        <span dir="auto" t-field="order.company_id.name"/>
                     </div>
                     <div class="col-6 i360_box">
                         <strong>Buyer</strong><br/>
-                        <span t-field="order.partner_id.name"/><br/>
-                        <span t-field="order.partner_id.phone"/>
+                        <span dir="auto" t-field="order.partner_id.name"/><br/>
+                        <span dir="ltr" t-field="order.partner_id.phone"/>
                     </div>
                 </div>
                 <t t-call="industry360_automotive_reports.i360_vehicle_table">
@@ -59,11 +59,11 @@
                     <span t-field="order.i360_deposit_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/><br/>
                     <t t-set="financing" t-value="order._i360_financing()"/>
                     <t t-if="financing">
-                        <strong>Payment:</strong> Financed by <span t-field="financing.provider_id.name"/>,
-                        application <span t-field="financing.application_number"/>,
+                        <strong>Payment:</strong> Financed by <span dir="auto" t-field="financing.provider_id.name"/>,
+                        application <span dir="ltr" t-field="financing.application_number"/>,
                         approved amount <span t-field="financing.approved_amount"/>,
                         customer down payment <span t-field="financing.customer_down_payment"/>.
-                        <t t-if="financing.bank_po_number"><br/><strong>Bank PO:</strong> <span t-field="financing.bank_po_number"/></t>
+                        <t t-if="financing.bank_po_number"><br/><strong>Bank PO:</strong> <span dir="ltr" t-field="financing.bank_po_number"/></t>
                     </t>
                     <t t-else="">
                         <strong>Payment:</strong> Cash or bank transfer before handover.
@@ -100,12 +100,12 @@
             <t t-set="order" t-value="doc"/>
             <div class="page i360_doc">
                 <div class="i360_notice">This is not a tax invoice</div>
-                <h2>Pro Forma <span t-field="order.name"/></h2>
+                <h2>Pro Forma <span dir="ltr" t-field="order.name"/></h2>
                 <div class="i360_box">
-                    <strong>Customer:</strong> <span t-field="order.partner_id.name"/><br/>
+                    <strong>Customer:</strong> <span dir="auto" t-field="order.partner_id.name"/><br/>
                     <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date'}"/><br/>
                     <t t-set="financing" t-value="order._i360_financing()"/>
-                    <t t-if="financing and financing.bank_po_number"><strong>Bank PO:</strong> <span t-field="financing.bank_po_number"/><br/></t>
+                    <t t-if="financing and financing.bank_po_number"><strong>Bank PO:</strong> <span dir="ltr" t-field="financing.bank_po_number"/><br/></t>
                 </div>
                 <t t-call="industry360_automotive_reports.i360_vehicle_table">
                     <t t-set="lines" t-value="order.order_line.filtered(lambda l: not l.display_type)"/>

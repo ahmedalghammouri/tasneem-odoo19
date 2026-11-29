@@ -32,6 +32,7 @@ Legal values (VAT, CR, IBAN, GOSI, WPS, end-of-service) are intentionally left e
         'data/crm_data.xml',
         'data/analytic_data.xml',
         'data/hr_data.xml',
+        'data/product_taxes.xml',
     ],
     'post_init_hook': 'post_init_hook',
     'installable': True,

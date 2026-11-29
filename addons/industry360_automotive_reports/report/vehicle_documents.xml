@@ -7,18 +7,18 @@
             <t t-set="picking" t-value="doc"/>
             <t t-foreach="picking.move_line_ids.filtered(lambda ml: ml.lot_id and ml.product_id.is_vehicle)" t-as="ml">
                 <div class="page i360_doc" style="page-break-after: always;">
-                    <h2>Vehicle Receipt <span t-field="picking.name"/></h2>
+                    <h2>Vehicle Receipt <span dir="ltr" t-field="picking.name"/></h2>
                     <table class="i360_table">
-                        <tr><th>VIN</th><td><strong><span t-field="ml.lot_id.name"/></strong></td></tr>
-                        <tr><th>Model</th><td><span t-field="ml.product_id.product_tmpl_id.name"/></td></tr>
+                        <tr><th>VIN</th><td><strong><span dir="ltr" t-field="ml.lot_id.name"/></strong></td></tr>
+                        <tr><th>Model</th><td><span dir="auto" t-field="ml.product_id.product_tmpl_id.name"/></td></tr>
                         <tr><th>Specification</th>
                             <td><t t-foreach="ml.product_id.product_template_attribute_value_ids" t-as="ptav">
                                 <span t-field="ptav.attribute_id.name"/>: <span t-field="ptav.name"/><br/>
                             </t></td></tr>
                         <tr><th>Model year</th><td><span t-out="ml.lot_id.model_year or '-'"/></td></tr>
-                        <tr><th>Supplier</th><td><span t-field="picking.partner_id.name"/></td></tr>
+                        <tr><th>Supplier</th><td><span dir="auto" t-field="picking.partner_id.name"/></td></tr>
                         <tr><th>Received on</th><td><span t-field="picking.date_done"/></td></tr>
-                        <tr><th>Received into</th><td><span t-field="ml.location_dest_id.complete_name"/></td></tr>
+                        <tr><th>Received into</th><td><span dir="auto" t-field="ml.location_dest_id.complete_name"/></td></tr>
                         <tr><th>Condition</th><td><span t-field="ml.lot_id.condition"/></td></tr>
                         <tr><th>Odometer (km)</th><td><span t-out="ml.lot_id.odometer"/></td></tr>
                     </table>
@@ -48,9 +48,9 @@
             <div class="page i360_doc">
                 <h2>Pre-Delivery Inspection</h2>
                 <table class="i360_table">
-                    <tr><th>VIN</th><td><strong><span t-field="pdi.lot_id.name"/></strong></td>
-                        <th>Model</th><td><span t-field="pdi.lot_id.product_id.display_name"/></td></tr>
-                    <tr><th>Inspector</th><td><span t-field="pdi.inspector_id.name"/></td>
+                    <tr><th>VIN</th><td><strong><span dir="ltr" t-field="pdi.lot_id.name"/></strong></td>
+                        <th>Model</th><td><span dir="auto" t-field="pdi.lot_id.product_id.display_name"/></td></tr>
+                    <tr><th>Inspector</th><td><span dir="auto" t-field="pdi.inspector_id.name"/></td>
                         <th>Date</th><td><span t-field="pdi.date"/></td></tr>
                     <tr><th>Result</th><td colspan="3"><strong><span t-field="pdi.state"/></strong></td></tr>
                 </table>
@@ -89,17 +89,17 @@
             <div class="page i360_doc">
                 <h2>Vehicle Handover Record</h2>
                 <table class="i360_table">
-                    <tr><th>Customer</th><td><span t-field="handover.partner_id.name"/></td>
-                        <th>Sales order</th><td><span t-field="handover.sale_order_id.name"/></td></tr>
-                    <tr><th>VIN</th><td><strong><span t-field="handover.lot_id.name"/></strong></td>
-                        <th>Model</th><td><span t-field="handover.lot_id.product_id.display_name"/></td></tr>
-                    <tr><th>Received by</th><td><span t-field="handover.recipient_name"/></td>
-                        <th>ID number</th><td><span t-field="handover.recipient_id_number"/></td></tr>
+                    <tr><th>Customer</th><td><span dir="auto" t-field="handover.partner_id.name"/></td>
+                        <th>Sales order</th><td><span dir="ltr" t-field="handover.sale_order_id.name"/></td></tr>
+                    <tr><th>VIN</th><td><strong><span dir="ltr" t-field="handover.lot_id.name"/></strong></td>
+                        <th>Model</th><td><span dir="auto" t-field="handover.lot_id.product_id.display_name"/></td></tr>
+                    <tr><th>Received by</th><td><span dir="auto" t-field="handover.recipient_name"/></td>
+                        <th>ID number</th><td><span dir="ltr" t-field="handover.recipient_id_number"/></td></tr>
                     <tr><th>Capacity</th><td><span t-field="handover.capacity"/></td>
                         <th>Date</th><td><span t-field="handover.handover_datetime"/></td></tr>
                     <tr><th>Odometer (km)</th><td><span t-out="handover.odometer"/></td>
                         <th>Keys</th><td><span t-out="handover.keys_count"/></td></tr>
-                    <tr><th>Branch</th><td colspan="3"><span t-field="handover.warehouse_id.name"/></td></tr>
+                    <tr><th>Branch</th><td colspan="3"><span dir="auto" t-field="handover.warehouse_id.name"/></td></tr>
                 </table>
                 <table class="i360_table">
                     <thead><tr><th>Document</th><th>Handed over</th></tr></thead>
@@ -112,7 +112,7 @@
                         <tr><td>Finance documents</td><td><t t-if="handover.doc_finance_documents">&#10004;</t><t t-else="">-</t></td></tr>
                     </tbody>
                 </table>
-                <div class="i360_box"><strong>Accessories:</strong> <span t-field="handover.accessories"/></div>
+                <div class="i360_box"><strong>Accessories:</strong> <span dir="auto" t-field="handover.accessories"/></div>
                 <t t-call="industry360_automotive_reports.i360_signatures">
                     <t t-set="customer_signature" t-value="handover.customer_signature"/>
                     <t t-set="staff_signature" t-value="handover.employee_signature"/>

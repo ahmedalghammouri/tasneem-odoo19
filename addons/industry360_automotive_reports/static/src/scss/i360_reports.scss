@@ -24,6 +24,13 @@
     table.i360_table th { background: #f0f0f0; }
 }
 
+// Latin-script values (names, VINs, codes) inside Arabic text keep their own direction.
+[dir="rtl"] .i360_doc span[dir="ltr"],
+[dir="rtl"] .i360_doc span[dir="auto"] {
+    unicode-bidi: embed;
+    unicode-bidi: isolate;
+}
+
 [dir="rtl"] .i360_doc {
     font-family: 'I360 Tajawal', 'DejaVu Sans', sans-serif;
     text-align: right;

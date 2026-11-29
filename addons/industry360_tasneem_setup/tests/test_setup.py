@@ -146,6 +146,11 @@ class TestTasneemSetup(TransactionCase):
         self.assertEqual(len(self.suv.product_variant_ids), 12)
         self.assertTrue(self.suv.is_vehicle and self.suv.lot_valuated)
         self.assertEqual(self.suv.tracking, 'serial')
+        main = self.env.ref('base.main_company')
+        self.assertTrue(main.account_sale_tax_id, 'the Saudi chart sets a default sales tax')
+        self.assertEqual(self.suv.with_company(main).taxes_id, main.account_sale_tax_id,
+                         'vehicle products get the company default sales tax')
+        self.assertEqual(self.suv.with_company(main).supplier_taxes_id, main.account_purchase_tax_id)
         plans = self.env['account.analytic.plan'].search([]).mapped('name')
         self.assertIn('Branch', plans)
         self.assertIn('Department', plans)

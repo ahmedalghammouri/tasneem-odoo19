@@ -1,6 +1,29 @@
 from odoo import api, models
 
 
+class ProductTemplate(models.Model):
+    _inherit = 'product.template'
+
+    @api.model
+    def _i360_assign_default_taxes(self):
+        """Give vehicle products without taxes the default sales/purchase taxes that the
+        chart of accounts set on the company (res.company.account_sale_tax_id /
+        account_purchase_tax_id). No rate is invented here; products that already have
+        taxes are left alone. Idempotent: safe to run after every chart load or upgrade."""
+        company = self.env.ref('base.main_company')
+        sale_tax, purchase_tax = company.account_sale_tax_id, company.account_purchase_tax_id
+        vehicles = self.sudo().with_context(active_test=False).search([('is_vehicle', '=', True)])
+        for template in vehicles.with_company(company):
+            vals = {}
+            if sale_tax and not template.taxes_id:
+                vals['taxes_id'] = [(6, 0, sale_tax.ids)]
+            if purchase_tax and not template.supplier_taxes_id:
+                vals['supplier_taxes_id'] = [(6, 0, purchase_tax.ids)]
+            if vals:
+                template.write(vals)
+        return True
+
+
 class StockLot(models.Model):
     _inherit = 'stock.lot'
 

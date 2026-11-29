@@ -149,6 +149,7 @@ def _load_saudi_chart(env):
         env['account.chart.template'].try_loading('sa', company)
         _logger.info('Saudi chart of accounts loaded for %s', company.name)
     _setup_inter_branch(env)
+    env['product.template']._i360_assign_default_taxes()
 
 
 def post_init_hook(env):

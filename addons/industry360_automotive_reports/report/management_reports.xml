@@ -14,7 +14,7 @@
                             <span t-out="max(docs.mapped('create_date'))" t-options="{'widget': 'date'}"/></t>
                     </p>
                     <t t-foreach="docs.provider_id" t-as="bank">
-                        <h3><span t-out="bank.name"/></h3>
+                        <h3><span dir="auto" t-out="bank.name"/></h3>
                         <t t-set="deals" t-value="docs.filtered(lambda f: f.provider_id == bank)"/>
                         <table class="i360_table">
                             <thead><tr>
@@ -23,11 +23,11 @@
                             </tr></thead>
                             <tbody>
                                 <tr t-foreach="deals" t-as="deal">
-                                    <td><span t-field="deal.application_number"/></td>
-                                    <td><span t-field="deal.sale_order_id.name"/></td>
-                                    <td><span t-field="deal.partner_id.name"/></td>
-                                    <td><span t-field="deal.company_id.name"/></td>
-                                    <td><span t-field="deal.bank_po_number"/></td>
+                                    <td><span dir="ltr" t-field="deal.application_number"/></td>
+                                    <td><span dir="ltr" t-field="deal.sale_order_id.name"/></td>
+                                    <td><span dir="auto" t-field="deal.partner_id.name"/></td>
+                                    <td><span dir="auto" t-field="deal.company_id.name"/></td>
+                                    <td><span dir="ltr" t-field="deal.bank_po_number"/></td>
                                     <td><span t-field="deal.state"/></td>
                                     <td><span t-field="deal.approved_amount"/></td>
                                     <td><span t-field="deal.customer_down_payment"/></td>
@@ -62,10 +62,10 @@
                         <tbody>
                             <tr t-foreach="vehicles.sorted(lambda l: -l._i360_age_days())" t-as="lot">
                                 <t t-set="quant" t-value="lot._i360_stock_quant()"/>
-                                <td><span t-field="lot.name"/></td>
-                                <td><span t-field="lot.product_id.display_name"/></td>
-                                <td><span t-out="quant.company_id.name"/></td>
-                                <td><span t-out="quant.location_id.complete_name"/></td>
+                                <td><span dir="ltr" t-field="lot.name"/></td>
+                                <td><span dir="auto" t-field="lot.product_id.display_name"/></td>
+                                <td><span dir="auto" t-out="quant.company_id.name"/></td>
+                                <td><span dir="auto" t-out="quant.location_id.complete_name"/></td>
                                 <td><span t-field="lot.commercial_state"/></td>
                                 <td><span t-field="lot.receipt_date" t-options="{'widget': 'date'}"/></td>
                                 <td><span t-out="lot._i360_age_days()"/></td>
@@ -95,10 +95,10 @@
                         </tr></thead>
                         <tbody>
                             <tr t-foreach="docs" t-as="row">
-                                <td><span t-field="row.lot_id.name"/></td>
-                                <td><span t-field="row.product_id.display_name"/></td>
-                                <td><span t-field="row.sale_order_id.name"/></td>
-                                <td><span t-field="row.partner_id.name"/></td>
+                                <td><span dir="ltr" t-field="row.lot_id.name"/></td>
+                                <td><span dir="auto" t-field="row.product_id.display_name"/></td>
+                                <td><span dir="ltr" t-field="row.sale_order_id.name"/></td>
+                                <td><span dir="auto" t-field="row.partner_id.name"/></td>
                                 <td><span t-field="row.revenue"/></td>
                                 <td><span t-field="row.cost"/></td>
                                 <td><span t-field="row.margin"/></td>
