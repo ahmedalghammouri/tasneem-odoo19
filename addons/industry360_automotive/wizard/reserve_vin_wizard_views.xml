@@ -5,6 +5,12 @@
         <field name="model">industry360.reserve.vin.wizard</field>
         <field name="arch" type="xml">
             <form string="Reserve VIN">
+                <!-- The line must be in the view so the web client keeps its default
+                     (default_sale_line_id from the line button) and computes the fields below. -->
+                <field name="sale_line_id" invisible="1" force_save="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not availability_message">
+                    <field name="availability_message" readonly="1" nolabel="1"/>
+                </div>
                 <group>
                     <field name="sale_order_id"/>
                     <field name="product_id"/>

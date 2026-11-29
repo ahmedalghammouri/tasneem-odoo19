@@ -114,6 +114,37 @@ class TestSalesCycle(Industry360VehicleCase):
         self.assertEqual(reservation.state, 'converted', 'a confirmed sale keeps the vehicle; the reservation no longer expires')
         self.assertEqual(lot.commercial_state, 'reserved')
 
+    def test_tc_sal_04_reserve_wizard_from_line_button(self):
+        """TC-SAL-04: the Reserve VIN wizard opened like the line button (view defaults) shows the
+        order, product and warehouse, offers the VIN, and explains when none is in this warehouse."""
+        from odoo.tests import Form
+        lot = self._stocked_lot(14001)
+        order = self._order()
+        action = order.order_line.action_i360_reserve_vin()
+        with Form(self.env[action['res_model']].with_context(**action['context'])) as wizard_form:
+            self.assertEqual(wizard_form.sale_order_id, order)
+            self.assertEqual(wizard_form.product_id, self.vehicle)
+            self.assertEqual(wizard_form.warehouse_id, order.warehouse_id)
+            self.assertIn(lot, wizard_form.available_lot_ids)
+            self.assertFalse(wizard_form.availability_message)
+            wizard_form.lot_id = lot
+        wizard = wizard_form.save()
+        wizard.action_confirm()
+        self.assertEqual(order.order_line.i360_reservation_ids.lot_id, lot)
+
+        other_wh = self.env['stock.warehouse'].create({'name': 'Synthetic Empty Branch', 'code': 'SEB'})
+        other_lot = self._stocked_lot(14002)
+        empty_order = self._order()
+        empty_order.warehouse_id = other_wh
+        action = empty_order.order_line.action_i360_reserve_vin()
+        with Form(self.env[action['res_model']].with_context(**action['context'])) as wizard_form:
+            self.assertFalse(wizard_form.available_lot_ids)
+            self.assertIn('SEB', wizard_form.availability_message)
+            self.assertIn(f'{self.warehouse.name} (1)', wizard_form.availability_message)
+            wizard_form.lot_id = other_lot
+        with self.assertRaises(UserError):
+            wizard_form.save().action_confirm()
+
     def test_tc_sal_03_dms_owns_vehicle_sales(self):
         """TC-SAL-03: with dms_owns_vehicle_sales, confirmation needs a manager-set standalone flag."""
         self.company.dms_owns_vehicle_sales = True
