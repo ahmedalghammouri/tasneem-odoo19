@@ -2,6 +2,7 @@
 <odoo>
     <!-- 5. VIN receipt: one page per received vehicle of an incoming transfer -->
     <template id="report_vin_receipt_document">
+        <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="picking" t-value="doc"/>
             <t t-foreach="picking.move_line_ids.filtered(lambda ml: ml.lot_id and ml.product_id.is_vehicle)" t-as="ml">
@@ -41,6 +42,7 @@
 
     <!-- 6. PDI sheet -->
     <template id="report_pdi_sheet_document">
+        <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="pdi" t-value="doc"/>
             <div class="page i360_doc">
@@ -81,6 +83,7 @@
 
     <!-- 7. Handover record -->
     <template id="report_handover_record_document">
+        <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="handover" t-value="doc"/>
             <div class="page i360_doc">

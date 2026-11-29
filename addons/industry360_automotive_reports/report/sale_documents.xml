@@ -2,6 +2,7 @@
 <odoo>
     <!-- 1. Vehicle quotation -->
     <template id="report_vehicle_quotation_document">
+        <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
             <div class="page i360_doc">
@@ -33,6 +34,7 @@
 
     <!-- 2. Sales agreement -->
     <template id="report_sales_agreement_document">
+        <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
             <div class="page i360_doc">
@@ -93,6 +95,7 @@
 
     <!-- 3. Pro forma (not a tax invoice, no ZATCA QR) -->
     <template id="report_vehicle_proforma_document">
+        <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
             <div class="page i360_doc">
