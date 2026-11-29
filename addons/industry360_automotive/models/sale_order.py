@@ -26,6 +26,10 @@ class SaleOrder(models.Model):
         'industry360.vehicle.financing', 'sale_order_id', string='Financing')
     bank_po_number = fields.Char(
         string='Bank PO Number', compute='_compute_bank_po_number', store=True, index=True)
+    i360_internal_transfer = fields.Boolean(
+        string='Internal Vehicle Transfer', copy=False, readonly=True,
+        help='Sale to another company/branch of the group at cost, used to move a vehicle '
+             'between branches. Excluded from the margin by VIN report.')
     i360_cancel_reason = fields.Text(string='Cancellation Reason', copy=False, tracking=True)
     deposit_decision = fields.Selection(
         [('refund', 'Refund'), ('retain', 'Retain')], string='Deposit Decision',

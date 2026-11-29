@@ -115,15 +115,20 @@ class TestBranchFollowup(TasneemBranchCase):
         obs['2_after_landed_cost_khb'] = self._lot_cost(lot)
         obs['2_landed_cost_entry'] = cost.account_move_id.name or None
 
-        dispatch, transfer_in = lot.action_i360_transfer_to_warehouse(self.wh_ahs)
-        dispatch.button_validate()
+        transfer_order, dispatch, transfer_in = lot.action_i360_transfer_to_branch(self.ahsa)
+        obs['3_transfer_price'] = transfer_order.order_line.price_unit
+        obs['3_transfer_taxes'] = transfer_order.order_line.tax_ids.mapped('name')
         obs['3_dispatch_value'] = dispatch.move_ids.value
-        obs['3_dispatch_is_out'] = bool(dispatch.move_ids._is_out())
+        obs['3_dispatch_dest'] = dispatch.location_dest_id.complete_name
         obs['3_after_dispatch'] = self._lot_cost(lot)
-        transfer_in.action_assign()
+        transfer_invoice = transfer_order.invoice_ids
+        obs['3_khb_transfer_invoice'] = (transfer_invoice.name, transfer_invoice.journal_id.code,
+                                         transfer_invoice.amount_untaxed, transfer_invoice.amount_tax)
+        bill = self.env['account.move'].search([('company_id', '=', self.ahsa.id), ('move_type', '=', 'in_invoice'),
+                                                 ('auto_invoice_id', '=', transfer_invoice.id)])
+        obs['3_ahs_bill'] = (bill.name, bill.state, bill.journal_id.code, bill.amount_untaxed, bill.amount_tax)
         transfer_in.button_validate()
         obs['4_branch_receipt_value'] = transfer_in.move_ids.value
-        obs['4_branch_receipt_is_in'] = bool(transfer_in.move_ids._is_in())
         obs['4_after_branch_receipt'] = self._lot_cost(lot)
 
         order, invoice, delivery = self._sell_at(self.ahsa, self.wh_ahs, lot, 95000.0)
@@ -131,21 +136,60 @@ class TestBranchFollowup(TasneemBranchCase):
         obs['5_after_delivery'] = self._lot_cost(lot)
         report = self.env['industry360.vin.margin.report'].search([('lot_id', '=', lot.id)])
         obs['6_margin_report'] = {'revenue': report.revenue, 'cost': report.cost, 'margin': report.margin,
-                                  'delivery_value': report.delivery_value}
+                                  'delivery_value': report.delivery_value, 'order': report.sale_order_id.name}
         obs['7_journal_lines'] = self._entries(self.all_companies)
-        cogs = sum(l['balance'] for l in obs['7_journal_lines']
-                   if l['company'] == self.ahsa.name and l['account_type'] == 'expense_direct_cost')
-        obs['7_cogs_ahs'] = cogs
+        cogs_ahs = sum(l['balance'] for l in obs['7_journal_lines']
+                       if l['company'] == self.ahsa.name and l['account_type'] == 'expense_direct_cost')
+        khb_lines = [l for l in obs['7_journal_lines'] if l['company'] == self.khobar.name]
+        khb_margin = -sum(l['balance'] for l in khb_lines
+                          if l['account_type'] in ('income', 'income_other', 'expense_direct_cost'))
+        obs['7_cogs_ahs'] = cogs_ahs
+        obs['7_khb_margin_on_transfer'] = khb_margin
         _logger.info('TC-CST-05 OBSERVATIONS %s', json.dumps(obs, default=str, indent=1))
 
+        self.assertAlmostEqual(obs['3_transfer_price'], 71500.0, msg='transfer priced at the VIN cost')
+        self.assertFalse(obs['3_transfer_taxes'], 'no VAT on the inter-branch sale (pending accountant)')
+        self.assertTrue(transfer_invoice.journal_id.i360_inter_branch)
+        self.assertEqual(bill.state, 'posted')
+        self.assertTrue(bill.journal_id.i360_inter_branch)
+        self.assertAlmostEqual(bill.amount_tax, 0.0)
+        self.assertAlmostEqual(lot.with_company(self.ahsa).standard_price, 71500.0,
+                               msg='Al Ahsa lot cost after the transfer')
+        self.assertAlmostEqual(obs['4_branch_receipt_value'], 71500.0)
+        self.assertAlmostEqual(obs['5_delivery_value_ahs'], 71500.0)
+        self.assertAlmostEqual(cogs_ahs, 71500.0, msg='COGS on the Al Ahsa customer invoice')
+        self.assertAlmostEqual(khb_margin, 0.0, msg='Al Khobar makes no margin on the transfer')
         self.assertAlmostEqual(report.cost, 71500.0, msg='margin report: original cost incl. landed cost')
-        # KNOWN GAP, decision E-01 pending: with branches as child companies the receiving
-        # branch values the VIN at 0, so Al Ahsa delivers it at 0 and its invoice books no COGS.
-        # The expected value is 71,500. These assertions pin the current behaviour so the gap
-        # stays visible; change them to 71,500 when E-01 is decided.
-        self.assertAlmostEqual(obs['4_branch_receipt_value'], 0.0, msg='KNOWN GAP E-01')
-        self.assertAlmostEqual(obs['5_delivery_value_ahs'], 0.0, msg='KNOWN GAP E-01 (expected 71500)')
-        self.assertAlmostEqual(obs['7_cogs_ahs'], 0.0, msg='KNOWN GAP E-01 (expected 71500)')
+        self.assertEqual(report.sale_order_id, order, 'the report shows the customer sale, not the transfer')
+        for move in transfer_invoice | bill:
+            if 'edi_document_ids' in move._fields:
+                self.assertFalse(move.edi_document_ids, 'inter-branch documents are not queued for ZATCA')
+
+    def test_tc_inv_04_vin_in_transit_cannot_be_sold(self):
+        """TC-INV-04: a VIN in transit between branches cannot be reserved or sold in either branch."""
+        _receipt, lot = self._receive_at(self.khobar, self.wh_khb, 'TSNCX000000000505', 65000.0)
+        _order, _delivery, transfer_in = lot.action_i360_transfer_to_branch(self.ahsa)
+        self.assertEqual(lot.commercial_state, 'incoming')
+        for company, warehouse in ((self.khobar, self.wh_khb), (self.ahsa, self.wh_ahs)):
+            order = self.env['sale.order'].with_company(company).create({
+                'partner_id': self.customer.id, 'company_id': company.id, 'warehouse_id': warehouse.id,
+                'order_line': [Command.create({'product_id': lot.product_id.id, 'product_uom_qty': 1,
+                                               'price_unit': 90000.0})]})
+            wizard = self.env['industry360.reserve.vin.wizard'].with_company(company).create(
+                {'sale_line_id': order.order_line.id, 'lot_id': lot.id})
+            self.assertNotIn(lot, wizard.available_lot_ids)
+            with self.assertRaises(UserError):
+                wizard.action_confirm()
+            reservation = self.env['industry360.vehicle.reservation'].create(
+                {'lot_id': lot.id, 'partner_id': self.customer.id})
+            with self.assertRaises(UserError):
+                reservation.action_reserve()
+            with self.assertRaises(UserError):
+                order.action_confirm()
+        with self.assertRaises(UserError):
+            lot.action_i360_transfer_to_branch(self.khobar)
+        transfer_in.button_validate()
+        self.assertEqual(lot.commercial_state, 'available')
 
     def test_tc_sec_02_branch_visibility(self):
         """TC-SEC-02: what an Al Khobar-only sales user sees of Al Ahsa, and whether they can sell its vehicles."""

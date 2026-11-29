@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <!-- Shared transit location: a VIN sent from one branch stays here until the
-         receiving branch validates its receipt. -->
-    <record id="location_inter_branch_transit" model="stock.location">
-        <field name="name">Inter-Branch Transit</field>
-        <field name="usage">transit</field>
-        <field name="company_id" eval="False"/>
+    <!-- Inter-branch transfers go through Odoo's inter-company transit location: a VIN sent
+         from one branch stays there ('incoming') until the receiving branch validates its receipt. -->
+    <record id="stock.stock_location_inter_company" model="stock.location">
+        <field name="active" eval="True"/>
     </record>
 </odoo>

@@ -22,6 +22,8 @@ Legal values (VAT, CR, IBAN, GOSI, WPS, end-of-service) are intentionally left e
         'purchase',
         'hr',
         'account',
+        # Enterprise: inter-branch transfers at cost (sale -> purchase -> receipt with the VIN).
+        'sale_purchase_stock_inter_company_rules',
     ],
     'data': [
         'data/res_company_data.xml',

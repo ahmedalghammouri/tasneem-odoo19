@@ -61,7 +61,8 @@ class TestTasneemSetup(TransactionCase):
                 self.assertEqual(location.name, label)
                 self.assertEqual(location.usage, 'internal')
                 self.assertEqual(location.warehouse_id, warehouse)
-        transit = self.env.ref(f'{M}.location_inter_branch_transit')
+        transit = self.env.ref('stock.stock_location_inter_company')
+        self.assertTrue(transit.active)
         self.assertEqual(transit.usage, 'transit')
         self.assertFalse(transit.company_id)
 
@@ -75,20 +76,18 @@ class TestTasneemSetup(TransactionCase):
             self.variant, yard, 1, lot_id=lot)
         lot._i360_set_commercial_state('available')
 
-        dispatch, receipt = lot.action_i360_transfer_to_warehouse(self.wh_ahs)
-        self.assertEqual(dispatch.company_id, self.khobar)
+        order, delivery, receipt = lot.action_i360_transfer_to_branch(self.ahsa)
+        self.assertEqual(order.company_id, self.khobar)
+        self.assertTrue(order.i360_internal_transfer)
+        self.assertEqual(delivery.state, 'done')
         self.assertEqual(receipt.company_id, self.ahsa)
-        dispatch.button_validate()
-        self.assertEqual(dispatch.state, 'done')
-        transit = self.env.ref(f'{M}.location_inter_branch_transit')
+        transit = self.env.ref('stock.stock_location_inter_company')
         self.assertEqual(lot.quant_ids.filtered(lambda q: q.quantity > 0).location_id, transit)
-        self.assertEqual(lot.commercial_state, 'available', 'the transfer does not change the commercial status')
+        self.assertEqual(lot.commercial_state, 'incoming', 'in transit: not available anywhere')
         self.assertNotEqual(receipt.state, 'done')
         self.assertFalse(lot.quant_ids.filtered(
             lambda q: q.quantity > 0 and q.location_id.warehouse_id == self.wh_ahs))
-
-        receipt.action_assign()
-        self.assertEqual(receipt.move_ids.move_line_ids.lot_id, lot, 'the receipt expects the same VIN')
+        self.assertEqual(receipt.move_ids.move_line_ids.lot_id, lot, 'the receipt carries the same VIN')
         receipt.button_validate()
         self.assertEqual(receipt.state, 'done')
         location = lot.quant_ids.filtered(lambda q: q.quantity > 0).location_id
