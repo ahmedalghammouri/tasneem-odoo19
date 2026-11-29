@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Shared transit location: a VIN sent from one branch stays here until the
+         receiving branch validates its receipt. -->
+    <record id="location_inter_branch_transit" model="stock.location">
+        <field name="name">Inter-Branch Transit</field>
+        <field name="usage">transit</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

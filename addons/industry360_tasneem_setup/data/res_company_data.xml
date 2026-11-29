@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Pending client decision E-01: one legal company with two Odoo branches.
+         Legal identifiers (VAT, CR) stay empty until the client provides them. -->
+    <record id="base.SAR" model="res.currency">
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="base.main_company" model="res.company">
+        <field name="name">Tasneem Co. for Vehicle Trading</field>
+        <field name="country_id" ref="base.sa"/>
+        <field name="currency_id" ref="base.SAR"/>
+        <field name="vat" eval="False"/>
+        <field name="company_registry" eval="False"/>
+    </record>
+
+    <record id="company_branch_khobar" model="res.company">
+        <field name="name">Tasneem Co. - Al Khobar</field>
+        <field name="parent_id" ref="base.main_company"/>
+        <field name="country_id" ref="base.sa"/>
+        <field name="currency_id" ref="base.SAR"/>
+        <field name="city">Al Khobar</field>
+    </record>
+
+    <record id="company_branch_ahsa" model="res.company">
+        <field name="name">Tasneem Co. - Al Ahsa</field>
+        <field name="parent_id" ref="base.main_company"/>
+        <field name="country_id" ref="base.sa"/>
+        <field name="currency_id" ref="base.SAR"/>
+        <field name="city">Al Ahsa</field>
+    </record>
+
+    <record id="base.user_admin" model="res.users">
+        <field name="company_ids" eval="[(4, ref('company_branch_khobar')), (4, ref('company_branch_ahsa'))]"/>
+    </record>
+</odoo>

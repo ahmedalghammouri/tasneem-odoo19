@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Vehicle category: AVCO, perpetual valuation, cost per VIN (lot valuated products).
+         Company-dependent values for the branches are set in hooks.py. -->
+    <record id="product_category_vehicles" model="product.category">
+        <field name="name">Vehicles</field>
+        <field name="property_cost_method">average</field>
+        <field name="property_valuation">real_time</field>
+    </record>
+
+    <record id="attr_model_year" model="product.attribute">
+        <field name="name">Model Year</field>
+        <field name="create_variant">always</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attr_model_year_2025" model="product.attribute.value">
+        <field name="name">2025</field>
+        <field name="attribute_id" ref="attr_model_year"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attr_model_year_2026" model="product.attribute.value">
+        <field name="name">2026</field>
+        <field name="attribute_id" ref="attr_model_year"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="attr_trim" model="product.attribute">
+        <field name="name">Trim</field>
+        <field name="create_variant">always</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attr_trim_standard" model="product.attribute.value">
+        <field name="name">Standard</field>
+        <field name="attribute_id" ref="attr_trim"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attr_trim_premium" model="product.attribute.value">
+        <field name="name">Premium</field>
+        <field name="attribute_id" ref="attr_trim"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="attr_colour" model="product.attribute">
+        <field name="name">Colour</field>
+        <field name="create_variant">always</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="attr_colour_white" model="product.attribute.value">
+        <field name="name">White</field>
+        <field name="attribute_id" ref="attr_colour"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attr_colour_black" model="product.attribute.value">
+        <field name="name">Black</field>
+        <field name="attribute_id" ref="attr_colour"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attr_colour_silver" model="product.attribute.value">
+        <field name="name">Silver</field>
+        <field name="attribute_id" ref="attr_colour"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <!-- Sample catalogue: generic names until the client's real catalogue is provided. -->
+    <record id="product_sample_suv_a" model="product.template">
+        <field name="name">Sample SUV A</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="is_vehicle" eval="True"/>
+        <field name="lot_valuated" eval="True"/>
+        <field name="categ_id" ref="product_category_vehicles"/>
+        <field name="invoice_policy">order</field>
+        <field name="list_price">120000</field>
+        <field name="standard_price">95000</field>
+        <field name="company_id" eval="False"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_model_year'), 'value_ids': [(6, 0, [ref('attr_model_year_2025'), ref('attr_model_year_2026')])]}),
+            (0, 0, {'attribute_id': ref('attr_trim'), 'value_ids': [(6, 0, [ref('attr_trim_standard'), ref('attr_trim_premium')])]}),
+            (0, 0, {'attribute_id': ref('attr_colour'), 'value_ids': [(6, 0, [ref('attr_colour_white'), ref('attr_colour_black'), ref('attr_colour_silver')])]}),
+        ]"/>
+    </record>
+
+    <record id="product_sample_sedan_b" model="product.template">
+        <field name="name">Sample Sedan B</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="is_vehicle" eval="True"/>
+        <field name="lot_valuated" eval="True"/>
+        <field name="categ_id" ref="product_category_vehicles"/>
+        <field name="invoice_policy">order</field>
+        <field name="list_price">85000</field>
+        <field name="standard_price">68000</field>
+        <field name="company_id" eval="False"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_model_year'), 'value_ids': [(6, 0, [ref('attr_model_year_2025'), ref('attr_model_year_2026')])]}),
+            (0, 0, {'attribute_id': ref('attr_trim'), 'value_ids': [(6, 0, [ref('attr_trim_standard'), ref('attr_trim_premium')])]}),
+            (0, 0, {'attribute_id': ref('attr_colour'), 'value_ids': [(6, 0, [ref('attr_colour_white'), ref('attr_colour_black')])]}),
+        ]"/>
+    </record>
+
+    <record id="product_sample_pickup_c" model="product.template">
+        <field name="name">Sample Pickup C</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
+        <field name="is_vehicle" eval="True"/>
+        <field name="lot_valuated" eval="True"/>
+        <field name="categ_id" ref="product_category_vehicles"/>
+        <field name="invoice_policy">order</field>
+        <field name="list_price">105000</field>
+        <field name="standard_price">82000</field>
+        <field name="company_id" eval="False"/>
+        <field name="attribute_line_ids" eval="[
+            (0, 0, {'attribute_id': ref('attr_model_year'), 'value_ids': [(6, 0, [ref('attr_model_year_2026')])]}),
+            (0, 0, {'attribute_id': ref('attr_trim'), 'value_ids': [(6, 0, [ref('attr_trim_standard')])]}),
+            (0, 0, {'attribute_id': ref('attr_colour'), 'value_ids': [(6, 0, [ref('attr_colour_white'), ref('attr_colour_silver')])]}),
+        ]"/>
+    </record>
+</odoo>

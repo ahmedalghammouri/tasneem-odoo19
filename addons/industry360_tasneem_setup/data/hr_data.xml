@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="dept_management" model="hr.department">
+        <field name="name">Management</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="dept_sales" model="hr.department">
+        <field name="name">Sales</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="dept_management"/>
+    </record>
+    <record id="dept_warehouse" model="hr.department">
+        <field name="name">Warehouse</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="dept_management"/>
+    </record>
+    <record id="dept_finance" model="hr.department">
+        <field name="name">Finance</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="dept_management"/>
+    </record>
+    <record id="dept_hr" model="hr.department">
+        <field name="name">HR</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="dept_management"/>
+    </record>
+    <record id="dept_service" model="hr.department">
+        <field name="name">Service</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="dept_management"/>
+    </record>
+
+    <record id="job_general_manager" model="hr.job">
+        <field name="name">General Manager</field>
+        <field name="department_id" ref="dept_management"/>
+    </record>
+    <record id="job_branch_manager" model="hr.job">
+        <field name="name">Branch Manager</field>
+        <field name="department_id" ref="dept_sales"/>
+    </record>
+    <record id="job_sales_consultant" model="hr.job">
+        <field name="name">Sales Consultant</field>
+        <field name="department_id" ref="dept_sales"/>
+    </record>
+    <record id="job_warehouse_keeper" model="hr.job">
+        <field name="name">Yard / Warehouse Keeper</field>
+        <field name="department_id" ref="dept_warehouse"/>
+    </record>
+    <record id="job_pdi_inspector" model="hr.job">
+        <field name="name">PDI Inspector</field>
+        <field name="department_id" ref="dept_service"/>
+    </record>
+    <record id="job_accountant" model="hr.job">
+        <field name="name">Accountant</field>
+        <field name="department_id" ref="dept_finance"/>
+    </record>
+    <record id="job_hr_officer" model="hr.job">
+        <field name="name">HR Officer</field>
+        <field name="department_id" ref="dept_hr"/>
+    </record>
+
+    <!-- PLACEHOLDER schedules: the client's real working hours are not confirmed. -->
+    <record id="calendar_khobar" model="resource.calendar">
+        <field name="name">Al Khobar Working Hours (PLACEHOLDER)</field>
+        <field name="company_id" ref="company_branch_khobar"/>
+        <field name="tz">Asia/Riyadh</field>
+    </record>
+    <record id="calendar_ahsa" model="resource.calendar">
+        <field name="name">Al Ahsa Working Hours (PLACEHOLDER)</field>
+        <field name="company_id" ref="company_branch_ahsa"/>
+        <field name="tz">Asia/Riyadh</field>
+    </record>
+</odoo>
