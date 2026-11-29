@@ -1,0 +1,3 @@
+﻿name,name_ar,partner_type,phone,email,city,country_code,vat,company_registry,bank_name,iban
+Demo Distributor (synthetic),موزع تجريبي,vendor,+966130000000,vendor@example.com,Dammam,SA,,,,
+Demo Finance Bank (synthetic),بنك تمويل تجريبي,finance_bank,,,Riyadh,SA,,,,

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_opening_vins_form" model="ir.ui.view">
+        <field name="name">industry360.import.opening.vins.form</field>
+        <field name="model">industry360.import.opening.vins</field>
+        <field name="arch" type="xml">
+            <form string="Import Opening VINs">
+                <field name="state" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="state != 'draft'">
+                    Upload the opening VIN CSV (template in docs/migration/opening_vins.csv), then run the check.
+                    Nothing is imported until the check shows no errors and you confirm.
+                </div>
+                <group>
+                    <field name="file" filename="filename" readonly="state == 'done'"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="result_message" invisible="not result_message" nolabel="1" colspan="2"/>
+                    <field name="valid_count" invisible="state == 'draft'"/>
+                    <field name="error_count" invisible="state == 'draft'"/>
+                </group>
+                <field name="line_ids" invisible="state == 'draft'">
+                    <list decoration-danger="error" decoration-success="lot_id">
+                        <field name="row_number"/>
+                        <field name="vin"/>
+                        <field name="product_id"/>
+                        <field name="location_id"/>
+                        <field name="cost"/>
+                        <field name="commercial_state"/>
+                        <field name="received_date"/>
+                        <field name="error"/>
+                        <field name="lot_id"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_check" type="object" string="Check (dry run)" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_import" type="object" string="Confirm Import"
+                            invisible="state != 'checked' or error_count or not valid_count"
+                            confirm="Create these vehicles and their opening stock?"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_import_opening_vins" model="ir.actions.act_window">
+        <field name="name">Import Opening VINs</field>
+        <field name="res_model">industry360.import.opening.vins</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_i360_import_opening_vins" name="Import Opening VINs"
+              parent="industry360_automotive.menu_i360_vehicles_root" action="action_import_opening_vins"
+              sequence="95" groups="industry360_automotive.group_vehicle_manager"/>
+</odoo>

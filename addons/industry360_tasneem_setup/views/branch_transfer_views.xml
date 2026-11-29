@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_branch_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.branch.transfer.wizard.form</field>
+        <field name="model">industry360.branch.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Transfer to Branch">
+                <p>The vehicle is sold to the other branch at its current cost (no VAT, pending the
+                    accountant) and stays in transit until the receiving branch validates its receipt.</p>
+                <group>
+                    <field name="lot_id"/>
+                    <field name="source_company_id"/>
+                    <field name="dest_company_id" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Transfer" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_production_lot_form_inherit_i360_branch_transfer" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.industry360.branch.transfer</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="industry360_automotive.view_production_lot_form_inherit_i360_vehicle"/>
+        <field name="arch" type="xml">
+            <button name="action_i360_new_pdi" position="after">
+                <button name="action_i360_open_branch_transfer" type="object" string="Transfer to Branch"
+                        invisible="commercial_state != 'available'"
+                        groups="industry360_automotive.group_vehicle_manager"/>
+            </button>
+        </field>
+    </record>
+</odoo>

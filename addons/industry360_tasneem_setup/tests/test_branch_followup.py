@@ -168,7 +168,14 @@ class TestBranchFollowup(TasneemBranchCase):
     def test_tc_inv_04_vin_in_transit_cannot_be_sold(self):
         """TC-INV-04: a VIN in transit between branches cannot be reserved or sold in either branch."""
         _receipt, lot = self._receive_at(self.khobar, self.wh_khb, 'TSNCX000000000505', 65000.0)
-        _order, _delivery, transfer_in = lot.action_i360_transfer_to_branch(self.ahsa)
+        # Started from the vehicle form through the "Transfer to Branch" wizard.
+        action = lot.action_i360_open_branch_transfer()
+        wizard = self.env[action['res_model']].with_context(**action['context']).create(
+            {'dest_company_id': self.ahsa.id})
+        self.assertEqual(wizard.source_company_id, self.khobar)
+        receipt_action = wizard.action_confirm()
+        transfer_in = self.env['stock.picking'].browse(receipt_action['res_id'])
+        self.assertEqual(transfer_in.company_id, self.ahsa)
         self.assertEqual(lot.commercial_state, 'incoming')
         for company, warehouse in ((self.khobar, self.wh_khb), (self.ahsa, self.wh_ahs)):
             order = self.env['sale.order'].with_company(company).create({
