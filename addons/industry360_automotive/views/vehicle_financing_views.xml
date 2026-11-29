@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_financing_form" model="ir.ui.view">
+        <field name="name">industry360.vehicle.financing.form</field>
+        <field name="model">industry360.vehicle.financing</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Financing">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_release" type="object" string="Release" class="btn-primary" invisible="state != 'approved'"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state not in ('draft', 'submitted', 'approved')"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,released"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="application_number"/>
+                        <h1><field name="application_number" readonly="state in ('released', 'rejected')"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_order_id" readonly="state != 'draft'"/>
+                            <field name="partner_id"/>
+                            <field name="provider_id" readonly="state in ('released', 'rejected')"/>
+                            <field name="bank_po_number"/>
+                            <field name="purchase_order_id"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="approved_amount" readonly="state in ('released', 'rejected')"/>
+                            <field name="customer_down_payment" readonly="state in ('released', 'rejected')"/>
+                            <field name="approval_letter" filename="approval_letter_filename"/>
+                            <field name="approval_letter_filename" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vehicle_financing_list" model="ir.ui.view">
+        <field name="name">industry360.vehicle.financing.list</field>
+        <field name="model">industry360.vehicle.financing</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Financing">
+                <field name="application_number"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="provider_id"/>
+                <field name="bank_po_number"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="approved_amount" sum="Total"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'released'"
+                       decoration-info="state in ('submitted', 'approved')" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vehicle_financing_search" model="ir.ui.view">
+        <field name="name">industry360.vehicle.financing.search</field>
+        <field name="model">industry360.vehicle.financing</field>
+        <field name="arch" type="xml">
+            <search string="Vehicle Financing">
+                <field name="application_number"/>
+                <field name="bank_po_number"/>
+                <field name="sale_order_id"/>
+                <field name="provider_id"/>
+                <filter string="Released" name="released" domain="[('state', '=', 'released')]"/>
+                <group>
+                    <filter string="Provider" name="group_by_provider" context="{'group_by': 'provider_id'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vehicle_financing" model="ir.actions.act_window">
+        <field name="name">Vehicle Financing</field>
+        <field name="res_model">industry360.vehicle.financing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -7,6 +7,8 @@
               parent="menu_i360_vehicles_root" action="action_i360_vehicles" sequence="10"/>
     <menuitem id="menu_i360_vehicle_reservations" name="Reservations"
               parent="menu_i360_vehicles_root" action="action_vehicle_reservation" sequence="20"/>
+    <menuitem id="menu_i360_vehicle_financing" name="Financing"
+              parent="menu_i360_vehicles_root" action="action_vehicle_financing" sequence="25"/>
     <menuitem id="menu_i360_vin_correction_log" name="VIN Corrections Log"
               parent="menu_i360_vehicles_root" action="action_vin_correction_log" sequence="30"/>
 </odoo>
