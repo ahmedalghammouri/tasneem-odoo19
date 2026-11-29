@@ -264,3 +264,4 @@ class Demo:
 
 def post_init_hook(env):
     Demo(env).run()
+    env['res.company']._i360_demo_manual_extras()

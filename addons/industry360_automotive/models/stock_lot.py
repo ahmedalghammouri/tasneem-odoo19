@@ -150,6 +150,35 @@ class StockLot(models.Model):
                     'A VIN can only be registered once across all companies.'))
 
     # ------------------------------------------------------------------
+    # Model year from the variant
+    # ------------------------------------------------------------------
+    MODEL_YEAR_ATTRIBUTES = ('model year', 'year')
+
+    @api.model
+    def _i360_variant_model_year(self, product):
+        """The year of the variant's 'Model Year' attribute value, or 0."""
+        for ptav in product.with_context(lang='en_US').product_template_attribute_value_ids:
+            if (ptav.attribute_id.name or '').strip().lower() in self.MODEL_YEAR_ATTRIBUTES:
+                name = (ptav.product_attribute_value_id.name or '').strip()
+                if name.isdigit() and 1900 < int(name) < 2200:
+                    return int(name)
+        return 0
+
+    def _i360_fill_model_year(self):
+        """Set the model year of vehicles that have none from their variant."""
+        for lot in self:
+            year = self._i360_variant_model_year(lot.product_id)
+            if year:
+                lot.model_year = year
+        return True
+
+    @api.model
+    def _i360_fill_missing_model_years(self):
+        """Upgrade step: existing vehicles without a model year take it from their variant."""
+        self.sudo().search([('is_vehicle', '=', True), ('model_year', 'in', (0, False))])._i360_fill_model_year()
+        return True
+
+    # ------------------------------------------------------------------
     # CRUD guards
     # ------------------------------------------------------------------
     @api.model_create_multi
@@ -163,6 +192,7 @@ class StockLot(models.Model):
         if new_vins:
             self._i360_check_vins_free(new_vins)
         lots = super().create(vals_list)
+        lots.filtered(lambda l: l.is_vehicle and not l.model_year)._i360_fill_model_year()
         if not self.env.context.get(STATE_CHANGE_CTX):
             if any(lot.commercial_state != 'incoming' or lot.clearance_state != 'none' for lot in lots):
                 raise UserError(_(

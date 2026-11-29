@@ -18,6 +18,7 @@
         'data/ir_sequence_data.xml',
         'data/ir_cron_data.xml',
         'data/pdi_template_data.xml',
+        'data/stock_lot_data.xml',
         'views/product_template_views.xml',
         'views/stock_lot_views.xml',
         'views/vehicle_reservation_views.xml',

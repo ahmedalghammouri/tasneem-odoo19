@@ -81,6 +81,17 @@ class ResCompany(models.Model):
         for warehouse in self.env['stock.warehouse'].sudo().search([('company_id', 'child_of', main.id)]):
             warehouse.int_type_id.with_context(active_test=False).filtered(lambda t: not t.active).write({'active': True})
         self._i360_fix_pricelist_currency()
+        self._i360_enable_lots_on_invoices()
+        return True
+
+    @api.model
+    def _i360_enable_lots_on_invoices(self):
+        """Standard setting 'Display Lots & Serial Numbers on Invoices' (a database-wide group,
+        not per company): the printed customer invoice lists the VIN."""
+        group = self.env.ref('stock_account.group_lot_on_invoice', raise_if_not_found=False)
+        user_group = self.env.ref('base.group_user')
+        if group and group not in user_group.implied_ids:
+            user_group.sudo().write({'implied_ids': [(4, group.id)]})
         return True
 
     @api.model

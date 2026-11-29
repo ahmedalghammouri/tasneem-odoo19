@@ -38,6 +38,9 @@ class TestBranchAccounting(TasneemBranchCase):
         for journal in self.env['account.journal'].search([('i360_inter_branch', '=', True)]):
             if 'edi_format_ids' in journal._fields:
                 self.assertFalse(journal.edi_format_ids, f'{journal.code} has no e-invoicing format')
+        self.assertIn(self.env.ref('stock_account.group_lot_on_invoice'),
+                      self.env.ref('base.group_user').implied_ids,
+                      'printed invoices list the VIN (Display Lots & Serial Numbers on Invoices)')
         sar = self.env.ref('base.SAR')
         for pricelist in self.env['product.pricelist'].search([('company_id', 'in', (self.main | self.khobar | self.ahsa).ids)]):
             self.assertEqual(pricelist.currency_id, sar, f'{pricelist.display_name} is in SAR')

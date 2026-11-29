@@ -36,6 +36,24 @@ class TestTasneemSetup(TransactionCase):
         self.assertIn('ar_001', self.env['res.lang'].search([]).mapped('code'))
         self.assertIn('en_US', self.env['res.lang'].search([]).mapped('code'))
 
+    def test_tc_vin_10_model_year_from_variant(self):
+        """TC-VIN-10: a new VIN takes its model year from the variant; existing ones are filled on upgrade."""
+        Lot = self.env['stock.lot']
+        for variant in self.suv.product_variant_ids:
+            year_value = variant.product_template_attribute_value_ids.filtered(
+                lambda v: v.attribute_id == self.env.ref(f'{M}.attr_model_year')).product_attribute_value_id
+            expected = int(year_value.with_context(lang='en_US').name)
+            lot = Lot.create({'name': f'TSNYR{variant.id:012d}', 'product_id': variant.id,
+                              'company_id': False})
+            self.assertEqual(lot.model_year, expected)
+        kept = Lot.create({'name': 'TSNYR999999999999', 'product_id': self.variant.id,
+                           'company_id': False, 'model_year': 2024})
+        self.assertEqual(kept.model_year, 2024, 'a model year given on creation is kept')
+        kept.model_year = 0
+        Lot._i360_fill_missing_model_years()
+        self.assertEqual(kept.model_year, Lot._i360_variant_model_year(self.variant))
+        self.assertIn(kept.model_year, (2025, 2026))
+
     def test_tc_org_02_branches(self):
         """TC-ORG-02: two branches under the company, sharing its localization."""
         branches = self.env['res.company'].search([('parent_id', '=', self.main.id)])

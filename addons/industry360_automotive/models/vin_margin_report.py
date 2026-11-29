@@ -4,8 +4,11 @@ from odoo import fields, models, tools
 class VinMarginReport(models.Model):
     """Margin per sold vehicle.
 
+    Only VINs with a posted customer invoice are listed: a reserved or quoted vehicle
+    has no margin yet.
     Revenue: posted customer invoice and credit note lines of the VIN's order line
-    (company currency, credit notes subtract).
+    (company currency, credit notes subtract). When credit notes cancel the invoices
+    completely (vehicle returned), the sale has no margin: cost and margin show 0.
     Cost: value of the VIN's receipt move(s) from the supplier, which in Odoo 19
     includes landed costs, even those validated after the sale.
     Delivery value: value Odoo put on the delivery move at delivery time, shown for
@@ -63,6 +66,7 @@ class VinMarginReport(models.Model):
                       JOIN account_move am ON am.id = aml.move_id
                      WHERE am.state = 'posted' AND am.move_type IN ('out_invoice', 'out_refund')
                   GROUP BY res.lot_id
+                    HAVING BOOL_OR(am.move_type = 'out_invoice')
                 ),
                 cost AS (
                     SELECT sml.lot_id,
@@ -90,10 +94,10 @@ class VinMarginReport(models.Model):
                        res.sale_order_id,
                        so.partner_id,
                        l.commercial_state,
-                       COALESCE(rev.revenue, 0) AS revenue,
-                       COALESCE(cost.cost, 0) AS cost,
-                       COALESCE(rev.revenue, 0) - COALESCE(cost.cost, 0) AS margin,
-                       CASE WHEN COALESCE(rev.revenue, 0) <> 0
+                       rev.revenue,
+                       CASE WHEN rev.revenue <> 0 THEN COALESCE(cost.cost, 0) ELSE 0 END AS cost,
+                       CASE WHEN rev.revenue <> 0 THEN rev.revenue - COALESCE(cost.cost, 0) ELSE 0 END AS margin,
+                       CASE WHEN rev.revenue <> 0
                             THEN (rev.revenue - COALESCE(cost.cost, 0)) / rev.revenue * 100
                        END AS margin_percent,
                        COALESCE(delivered.delivery_value, 0) AS delivery_value
@@ -101,7 +105,7 @@ class VinMarginReport(models.Model):
                   JOIN res ON res.lot_id = l.id
                   JOIN sale_order so ON so.id = res.sale_order_id
                   JOIN res_company c ON c.id = so.company_id
-             LEFT JOIN rev ON rev.lot_id = l.id
+                  JOIN rev ON rev.lot_id = l.id
              LEFT JOIN cost ON cost.lot_id = l.id
              LEFT JOIN delivered ON delivered.lot_id = l.id
             )
