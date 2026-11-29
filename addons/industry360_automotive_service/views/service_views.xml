@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_production_lot_form_inherit_i360_service" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.industry360.service</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_i360_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench"
+                        invisible="not is_vehicle">
+                    <field name="i360_repair_count" widget="statinfo" string="Repairs"/>
+                </button>
+                <button name="action_i360_view_tickets" type="object" class="oe_stat_button" icon="fa-life-ring"
+                        invisible="not is_vehicle">
+                    <field name="i360_ticket_count" widget="statinfo" string="Tickets"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_form_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.inherit.industry360.vehicle</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="i360_lot_id" options="{'no_create': True}"/>
+                <field name="i360_sale_order_id" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_inherit_i360_service" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.industry360.service</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles"/>
+        <field name="arch" type="xml">
+            <block name="i360_vehicles_setting_container" position="inside">
+                <setting id="i360_repair_parts" company_dependent="1"
+                         help="Off until the DMS decision: the DMS owns spare-parts quantities.">
+                    <field name="i360_repair_parts_enabled"/>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,158 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_automotive_service
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 19:18+0000\n"
+"PO-Revision-Date: 2026-11-29 19:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_automotive_service
+#: model:ir.model,name:industry360_automotive_service.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_automotive_service
+#: model:ir.model,name:industry360_automotive_service.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_company__i360_repair_parts_enabled
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_config_settings__i360_repair_parts_enabled
+msgid "Consume Parts on Vehicle Repairs"
+msgstr "صرف قطع الغيار في إصلاحات المركبات"
+
+#. module: industry360_automotive_service
+#: model:helpdesk.team,name:industry360_automotive_service.team_customer_care
+msgid "Customer Care"
+msgstr "خدمة العملاء"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_move__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,help:industry360_automotive_service.field_repair_order__i360_is_vehicle
+msgid "Each unit is a physical vehicle tracked by its VIN (serial number)."
+msgstr "كل وحدة مركبة فعلية تُتابع برقم هيكلها (الرقم التسلسلي)."
+
+#. module: industry360_automotive_service
+#: model:ir.model,name:industry360_automotive_service.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "تذكرة الدعم"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__id
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_lot__id
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_move__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_automotive_service
+#: model:helpdesk.team,name:industry360_automotive_service.team_logistics_ahsa
+msgid "Logistics - Al Ahsa"
+msgstr "الخدمات اللوجستية - الأحساء"
+
+#. module: industry360_automotive_service
+#: model:helpdesk.team,name:industry360_automotive_service.team_logistics_khobar
+msgid "Logistics - Al Khobar"
+msgstr "الخدمات اللوجستية - الخبر"
+
+#. module: industry360_automotive_service
+#: model:ir.model,name:industry360_automotive_service.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,help:industry360_automotive_service.field_res_company__i360_repair_parts_enabled
+#: model:ir.model.fields,help:industry360_automotive_service.field_res_config_settings__i360_repair_parts_enabled
+msgid ""
+"Off until the DMS decision: the DMS executes repairs and owns spare-parts "
+"quantities, so vehicle repair orders in Odoo do not consume parts stock."
+msgstr "متوقف حتى قرار DMS: نظام DMS ينفذ الإصلاحات ويملك كميات قطع الغيار، لذلك لا تصرف أوامر إصلاح المركبات في Odoo قطع غيار من المخزون."
+
+#. module: industry360_automotive_service
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_service.res_config_settings_view_form_inherit_i360_service
+msgid "Off until the DMS decision: the DMS owns spare-parts quantities."
+msgstr "متوقف حتى قرار DMS: نظام DMS يملك كميات قطع الغيار."
+
+#. module: industry360_automotive_service
+#: model:ir.model,name:industry360_automotive_service.model_repair_order
+msgid "Repair Order"
+msgstr "أمر الإصلاح"
+
+#. module: industry360_automotive_service
+#. odoo-python
+#: code:addons/industry360_automotive_service/models/service.py:0
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_lot__i360_repair_count
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_service.view_production_lot_form_inherit_i360_service
+msgid "Repairs"
+msgstr "الإصلاحات"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__i360_sale_order_id
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_automotive_service
+#. odoo-python
+#: code:addons/industry360_automotive_service/models/service.py:0
+msgid ""
+"Spare parts are not consumed on vehicle repairs in Odoo: the DMS executes "
+"the repair and owns parts quantities (pending decision). Record the work "
+"only."
+msgstr "لا تُصرف قطع الغيار في إصلاحات المركبات في Odoo: نظام DMS ينفذ الإصلاح ويملك كميات القطع (بانتظار القرار). سجّل العمل فقط."
+
+#. module: industry360_automotive_service
+#: model:ir.model,name:industry360_automotive_service.model_stock_move
+msgid "Stock Move"
+msgstr "حركة المخزون"
+
+#. module: industry360_automotive_service
+#. odoo-python
+#: code:addons/industry360_automotive_service/models/service.py:0
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_lot__i360_ticket_count
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_service.view_production_lot_form_inherit_i360_service
+msgid "Tickets"
+msgstr "التذاكر"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__i360_lot_id
+msgid "Vehicle (VIN)"
+msgstr "المركبة (رقم الهيكل)"
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__i360_is_vehicle
+msgid "Vehicle Repair"
+msgstr "إصلاح مركبة"
+
+#. module: industry360_automotive_service
+#. odoo-python
+#: code:addons/industry360_automotive_service/models/service.py:0
+msgid "i360_lot_id"
+msgstr "i360_lot_id"
+
+#. module: industry360_automotive_service
+#. odoo-python
+#: code:addons/industry360_automotive_service/models/service.py:0
+msgid "lot_id"
+msgstr "lot_id"
