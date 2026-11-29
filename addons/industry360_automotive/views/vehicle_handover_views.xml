@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_handover_form" model="ir.ui.view">
+        <field name="name">industry360.vehicle.handover.form</field>
+        <field name="model">industry360.vehicle.handover</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Handover">
+                <header>
+                    <button name="action_validate" type="object" string="Validate Handover" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Vehicle">
+                            <field name="lot_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="scanned_vin" placeholder="Scan the VIN on the vehicle"/>
+                            <field name="sale_order_id"/>
+                            <field name="partner_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="odometer"/>
+                            <field name="keys_count"/>
+                        </group>
+                        <group string="Recipient">
+                            <field name="recipient_name"/>
+                            <field name="recipient_id_number"/>
+                            <field name="capacity"/>
+                            <field name="user_id"/>
+                            <field name="handover_datetime"/>
+                            <field name="picking_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Documents">
+                            <field name="doc_registration"/>
+                            <field name="doc_plates"/>
+                            <field name="doc_warranty_booklet"/>
+                            <field name="doc_owner_manual"/>
+                            <field name="doc_tax_invoice"/>
+                            <field name="doc_finance_documents"/>
+                        </group>
+                        <group string="Accessories">
+                            <field name="accessories" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Employee Signature">
+                            <field name="employee_signature" widget="signature" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Customer Signature">
+                            <field name="customer_signature" widget="signature" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vehicle_handover_list" model="ir.ui.view">
+        <field name="name">industry360.vehicle.handover.list</field>
+        <field name="model">industry360.vehicle.handover</field>
+        <field name="arch" type="xml">
+            <list string="Handovers">
+                <field name="name"/>
+                <field name="lot_id"/>
+                <field name="partner_id"/>
+                <field name="recipient_name"/>
+                <field name="handover_datetime"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_vehicle_handover" model="ir.actions.act_window">
+        <field name="name">Handovers</field>
+        <field name="res_model">industry360.vehicle.handover</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_handover_override_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.handover.override.wizard.form</field>
+        <field name="model">industry360.handover.override.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Override Handover Checks">
+                <group>
+                    <field name="lot_id"/>
+                    <field name="missing_checks" readonly="1"/>
+                    <field name="reason" placeholder="Why can the vehicle be handed over anyway?"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Override and Set Ready" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vin_margin_report_list" model="ir.ui.view">
+        <field name="name">industry360.vin.margin.report.list</field>
+        <field name="model">industry360.vin.margin.report</field>
+        <field name="arch" type="xml">
+            <list string="Margin by VIN" create="false" edit="false" delete="false">
+                <field name="lot_id"/>
+                <field name="product_id"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="commercial_state"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="revenue" sum="Total"/>
+                <field name="cost" sum="Total"/>
+                <field name="margin" sum="Total"/>
+                <field name="margin_percent" avg="Average"/>
+                <field name="delivery_value" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vin_margin_report_pivot" model="ir.ui.view">
+        <field name="name">industry360.vin.margin.report.pivot</field>
+        <field name="model">industry360.vin.margin.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Margin by VIN">
+                <field name="product_id" type="row"/>
+                <field name="revenue" type="measure"/>
+                <field name="cost" type="measure"/>
+                <field name="margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_vin_margin_report" model="ir.actions.act_window">
+        <field name="name">Margin by VIN</field>
+        <field name="res_model">industry360.vin.margin.report</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+
+    <record id="view_stock_landed_cost_form_inherit_i360_lots" model="ir.ui.view">
+        <field name="name">stock.landed.cost.form.inherit.industry360.lots</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <field name="picking_ids" position="after">
+                <field name="i360_lot_ids" widget="many2many_tags" readonly="state == 'done'"
+                       invisible="target_model != 'picking'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

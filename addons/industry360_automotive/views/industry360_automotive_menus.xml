@@ -7,6 +7,18 @@
               parent="menu_i360_vehicles_root" action="action_i360_vehicles" sequence="10"/>
     <menuitem id="menu_i360_vehicle_reservations" name="Reservations"
               parent="menu_i360_vehicles_root" action="action_vehicle_reservation" sequence="20"/>
+    <menuitem id="menu_i360_vehicle_financing" name="Financing"
+              parent="menu_i360_vehicles_root" action="action_vehicle_financing" sequence="25"/>
+    <menuitem id="menu_i360_vehicle_pdi" name="Inspections (PDI)"
+              parent="menu_i360_vehicles_root" action="action_vehicle_pdi" sequence="26"/>
+    <menuitem id="menu_i360_vehicle_handover" name="Handovers"
+              parent="menu_i360_vehicles_root" action="action_vehicle_handover" sequence="27"/>
+    <menuitem id="menu_i360_vin_margin_report" name="Margin by VIN"
+              parent="menu_i360_vehicles_root" action="action_vin_margin_report" sequence="40"
+              groups="industry360_automotive.group_vehicle_manager"/>
+    <menuitem id="menu_i360_pdi_template" name="PDI Checklists"
+              parent="menu_i360_vehicles_root" action="action_pdi_template" sequence="90"
+              groups="industry360_automotive.group_vehicle_manager"/>
     <menuitem id="menu_i360_vin_correction_log" name="VIN Corrections Log"
               parent="menu_i360_vehicles_root" action="action_vin_correction_log" sequence="30"/>
 </odoo>

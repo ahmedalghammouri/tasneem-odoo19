@@ -36,11 +36,14 @@ class VehicleReservation(models.Model):
     company_id = fields.Many2one(related='lot_id.company_id', store=True, string='Company', index=True)
     partner_id = fields.Many2one('res.partner', string='Customer', required=True, tracking=True)
     sale_order_id = fields.Many2one('sale.order', string='Sales Order', tracking=True, index='btree_not_null')
+    sale_line_id = fields.Many2one(
+        'sale.order.line', string='Sales Order Line', index='btree_not_null', ondelete='set null')
     user_id = fields.Many2one(
         'res.users', string='Salesperson', required=True, default=lambda self: self.env.user, tracking=True)
     date_expiry = fields.Datetime(
         string='Expires On', required=True, tracking=True,
-        default=lambda self: fields.Datetime.now() + timedelta(days=3))
+        default=lambda self: self._default_date_expiry())
+    deposit_ids = fields.One2many('account.payment', 'i360_reservation_id', string='Deposits')
     state = fields.Selection(
         RESERVATION_STATES, string='Status', default='draft', required=True,
         readonly=True, copy=False, index=True, tracking=True)
@@ -50,6 +53,11 @@ class VehicleReservation(models.Model):
         "(lot_id) WHERE state = 'active'",
         'This vehicle already has an active reservation.',
     )
+
+    @api.model
+    def _default_date_expiry(self):
+        days = self.env.company.reservation_days or 3
+        return fields.Datetime.now() + timedelta(days=days)
 
     # ------------------------------------------------------------------
     # CRUD guards: state only moves through the workflow methods below
@@ -104,6 +112,12 @@ class VehicleReservation(models.Model):
             lot = reservation.lot_id.sudo()
             if not lot.is_vehicle:
                 raise UserError(_('%s is not a vehicle.', lot.display_name))
+            line = reservation.sale_line_id
+            if line and line.product_id != lot.product_id:
+                raise UserError(_(
+                    'Vehicle %(vin)s is a %(lot_product)s, but the order line is for %(line_product)s.',
+                    vin=lot.name, lot_product=lot.product_id.display_name,
+                    line_product=line.product_id.display_name))
             reservation._i360_lock_lot(lot)
             if lot.commercial_state != 'available':
                 state_label = dict(lot._fields['commercial_state']._description_selection(self.env))
@@ -133,9 +147,11 @@ class VehicleReservation(models.Model):
             cancel_reason = (reason or reservation.cancel_reason or '').strip()
             if not cancel_reason:
                 raise UserError(_('Please give a reason to cancel the reservation.'))
-            if reservation.state not in ('draft', 'active'):
-                raise UserError(_('Only draft or active reservations can be cancelled.'))
-            was_active = reservation.state == 'active'
+            if reservation.state not in ('draft', 'active', 'converted'):
+                raise UserError(_('Only draft, active or converted reservations can be cancelled.'))
+            if reservation.state == 'converted' and reservation.lot_id.commercial_state == 'delivered':
+                raise UserError(_('Vehicle %s has already been delivered.', reservation.lot_id.name))
+            was_active = reservation.state in ('active', 'converted')
             reservation._i360_set_state('cancelled', cancel_reason=cancel_reason)
             if was_active:
                 reservation._i360_release_lot()

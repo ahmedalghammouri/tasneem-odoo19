@@ -11,7 +11,7 @@
                     <button name="action_convert" type="object" string="Convert to Sale"
                             invisible="state != 'active' or not sale_order_id"/>
                     <button name="action_open_cancel_wizard" type="object" string="Cancel"
-                            invisible="state not in ('draft', 'active')"/>
+                            invisible="state not in ('draft', 'active', 'converted')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,active,converted"/>
                 </header>
                 <sheet>

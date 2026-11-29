@@ -66,6 +66,12 @@ class StockLot(models.Model):
         compute='_compute_active_reservation_id')
     vin_correction_log_ids = fields.One2many(
         'industry360.vin.correction.log', 'lot_id', string='VIN Corrections')
+    pdi_ids = fields.One2many('industry360.vehicle.pdi', 'lot_id', string='Inspections')
+    handover_ids = fields.One2many('industry360.vehicle.handover', 'lot_id', string='Handovers')
+    i360_needs_pdi = fields.Boolean(
+        string='New Inspection Required', readonly=True, copy=False, tracking=True,
+        help='Set when the vehicle comes back from a customer; cleared when a new inspection passes.')
+    i360_last_return_date = fields.Datetime(string='Last Return', readonly=True, copy=False)
 
     _vin_unique = models.UniqueIndex(
         '(vin) WHERE vin IS NOT NULL',
@@ -232,10 +238,128 @@ class StockLot(models.Model):
         return self._i360_transition(('incoming', 'available'), 'on_hold')
 
     def action_i360_release_hold(self):
+        for lot in self:
+            if lot.i360_needs_pdi:
+                raise UserError(_(
+                    'Vehicle %s came back from a customer: a new inspection must pass before it '
+                    'can be released.', lot.name))
         return self._i360_transition(('on_hold',), 'available')
 
-    def action_i360_mark_ready(self):
-        return self._i360_transition(('reserved',), 'ready')
+    def _i360_on_pdi_passed(self):
+        self.filtered('i360_needs_pdi').sudo().write({'i360_needs_pdi': False})
+
+    def _i360_on_customer_return(self):
+        self.sudo().write({'i360_needs_pdi': True, 'i360_last_return_date': fields.Datetime.now()})
+
+    # ------------------------------------------------------------------
+    # Ready-for-handover gate
+    # ------------------------------------------------------------------
+    def _i360_sale_reservation(self):
+        self.ensure_one()
+        return self.reservation_ids.filtered(
+            lambda r: r.state in ('active', 'converted') and r.sale_order_id).sorted('id', reverse=True)[:1]
+
+    def _i360_latest_pdi(self):
+        self.ensure_one()
+        if self.i360_needs_pdi:
+            # Inspections from before the last customer return no longer count.
+            return self.env['industry360.vehicle.pdi']
+        pdis = self.pdi_ids.filtered(lambda p: p.state in ('passed', 'failed'))
+        return pdis.sorted('id', reverse=True)[:1]
+
+    @api.model
+    def _i360_zatca_errors(self, invoices):
+        """ZATCA clearance, only where l10n_sa_edi is installed and the journal uses it."""
+        if 'edi_document_ids' not in invoices._fields:
+            return []
+        zatca_format = self.env.ref('l10n_sa_edi.edi_sa_zatca', raise_if_not_found=False)
+        if not zatca_format:
+            return []
+        errors = []
+        for invoice in invoices:
+            if zatca_format not in invoice.journal_id.edi_format_ids:
+                continue
+            docs = invoice.edi_document_ids.filtered(lambda d: d.edi_format_id == zatca_format)
+            if not docs or any(doc.state != 'sent' for doc in docs):
+                errors.append(_('Invoice %s is not yet cleared/reported by ZATCA.', invoice.name))
+        return errors
+
+    def _i360_handover_gate_errors(self):
+        """Return the list of reasons why this vehicle cannot be handed over yet.
+
+        Reads orders, invoices and financing as superuser: the gate is a server-side
+        check and vehicle staff do not need accounting rights to be told what is missing.
+        """
+        self.ensure_one()
+        self = self.sudo()
+        errors = []
+        if self.commercial_state != 'reserved':
+            errors.append(_('The vehicle must be reserved for a sale (status is %s).', self.commercial_state))
+        reservation = self._i360_sale_reservation()
+        order = reservation.sale_order_id
+        if not order:
+            errors.append(_('The vehicle is not linked to a sales order.'))
+            return errors
+        if order.state != 'sale':
+            errors.append(_('Sales order %s is not confirmed.', order.name))
+        line = reservation.sale_line_id
+        invoice_lines = (line or order.order_line).invoice_lines.filtered(
+            lambda l: l.move_id.move_type == 'out_invoice' and l.move_id.state == 'posted')
+        invoices = invoice_lines.move_id.filtered(lambda m: m.payment_state != 'reversed')
+        if not invoices:
+            errors.append(_('No posted customer invoice for order %s.', order.name))
+        errors += self._i360_zatca_errors(invoices)
+        paid = bool(invoices) and all(inv.payment_state in ('paid', 'in_payment') for inv in invoices)
+        financed = order.i360_financing_ids.filtered(lambda f: f.state == 'released' and f.approval_letter)
+        if not paid and not financed:
+            errors.append(_('The invoice is not fully paid and there is no released financing with an approval letter.'))
+        pdi = self._i360_latest_pdi()
+        if not pdi or pdi.state != 'passed' or pdi.open_issue_count:
+            errors.append(_('The vehicle has no passed pre-delivery inspection without open issues.'))
+        return errors
+
+    def action_i360_ready_for_handover(self, override_reason=None):
+        """Server-side gate: sets the vehicle Ready for Handover when every condition is met.
+
+        A Vehicle Manager may override missing conditions with a reason, which is logged.
+        """
+        for lot in self:
+            errors = lot._i360_handover_gate_errors()
+            if lot.commercial_state not in ('reserved',):
+                raise UserError(_('Vehicle %s must be reserved for a sale first.', lot.name))
+            if errors:
+                reason = (override_reason or '').strip()
+                if not reason:
+                    raise UserError(_('Vehicle %(vin)s is not ready for handover:\n%(errors)s',
+                                      vin=lot.name, errors='\n'.join('- %s' % e for e in errors)))
+                if not self.env.user.has_group(MANAGER_GROUP):
+                    raise AccessError(_('Only a Vehicle Manager can override the handover checks.'))
+                lot.sudo().message_post(body=_(
+                    'Handover checks overridden by %(user)s. Reason: %(reason)s. Missing: %(errors)s',
+                    user=self.env.user.name, reason=reason, errors='; '.join(errors)))
+            lot._i360_set_commercial_state('ready')
+        return True
+
+    def action_i360_open_handover_override(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Override Handover Checks'),
+            'res_model': 'industry360.handover.override.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_lot_id': self.id},
+        }
+
+    def action_i360_new_pdi(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Pre-Delivery Inspection'),
+            'res_model': 'industry360.vehicle.pdi',
+            'view_mode': 'form',
+            'context': {'default_lot_id': self.id},
+        }
 
     def _i360_clearance(self, state):
         self._i360_check_manager()

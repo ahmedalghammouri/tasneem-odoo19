@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.industry360.vehicle</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_i360_view_deposits" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="not i360_has_vehicle">
+                    <field name="i360_deposit_total" widget="statinfo" string="Deposits"/>
+                </button>
+                <button name="action_i360_view_financing" type="object" class="oe_stat_button" icon="fa-university"
+                        invisible="not i360_has_vehicle">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Financing</span>
+                    </div>
+                </button>
+            </div>
+            <xpath expr="//header" position="inside">
+                <button name="action_i360_register_deposit" type="object" string="Register Deposit"
+                        invisible="not i360_has_vehicle or state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
+                <field name="is_vehicle" column_invisible="True"/>
+                <field name="i360_reserved_vins" string="VIN" optional="show" readonly="1"/>
+                <button name="action_i360_reserve_vin" type="object" icon="fa-car" title="Reserve VIN"
+                        invisible="not is_vehicle or parent.state not in ('draft', 'sent')"/>
+            </xpath>
+            <page name="other_information" position="before">
+                <page string="Vehicle Sale" name="i360_vehicle_sale" invisible="not i360_has_vehicle">
+                    <group>
+                        <group string="Channel" name="i360_channel">
+                            <field name="i360_has_vehicle" invisible="1"/>
+                            <field name="standalone_channel" groups="industry360_automotive.group_vehicle_manager"/>
+                            <field name="bank_po_number"/>
+                        </group>
+                        <group string="Cancellation" name="i360_cancellation">
+                            <field name="i360_cancel_reason" readonly="state == 'cancel'"/>
+                            <field name="deposit_decision" readonly="state == 'cancel'"/>
+                            <field name="deposit_decision_approver_id"/>
+                            <field name="deposit_decision_date"/>
+                            <button name="action_i360_approve_deposit_decision" type="object"
+                                    string="Approve Deposit Decision" colspan="2"
+                                    invisible="not deposit_decision or deposit_decision_approver_id"
+                                    groups="industry360_automotive.group_vehicle_manager"/>
+                        </group>
+                    </group>
+                    <field name="i360_reservation_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="lot_id"/>
+                            <field name="date_expiry"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.industry360.vehicle</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="bank_po_number"/>
+                <filter string="Vehicle Sales" name="i360_vehicle_sales" domain="[('i360_has_vehicle', '=', True)]"/>
+                <filter string="Bank PO Number" name="i360_group_by_bank_po" context="{'group_by': 'bank_po_number'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
