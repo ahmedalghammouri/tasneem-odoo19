@@ -105,6 +105,24 @@ class VehicleReservation(models.Model):
         # Read the committed status after taking the lock.
         lot.invalidate_recordset(['commercial_state'])
 
+    def _i360_check_lot_location(self, lot):
+        """A vehicle can only be reserved where it physically is.
+
+        With an order: the vehicle must be in stock in the order's warehouse.
+        Without an order: if the vehicle is in stock, it must be in a company the user
+        currently works in (VINs have no company in a multi-branch setup).
+        """
+        quants = lot.sudo().quant_ids.filtered(lambda q: q.quantity > 0 and q.location_id.usage == 'internal')
+        warehouse = self.sale_order_id.warehouse_id
+        if warehouse:
+            if not quants.filtered(lambda q: q.location_id.warehouse_id == warehouse):
+                raise UserError(_(
+                    'Vehicle %(vin)s is not in stock in warehouse %(warehouse)s of order %(order)s.',
+                    vin=lot.name, warehouse=warehouse.name, order=self.sale_order_id.name))
+        elif quants and not quants.filtered(lambda q: q.company_id in self.env.companies):
+            raise UserError(_(
+                'Vehicle %s is in stock in another company or branch.', lot.name))
+
     def action_reserve(self):
         for reservation in self:
             if reservation.state != 'draft':
@@ -118,6 +136,7 @@ class VehicleReservation(models.Model):
                     'Vehicle %(vin)s is a %(lot_product)s, but the order line is for %(line_product)s.',
                     vin=lot.name, lot_product=lot.product_id.display_name,
                     line_product=line.product_id.display_name))
+            reservation._i360_check_lot_location(lot)
             reservation._i360_lock_lot(lot)
             if lot.commercial_state != 'available':
                 state_label = dict(lot._fields['commercial_state']._description_selection(self.env))

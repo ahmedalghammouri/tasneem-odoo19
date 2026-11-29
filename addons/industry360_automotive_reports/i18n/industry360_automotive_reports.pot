@@ -1,0 +1,628 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_automotive_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 15:42+0000\n"
+"PO-Revision-Date: 2026-11-29 15:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_deposit_receipt
+msgid "'Deposit Receipt - %s' % object.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_handover_record
+msgid "'Handover - %s' % object.lot_id.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_pdi_sheet
+msgid "'PDI - %s' % object.lot_id.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_vehicle_proforma
+msgid "'Pro Forma - %s' % object.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_sales_agreement
+msgid "'Sales Agreement - %s' % object.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_vin_receipt
+msgid "'VIN Receipt - %s' % object.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_vehicle_quotation
+msgid "'Vehicle Quotation - %s' % object.name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "(<span>resolved</span>)"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+",\n"
+"                        application"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+",\n"
+"                        approved amount"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+",\n"
+"                        customer down payment"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "- <strong>Period:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid ""
+"<br/>\n"
+"                    <strong>Date:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid ""
+"<br/>\n"
+"                    <strong>Valid until:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<br/><strong>Bank PO:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "<strong>Accessories:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+msgid "<strong>Bank PO:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "<strong>Branches:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Buyer</strong><br/>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "<strong>Condition notes:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_signatures
+msgid "<strong>Customer signature</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Customer:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+"<strong>Delivery conditions:</strong>\n"
+"                    The vehicle is handed over after full payment or released financing, a passed pre-delivery inspection and signature of the handover record."
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Deposit received:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "<strong>Inspector signature</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+"<strong>PLACEHOLDER - Terms to be provided by Tasneem legal</strong><br/>\n"
+"                    <span>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</span>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Payment:</strong> Cash or bank transfer before handover."
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Payment:</strong> Financed by"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Salesperson:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Seller</strong><br/>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_signatures
+msgid "<strong>Staff signature</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "<strong>Supervisor signature</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "<strong>Total cost:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_totals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Vehicle reserved until:</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Amount"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Application"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Approved amount"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Bank Deals"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Bank PO"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Branch"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Bucket"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Capacity"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Check"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Commercial status"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Condition"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Cost"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Customer"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Date"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Days"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_deposit_receipt
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Deposit Receipt"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_stock_lot__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Document"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Down payment"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Finance documents"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Handed over"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_handover_record
+msgid "Handover Record"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order_line__id
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_stock_lot__id
+msgid "ID"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "ID number"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Inspector"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Keys"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Location"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.model,name:industry360_automotive_reports.model_stock_lot
+msgid "Lot/Serial"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Margin"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Margin %"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vin_margin
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Margin by VIN"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Model"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Model year"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Note"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Odometer (km)"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Owner's manual"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_pdi_sheet
+msgid "PDI Sheet"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Payment method"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Plates"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Pre-Delivery Inspection"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid ""
+"Prices include VAT where shown. The VIN is confirmed once the vehicle is "
+"reserved."
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+msgid "Pro Forma"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vehicle_proforma
+msgid "Pro Forma (not a tax invoice)"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+msgid "Qty"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Received"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Received by"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Received into"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Received on"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Reference"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Registration"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Result"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Revenue"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.model,name:industry360_automotive_reports.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.model,name:industry360_automotive_reports.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Sales order"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Section"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Specification"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Status"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_stock_aging
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Stock Aging by VIN"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Supplier"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Tax invoice"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid ""
+"This deposit is an advance on the vehicle price; it is deducted from the "
+"final invoice."
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+msgid "This is not a tax invoice"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+msgid "Unit price"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_totals
+msgid "Untaxed amount"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_totals
+msgid "VAT"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "VIN"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#. odoo-python
+#: code:addons/industry360_automotive_reports/models/report_helpers.py:0
+msgid "VIN: %s"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+msgid "Vehicle"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vin_receipt
+msgid "Vehicle (VIN) Receipt"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Vehicle Handover Record"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vehicle_quotation
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "Vehicle Quotation"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Vehicle Receipt"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_sales_agreement
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "Vehicle Sales Agreement"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Vehicle cost"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Warranty booklet"
+msgstr ""

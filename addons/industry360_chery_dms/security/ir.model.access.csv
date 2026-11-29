@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vehicle_brand_user,vehicle.brand.user,model_industry360_vehicle_brand,industry360_automotive.group_vehicle_user,1,0,0,0
+access_vehicle_brand_manager,vehicle.brand.manager,model_industry360_vehicle_brand,industry360_automotive.group_vehicle_manager,1,1,1,1
+access_dms_field_mapping_manager,dms.field.mapping.manager,model_industry360_dms_field_mapping,industry360_automotive.group_vehicle_manager,1,1,1,1
+access_dms_field_mapping_system,dms.field.mapping.system,model_industry360_dms_field_mapping,base.group_system,1,1,1,1
+access_dms_sync_log_manager,dms.sync.log.manager,model_industry360_dms_sync_log,industry360_automotive.group_vehicle_manager,1,0,0,0
+access_dms_sync_log_system,dms.sync.log.system,model_industry360_dms_sync_log,base.group_system,1,0,0,0

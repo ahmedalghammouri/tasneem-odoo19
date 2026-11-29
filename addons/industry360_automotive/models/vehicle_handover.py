@@ -16,7 +16,7 @@ class VehicleHandover(models.Model):
     lot_id = fields.Many2one(
         'stock.lot', string='Vehicle (VIN)', required=True, index=True, tracking=True,
         domain="[('is_vehicle', '=', True), ('commercial_state', '=', 'ready')]", ondelete='restrict')
-    company_id = fields.Many2one(related='lot_id.company_id', store=True, string='Company')
+    company_id = fields.Many2one(related='sale_order_id.company_id', store=True, string='Company')
     sale_order_id = fields.Many2one(
         'sale.order', string='Sales Order', compute='_compute_sale_order_id', store=True, readonly=False)
     partner_id = fields.Many2one(related='sale_order_id.partner_id', store=True, string='Customer')

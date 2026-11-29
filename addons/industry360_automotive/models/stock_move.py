@@ -6,6 +6,11 @@ class StockMove(models.Model):
     _inherit = 'stock.move'
 
     def _action_done(self, cancel_backorder=False):
+        # Odoo 19 updates lot costs (company-dependent) in the active company. Validate a
+        # single-company batch in its own company so a branch's vehicles get that branch's cost
+        # even when the user's active company is another one (e.g. the parent company).
+        if len(self.company_id) == 1 and self.company_id != self.env.company:
+            self = self.with_company(self.company_id)
         self = self | self._i360_split_vehicle_receipts()
         self._i360_check_reserved_lots()
         moves = super()._action_done(cancel_backorder=cancel_backorder)
@@ -65,25 +70,30 @@ class StockMove(models.Model):
     def _i360_update_vehicle_states(self):
         """Follow physical moves of vehicles in their commercial status.
 
-        Only three transitions are driven by stock moves:
+        Only these transitions are driven by stock moves:
         - first receipt into stock: incoming -> available
         - delivery to a customer: any -> delivered
         - return from a customer: delivered -> on_hold (inspection before resale)
+        - sent from stock to a transit location (another branch/company): -> incoming,
+          so the vehicle cannot be reserved or sold anywhere until it is received
         Internal moves never change the commercial status.
         """
         lot_model = self.env['stock.lot']
-        received = delivered = returned = lot_model
+        received = delivered = returned = in_transit = lot_model
         for line in self.move_line_ids:
             lot = line.lot_id
             if line.state != 'done' or not lot.is_vehicle:
                 continue
             src, dest = line.location_id.usage, line.location_dest_id.usage
-            if dest == 'customer':
+            if dest == 'transit' and src == 'internal':
+                in_transit |= lot
+            elif dest == 'customer':
                 delivered |= lot
             elif dest == 'internal' and src == 'customer' and lot.commercial_state == 'delivered':
                 returned |= lot
             elif dest == 'internal' and src != 'internal' and lot.commercial_state == 'incoming':
                 received |= lot
+        in_transit._i360_set_commercial_state('incoming')
         received._i360_set_commercial_state('available')
         returned._i360_set_commercial_state('on_hold')
         returned._i360_on_customer_return()

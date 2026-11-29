@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_brand_list" model="ir.ui.view">
+        <field name="name">industry360.vehicle.brand.list</field>
+        <field name="model">industry360.vehicle.brand</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Brands" editable="bottom">
+                <field name="name"/>
+                <field name="dms_owns_sales"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_vehicle_brand" model="ir.actions.act_window">
+        <field name="name">Vehicle Brands</field>
+        <field name="res_model">industry360.vehicle.brand</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_dms_field_mapping_list" model="ir.ui.view">
+        <field name="name">industry360.dms.field.mapping.list</field>
+        <field name="model">industry360.dms.field.mapping</field>
+        <field name="arch" type="xml">
+            <list string="DMS Field Mapping" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="dms_field_name"/>
+                <field name="odoo_model_id"/>
+                <field name="odoo_field_id"/>
+                <field name="direction"/>
+                <field name="transform_note"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_dms_field_mapping" model="ir.actions.act_window">
+        <field name="name">DMS Field Mapping</field>
+        <field name="res_model">industry360.dms.field.mapping</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No field mapping yet</p>
+            <p>The mapping is filled once Chery's DMS specification is received.</p>
+        </field>
+    </record>
+
+    <record id="view_dms_sync_log_list" model="ir.ui.view">
+        <field name="name">industry360.dms.sync.log.list</field>
+        <field name="model">industry360.dms.sync.log</field>
+        <field name="arch" type="xml">
+            <list string="DMS Sync Log" create="false" edit="false" delete="false">
+                <field name="timestamp"/>
+                <field name="direction"/>
+                <field name="res_model"/>
+                <field name="record_name"/>
+                <field name="status" widget="badge" decoration-success="status == 'success'"
+                       decoration-danger="status == 'error'"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_dms_sync_log" model="ir.actions.act_window">
+        <field name="name">DMS Sync Log</field>
+        <field name="res_model">industry360.dms.sync.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No synchronisation has run</p>
+            <p>The Chery DMS integration is not built yet.</p>
+        </field>
+    </record>
+
+    <record id="product_template_form_inherit_i360_brand" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.industry360.brand</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="industry360_automotive.product_template_form_view_inherit_i360_vehicle"/>
+        <field name="arch" type="xml">
+            <field name="is_vehicle" position="after">
+                <field name="i360_brand_id" invisible="not is_vehicle"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_lot_form_inherit_i360_dms" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.industry360.dms</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="industry360_automotive.view_production_lot_form_inherit_i360_vehicle"/>
+        <field name="arch" type="xml">
+            <field name="vin" position="after">
+                <field name="i360_dms_vehicle_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_order_form_inherit_i360_dms" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.industry360.dms</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="industry360_automotive.view_order_form_inherit_i360_vehicle"/>
+        <field name="arch" type="xml">
+            <field name="bank_po_number" position="after">
+                <field name="i360_dms_order_ref"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_inherit_i360_dms" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.industry360.dms</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles"/>
+        <field name="arch" type="xml">
+            <block name="i360_vehicles_setting_container" position="inside">
+                <setting id="i360_dms_integration" company_dependent="1"
+                         help="Off until Chery's DMS specification is received. No connector exists yet.">
+                    <field name="i360_dms_integration_enabled"/>
+                </setting>
+            </block>
+        </field>
+    </record>
+
+    <menuitem id="menu_i360_dms_root" name="Chery DMS" parent="industry360_automotive.menu_i360_vehicles_root"
+              sequence="80" groups="industry360_automotive.group_vehicle_manager"/>
+    <menuitem id="menu_i360_vehicle_brand" name="Vehicle Brands" parent="menu_i360_dms_root"
+              action="action_vehicle_brand" sequence="10"/>
+    <menuitem id="menu_i360_dms_field_mapping" name="Field Mapping" parent="menu_i360_dms_root"
+              action="action_dms_field_mapping" sequence="20"/>
+    <menuitem id="menu_i360_dms_sync_log" name="Sync Log" parent="menu_i360_dms_root"
+              action="action_dms_sync_log" sequence="30"/>
+</odoo>

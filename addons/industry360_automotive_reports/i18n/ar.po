@@ -1,0 +1,629 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_automotive_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 15:42+0000\n"
+"PO-Revision-Date: 2026-11-29 15:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_deposit_receipt
+msgid "'Deposit Receipt - %s' % object.name"
+msgstr "'إيصال عربون - %s' % object.name"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_handover_record
+msgid "'Handover - %s' % object.lot_id.name"
+msgstr "'تسليم - %s' % object.lot_id.name"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_pdi_sheet
+msgid "'PDI - %s' % object.lot_id.name"
+msgstr "'فحص ما قبل التسليم - %s' % object.lot_id.name"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_vehicle_proforma
+msgid "'Pro Forma - %s' % object.name"
+msgstr "'فاتورة مبدئية - %s' % object.name"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_sales_agreement
+msgid "'Sales Agreement - %s' % object.name"
+msgstr "'اتفاقية بيع - %s' % object.name"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_vin_receipt
+msgid "'VIN Receipt - %s' % object.name"
+msgstr "'استلام مركبة - %s' % object.name"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,print_report_name:industry360_automotive_reports.action_report_vehicle_quotation
+msgid "'Vehicle Quotation - %s' % object.name"
+msgstr "'عرض سعر مركبة - %s' % object.name"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "(<span>resolved</span>)"
+msgstr "(<span>تمت المعالجة</span>)"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+",\n"
+"                        application"
+msgstr "،\n                        رقم الطلب"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+",\n"
+"                        approved amount"
+msgstr "،\n                        المبلغ المعتمد"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+",\n"
+"                        customer down payment"
+msgstr "،\n                        الدفعة المقدمة من العميل"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "- <strong>Period:</strong>"
+msgstr "- <strong>الفترة:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid ""
+"<br/>\n"
+"                    <strong>Date:</strong>"
+msgstr "<br/>\n                    <strong>التاريخ:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid ""
+"<br/>\n"
+"                    <strong>Valid until:</strong>"
+msgstr "<br/>\n                    <strong>صالح حتى:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<br/><strong>Bank PO:</strong>"
+msgstr "<br/><strong>أمر شراء البنك:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "<strong>Accessories:</strong>"
+msgstr "<strong>الملحقات:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+msgid "<strong>Bank PO:</strong>"
+msgstr "<strong>أمر شراء البنك:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "<strong>Branches:</strong>"
+msgstr "<strong>الفروع:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Buyer</strong><br/>"
+msgstr "<strong>المشتري</strong><br/>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "<strong>Condition notes:</strong>"
+msgstr "<strong>ملاحظات الحالة:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_signatures
+msgid "<strong>Customer signature</strong>"
+msgstr "<strong>توقيع العميل</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>العميل:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+"<strong>Delivery conditions:</strong>\n"
+"                    The vehicle is handed over after full payment or released financing, a passed pre-delivery inspection and signature of the handover record."
+msgstr "<strong>شروط التسليم:</strong>\n                    تُسلَّم المركبة بعد السداد الكامل أو صرف التمويل، واجتياز فحص ما قبل التسليم، وتوقيع محضر التسليم."
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Deposit received:</strong>"
+msgstr "<strong>العربون المستلم:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "<strong>Inspector signature</strong>"
+msgstr "<strong>توقيع الفاحص</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid ""
+"<strong>PLACEHOLDER - Terms to be provided by Tasneem legal</strong><br/>\n"
+"                    <span>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</span>"
+msgstr "<strong>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</strong><br/>\n                    <span>PLACEHOLDER - Terms to be provided by Tasneem legal</span>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Payment:</strong> Cash or bank transfer before handover."
+msgstr "<strong>الدفع:</strong> نقداً أو بتحويل بنكي قبل التسليم."
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Payment:</strong> Financed by"
+msgstr "<strong>الدفع:</strong> ممول من"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Salesperson:</strong>"
+msgstr "<strong>مندوب المبيعات:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "<strong>Seller</strong><br/>"
+msgstr "<strong>البائع</strong><br/>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_signatures
+msgid "<strong>Staff signature</strong>"
+msgstr "<strong>توقيع الموظف</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "<strong>Supervisor signature</strong>"
+msgstr "<strong>توقيع المشرف</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "<strong>Total cost:</strong>"
+msgstr "<strong>إجمالي التكلفة:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_totals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "<strong>Total</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Vehicle reserved until:</strong>"
+msgstr "<strong>المركبة محجوزة حتى:</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Application"
+msgstr "رقم الطلب"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Approved amount"
+msgstr "المبلغ المعتمد"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Bank Deals"
+msgstr "صفقات البنوك"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Bank PO"
+msgstr "أمر شراء البنك"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Bucket"
+msgstr "الفئة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Capacity"
+msgstr "الصفة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Check"
+msgstr "البند"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Commercial status"
+msgstr "الحالة التجارية"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Condition"
+msgstr "الحالة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Customer"
+msgstr "العميل"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Days"
+msgstr "الأيام"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_deposit_receipt
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Deposit Receipt"
+msgstr "إيصال عربون"
+
+#. module: industry360_automotive_reports
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Document"
+msgstr "المستند"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Down payment"
+msgstr "الدفعة المقدمة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Finance documents"
+msgstr "مستندات التمويل"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Handed over"
+msgstr "تم التسليم"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_handover_record
+msgid "Handover Record"
+msgstr "محضر التسليم"
+
+#. module: industry360_automotive_reports
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_sale_order_line__id
+#: model:ir.model.fields,field_description:industry360_automotive_reports.field_stock_lot__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "ID number"
+msgstr "رقم الهوية"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Inspector"
+msgstr "الفاحص"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Keys"
+msgstr "المفاتيح"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Location"
+msgstr "الموقع"
+
+#. module: industry360_automotive_reports
+#: model:ir.model,name:industry360_automotive_reports.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Margin"
+msgstr "الهامش"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Margin %"
+msgstr "نسبة الهامش %"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vin_margin
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Margin by VIN"
+msgstr "الهامش حسب رقم الهيكل"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Model"
+msgstr "الطراز"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Model year"
+msgstr "سنة الصنع"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Odometer (km)"
+msgstr "عداد المسافة (كم)"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Owner's manual"
+msgstr "دليل المالك"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_pdi_sheet
+msgid "PDI Sheet"
+msgstr "نموذج فحص ما قبل التسليم"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Payment method"
+msgstr "طريقة الدفع"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Plates"
+msgstr "اللوحات"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Pre-Delivery Inspection"
+msgstr "فحص ما قبل التسليم"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid ""
+"Prices include VAT where shown. The VIN is confirmed once the vehicle is "
+"reserved."
+msgstr "تشمل الأسعار ضريبة القيمة المضافة حيثما ذُكرت. يُثبَّت رقم الهيكل عند حجز المركبة."
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+msgid "Pro Forma"
+msgstr "فاتورة مبدئية"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vehicle_proforma
+msgid "Pro Forma (not a tax invoice)"
+msgstr "فاتورة مبدئية (ليست فاتورة ضريبية)"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Received"
+msgstr "تاريخ الاستلام"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Received by"
+msgstr "المستلم"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Received into"
+msgstr "موقع الاستلام"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Received on"
+msgstr "تاريخ الاستلام"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Registration"
+msgstr "الاستمارة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Revenue"
+msgstr "الإيراد"
+
+#. module: industry360_automotive_reports
+#: model:ir.model,name:industry360_automotive_reports.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_automotive_reports
+#: model:ir.model,name:industry360_automotive_reports.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر البيع"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Sales order"
+msgstr "أمر البيع"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+msgid "Section"
+msgstr "القسم"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Specification"
+msgstr "المواصفات"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_bank_deals
+msgid "Status"
+msgstr "الحالة"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_stock_aging
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+msgid "Stock Aging by VIN"
+msgstr "أعمار المخزون حسب رقم الهيكل"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Tax invoice"
+msgstr "الفاتورة الضريبية"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+msgid ""
+"This deposit is an advance on the vehicle price; it is deducted from the "
+"final invoice."
+msgstr "هذا العربون دفعة مقدمة من قيمة المركبة ويُخصم من الفاتورة النهائية."
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
+msgid "This is not a tax invoice"
+msgstr "هذه ليست فاتورة ضريبية"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+msgid "Unit price"
+msgstr "سعر الوحدة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_totals
+msgid "Untaxed amount"
+msgstr "المبلغ قبل الضريبة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_totals
+msgid "VAT"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_deposit_receipt_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "VIN"
+msgstr "رقم الهيكل"
+
+#. module: industry360_automotive_reports
+#. odoo-python
+#: code:addons/industry360_automotive_reports/models/report_helpers.py:0
+msgid "VIN: %s"
+msgstr "رقم الهيكل: %s"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
+msgid "Vehicle"
+msgstr "المركبة"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vin_receipt
+msgid "Vehicle (VIN) Receipt"
+msgstr "استلام مركبة (رقم الهيكل)"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Vehicle Handover Record"
+msgstr "محضر تسليم مركبة"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_vehicle_quotation
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "Vehicle Quotation"
+msgstr "عرض سعر مركبة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_receipt_document
+msgid "Vehicle Receipt"
+msgstr "استلام مركبة"
+
+#. module: industry360_automotive_reports
+#: model:ir.actions.report,name:industry360_automotive_reports.action_report_sales_agreement
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "Vehicle Sales Agreement"
+msgstr "اتفاقية بيع مركبة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vin_margin
+msgid "Vehicle cost"
+msgstr "تكلفة المركبة"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
+msgid "Warranty booklet"
+msgstr "كتيب الضمان"

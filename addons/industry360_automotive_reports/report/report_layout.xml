@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shared pieces of the Industry360 documents. -->
+    <template id="i360_signatures">
+        <div class="row mt-4">
+            <div class="col-6">
+                <strong>Customer signature</strong>
+                <div class="i360_sign"><img t-if="customer_signature" t-att-src="image_data_uri(customer_signature)"/></div>
+            </div>
+            <div class="col-6">
+                <strong>Staff signature</strong>
+                <div class="i360_sign"><img t-if="staff_signature" t-att-src="image_data_uri(staff_signature)"/></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="i360_vehicle_table">
+        <!-- expects: lines (sale.order.line of vehicles), order -->
+        <table class="i360_table">
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Specification</th>
+                    <th>VIN</th>
+                    <th>Qty</th>
+                    <th>Unit price</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="lines" t-as="line">
+                    <td><span dir="auto" t-field="line.product_id.product_tmpl_id.name"/></td>
+                    <td>
+                        <t t-foreach="line._i360_spec()" t-as="spec">
+                            <span t-out="spec[0]"/>: <span t-out="spec[1]"/><br/>
+                        </t>
+                    </td>
+                    <td><span dir="ltr" t-out="line.i360_reserved_vins or '-'"/></td>
+                    <td><span t-out="line.product_uom_qty" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                    <td><span t-field="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                    <td><span t-field="line.price_subtotal"/></td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="i360_totals">
+        <table class="i360_table" style="width: 50%;">
+            <tr><td>Untaxed amount</td><td><span t-field="order.amount_untaxed"/></td></tr>
+            <tr><td>VAT</td><td><span t-field="order.amount_tax"/></td></tr>
+            <tr><td><strong>Total</strong></td><td><strong><span t-field="order.amount_total"/></strong></td></tr>
+        </table>
+    </template>
+</odoo>

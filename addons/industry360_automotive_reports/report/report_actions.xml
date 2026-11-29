@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_vehicle_quotation" model="ir.actions.report">
+        <field name="name">Vehicle Quotation</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_vehicle_quotation</field>
+        <field name="report_file">industry360_automotive_reports.report_vehicle_quotation</field>
+        <field name="print_report_name">'Vehicle Quotation - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_sales_agreement" model="ir.actions.report">
+        <field name="name">Vehicle Sales Agreement</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_sales_agreement</field>
+        <field name="report_file">industry360_automotive_reports.report_sales_agreement</field>
+        <field name="print_report_name">'Sales Agreement - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_vehicle_proforma" model="ir.actions.report">
+        <field name="name">Pro Forma (not a tax invoice)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_vehicle_proforma</field>
+        <field name="report_file">industry360_automotive_reports.report_vehicle_proforma</field>
+        <field name="print_report_name">'Pro Forma - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_deposit_receipt" model="ir.actions.report">
+        <field name="name">Deposit Receipt</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_deposit_receipt</field>
+        <field name="report_file">industry360_automotive_reports.report_deposit_receipt</field>
+        <field name="print_report_name">'Deposit Receipt - %s' % object.name</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_vin_receipt" model="ir.actions.report">
+        <field name="name">Vehicle (VIN) Receipt</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_vin_receipt</field>
+        <field name="report_file">industry360_automotive_reports.report_vin_receipt</field>
+        <field name="print_report_name">'VIN Receipt - %s' % object.name</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_pdi_sheet" model="ir.actions.report">
+        <field name="name">PDI Sheet</field>
+        <field name="model">industry360.vehicle.pdi</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_pdi_sheet</field>
+        <field name="report_file">industry360_automotive_reports.report_pdi_sheet</field>
+        <field name="print_report_name">'PDI - %s' % object.lot_id.name</field>
+        <field name="binding_model_id" ref="industry360_automotive.model_industry360_vehicle_pdi"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_handover_record" model="ir.actions.report">
+        <field name="name">Handover Record</field>
+        <field name="model">industry360.vehicle.handover</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_handover_record</field>
+        <field name="report_file">industry360_automotive_reports.report_handover_record</field>
+        <field name="print_report_name">'Handover - %s' % object.lot_id.name</field>
+        <field name="binding_model_id" ref="industry360_automotive.model_industry360_vehicle_handover"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_bank_deals" model="ir.actions.report">
+        <field name="name">Bank Deals</field>
+        <field name="model">industry360.vehicle.financing</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_bank_deals</field>
+        <field name="report_file">industry360_automotive_reports.report_bank_deals</field>
+        <field name="binding_model_id" ref="industry360_automotive.model_industry360_vehicle_financing"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+    <record id="action_report_stock_aging" model="ir.actions.report">
+        <field name="name">Stock Aging by VIN</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_stock_aging</field>
+        <field name="report_file">industry360_automotive_reports.report_stock_aging</field>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_vin_margin" model="ir.actions.report">
+        <field name="name">Margin by VIN</field>
+        <field name="model">industry360.vin.margin.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_automotive_reports.report_vin_margin</field>
+        <field name="report_file">industry360_automotive_reports.report_vin_margin</field>
+        <field name="binding_model_id" ref="industry360_automotive.model_industry360_vin_margin_report"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('industry360_automotive.group_vehicle_manager'))]"/>
+    </record>
+</odoo>

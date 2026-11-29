@@ -37,7 +37,9 @@ class VehiclePdi(models.Model):
     lot_id = fields.Many2one(
         'stock.lot', string='Vehicle (VIN)', required=True, index=True, tracking=True,
         domain="[('is_vehicle', '=', True)]", ondelete='restrict')
-    company_id = fields.Many2one(related='lot_id.company_id', store=True, string='Company')
+    company_id = fields.Many2one(
+        'res.company', string='Company', compute='_compute_company_id', store=True, readonly=False,
+        help='Company (branch) where the vehicle is when it is inspected.')
     template_id = fields.Many2one(
         'industry360.pdi.template', string='Checklist', tracking=True,
         default=lambda self: self.env['industry360.pdi.template'].search([], limit=1))
@@ -50,6 +52,12 @@ class VehiclePdi(models.Model):
         string='Status', default='draft', required=True, readonly=True, copy=False, index=True, tracking=True)
     open_issue_count = fields.Integer(string='Open Issues', compute='_compute_open_issue_count')
     note = fields.Text(string='Notes')
+
+    @api.depends('lot_id')
+    def _compute_company_id(self):
+        for pdi in self:
+            quant = pdi.lot_id.sudo().quant_ids.filtered(lambda q: q.quantity > 0 and q.location_id.usage == 'internal')[:1]
+            pdi.company_id = pdi.lot_id.company_id or quant.company_id or self.env.company
 
     @api.depends('lot_id.name')
     def _compute_name(self):

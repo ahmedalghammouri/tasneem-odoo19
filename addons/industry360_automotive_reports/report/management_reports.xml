@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 8. Bank deals: print from the Financing list after filtering by branch (company) and period. -->
+    <template id="report_bank_deals">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="o" t-value="docs[:1]"/>
+                <div class="page i360_doc">
+                    <h2>Bank Deals</h2>
+                    <p>
+                        <strong>Branches:</strong> <span t-out="', '.join(docs.company_id.mapped('name'))"/>
+                        <t t-if="docs"> - <strong>Period:</strong>
+                            <span t-out="min(docs.mapped('create_date'))" t-options="{'widget': 'date'}"/> -
+                            <span t-out="max(docs.mapped('create_date'))" t-options="{'widget': 'date'}"/></t>
+                    </p>
+                    <t t-foreach="docs.provider_id" t-as="bank">
+                        <h3><span dir="auto" t-out="bank.name"/></h3>
+                        <t t-set="deals" t-value="docs.filtered(lambda f: f.provider_id == bank)"/>
+                        <table class="i360_table">
+                            <thead><tr>
+                                <th>Application</th><th>Sales order</th><th>Customer</th><th>Branch</th>
+                                <th>Bank PO</th><th>Status</th><th>Approved amount</th><th>Down payment</th><th>Date</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="deals" t-as="deal">
+                                    <td><span dir="ltr" t-field="deal.application_number"/></td>
+                                    <td><span dir="ltr" t-field="deal.sale_order_id.name"/></td>
+                                    <td><span dir="auto" t-field="deal.partner_id.name"/></td>
+                                    <td><span dir="auto" t-field="deal.company_id.name"/></td>
+                                    <td><span dir="ltr" t-field="deal.bank_po_number"/></td>
+                                    <td><span t-field="deal.state"/></td>
+                                    <td><span t-field="deal.approved_amount"/></td>
+                                    <td><span t-field="deal.customer_down_payment"/></td>
+                                    <td><span t-field="deal.create_date" t-options="{'widget': 'date'}"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6"><strong>Total</strong></td>
+                                    <td><strong><span t-out="sum(deals.mapped('approved_amount'))" t-options="{'widget': 'monetary', 'display_currency': deals[:1].currency_id}"/></strong></td>
+                                    <td colspan="2"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- 9. Stock aging by VIN: print from the Vehicles list (filter by branch as needed). -->
+    <template id="report_stock_aging">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="o" t-value="docs[:1]"/>
+                <t t-set="vehicles" t-value="docs.filtered(lambda l: l.is_vehicle and l._i360_stock_quant())"/>
+                <div class="page i360_doc">
+                    <h2>Stock Aging by VIN</h2>
+                    <table class="i360_table">
+                        <thead><tr>
+                            <th>VIN</th><th>Model</th><th>Branch</th><th>Location</th><th>Commercial status</th>
+                            <th>Received</th><th>Days</th><th>Bucket</th><th>Cost</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="vehicles.sorted(lambda l: -l._i360_age_days())" t-as="lot">
+                                <t t-set="quant" t-value="lot._i360_stock_quant()"/>
+                                <td><span dir="ltr" t-field="lot.name"/></td>
+                                <td><span dir="auto" t-field="lot.product_id.display_name"/></td>
+                                <td><span dir="auto" t-out="quant.company_id.name"/></td>
+                                <td><span dir="auto" t-out="quant.location_id.complete_name"/></td>
+                                <td><span t-field="lot.commercial_state"/></td>
+                                <td><span t-field="lot.receipt_date" t-options="{'widget': 'date'}"/></td>
+                                <td><span t-out="lot._i360_age_days()"/></td>
+                                <td><span t-out="lot._i360_age_bucket()"/></td>
+                                <td><span t-out="lot._i360_cost()" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Total cost:</strong>
+                        <span t-out="sum(l._i360_cost() for l in vehicles)" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/></p>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- 10. Margin by VIN (managers only, same records as the Margin by VIN view). -->
+    <template id="report_vin_margin">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="o" t-value="docs[:1]"/>
+                <div class="page i360_doc">
+                    <h2>Margin by VIN</h2>
+                    <table class="i360_table">
+                        <thead><tr>
+                            <th>VIN</th><th>Model</th><th>Sales order</th><th>Customer</th>
+                            <th>Revenue</th><th>Vehicle cost</th><th>Margin</th><th>Margin %</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="row">
+                                <td><span dir="ltr" t-field="row.lot_id.name"/></td>
+                                <td><span dir="auto" t-field="row.product_id.display_name"/></td>
+                                <td><span dir="ltr" t-field="row.sale_order_id.name"/></td>
+                                <td><span dir="auto" t-field="row.partner_id.name"/></td>
+                                <td><span t-field="row.revenue"/></td>
+                                <td><span t-field="row.cost"/></td>
+                                <td><span t-field="row.margin"/></td>
+                                <td><span t-out="row.margin_percent" t-options="{'widget': 'float', 'precision': 1}"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4"><strong>Total</strong></td>
+                                <td><strong><span t-out="sum(docs.mapped('revenue'))" t-options="{'widget': 'monetary', 'display_currency': docs[:1].currency_id}"/></strong></td>
+                                <td><strong><span t-out="sum(docs.mapped('cost'))" t-options="{'widget': 'monetary', 'display_currency': docs[:1].currency_id}"/></strong></td>
+                                <td><strong><span t-out="sum(docs.mapped('margin'))" t-options="{'widget': 'monetary', 'display_currency': docs[:1].currency_id}"/></strong></td>
+                                <td/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

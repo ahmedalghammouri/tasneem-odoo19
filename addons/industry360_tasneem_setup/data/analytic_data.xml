@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="analytic_plan_branch" model="account.analytic.plan">
+        <field name="name">Branch</field>
+    </record>
+    <record id="analytic_branch_khobar" model="account.analytic.account">
+        <field name="name">Al Khobar</field>
+        <field name="code">KHB</field>
+        <field name="plan_id" ref="analytic_plan_branch"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_branch_ahsa" model="account.analytic.account">
+        <field name="name">Al Ahsa</field>
+        <field name="code">AHS</field>
+        <field name="plan_id" ref="analytic_plan_branch"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_branch_head_office" model="account.analytic.account">
+        <field name="name">Head Office</field>
+        <field name="code">HO</field>
+        <field name="plan_id" ref="analytic_plan_branch"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="analytic_plan_department" model="account.analytic.plan">
+        <field name="name">Department</field>
+    </record>
+    <record id="analytic_dept_sales" model="account.analytic.account">
+        <field name="name">Sales</field>
+        <field name="plan_id" ref="analytic_plan_department"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_dept_warehouse" model="account.analytic.account">
+        <field name="name">Warehouse</field>
+        <field name="plan_id" ref="analytic_plan_department"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_dept_finance" model="account.analytic.account">
+        <field name="name">Finance</field>
+        <field name="plan_id" ref="analytic_plan_department"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_dept_hr" model="account.analytic.account">
+        <field name="name">HR</field>
+        <field name="plan_id" ref="analytic_plan_department"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_dept_management" model="account.analytic.account">
+        <field name="name">Management</field>
+        <field name="plan_id" ref="analytic_plan_department"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="analytic_dept_service" model="account.analytic.account">
+        <field name="name">Service</field>
+        <field name="plan_id" ref="analytic_plan_department"/>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On upgrade of an existing database (chart already loaded): give vehicle products
+         without taxes the company's default sales/purchase taxes. Idempotent. -->
+    <function model="product.template" name="_i360_assign_default_taxes"/>
+</odoo>
