@@ -16,7 +16,7 @@ services:
       retries: 20
 
   odoo:
-    image: odoo:19.0
+    image: odoo:19.0-20251208
     restart: unless-stopped
     depends_on:
       db:
