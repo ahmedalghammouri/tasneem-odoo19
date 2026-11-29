@@ -24,6 +24,9 @@ Legal values (VAT, CR, IBAN, GOSI, WPS, end-of-service) are intentionally left e
         'account',
         # Enterprise: inter-branch transfers at cost (sale -> purchase -> receipt with the VIN).
         'sale_purchase_stock_inter_company_rules',
+        'account_edi',
+        # Enterprise payroll posting; no salary values or accounts beyond Odoo's defaults.
+        'hr_payroll_account',
     ],
     'data': [
         'data/res_company_data.xml',

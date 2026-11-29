@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:45+0000\n"
-"PO-Revision-Date: 2026-11-29 17:45+0000\n"
+"POT-Creation-Date: 2026-11-29 19:13+0000\n"
+"PO-Revision-Date: 2026-11-29 19:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -37,6 +37,21 @@ msgid "Al Ahsa"
 msgstr "الأحساء"
 
 #. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_bank_ahs
+msgid "Al Ahsa Bank"
+msgstr "بنك الأحساء"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_cash_ahs
+msgid "Al Ahsa Cash"
+msgstr "صندوق الأحساء"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_sales_ahs
+msgid "Al Ahsa Customer Invoices"
+msgstr "فواتير عملاء الأحساء"
+
+#. module: industry360_tasneem_setup
 #: model:crm.team,name:industry360_tasneem_setup.crm_team_ahsa
 msgid "Al Ahsa Showroom"
 msgstr "معرض الأحساء"
@@ -45,6 +60,21 @@ msgstr "معرض الأحساء"
 #: model:account.analytic.account,name:industry360_tasneem_setup.analytic_branch_khobar
 msgid "Al Khobar"
 msgstr "الخبر"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_bank_khb
+msgid "Al Khobar Bank"
+msgstr "بنك الخبر"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_cash_khb
+msgid "Al Khobar Cash"
+msgstr "صندوق الخبر"
+
+#. module: industry360_tasneem_setup
+#: model:account.journal,name:industry360_tasneem_setup.journal_sales_khb
+msgid "Al Khobar Customer Invoices"
+msgstr "فواتير عملاء الخبر"
 
 #. module: industry360_tasneem_setup
 #: model:crm.team,name:industry360_tasneem_setup.crm_team_khobar
@@ -67,9 +97,19 @@ msgid "Branch"
 msgstr "الفرع"
 
 #. module: industry360_tasneem_setup
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_account_journal__i360_branch_sales
+msgid "Branch Customer Invoices"
+msgstr "فواتير عملاء الفرع"
+
+#. module: industry360_tasneem_setup
 #: model:hr.job,name:industry360_tasneem_setup.job_branch_manager
 msgid "Branch Manager"
 msgstr "مدير الفرع"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_crm_stage
+msgid "CRM Stages"
+msgstr "مراحل CRM"
 
 #. module: industry360_tasneem_setup
 #. odoo-python
@@ -83,6 +123,11 @@ msgid "Colour"
 msgstr "اللون"
 
 #. module: industry360_tasneem_setup
+#: model:ir.model,name:industry360_tasneem_setup.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_tasneem_setup
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
@@ -91,6 +136,12 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__create_date
 msgid "Created on"
 msgstr "أنشئ في"
+
+#. module: industry360_tasneem_setup
+#: model:ir.model.fields,help:industry360_tasneem_setup.field_account_journal__i360_branch_sales
+msgid ""
+"Customer invoices of this branch's sales orders are created in this journal."
+msgstr "تُنشأ فواتير عملاء أوامر بيع هذا الفرع في هذا الدفتر."
 
 #. module: industry360_tasneem_setup
 #: model:account.analytic.plan,name:industry360_tasneem_setup.analytic_plan_department
@@ -104,8 +155,10 @@ msgstr "تجاهل"
 
 #. module: industry360_tasneem_setup
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_account_journal__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_crm_stage__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_product_template__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_res_company__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_sale_order__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_stock_lot__display_name
 msgid "Display Name"
@@ -150,8 +203,10 @@ msgstr "المركز الرئيسي"
 
 #. module: industry360_tasneem_setup
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_account_journal__id
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_crm_stage__id
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__id
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_product_template__id
+#: model:ir.model.fields,field_description:industry360_tasneem_setup.field_res_company__id
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_sale_order__id
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_stock_lot__id
 msgid "ID"
