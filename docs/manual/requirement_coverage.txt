@@ -1,0 +1,89 @@
+Tasneem Co. requirement coverage, v0.4.1-local, checked 2026-11-30 against code, tests and installed modules (tasneem_dev, 210 modules)
+Status: BUILT = our code, tested | STD = standard Odoo installed and set up | STD-NC = installed, needs client values | NOT-INST = needed module not installed | DMS = deferred to DMS | CLIENT = blocked on client data or decision | GAP = not built, buildable now
+Test IDs are the real ones in addons/*/tests (78 tests, last full run 0 failed, 0 errors). "none" = no automated test.
+
+id | status | how it is met | where in Odoo | tests
+ORG-01 | CLIENT | Tasneem Co. is set up in Saudi Arabia with SAR and the Saudi chart; legal name, CR, VAT number and address are PLACEHOLDER until the client gives them. | Settings > Companies | TC-ORG-01
+ORG-02 | BUILT | Decision E-01 option A: Al Khobar and Al Ahsa are child companies of Tasneem Co., each with its own warehouse and the shared localization. | Settings > Companies; company switcher | TC-ORG-02, ACC-01
+ORG-03 | BUILT | Two analytic plans (Branch, Department); branch analytic is applied automatically by company on sale, invoice and purchase lines; department analytic is chosen by hand. | Accounting > Configuration > Analytic Plans / Distribution Models | ACC-04
+SEC-01 | BUILT | Vehicle User, Vehicle Manager and VIN Corrector groups plus standard app roles separate selling, approving, correcting and importing; the client's user-role matrix is still to be filled. | Settings > Users > Access Rights (Vehicles) | TC-RES-04, TC-VIN-06, MIG-03, TC-RES-05b
+SEC-02 | BUILT | Branch isolation uses Odoo multi-company record rules (apply to UI, export and ORM) plus our company rules on reservations and VIN corrections. | Company switcher; Settings > Users > Allowed Companies | TC-SEC-02, SRV-04
+SEC-03 | STD | Payroll data is limited by the standard Payroll Officer/Administrator groups; no custom rule added. | Settings > Users > Payroll rights | none
+FIN-01 | STD-NC | The Saudi chart (l10n_sa) is loaded for all three companies; the client's accountant must approve it before go-live posting. | Accounting > Configuration > Chart of Accounts | TC-ORG-01
+FIN-02 | BUILT | Each branch has its own customer invoice journal with a separate credit-note sequence, a cash and a bank journal; purchase, misc and salary journals are standard; bank account numbers are left empty (CLIENT). | Accounting > Configuration > Journals | ACC-01, ACC-02, ACC-03
+FIN-03 | STD-NC | Saudi VAT taxes from l10n_sa are set as product defaults and an Inter-Branch fiscal position exists; B2B/B2C follows the standard ZATCA partner type; inter-branch VAT treatment awaits the accountant. | Accounting > Configuration > Taxes / Fiscal Positions | TC-ORG-01 (chart only)
+FIN-04 | STD-NC | Payment terms, lock dates and journal-level posting rules are standard features, not yet configured with client values. | Accounting > Configuration > Payment Terms; Accounting > Accounting > Lock Dates | none
+FIN-05 | BUILT | Register Deposit creates a customer payment linked to the order and reservation (no revenue) that is applied to the final invoice. | Sales order > Register Deposit | TC-FIN-05, ACC-03, RPT-04
+FIN-06 | STD | Standard purchase bill control on received quantities (3-way match PO / receipt / bill); not demonstrated by a test of ours. | Purchase > Orders; Accounting > Vendors > Bills | none
+FIN-07 | STD-NC | Statement import (CAMT, CSV, OFX) and reconciliation are installed; each branch has its own bank journal, but no account numbers or bank formats yet. | Accounting > Dashboard > bank journal > Import | none
+FIN-08 | GAP | Assets (account_asset) is installed, but there is no flow that moves a demo vehicle out of stock into company use as an asset. | Accounting > Accounting > Assets | none
+FIN-09 | BUILT | Pro forma print labelled "not a tax invoice", without ZATCA QR and without any accounting entry. | Sales order > Print > Pro Forma | RPT-03
+FIN-10 | GAP | No month-end close checklist is configured (could be done with recurring activities or a checklist); lock dates exist. | Accounting | none
+ZAT-01 | CLIENT | l10n_sa_edi is installed (clearance, reporting, QR) but nothing is onboarded; posting on dev uses a DEMO journal without the ZATCA format. | Accounting > Configuration > Journals > ZATCA | none
+ZAT-02 | CLIENT | Simulation onboarding needs the client's CSID/OTP on a non-production database; no ZATCA network call was made here by rule. | Journal > ZATCA tab | none
+ZAT-03 | STD-NC | Standard l10n_sa_edi shows the e-invoice status (to send, rejected, pending) on invoices with filters; it can only be exercised after onboarding. | Accounting > Customers > Invoices (e-invoice status filter) | none
+PUR-01 | STD | RFQ to PO is standard; two-step approval above a PLACEHOLDER amount (50,000 SAR) is set on all companies. | Purchase > Orders; Purchase settings > Order Approval | TC-PUR-01
+PUR-02 | STD | Vendor reference and expected arrival are standard PO fields; no dedicated shipment fields (vessel, container, B/L) were added. | Purchase order form | none
+PUR-03 | STD | Partial receipts, backorders and supplier returns are standard inventory operations. | Inventory > Receipts > Return | none
+PUR-04 | GAP | No supplier down-payment flow is configured; can be done as a vendor prepayment reconciled with the bill. | Accounting > Vendors > Payments | none
+PUR-05 | BUILT | Bank PO number on the purchase order, copied to invoices and kept unique per company. | Purchase order > Bank PO | TC-BPO-02
+LC-01 | BUILT | Landed costs can be limited to chosen VINs ("Only these VINs"), including after receipt; each receipt line is one VIN. | Inventory > Operations > Landed Costs | TC-CST-01, TC-CST-02, TC-CST-05
+LC-02 | BUILT | A landed cost validated after the sale reaches that VIN's cost in the margin by VIN. | Inventory > Vehicles > Margin by VIN | TC-CST-03
+LC-03 | BUILT | A returned vehicle comes back at its original cost. | Sales return | TC-CST-04
+INV-01 | BUILT | Each branch warehouse has Yard, Showroom, Inspection, On Hold and Accessories; one inter-branch transit location. | Inventory > Configuration > Locations | TC-INV-01, ACC-05
+INV-02 | GAP | Locations exist, but receipt inspection routing (good to Yard, defects to On Hold) is a manual internal transfer; quality_control is not installed. | Inventory > Receipts; internal transfer | none
+INV-03 | BUILT | An inter-branch transfer stays in transit until the receiving branch validates; a VIN in transit cannot be reserved or sold. | Vehicle > Transfer to Branch | TC-INV-03, TC-INV-04
+INV-04 | STD | Physical inventory counts by lot (VIN); only Inventory Managers apply the count. Note: test TC-INV-04 is about transit, not counting. | Inventory > Operations > Physical Inventory | none
+INV-05 | STD | Accessories can be storable products or services (standard product type); no accessory products created yet (client catalogue). | Inventory > Products | none
+INV-06 | BUILT | Logistics helpdesk team per branch; tickets carry a VIN and never move stock. | Helpdesk > Logistics teams | SRV-03
+VIN-01 | BUILT | Product variant = specification (model, year, trim, colour); lot = VIN, tracked by serial. | Inventory > Vehicles | TC-VIN-01
+VIN-02 | BUILT | VIN normalized (spaces removed, upper case, 17 chars, no I/O/Q) and unique across companies; preflight finds clashes. | Vehicle form | TC-VIN-02, TC-VIN-03, TC-VIN-04, TC-VIN-09
+VIN-03 | BUILT | Lot fields model year, condition, odometer, supplier, receipt date, plus colour from the variant and documents as attachments/Documents app. | Vehicle form | none dedicated (MIG-02 sets receipt date)
+VIN-04 | BUILT | VIN changes only through the correction wizard by a VIN Corrector, with reason and audit log. | Vehicle > Correct VIN | TC-VIN-06
+VIN-05 | BUILT | Location (stock), commercial status and clearance status are separate fields; moving a reserved car keeps its commercial status. | Vehicle form status bar | TC-VIN-07, ACC-05
+VIN-06 | BUILT | Vehicles list with filters and group-by on variant, branch/warehouse and commercial status. | Inventory > Vehicles > Vehicles | none
+CRM-01 | GAP | One team per branch, dealership stages and lost reasons are set; source and duplicates are standard; vehicle interest and payment preference fields are not built. | CRM > Pipeline | TC-CRM-01
+CRM-02 | NOT-INST | Test-drive booking without overlap needs Appointments (appointment), not installed; only a Test Drive CRM stage exists. | CRM stage Test Drive | none
+SAL-01 | GAP | Quotation by model or VIN with accessory lines, VAT and validity works; discount approval is not built. | Sales > Quotations | TC-SAL-01, TC-SAL-04, RPT-01
+SAL-02 | BUILT | Sales agreement print (deposit, financing, Bank PO) AR/EN; signature via Sign or portal; legal clauses are a PLACEHOLDER (CLIENT). | Sales order > Print > Sales Agreement | RPT-02
+SAL-03 | BUILT | When DMS owns vehicle sales, confirmation needs a manager-set standalone flag; DMS-owned brands block confirmation. | Sales order | TC-SAL-03, DMS-03
+RES-01 | BUILT | Database unique index: one active reservation per VIN, with row lock against concurrent reservations. | Inventory > Vehicles > Reservations | TC-RES-01, TC-RES-02
+RES-02 | GAP | Validity days per company and the expiry cron are built; extending the expiry date is not restricted to managers (any vehicle user can change it). | Reservation form | TC-RES-03
+RES-03 | BUILT | Active reservations only through the Reserve action; create, default, import and write cannot bypass it. | Reservations | TC-RES-04
+RES-04 | BUILT | Cancellation needs a reason; deposit refund or retain needs a Vehicle Manager's approved decision. | Order > Vehicle Sale tab; Cancel wizard | TC-RES-05, TC-RES-05b
+FNC-01 | BUILT | Financing record: provider, application number, approved amount, down payment, approval letter, Bank PO, states. | Inventory > Vehicles > Financing | TC-FNC-01
+FNC-02 | BUILT | Handover gate refuses unless invoice paid or released financing with approval letter. | Vehicle > Ready for Handover | TC-HND-01
+FNC-03 | GAP | Provider amount and down payment are recorded but not checked against the invoice total. | Financing form | none
+BPO-01 | BUILT | Bank PO unique per company, searchable, carried to PO and invoice and printed in the bank deals report. | Sales / Purchase / Invoice > Bank PO | TC-BPO-01, TC-BPO-02, RPT-08
+PDI-01 | BUILT | PDI checklist per VIN from a template; pending or open issues block passing. | Inventory > Vehicles > Inspections (PDI) | TC-PDI-01, RPT-06
+HND-01 | BUILT | Handover gate checks payment/financing, PDI, reservation and VIN scan; manager override is logged. | Vehicle > Ready for Handover | TC-HND-01, TC-HND-02, TC-HND-03
+HND-02 | BUILT | Handover record with documents, keys, odometer and employee and customer signatures, printable AR/EN. | Inventory > Vehicles > Handovers | TC-HND-01, RPT-07
+RET-01 | BUILT | Cancel after invoice requires a full credit note; return goes to inspection. | Sales order; invoice > Credit Note | TC-RET-01, TC-RET-03
+RET-02 | BUILT | Returned vehicle On Hold, blocked until a new PDI passes and a manager releases it. | Vehicle form | TC-RET-02, TC-RET-04
+MRG-01 | BUILT | Margin by VIN report = invoice revenue minus VIN cost, also as PDF. | Inventory > Vehicles > Margin by VIN | TC-MRG-01, TC-CST-05, RPT-10
+PRT-01 | DMS | Parts master stays in the DMS (decision); no parts catalogue in Odoo. | n/a | none
+PRT-02 | DMS | Parts quantities mirror from DMS is deferred; repair orders consume no parts stock by default. | Settings > Vehicles (parts switch off) | SRV-02
+PRT-03 | DMS | Parts invoices to ZATCA depend on the DMS integration and ZATCA onboarding. | n/a | none
+SRV-01 | BUILT | Repair order intake with VIN uses the branch repair type and shows on the vehicle. | Repair > Repair Orders | SRV-01, SRV-02
+INT-01 | BUILT | DMS adapter stubs: switch off, empty mapping and log, every method raises "not configured", no network call. | Inventory > Vehicles > Chery DMS | DMS-01, DMS-02
+INT-02 | BUILT | DMS reference fields kept separate from native records, admin-only; native purchase and stock still work for DMS brands. | Vehicle / order DMS fields | DMS-04, DMS-05
+INT-03 | DMS | Real DMS interfaces wait for the DMS API and decision. | n/a | none
+HR-01 | STD-NC | Employee file with company (branch), department, manager and document expiry (Documents HR installed); no employees loaded. | Employees | none
+HR-02 | NOT-INST | Recruitment (hr_recruitment) is not installed. | n/a | none
+HR-03 | STD-NC | Contracts (employee versions), per-branch working schedules (PLACEHOLDER hours) and public holidays need client values. | Employees > Configuration | none
+HR-04 | STD-NC | Attendance with corrections and overtime is installed; overtime rules need client values. | Attendances | none
+HR-05 | STD-NC | Time Off installed; leave types, accruals and approvers need client values. | Time Off > Configuration | none
+HR-06 | NOT-INST | Expenses is installed; Appraisals (hr_appraisal) is not installed. | Expenses | none
+HR-07 | STD | Standard employee self-service (My Profile, time off, expenses) and managers see their own team. | Employees > My Profile | none
+PAY-01 | STD-NC | Saudi salary rules (l10n_sa_hr_payroll + account) post to GL accounts; mapping needs the accountant's review. | Payroll > Configuration > Rules | none
+PAY-02 | STD-NC | GOSI rules from l10n_sa_hr_payroll; rates and employee data needed. | Payroll > Configuration > Rules | none
+PAY-03 | STD-NC | WPS bank file export from l10n_sa_hr_payroll; needs company bank and MOL/establishment IDs. | Payroll > Payslip batch > payment report | none
+PAY-04 | STD-NC | End-of-service rules from l10n_sa_hr_payroll; needs contracts and client policy. | Payroll | none
+PAY-05 | STD-NC | Commission as a manual payslip input is standard (other input type); the input type is not yet created. | Payroll > Configuration > Other Input Types | none
+RPT-01 | BUILT | Print catalog AR/EN: quotation, agreement, pro forma, deposit receipt, receipt per VIN, PDI, handover, bank deals, stock aging, margin. | Print menus | RPT-01 to RPT-10
+DSH-01 | STD | Standard spreadsheet dashboards and pivot reports filter by company (branch) and period; no custom dashboard built. | Dashboards | none
+MIG-01 | CLIENT | Import Opening VINs dry run gives valid/error counts; trial migrations with control totals need the client's real data. | Inventory > Vehicles > Import Opening VINs | MIG-01
+MIG-02 | BUILT | Opening VINs are created through the standard inventory adjustment at unit plus landed cost. | Import Opening VINs > Import | MIG-02, MIG-03
+REL-01 | CLIENT | Odoo.sh stages and the go/no-go need the client's Odoo.sh project; everything here is local. | n/a | none
+
+Summary (82): BUILT 39, STD 9, STD-NC 14, NOT-INST 3, DMS 4, CLIENT 5, GAP 8 (FIN-08, FIN-10, PUR-04, INV-02, CRM-01, SAL-01, RES-02, FNC-03). Partial notes inside BUILT lines: SAL-02 legal text and FIN-02 bank account numbers wait for the client; ORG-03 department analytic is manual. No automated test: VIN-03, VIN-06 (BUILT) and most STD/STD-NC lines.

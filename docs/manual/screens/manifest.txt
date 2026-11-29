@@ -1,0 +1,35 @@
+S01 | Login page | /web/login
+S02 | Home menu with the installed apps | Home (Odoo apps menu)
+S03 | Company switcher with Tasneem Co. and the two branch companies ticked | Top bar > company switcher
+S04 | Confirmed vehicle purchase order | Purchase > Orders > Purchase Orders
+S05 | Purchase order above the approval threshold, waiting for approval | Purchase > Orders > Purchase Orders
+S06 | Vehicle receipt with one VIN per line | Inventory > Operations > Transfers > Receipts
+S07 | Landed cost with the "Only these VINs" field | Inventory > Operations > Adjustments > Landed Costs
+S08 | Vehicles list grouped by commercial status | Inventory > Vehicles > Vehicles
+S09 | Vehicle TSNDM000000001003 (moved Al Khobar -> Al Ahsa and sold) with smart buttons | Inventory > Vehicles > Vehicles
+S10 | Quotation with a vehicle line and the Reserve VIN button | Sales > Orders > Quotations
+S11 | Reserve VIN wizard (available vehicles of the variant in the order warehouse) | Quotation line > Reserve VIN
+S12 | Vehicle reservations list | Inventory > Vehicles > Reservations
+S13 | Register Deposit: customer payment linked to the order and reservation (not saved) | Sales order > Register Deposit
+S14 | Financing record with Bank PO DEMO-BPO-0001, released with approval letter | Inventory > Vehicles > Financing
+S15 | Confirmed financed sale, Vehicle Sale tab (Bank PO, reservation) | Sales > Orders > Orders > Vehicle Sale tab
+S16 | Posted customer invoice with the Bank PO number | Invoicing > Customers > Invoices
+S17 | Passed pre-delivery inspection with checklist lines | Inventory > Vehicles > Inspections (PDI)
+S18 | Reserved vehicle with the Ready for Handover gate button | Inventory > Vehicles > Vehicles
+S19 | Completed handover record with documents, keys and signatures | Inventory > Vehicles > Handovers
+S20 | Cancelled order with reason and approved deposit decision | Sales > Orders > Orders > Vehicle Sale tab
+S21 | Returned vehicle On Hold, new inspection required | Inventory > Vehicles > Vehicles
+S22 | Transfer to Branch wizard (not confirmed) | Vehicle form > Transfer to Branch
+S23 | Inter-branch sale order at cost (Al Khobar to Al Ahsa) | Sales > Orders > Orders
+S23b | Receiving branch receipt with the same VIN | Inventory > Operations > Transfers > Receipts
+S24 | Margin by VIN report | Inventory > Vehicles > Margin by VIN
+S25 | Stock Aging by VIN printed report (page 1) | Vehicles list > Print > Stock Aging by VIN
+S26 | Repair order for a vehicle VIN (synthetic, created for this manual) | Repair > Repair Orders
+S27 | Helpdesk ticket with a VIN (synthetic, created for this manual) | Helpdesk > Tickets
+S28 | Import Opening VINs after a dry run with errors (nothing imported) | Inventory > Vehicles > Import Opening VINs
+S29 | Settings, Vehicles section (reservation days, DMS switches, parts consumption) | Inventory > Configuration > Settings > Vehicles
+S30 | Vehicle Brands with the Sales Owned by DMS flag (decision S-01) | Inventory > Vehicles > Chery DMS > Vehicle Brands
+S31 | Journals of the three companies (branch journals listed with their company) | Invoicing > Configuration > Journals
+S32 | Profit and Loss (all companies) | Invoicing > Reporting > Profit and Loss
+S33 | Payroll structures (Odoo defaults, no client values) | Payroll > Configuration > Structures
+S34 | CRM pipeline with the dealership stages | CRM > Sales > My Pipeline
