@@ -5,4 +5,7 @@
     <function model="product.template" name="_i360_assign_default_taxes"/>
     <!-- Arabic names of the renamed CRM stages. Idempotent. -->
     <function model="crm.stage" name="_i360_set_arabic_stage_names"/>
+    <!-- Branch journals, cash/bank, branch analytic, internal transfers; inter-branch journals
+         without e-invoicing format. Idempotent; no-op until the Saudi chart is loaded. -->
+    <function model="res.company" name="_i360_setup_branch_accounting"/>
 </odoo>

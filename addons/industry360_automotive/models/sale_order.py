@@ -173,6 +173,10 @@ class SaleOrder(models.Model):
     def action_i360_register_deposit(self):
         self.ensure_one()
         reservation = self.i360_reservation_ids.filtered(lambda r: r.state in ('active', 'converted'))[:1]
+        # The order's own company (branch) bank journal first, then its cash journal.
+        journal = self.env['account.journal'].search([
+            ('company_id', '=', self.company_id.id), ('type', 'in', ('bank', 'cash'))],
+            order='type, sequence, id', limit=1)
         return {
             'type': 'ir.actions.act_window',
             'name': _('Register Deposit'),
@@ -188,6 +192,7 @@ class SaleOrder(models.Model):
                 'default_memo': _('Deposit %s', self.name),
                 'default_i360_sale_order_id': self.id,
                 'default_i360_reservation_id': reservation.id,
+                'default_journal_id': journal.id,
                 # Deposits must create a journal entry so they sit on the customer account as an advance.
                 'force_payment_move': True,
             },
