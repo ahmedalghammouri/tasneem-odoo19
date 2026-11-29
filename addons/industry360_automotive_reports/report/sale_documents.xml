@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Vehicle quotation -->
+    <template id="report_vehicle_quotation_document">
+        <t t-call="web.external_layout">
+            <t t-set="order" t-value="doc"/>
+            <div class="page i360_doc">
+                <h2>Vehicle Quotation <span t-field="order.name"/></h2>
+                <div class="i360_box">
+                    <strong>Customer:</strong> <span t-field="order.partner_id.name"/><br/>
+                    <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date'}"/><br/>
+                    <strong>Valid until:</strong> <span t-field="order.validity_date"/><br/>
+                    <t t-set="expiry" t-value="order._i360_reservation_expiry()"/>
+                    <t t-if="expiry"><strong>Vehicle reserved until:</strong> <span t-out="expiry" t-options="{'widget': 'datetime'}"/><br/></t>
+                    <strong>Salesperson:</strong> <span t-field="order.user_id.name"/>
+                </div>
+                <t t-call="industry360_automotive_reports.i360_vehicle_table">
+                    <t t-set="lines" t-value="order.order_line.filtered(lambda l: not l.display_type)"/>
+                </t>
+                <t t-call="industry360_automotive_reports.i360_totals"/>
+                <p>Prices include VAT where shown. The VIN is confirmed once the vehicle is reserved.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_vehicle_quotation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="industry360_automotive_reports.report_vehicle_quotation_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- 2. Sales agreement -->
+    <template id="report_sales_agreement_document">
+        <t t-call="web.external_layout">
+            <t t-set="order" t-value="doc"/>
+            <div class="page i360_doc">
+                <h2>Vehicle Sales Agreement <span t-field="order.name"/></h2>
+                <div class="row">
+                    <div class="col-6 i360_box">
+                        <strong>Seller</strong><br/>
+                        <span t-field="order.company_id.name"/>
+                    </div>
+                    <div class="col-6 i360_box">
+                        <strong>Buyer</strong><br/>
+                        <span t-field="order.partner_id.name"/><br/>
+                        <span t-field="order.partner_id.phone"/>
+                    </div>
+                </div>
+                <t t-call="industry360_automotive_reports.i360_vehicle_table">
+                    <t t-set="lines" t-value="order.order_line.filtered(lambda l: not l.display_type)"/>
+                </t>
+                <t t-call="industry360_automotive_reports.i360_totals"/>
+                <div class="i360_box">
+                    <strong>Deposit received:</strong>
+                    <span t-field="order.i360_deposit_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/><br/>
+                    <t t-set="financing" t-value="order._i360_financing()"/>
+                    <t t-if="financing">
+                        <strong>Payment:</strong> Financed by <span t-field="financing.provider_id.name"/>,
+                        application <span t-field="financing.application_number"/>,
+                        approved amount <span t-field="financing.approved_amount"/>,
+                        customer down payment <span t-field="financing.customer_down_payment"/>.
+                        <t t-if="financing.bank_po_number"><br/><strong>Bank PO:</strong> <span t-field="financing.bank_po_number"/></t>
+                    </t>
+                    <t t-else="">
+                        <strong>Payment:</strong> Cash or bank transfer before handover.
+                    </t>
+                </div>
+                <div class="i360_box">
+                    <strong>Delivery conditions:</strong>
+                    The vehicle is handed over after full payment or released financing, a passed pre-delivery inspection and signature of the handover record.
+                </div>
+                <div class="i360_placeholder">
+                    <strong>PLACEHOLDER - Terms to be provided by Tasneem legal</strong><br/>
+                    <span>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</span>
+                </div>
+                <t t-call="industry360_automotive_reports.i360_signatures">
+                    <t t-set="customer_signature" t-value="False"/>
+                    <t t-set="staff_signature" t-value="False"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_sales_agreement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="industry360_automotive_reports.report_sales_agreement_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- 3. Pro forma (not a tax invoice, no ZATCA QR) -->
+    <template id="report_vehicle_proforma_document">
+        <t t-call="web.external_layout">
+            <t t-set="order" t-value="doc"/>
+            <div class="page i360_doc">
+                <div class="i360_notice">This is not a tax invoice</div>
+                <h2>Pro Forma <span t-field="order.name"/></h2>
+                <div class="i360_box">
+                    <strong>Customer:</strong> <span t-field="order.partner_id.name"/><br/>
+                    <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date'}"/><br/>
+                    <t t-set="financing" t-value="order._i360_financing()"/>
+                    <t t-if="financing and financing.bank_po_number"><strong>Bank PO:</strong> <span t-field="financing.bank_po_number"/><br/></t>
+                </div>
+                <t t-call="industry360_automotive_reports.i360_vehicle_table">
+                    <t t-set="lines" t-value="order.order_line.filtered(lambda l: not l.display_type)"/>
+                </t>
+                <t t-call="industry360_automotive_reports.i360_totals"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_vehicle_proforma">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="industry360_automotive_reports.report_vehicle_proforma_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

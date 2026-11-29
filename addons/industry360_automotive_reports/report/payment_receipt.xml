@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 4. Deposit receipt -->
+    <template id="report_deposit_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-set="payment" t-value="doc"/>
+            <div class="page i360_doc">
+                <h2>Deposit Receipt <span t-field="payment.name"/></h2>
+                <table class="i360_table">
+                    <tr><th>Customer</th><td><span t-field="payment.partner_id.name"/></td></tr>
+                    <tr><th>Date</th><td><span t-field="payment.date"/></td></tr>
+                    <tr><th>Amount</th><td><strong><span t-field="payment.amount" t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"/></strong></td></tr>
+                    <tr><th>Payment method</th><td><span t-field="payment.journal_id.name"/> - <span t-field="payment.payment_method_line_id.name"/></td></tr>
+                    <tr><th>Sales order</th><td><span t-field="payment.i360_sale_order_id.name"/></td></tr>
+                    <tr><th>VIN</th><td><span t-out="payment.i360_reservation_id.lot_id.name or ', '.join(payment.i360_sale_order_id.i360_reservation_ids.lot_id.mapped('name')) or '-'"/></td></tr>
+                    <tr><th>Reference</th><td><span t-field="payment.memo"/></td></tr>
+                </table>
+                <p>This deposit is an advance on the vehicle price; it is deducted from the final invoice.</p>
+                <t t-call="industry360_automotive_reports.i360_signatures">
+                    <t t-set="customer_signature" t-value="False"/>
+                    <t t-set="staff_signature" t-value="False"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_deposit_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="industry360_automotive_reports.report_deposit_receipt_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>
