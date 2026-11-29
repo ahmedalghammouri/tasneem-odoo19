@@ -4,7 +4,7 @@ S03 | Company switcher with Tasneem Co. and the two branch companies ticked | To
 S04 | Confirmed vehicle purchase order | Purchase > Orders > Purchase Orders
 S05 | Purchase order above the approval threshold, waiting for approval | Purchase > Orders > Purchase Orders
 S06 | Vehicle receipt with one VIN per line | Inventory > Operations > Transfers > Receipts
-S07 | Landed cost with the "Only these VINs" field | Inventory > Operations > Adjustments > Landed Costs
+S07 | Draft landed cost on an Al Khobar receipt, limited to one VIN in "Only these VINs" | Inventory > Operations > Adjustments > Landed Costs
 S08 | Vehicles list grouped by commercial status | Inventory > Vehicles > Vehicles
 S09 | Vehicle TSNDM000000001003 (moved Al Khobar -> Al Ahsa and sold) with smart buttons | Inventory > Vehicles > Vehicles
 S10 | Quotation with a vehicle line and the Reserve VIN button | Sales > Orders > Quotations
