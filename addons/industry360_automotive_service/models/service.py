@@ -58,6 +58,43 @@ class StockMove(models.Model):
         return super().create(vals_list)
 
 
+BRANCH_TEAMS = [
+    ('team_logistics_khobar', 'Logistics - Al Khobar', 'الخدمات اللوجستية - الخبر',
+     'industry360_tasneem_setup.company_branch_khobar'),
+    ('team_logistics_ahsa', 'Logistics - Al Ahsa', 'الخدمات اللوجستية - الأحساء',
+     'industry360_tasneem_setup.company_branch_ahsa'),
+]
+
+
+class HelpdeskTeam(models.Model):
+    _inherit = 'helpdesk.team'
+
+    @api.model
+    def _i360_setup_service_teams(self):
+        """Branch logistics teams (only where the Tasneem branch companies exist), with Odoo's
+        default stages, and their Arabic names when Arabic is active. Idempotent."""
+        arabic = self.env['res.lang']._lang_get('ar_001')
+        # An earlier build created its own "Customer Care" team next to Odoo's default one:
+        # remove that duplicate when it has no tickets (Odoo's team stays).
+        old = self.env.ref('industry360_automotive_service.team_customer_care', raise_if_not_found=False)
+        default = self.env.ref('helpdesk.helpdesk_team1', raise_if_not_found=False)
+        if old and default and old != default and not self.env['helpdesk.ticket'].sudo().with_context(
+                active_test=False).search_count([('team_id', '=', old.id)]):
+            old.sudo().unlink()
+        for xmlid, name, name_ar, company_xmlid in BRANCH_TEAMS:
+            company = self.env.ref(company_xmlid, raise_if_not_found=False)
+            if not company:
+                continue
+            team = self.env.ref(f'industry360_automotive_service.{xmlid}', raise_if_not_found=False)
+            if not team:
+                team = self.sudo().with_company(company).create({'name': name, 'company_id': company.id})
+                self.env['ir.model.data']._update_xmlids([{
+                    'xml_id': f'industry360_automotive_service.{xmlid}', 'record': team, 'noupdate': True}])
+            if arabic:
+                team.sudo().with_context(lang='ar_001').name = name_ar
+        return True
+
+
 class HelpdeskTicket(models.Model):
     _inherit = 'helpdesk.ticket'
 

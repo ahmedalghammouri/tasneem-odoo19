@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo noupdate="1">
-    <!-- Customer Care at the parent company, with Odoo's default stages. Branch logistics
-         teams are created in hooks.py when the branch companies exist. -->
-    <record id="team_customer_care" model="helpdesk.team">
-        <field name="name">Customer Care</field>
-        <field name="company_id" ref="base.main_company"/>
-    </record>
+<odoo>
+    <!-- Customer Care at the parent company is Odoo's own default helpdesk team
+         (helpdesk.helpdesk_team1); helpdesk also creates one per branch company.
+         Branch logistics teams are created by _i360_setup_service_teams (idempotent). -->
+    <function model="helpdesk.team" name="_i360_setup_service_teams"/>
 </odoo>
