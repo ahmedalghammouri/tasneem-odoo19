@@ -343,6 +343,8 @@ class TestReturnsCost(Industry360DealCase):
         self.env.invalidate_all()
         row = self.env['industry360.vin.margin.report'].search([('lot_id', '=', lot.id)])
         self.assertAlmostEqual(row.revenue, 0.0)
+        self.assertAlmostEqual(row.cost, 0.0, msg='a fully credited sale has no margin')
+        self.assertAlmostEqual(row.margin, 0.0)
 
     def test_tc_ret_04_old_pdi_does_not_count_after_return(self):
         """TC-RET-04: an inspection passed before the return does not count for the next handover."""
@@ -424,3 +426,16 @@ class TestReturnsCost(Industry360DealCase):
             self.env['industry360.vin.margin.report'].with_user(self.vehicle_user).search([])
         self.assertTrue(self.env['industry360.vin.margin.report'].with_user(self.vehicle_manager).search(
             [('lot_id', '=', lot.id)]))
+
+    def test_tc_mrg_02_no_margin_without_posted_invoice(self):
+        """TC-MRG-02: a reserved or confirmed but uninvoiced VIN is not in the margin report."""
+        _picking, lots = self._receive([(make_vin(96001), 68000.0), (make_vin(96002), 68000.0)])
+        reserved, confirmed = lots[make_vin(96001)], lots[make_vin(96002)]
+        self._sale(reserved, confirm=False)
+        _order, invoice = self._sale(confirmed, invoice=False)
+        self.assertFalse(invoice)
+        self.env.invalidate_all()
+        Report = self.env['industry360.vin.margin.report']
+        self.assertFalse(Report.search([('lot_id', 'in', (reserved | confirmed).ids)]),
+                         'no posted invoice, no margin row')
+        self.assertEqual(reserved.commercial_state, 'reserved')
