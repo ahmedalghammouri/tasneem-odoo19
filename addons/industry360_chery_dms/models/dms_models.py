@@ -7,7 +7,7 @@ REFERENCE_FIELDS = {'i360_dms_vehicle_id', 'i360_dms_order_ref'}
 def _check_reference_write(model, vals):
     """DMS reference fields are filled by the (future) integration or an administrator only."""
     if REFERENCE_FIELDS & set(vals) and not (model.env.su or model.env.user.has_group('base.group_system')):
-        raise AccessError(_('DMS reference fields can only be changed by an administrator or the DMS integration.'))
+        raise AccessError(model.env._('DMS reference fields can only be changed by an administrator or the DMS integration.'))
 
 
 class ResCompany(models.Model):
