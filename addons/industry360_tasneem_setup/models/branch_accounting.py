@@ -5,7 +5,11 @@ l10n_sa_edi adds its ZATCA format as usual, nothing is onboarded), a cash journa
 journal (no IBAN or account number). Branch analytic accounts are applied by company through
 standard analytic distribution models. Inter-branch journals never carry an e-invoicing format.
 """
+import logging
+
 from odoo import api, fields, models
+
+_logger = logging.getLogger(__name__)
 
 MODULE = 'industry360_tasneem_setup'
 BRANCHES = [
@@ -76,6 +80,34 @@ class ResCompany(models.Model):
         # Internal transfers (Yard -> Showroom) in every warehouse.
         for warehouse in self.env['stock.warehouse'].sudo().search([('company_id', 'child_of', main.id)]):
             warehouse.int_type_id.with_context(active_test=False).filtered(lambda t: not t.active).write({'active': True})
+        self._i360_fix_pricelist_currency()
+        return True
+
+    @api.model
+    def _i360_fix_pricelist_currency(self):
+        """Pricelists created before the company switched to SAR keep the old currency (the
+        parent's default pricelist was USD). Align them with their company's currency; only
+        draft quotations follow, confirmed orders and posted documents are not touched."""
+        main = self.env.ref('base.main_company')
+        companies = self.env['res.company'].sudo().search([('id', 'child_of', main.id)])
+        for pricelist in self.env['product.pricelist'].sudo().search([('company_id', 'in', companies.ids)]):
+            if pricelist.currency_id == pricelist.company_id.currency_id:
+                continue
+            Order = self.env['sale.order'].sudo()
+            if Order.search_count([('pricelist_id', '=', pricelist.id), ('state', 'not in', ('draft', 'sent', 'cancel'))]):
+                _logger.warning('Pricelist %s is used by confirmed orders; currency left as %s.',
+                                pricelist.display_name, pricelist.currency_id.name)
+                continue
+            pricelist.currency_id = pricelist.company_id.currency_id
+        # Draft quotations whose currency differs from their pricelist's follow the pricelist.
+        drafts = self.env['sale.order'].sudo().search([
+            ('company_id', 'in', companies.ids), ('state', 'in', ('draft', 'sent'))]).filtered(
+            lambda o: o.pricelist_id and o.currency_id != o.pricelist_id.currency_id)
+        if drafts:
+            self.env.add_to_compute(self.env['sale.order']._fields['currency_id'], drafts)
+            drafts.flush_recordset()
+            for order in drafts:
+                order._recompute_prices()
         return True
 
 

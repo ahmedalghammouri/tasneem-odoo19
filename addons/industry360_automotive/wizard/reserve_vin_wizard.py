@@ -17,10 +17,32 @@ class ReserveVinWizard(models.TransientModel):
         string='Expires On', required=True,
         default=lambda self: self.env['industry360.vehicle.reservation']._default_date_expiry())
 
+    availability_message = fields.Char(compute='_compute_available_lot_ids')
+
     @api.depends('sale_line_id')
     def _compute_available_lot_ids(self):
         for wizard in self:
-            wizard.available_lot_ids = wizard._i360_available_lots()
+            lots = wizard._i360_available_lots()
+            wizard.available_lot_ids = lots
+            wizard.availability_message = False if lots or not wizard.sale_line_id \
+                else wizard._i360_elsewhere_message()
+
+    def _i360_elsewhere_message(self):
+        """Explain an empty list: where vehicles of this specification are available instead."""
+        line = self.sale_line_id
+        warehouse = line.order_id.warehouse_id
+        quants = self.env['stock.quant'].sudo().search([
+            ('product_id', '=', line.product_id.id), ('quantity', '>', 0),
+            ('location_id.usage', '=', 'internal'), ('lot_id.commercial_state', '=', 'available')])
+        counts = {}
+        for quant in quants:
+            name = quant.location_id.warehouse_id.name or quant.company_id.name
+            counts[name] = counts.get(name, 0) + 1
+        where = ', '.join(f'{name} ({count})' for name, count in sorted(counts.items()))
+        if where:
+            return _('No available vehicle of this specification in warehouse %(warehouse)s. Available in: %(where)s.',
+                     warehouse=warehouse.code or warehouse.name or '-', where=where)
+        return _('No available vehicle of this specification in any warehouse.')
 
     def _i360_available_lots(self):
         """Available vehicles of the line's variant with stock in the order's warehouse."""
