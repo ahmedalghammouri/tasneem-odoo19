@@ -33,7 +33,8 @@ services:
       - ./config:/etc/odoo
       - "D:/ODOO DEVELP/enterprise:/mnt/enterprise:ro"
       - ./addons:/mnt/extra-addons
-    command: ["odoo", "--dev=xml"]
+    # no --dev=xml: it disables the asset cache, and the Windows bind mounts make every page take ~40 s
+    command: ["odoo"]
     mem_limit: 4g
 
 volumes:
