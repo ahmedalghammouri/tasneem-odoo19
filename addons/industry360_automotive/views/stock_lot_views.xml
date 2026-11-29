@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_production_lot_form_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.industry360.vehicle</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header invisible="not is_vehicle">
+                    <button name="action_i360_put_on_hold" type="object" string="Put on Hold"
+                            invisible="commercial_state not in ('incoming', 'available')"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_i360_release_hold" type="object" string="Release Hold"
+                            invisible="commercial_state != 'on_hold'"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_i360_mark_ready" type="object" string="Ready for Handover"
+                            invisible="commercial_state != 'reserved'"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_i360_open_vin_correction" type="object" string="Correct VIN"
+                            groups="industry360_automotive.group_vin_corrector"/>
+                    <field name="commercial_state" widget="statusbar"
+                           statusbar_visible="incoming,available,reserved,ready,delivered"/>
+                </header>
+            </xpath>
+            <xpath expr="//group[@name='description']" position="after">
+                <field name="is_vehicle" invisible="1"/>
+                <notebook invisible="not is_vehicle">
+                    <page string="Vehicle" name="i360_vehicle">
+                        <group>
+                            <group string="Identification" name="i360_identification">
+                                <field name="vin"/>
+                                <field name="model_year"/>
+                                <field name="condition"/>
+                                <field name="odometer"/>
+                            </group>
+                            <group string="Status" name="i360_status">
+                                <field name="commercial_state"/>
+                                <field name="clearance_state"/>
+                                <field name="active_reservation_id"/>
+                                <field name="receipt_date"/>
+                                <field name="supplier_id"/>
+                            </group>
+                        </group>
+                        <group groups="industry360_automotive.group_vehicle_manager">
+                            <div class="d-flex gap-2" colspan="2">
+                                <span class="o_form_label">Clearance:</span>
+                                <button name="action_i360_clearance_partial" type="object" string="Partial" class="btn-secondary btn-sm"/>
+                                <button name="action_i360_clearance_cleared" type="object" string="Cleared" class="btn-secondary btn-sm"/>
+                                <button name="action_i360_clearance_exception" type="object" string="Exception" class="btn-secondary btn-sm"/>
+                            </div>
+                        </group>
+                    </page>
+                    <page string="Reservations" name="i360_reservations">
+                        <field name="reservation_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="partner_id"/>
+                                <field name="user_id"/>
+                                <field name="date_expiry"/>
+                                <field name="state" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="VIN Corrections" name="i360_vin_corrections">
+                        <field name="vin_correction_log_ids" readonly="1">
+                            <list>
+                                <field name="date"/>
+                                <field name="old_vin"/>
+                                <field name="new_vin"/>
+                                <field name="reason"/>
+                                <field name="user_id"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_production_lot_tree_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">stock.lot.list.inherit.industry360.vehicle</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="is_vehicle" column_invisible="True"/>
+                <field name="model_year" optional="show"/>
+                <field name="commercial_state" widget="badge" optional="show"
+                       decoration-info="commercial_state == 'incoming'"
+                       decoration-success="commercial_state == 'available'"
+                       decoration-warning="commercial_state in ('reserved', 'on_hold')"
+                       decoration-muted="commercial_state == 'delivered'"/>
+                <field name="clearance_state" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="search_product_lot_filter_inherit_i360_vehicle" model="ir.ui.view">
+        <field name="name">stock.lot.search.inherit.industry360.vehicle</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="vin"/>
+                <field name="quant_ids" string="Warehouse"
+                       filter_domain="[('quant_ids.location_id.warehouse_id.name', 'ilike', self), ('quant_ids.quantity', '>', 0)]"/>
+            </field>
+            <filter name="on_hand" position="after">
+                <separator/>
+                <filter string="Vehicles" name="i360_vehicles" domain="[('is_vehicle', '=', True)]"/>
+                <separator/>
+                <filter string="Incoming" name="i360_state_incoming" domain="[('commercial_state', '=', 'incoming')]"/>
+                <filter string="On Hold" name="i360_state_on_hold" domain="[('commercial_state', '=', 'on_hold')]"/>
+                <filter string="Available" name="i360_state_available" domain="[('commercial_state', '=', 'available')]"/>
+                <filter string="Reserved" name="i360_state_reserved" domain="[('commercial_state', '=', 'reserved')]"/>
+                <filter string="Ready for Handover" name="i360_state_ready" domain="[('commercial_state', '=', 'ready')]"/>
+                <filter string="Delivered" name="i360_state_delivered" domain="[('commercial_state', '=', 'delivered')]"/>
+            </filter>
+            <filter name="group_by_product" position="after">
+                <filter name="i360_group_by_commercial_state" string="Commercial Status" context="{'group_by': 'commercial_state'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_i360_vehicles" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_vehicle', '=', True)]</field>
+        <field name="context">{'search_default_group_by_product': 1}</field>
+        <field name="search_view_id" ref="stock.search_product_lot_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No vehicles yet</p>
+            <p>Vehicles appear here when a vehicle product is received with its VIN.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reservation_cancel_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.reservation.cancel.wizard.form</field>
+        <field name="model">industry360.reservation.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cancel Reservation">
+                <group>
+                    <field name="reservation_id" readonly="1"/>
+                    <field name="reason" placeholder="Why is the reservation cancelled?"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Cancel Reservation" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
