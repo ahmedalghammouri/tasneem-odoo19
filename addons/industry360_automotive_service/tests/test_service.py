@@ -74,7 +74,11 @@ class TestService(TransactionCase):
         """SRV-03: a ticket with a VIN shows on the vehicle; the teams exist per branch."""
         team_khb = self.env.ref('industry360_automotive_service.team_logistics_khobar')
         team_ahs = self.env.ref('industry360_automotive_service.team_logistics_ahsa')
-        care = self.env.ref('industry360_automotive_service.team_customer_care')
+        care = self.env.ref('helpdesk.helpdesk_team1')  # Odoo's default team: Customer Care
+        self.assertEqual(care.name, 'Customer Care')
+        self.assertEqual(self.env['helpdesk.team'].search_count(
+            [('name', '=', 'Customer Care'), ('company_id', '=', self.main.id)]), 1, 'no duplicate team')
+        self.assertEqual(team_khb.with_context(lang='ar_001').name, 'الخدمات اللوجستية - الخبر')
         self.assertEqual((team_khb.company_id, team_ahs.company_id, care.company_id), (self.khobar, self.ahsa, self.main))
         self.assertTrue(team_khb.stage_ids, "Odoo's default stages")
         lot = self._vehicle_at(self.wh_khb, 4)
