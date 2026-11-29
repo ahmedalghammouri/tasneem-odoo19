@@ -102,6 +102,21 @@ class TestDmsSkeleton(Industry360DealCase):
         transfer.action_confirm()
         self.assertEqual(transfer.state, 'sale', 'inter-branch transfers are not DMS customer sales')
 
+    def test_i18n_01_arabic_interface(self):
+        """I18N-01: key Industry360 terms are translated when Arabic (ar_001) is loaded."""
+        self.env['res.lang']._activate_lang('ar_001')
+        ar = self.env(context=dict(self.env.context, lang='ar_001'))
+        self.assertEqual(ar.ref('industry360_automotive.menu_i360_vehicles_root').name, 'المركبات')
+        arch = ar.ref('industry360_automotive.view_order_form_inherit_i360_vehicle').arch
+        self.assertIn('حجز رقم الهيكل', arch, 'button "Reserve VIN"')
+        states = dict(ar['stock.lot']._fields['commercial_state']._description_selection(ar))
+        self.assertEqual(states['ready'], 'جاهزة للتسليم')
+        _picking, lots = self._receive([(make_vin(98301), 70000.0)])
+        order = self._quotation(self.vehicle, lots[make_vin(98301)])
+        with self.assertRaises(UserError) as error:
+            order.with_context(lang='ar_001').action_confirm()
+        self.assertIn('القرار S-01', str(error.exception), 'DMS block message in Arabic')
+
     def test_dms_05_reference_fields_read_only(self):
         """DMS-05: DMS reference fields are empty and only an administrator can set them."""
         lot = self._make_lot(make_vin(98201))

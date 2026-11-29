@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_branch_transfer_wizard_manager,branch.transfer.wizard.manager,model_industry360_branch_transfer_wizard,industry360_automotive.group_vehicle_manager,1,1,1,1

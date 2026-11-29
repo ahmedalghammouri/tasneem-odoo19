@@ -1,0 +1,367 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_chery_dms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 17:46+0000\n"
+"PO-Revision-Date: 2026-11-29 17:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_field_mapping__dms_field_name
+msgid "As named in the Chery DMS specification (not available yet)."
+msgstr "كما ورد في مواصفات نظام Chery DMS (غير متوفرة بعد)."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__both
+msgid "Both ways"
+msgstr "الاتجاهين"
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_root
+msgid "Chery DMS"
+msgstr "Chery DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_field_mapping
+msgid "Chery DMS Field Mapping"
+msgstr "ربط حقول Chery DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_integration_enabled
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_integration_enabled
+msgid "Chery DMS Integration"
+msgstr "التكامل مع Chery DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_sync_log
+msgid "Chery DMS Sync Log"
+msgstr "سجل مزامنة Chery DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__status__confirmed
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_models.py:0
+msgid ""
+"Customer sales of %(brands)s vehicles are owned by the Chery DMS (decision "
+"S-01). Confirm this sale in the DMS; order %(order)s cannot be confirmed in "
+"Odoo."
+msgstr "مبيعات مركبات %(brands)s للعملاء تتم عبر نظام Chery DMS (القرار S-01). أكّد هذا البيع في نظام DMS؛ لا يمكن تأكيد الطلب %(order)s في Odoo."
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_field_mapping
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_field_mapping_list
+msgid "DMS Field Mapping"
+msgstr "ربط حقول DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__dms_field_name
+msgid "DMS Field Name"
+msgstr "اسم الحقل في DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order__i360_dms_order_ref
+msgid "DMS Order Reference"
+msgstr "مرجع الطلب في DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_sync_log
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_sync_log_list
+msgid "DMS Sync Log"
+msgstr "سجل مزامنة DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__i360_dms_vehicle_id
+msgid "DMS Vehicle ID"
+msgstr "معرّف المركبة في DMS"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_adapter.py:0
+msgid ""
+"DMS integration not configured: waiting for Chery DMS specification (%s)."
+msgstr "التكامل مع DMS غير مهيأ: بانتظار مواصفات Chery DMS (%s)."
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_models.py:0
+msgid ""
+"DMS reference fields can only be changed by an administrator or the DMS "
+"integration."
+msgstr "حقول مرجع DMS لا يعدّلها إلا مسؤول النظام أو التكامل مع DMS."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__dms_to_odoo
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__direction__dms_to_odoo
+msgid "DMS to Odoo"
+msgstr "من DMS إلى Odoo"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_vehicle_brand__dms_owns_sales
+msgid ""
+"Decision S-01: customer sales of this brand are made in the DMS. Odoo "
+"refuses to confirm customer sales orders for its vehicles; purchases, stock,"
+" inter-branch transfers and service are not affected."
+msgstr "القرار S-01: مبيعات هذه العلامة للعملاء تتم في نظام DMS. يرفض Odoo تأكيد أوامر بيع مركباتها للعملاء؛ ولا يتأثر الشراء والمخزون والتحويل بين الفروع والخدمة."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__direction
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__status__error
+msgid "Error"
+msgstr "خطأ"
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_field_mapping
+msgid "Field Mapping"
+msgstr "ربط الحقول"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__message
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__res_model
+msgid "Model"
+msgstr "الطراز"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_field_mapping
+msgid "No field mapping yet"
+msgstr "لا يوجد ربط حقول بعد"
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_sync_log
+msgid "No synchronisation has run"
+msgstr "لم تتم أي مزامنة"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__odoo_field_id
+msgid "Odoo Field"
+msgstr "حقل Odoo"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__odoo_model_id
+msgid "Odoo Model"
+msgstr "نموذج Odoo"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__odoo_to_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__direction__odoo_to_dms
+msgid "Odoo to DMS"
+msgstr "من Odoo إلى DMS"
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.res_config_settings_view_form_inherit_i360_dms
+msgid ""
+"Off until Chery's DMS specification is received. No connector exists yet."
+msgstr "متوقف حتى استلام مواصفات Chery DMS. لا يوجد موصل بعد."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_company__i360_dms_integration_enabled
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_config_settings__i360_dms_integration_enabled
+msgid ""
+"Off until the Chery DMS specification is received and the connector is "
+"built. Turning it on does not start any synchronisation: no connector exists"
+" yet."
+msgstr "متوقف حتى استلام مواصفات Chery DMS وبناء الموصل. تفعيله لا يبدأ أي مزامنة لعدم وجود موصل بعد."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__status__pending
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__status__pending
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__record_name
+msgid "Record"
+msgstr "السجل"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__res_id
+msgid "Record ID"
+msgstr "معرّف السجل"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_sale_order__i360_dms_order_ref
+msgid ""
+"Reference of this sale in the Chery DMS, for later matching. Empty until the"
+" integration exists."
+msgstr "مرجع هذا البيع في Chery DMS للمطابقة لاحقاً. فارغ حتى يتوفر التكامل."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_stock_lot__i360_dms_vehicle_id
+msgid ""
+"Reference of this vehicle in the Chery DMS, for later matching. Empty until "
+"the integration exists."
+msgstr "مرجع هذه المركبة في Chery DMS للمطابقة لاحقاً. فارغ حتى يتوفر التكامل."
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__dms_owns_sales
+msgid "Sales Owned by DMS"
+msgstr "المبيعات عبر DMS"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__status
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__status__success
+msgid "Success"
+msgstr "ناجح"
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_sync_log
+msgid "Sync Log"
+msgstr "سجل المزامنة"
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_sync_log
+msgid "The Chery DMS integration is not built yet."
+msgstr "التكامل مع Chery DMS لم يُبنَ بعد."
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_field_mapping
+msgid "The mapping is filled once Chery's DMS specification is received."
+msgstr "يُعبأ الربط عند استلام مواصفات Chery DMS."
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_vehicle_brand_name_unique
+msgid "This brand already exists."
+msgstr "هذه العلامة موجودة."
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__timestamp
+msgid "Timestamp"
+msgstr "الوقت"
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__transform_note
+msgid "Transformation Note"
+msgstr "ملاحظة التحويل"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_vehicle_brand
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_product__i360_brand_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__i360_brand_id
+msgid "Vehicle Brand"
+msgstr "العلامة التجارية"
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_vehicle_brand
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_vehicle_brand
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_vehicle_brand_list
+msgid "Vehicle Brands"
+msgstr "العلامات التجارية"

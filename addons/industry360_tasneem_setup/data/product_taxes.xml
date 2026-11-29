@@ -3,4 +3,6 @@
     <!-- On upgrade of an existing database (chart already loaded): give vehicle products
          without taxes the company's default sales/purchase taxes. Idempotent. -->
     <function model="product.template" name="_i360_assign_default_taxes"/>
+    <!-- Arabic names of the renamed CRM stages. Idempotent. -->
+    <function model="crm.stage" name="_i360_set_arabic_stage_names"/>
 </odoo>
