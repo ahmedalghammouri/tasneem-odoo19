@@ -20,6 +20,14 @@ class AccountJournal(models.Model):
         string='Inter-Branch Journal',
         help='Used only for transfers between branches; never sent to ZATCA.')
 
+    def _i360_ensure_no_einvoicing(self):
+        """Inter-branch journals are never sent to ZATCA. account_edi computes e-invoicing formats
+        for sales journals (and may add them when l10n_sa_edi is installed after the journal was
+        created), so they are removed again before any inter-branch document is posted."""
+        journals = self.filtered('i360_inter_branch')
+        if 'edi_format_ids' in self._fields:
+            journals.filtered('edi_format_ids').sudo().write({'edi_format_ids': [(5, 0, 0)]})
+
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
@@ -90,6 +98,7 @@ class StockLot(models.Model):
         delivery.with_context(skip_sms=True).button_validate()
 
         invoice = order._create_invoices()
+        (invoice.journal_id | dest_company.intercompany_purchase_journal_id)._i360_ensure_no_einvoicing()
         invoice.action_post()
 
         purchase = env['purchase.order'].sudo().search(
