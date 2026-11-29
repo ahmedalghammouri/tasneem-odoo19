@@ -15,6 +15,18 @@ class VinMarginReport(models.Model):
     _description = 'Vehicle Margin by VIN'
     _auto = False
     _order = 'lot_id desc'
+    # Pending changes on these fields are flushed before the view is read.
+    _depends = {
+        'industry360.vehicle.reservation': ['lot_id', 'sale_line_id', 'sale_order_id', 'state'],
+        'sale.order': ['company_id', 'partner_id'],
+        'sale.order.line': ['product_uom_qty', 'invoice_lines'],
+        'account.move': ['state', 'move_type'],
+        'account.move.line': ['balance', 'move_id'],
+        'stock.move': ['value', 'quantity', 'state', 'location_id', 'location_dest_id'],
+        'stock.move.line': ['lot_id', 'quantity', 'move_id'],
+        'stock.lot': ['product_id', 'commercial_state'],
+        'res.company': ['currency_id'],
+    }
 
     lot_id = fields.Many2one('stock.lot', string='VIN', readonly=True)
     product_id = fields.Many2one('product.product', string='Vehicle Model', readonly=True)
