@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Deals: the app's own views on sale.order. The Sales app form stays as it is. -->
+    <record id="view_vm_deal_kanban" model="ir.ui.view">
+        <field name="name">sale.order.vm.deal.kanban</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban class="o_i360_vm_kanban o_i360_deal_kanban" default_group_by="i360_deal_stage" records_draggable="0"
+                    group_create="0" group_delete="0" group_edit="0" quick_create="0" sample="1"
+                    default_order="i360_deal_stage_date asc, id desc">
+                <field name="currency_id"/>
+                <field name="i360_deal_blocked"/>
+                <field name="i360_deal_blockers"/>
+                <field name="i360_deal_days"/>
+                <templates>
+                    <t t-name="card" class="flex-row p-0">
+                        <aside class="o_i360_vm_card_image">
+                            <field name="i360_deal_image" widget="image" class="h-100 w-100"
+                                   options="{'img_class': 'object-fit-cover w-100 h-100'}"/>
+                        </aside>
+                        <main class="p-2 small" style="min-width: 0;">
+                            <div class="d-flex align-items-start gap-1">
+                                <field name="i360_deal_spec" class="fw-bold text-truncate"/>
+                                <span t-if="record.i360_deal_blocked.raw_value" class="ms-auto text-danger"
+                                      t-att-title="record.i360_deal_blockers.value">
+                                    <i class="fa fa-exclamation-circle" role="img" aria-label="Blocked"/>
+                                </span>
+                            </div>
+                            <div class="text-muted"><field name="i360_deal_lot_id" dir="ltr"/></div>
+                            <div class="text-truncate"><i class="fa fa-user-o me-1" title="Customer"/><field name="partner_id"/></div>
+                            <div class="text-truncate">
+                                <i class="fa fa-id-badge me-1" title="Salesperson and branch"/>
+                                <field name="user_id"/><span class="mx-1">·</span><field name="company_id"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 mt-1">
+                                <field name="amount_total" widget="monetary" class="fw-bold"/>
+                                <field name="i360_payment_type" widget="badge" class="ms-auto"
+                                       decoration-info="i360_payment_type == 'finance'"
+                                       decoration-success="i360_payment_type == 'cash'"/>
+                            </div>
+                            <div class="d-flex text-muted">
+                                <span><t t-out="record.i360_deal_days.raw_value"/> <span>days in stage</span></span>
+                                <field name="name" class="ms-auto"/>
+                            </div>
+                            <div t-if="record.i360_deal_blocked.raw_value" class="text-danger text-truncate"
+                                 t-att-title="record.i360_deal_blockers.value">
+                                <field name="i360_deal_blockers"/>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_vm_deal_list" model="ir.ui.view">
+        <field name="name">sale.order.vm.deal.list</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Deals" decoration-muted="state == 'cancel'" sample="1">
+                <field name="name"/>
+                <field name="date_order" widget="date"/>
+                <field name="partner_id"/>
+                <field name="i360_deal_spec"/>
+                <field name="i360_deal_lot_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="i360_payment_type"/>
+                <field name="i360_deal_stage" widget="badge"/>
+                <field name="i360_disc_amount" sum="Total" optional="show"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vm_deal_form" model="ir.ui.view">
+        <field name="name">sale.order.vm.deal.form</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Deal">
+                <header>
+                    <button name="action_i360_request_discount_approval" type="object" string="Request Discount Approval"
+                            class="btn-primary" data-hotkey="r"
+                            invisible="state not in ('draft', 'sent') or i360_disc_ok or i360_disc_state == 'requested'"/>
+                    <button name="action_i360_open_reason_wizard" type="object" string="Approve Discount"
+                            class="btn-primary" context="{'i360_operation': 'disc_approve'}"
+                            groups="industry360_automotive.group_vehicle_manager"
+                            invisible="i360_disc_state != 'requested'"/>
+                    <button name="action_i360_open_reason_wizard" type="object" string="Reject Discount"
+                            context="{'i360_operation': 'disc_reject'}"
+                            groups="industry360_automotive.group_vehicle_manager"
+                            invisible="i360_disc_state != 'requested'"/>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state not in ('draft', 'sent') or i360_dms_locked or not i360_disc_ok"/>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            invisible="state not in ('draft', 'sent') or i360_dms_locked or i360_disc_ok"/>
+                    <button name="action_i360_register_deposit" type="object" string="Register Deposit"
+                            invisible="state == 'cancel'"/>
+                    <button name="action_i360_print_proforma" type="object" string="Print Pro Forma"/>
+                    <button name="%(sale.action_view_sale_advance_payment_inv)d" type="action" string="Create Invoice"
+                            invisible="state != 'sale' or invoice_status != 'to invoice' or i360_dms_locked"/>
+                    <button name="action_i360_deal_handover" type="object" string="Handover"
+                            invisible="state != 'sale' or i360_dms_locked or i360_deal_stage == 'delivered'"/>
+                    <button name="action_i360_open_reason_wizard" type="object" string="Override Handover Checklist"
+                            context="{'i360_operation': 'handover_override'}"
+                            groups="industry360_automotive.group_vehicle_manager"
+                            invisible="i360_deal_stage != 'ready' or not i360_handover_missing or i360_handover_override_by_id"/>
+                    <field name="i360_deal_stage" widget="statusbar"
+                           statusbar_visible="quotation,reserved,deposit,financing,invoiced,ready,delivered"/>
+                </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not i360_fr07_pending">
+                    Used car tax treatment pending the accountant (FR-07).
+                </div>
+                <div class="alert alert-info mb-0" role="alert" invisible="not i360_dms_locked">
+                    Vehicle sales of this branch are handled in the DMS: confirming, invoicing and delivering are done there.
+                </div>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not i360_deal_blocked">
+                    <field name="i360_deal_blockers" readonly="1"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_i360_deal_reservations" type="object" class="oe_stat_button" icon="fa-lock">
+                            <field name="i360_reservation_count" widget="statinfo" string="Reservation"/>
+                        </button>
+                        <button name="action_i360_vm_deposits" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="i360_vm_deposit_count" widget="statinfo" string="Deposits"/>
+                        </button>
+                        <button name="action_i360_view_financing" type="object" class="oe_stat_button" icon="fa-university">
+                            <field name="i360_financing_count" widget="statinfo" string="Financing"/>
+                        </button>
+                        <button name="action_i360_deal_tradeins" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="i360_tradein_count" widget="statinfo" string="Trade-in"/>
+                        </button>
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_i360_deal_handovers" type="object" class="oe_stat_button" icon="fa-key">
+                            <field name="i360_handover_count" widget="statinfo" string="Handover"/>
+                        </button>
+                        <button name="action_i360_deal_documents" type="object" class="oe_stat_button" icon="fa-files-o">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="i360_docs_done" readonly="1"/></span>
+                                <span class="o_stat_text">Documents</span>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="i360_deal_image" widget="image" class="oe_avatar" readonly="1"
+                           options="{'preview_image': 'i360_deal_image', 'size': [180, 120]}"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h3><field name="i360_deal_spec" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group string="Customer" name="customer">
+                            <field name="partner_id" readonly="state in ('cancel', 'sale')"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="warehouse_id" readonly="state in ('cancel', 'sale')"/>
+                            <field name="date_order" readonly="1"/>
+                            <field name="validity_date"/>
+                            <field name="state" invisible="1"/>
+                            <field name="i360_has_vehicle" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="invoice_status" invisible="1"/>
+                            <field name="i360_dms_locked" invisible="1"/>
+                            <field name="i360_fr07_pending" invisible="1"/>
+                            <field name="i360_deal_blocked" invisible="1"/>
+                            <field name="i360_disc_ok" invisible="1"/>
+                            <field name="i360_handover_missing" invisible="1"/>
+                            <field name="i360_handover_override_by_id" invisible="1"/>
+                        </group>
+                        <group string="Vehicle and Payment" name="vehicle">
+                            <field name="i360_deal_lot_id" readonly="1"/>
+                            <field name="i360_payment_type" readonly="1"/>
+                            <field name="i360_finance_provider_id" invisible="i360_payment_type != 'finance'"/>
+                            <field name="i360_financed_amount" invisible="i360_payment_type != 'finance'"/>
+                            <field name="bank_po_number" invisible="not bank_po_number"/>
+                            <field name="pricelist_id" groups="product.group_product_pricelist" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Vehicle and Accessories" name="lines">
+                            <field name="order_line" readonly="state in ('cancel', 'sale')"
+                                   context="{'default_company_id': company_id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="is_downpayment" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="is_vehicle" column_invisible="1"/>
+                                    <field name="i360_is_accessory" column_invisible="1"/>
+                                    <field name="product_id" required="not display_type"/>
+                                    <field name="name" optional="hide"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="product_uom_id" column_invisible="1"/>
+                                    <field name="i360_list_price_unit" optional="show"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount" string="Disc. %"/>
+                                    <field name="i360_acc_fitting" invisible="not i360_is_accessory"/>
+                                    <field name="i360_acc_charge" invisible="not i360_is_accessory"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="i360_reserved_vins" dir="ltr"/>
+                                    <button name="action_i360_reserve_vin" type="object" string="Reserve VIN" icon="fa-lock"
+                                            invisible="not is_vehicle or parent.state not in ('draft', 'sent')"/>
+                                    <field name="price_subtotal"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Price Breakdown" name="breakdown">
+                            <group>
+                                <group string="Price">
+                                    <field name="i360_list_total"/>
+                                    <field name="i360_disc_amount"/>
+                                    <field name="i360_disc_pct"/>
+                                    <field name="i360_acc_compl_amount"/>
+                                    <field name="amount_untaxed"/>
+                                    <field name="amount_tax" string="VAT"/>
+                                    <field name="amount_total" class="fw-bold"/>
+                                </group>
+                                <group string="Settlement">
+                                    <field name="i360_vm_deposit_received"/>
+                                    <field name="i360_tradein_allowance"/>
+                                    <field name="i360_financed_amount"/>
+                                    <field name="i360_down_payment" invisible="i360_payment_type != 'finance'"/>
+                                    <field name="i360_balance_due" class="fw-bold"/>
+                                </group>
+                            </group>
+                            <group string="Discount Approval (SAL-01)" name="discount_approval">
+                                <group>
+                                    <field name="i360_disc_level_required"/>
+                                    <field name="i360_disc_state" widget="badge"
+                                           decoration-warning="i360_disc_state == 'requested'"
+                                           decoration-success="i360_disc_state == 'approved'"
+                                           decoration-danger="i360_disc_state == 'rejected'"/>
+                                    <field name="i360_disc_requested_by_id" invisible="not i360_disc_requested_by_id"/>
+                                    <field name="i360_disc_requested_on" invisible="not i360_disc_requested_on"/>
+                                </group>
+                                <group>
+                                    <field name="i360_disc_approver_id" invisible="not i360_disc_approver_id"/>
+                                    <field name="i360_disc_decided_on" invisible="not i360_disc_decided_on"/>
+                                    <field name="i360_disc_approved_amount" invisible="i360_disc_state != 'approved'"/>
+                                    <field name="i360_disc_approval_level" invisible="i360_disc_state != 'approved'"/>
+                                    <field name="i360_disc_reason" invisible="not i360_disc_reason"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Documents" name="documents">
+                            <button name="action_i360_load_checklists" type="object" string="Load Checklists"
+                                    class="btn-secondary mb-2" invisible="i360_doc_line_ids"/>
+                            <field name="i360_doc_line_ids">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-muted="not applicable" decoration-success="done">
+                                    <field name="name" readonly="1"/>
+                                    <field name="applies_to" readonly="1" optional="show"/>
+                                    <field name="required" readonly="1"/>
+                                    <field name="attachment_required" readonly="1" optional="show"/>
+                                    <field name="applicable" column_invisible="1"/>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="note"/>
+                                    <field name="done" readonly="1"/>
+                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                                    <field name="done_on" readonly="1"/>
+                                    <button name="action_mark_done" type="object" string="Done" icon="fa-check"
+                                            invisible="done or not applicable"/>
+                                    <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo"
+                                            invisible="not done"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Handover" name="handover">
+                            <field name="i360_handover_line_ids">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-muted="not applicable" decoration-success="done">
+                                    <field name="name" readonly="1"/>
+                                    <field name="info" readonly="1"/>
+                                    <field name="required" readonly="1"/>
+                                    <field name="attachment_required" readonly="1" optional="show"/>
+                                    <field name="applicable" column_invisible="1"/>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="note"/>
+                                    <field name="done" readonly="1"/>
+                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                                    <field name="done_on" readonly="1"/>
+                                    <button name="action_mark_done" type="object" string="Done" icon="fa-check"
+                                            invisible="done or not applicable"/>
+                                    <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo"
+                                            invisible="not done"/>
+                                </list>
+                            </field>
+                            <group invisible="not i360_handover_override_by_id">
+                                <field name="i360_handover_override_by_id" readonly="1"/>
+                                <field name="i360_handover_override_on" readonly="1"/>
+                                <field name="i360_handover_override_reason" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Financing Check (FNC-03)" name="fnc03" invisible="i360_payment_type != 'finance'">
+                            <group>
+                                <group>
+                                    <field name="i360_fnc_invoice_total"/>
+                                    <field name="i360_financed_amount" string="Approved amount (provider)"/>
+                                    <field name="i360_down_payment"/>
+                                    <field name="i360_vm_deposit_received"/>
+                                    <field name="i360_tradein_allowance"/>
+                                    <field name="i360_fnc_parts_total"/>
+                                    <field name="i360_fnc_difference" decoration-danger="i360_fnc_mismatch"
+                                           decoration-success="not i360_fnc_mismatch"/>
+                                    <field name="i360_fnc_mismatch" invisible="1"/>
+                                </group>
+                                <group>
+                                    <div class="text-muted" colspan="2">
+                                        Approved amount + customer down payment + deposits + trade-in allowance must equal the
+                                        invoice total to the halala before the vehicle can be set Ready for Handover.
+                                        A Vehicle Manager can override the check with a reason.
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Trade-ins" name="tradeins">
+                            <field name="i360_tradein_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="make"/>
+                                    <field name="model"/>
+                                    <field name="year"/>
+                                    <field name="vin"/>
+                                    <field name="approved_value"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vm_deal_search" model="ir.ui.view">
+        <field name="name">sale.order.vm.deal.search</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Deals">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="i360_deal_lot_id" string="VIN" filter_domain="[('i360_reservation_ids.lot_id.name', 'ilike', self)]"/>
+                <field name="user_id"/>
+                <filter string="My Deals" name="my_deals" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Open" name="open" domain="[('state', '!=', 'cancel')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter string="Cash" name="cash" domain="[('i360_payment_type', '=', 'cash')]"/>
+                <filter string="Finance" name="finance" domain="[('i360_payment_type', '=', 'finance')]"/>
+                <separator/>
+                <filter string="Discount Approval Requested" name="disc_requested" domain="[('i360_disc_state', '=', 'requested')]"/>
+                <filter string="With Discount" name="with_discount" domain="[('i360_disc_amount', '&gt;', 0)]"/>
+                <group>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'i360_deal_stage'}"/>
+                    <filter string="Branch" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Payment" name="group_payment" context="{'group_by': 'i360_payment_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_vm_deal_pivot" model="ir.ui.view">
+        <field name="name">sale.order.vm.deal.pivot</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Deals Pipeline" sample="1">
+                <field name="company_id" type="row"/>
+                <field name="user_id" type="row"/>
+                <field name="i360_deal_stage" type="col"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_vm_deal_graph" model="ir.ui.view">
+        <field name="name">sale.order.vm.deal.graph</field>
+        <field name="model">sale.order</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Deals Pipeline" type="bar" sample="1">
+                <field name="i360_deal_stage"/>
+                <field name="company_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_vm_deals" model="ir.actions.act_window">
+        <field name="name">Deals</field>
+        <field name="res_model">sale.order</field>
+        <field name="path">vehicle-deals</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="domain">[('i360_has_vehicle', '=', True)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="search_view_id" ref="view_vm_deal_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_vm_deal_kanban')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_deal_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_vm_deal_form')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vm_deal_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_vm_deal_graph')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No deals yet</p>
+            <p>A deal is a quotation or sales order with a vehicle. Create a quotation and reserve a VIN.</p>
+        </field>
+    </record>
+
+    <record id="action_vm_deal_pipeline" model="ir.actions.act_window">
+        <field name="name">Deals Pipeline</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="domain">[('i360_has_vehicle', '=', True)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="search_view_id" ref="view_vm_deal_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vm_deal_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_vm_deal_graph')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_deal_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_vm_deal_form')})]"/>
+    </record>
+
+    <!-- SAL-01 report: discounts by branch and salesperson, with the approver. -->
+    <record id="view_vm_discount_list" model="ir.ui.view">
+        <field name="name">sale.order.vm.discount.list</field>
+        <field name="model">sale.order</field>
+        <field name="priority">91</field>
+        <field name="arch" type="xml">
+            <list string="Discounts" create="0">
+                <field name="name"/>
+                <field name="date_order" widget="date"/>
+                <field name="company_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="partner_id"/>
+                <field name="i360_list_total" sum="Total"/>
+                <field name="i360_disc_amount" sum="Total"/>
+                <field name="i360_disc_pct" avg="Average"/>
+                <field name="i360_disc_state" widget="badge"/>
+                <field name="i360_disc_approver_id"/>
+                <field name="i360_disc_decided_on"/>
+                <field name="i360_deal_stage" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_vm_discount_pivot" model="ir.ui.view">
+        <field name="name">sale.order.vm.discount.pivot</field>
+        <field name="model">sale.order</field>
+        <field name="priority">91</field>
+        <field name="arch" type="xml">
+            <pivot string="Discounts">
+                <field name="company_id" type="row"/>
+                <field name="user_id" type="row"/>
+                <field name="i360_disc_approver_id" type="col"/>
+                <field name="i360_disc_amount" type="measure"/>
+                <field name="i360_list_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_vm_discount_report" model="ir.actions.act_window">
+        <field name="name">Discounts</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('i360_has_vehicle', '=', True), ('i360_disc_amount', '&gt;', 0)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="search_view_id" ref="view_vm_deal_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_discount_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vm_discount_pivot')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_vm_deal_form')})]"/>
+    </record>
+
+    <!-- Used cars stay out of the new-vehicle screens; they have their own list. -->
+    <record id="industry360_vehicle_management.action_vm_vehicles" model="ir.actions.act_window">
+        <field name="domain">[('is_vehicle', '=', True), ('i360_is_used', '=', False), '|', ('i360_vm_company_id', '=', False), ('i360_vm_company_id', 'in', allowed_company_ids)]</field>
+    </record>
+    <record id="action_vm_used_cars" model="ir.actions.act_window">
+        <field name="name">Used Cars</field>
+        <field name="res_model">stock.lot</field>
+        <field name="path">used-cars</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_vehicle', '=', True), ('i360_is_used', '=', True), '|', ('i360_vm_company_id', '=', False), ('i360_vm_company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="search_view_id" ref="industry360_vehicle_management.view_vm_vehicle_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('industry360_vehicle_management.view_vm_vehicle_kanban')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('industry360_vehicle_management.view_vm_vehicle_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('industry360_vehicle_management.view_vm_vehicle_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No used cars in stock</p>
+            <p>Trade-in vehicles appear here once they are received.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vm_deals" name="Deals" parent="industry360_vehicle_management.menu_vm_sales"
+              action="action_vm_deals" sequence="1"/>
+    <menuitem id="menu_vm_tradeins" name="Trade-ins" parent="industry360_vehicle_management.menu_vm_sales"
+              action="action_vehicle_tradeins" sequence="30"/>
+    <menuitem id="menu_vm_used_cars" name="Used Cars" parent="industry360_vehicle_management.menu_vm_vehicles_root"
+              action="action_vm_used_cars" sequence="15"/>
+    <menuitem id="menu_vm_deal_pipeline" name="Deals Pipeline" parent="industry360_vehicle_management.menu_vm_reporting"
+              action="action_vm_deal_pipeline" sequence="1"/>
+    <menuitem id="menu_vm_discount_report" name="Discounts" parent="industry360_vehicle_management.menu_vm_reporting"
+              action="action_vm_discount_report" sequence="2"
+              groups="industry360_automotive.group_vehicle_manager"/>
+    <menuitem id="menu_vm_checklists" name="Deal Checklists" parent="industry360_vehicle_management.menu_vm_config"
+              action="action_deal_checklist_templates" sequence="60"
+              groups="industry360_automotive.group_vehicle_manager"/>
+</odoo>

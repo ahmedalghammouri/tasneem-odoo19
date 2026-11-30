@@ -1,0 +1,99 @@
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+MANAGER_GROUP = 'industry360_automotive.group_vehicle_manager'
+GM_GROUP = 'industry360_vehicle_deals.group_vehicle_general_manager'
+EVALUATOR_GROUP = 'industry360_vehicle_deals.group_used_car_evaluator'
+
+
+class ResCompany(models.Model):
+    _inherit = 'res.company'
+
+    # SAL-01. Pending Tasneem: until values are given, every discount needs a Vehicle Manager.
+    i360_disc_sales_pct = fields.Float(
+        string='Salesperson Discount Limit (%)', default=0.0,
+        help='A salesperson can confirm a deal without approval only within both salesperson limits. '
+             '0 = no discount without approval (pending Tasneem).')
+    i360_disc_sales_amount = fields.Monetary(
+        string='Salesperson Discount Limit (SR)', currency_field='currency_id', default=0.0)
+    i360_disc_manager_pct = fields.Float(
+        string='Vehicle Manager Discount Limit (%)', default=0.0,
+        help='Above this limit a General Manager approves. 0 = no upper limit (pending Tasneem).')
+    i360_disc_manager_amount = fields.Monetary(
+        string='Vehicle Manager Discount Limit (SR)', currency_field='currency_id', default=0.0)
+    # Trade-ins.
+    i360_tradein_gm_threshold = fields.Monetary(
+        string='Trade-in General Manager Threshold', currency_field='currency_id', default=0.0,
+        help='Trade-ins valued above this amount also need a General Manager. 0 = no second level.')
+    i360_tradein_validity_days = fields.Integer(string='Trade-in Offer Validity (days)', default=7)
+    i360_fr07_confirmed = fields.Boolean(
+        string='Used-car Tax Treatment Confirmed (FR-07)',
+        help='Set by the accountant once the trade-in accounting and used-car VAT treatment (FR-07) '
+             'is decided. Until then deals selling a used car show a warning.')
+
+    @api.constrains('i360_disc_sales_pct', 'i360_disc_manager_pct', 'i360_disc_sales_amount',
+                    'i360_disc_manager_amount', 'i360_tradein_gm_threshold', 'i360_tradein_validity_days')
+    def _check_i360_deal_limits(self):
+        for company in self:
+            if min(company.i360_disc_sales_pct, company.i360_disc_manager_pct, company.i360_disc_sales_amount,
+                   company.i360_disc_manager_amount, company.i360_tradein_gm_threshold) < 0:
+                raise ValidationError(_('Discount limits and thresholds cannot be negative.'))
+            if company.i360_disc_sales_pct > 100 or company.i360_disc_manager_pct > 100:
+                raise ValidationError(_('A discount limit in percent cannot exceed 100.'))
+            if company.i360_tradein_validity_days < 1:
+                raise ValidationError(_('The trade-in offer validity must be at least one day.'))
+
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    i360_disc_sales_pct = fields.Float(related='company_id.i360_disc_sales_pct', readonly=False)
+    i360_disc_sales_amount = fields.Monetary(related='company_id.i360_disc_sales_amount', readonly=False)
+    i360_disc_manager_pct = fields.Float(related='company_id.i360_disc_manager_pct', readonly=False)
+    i360_disc_manager_amount = fields.Monetary(related='company_id.i360_disc_manager_amount', readonly=False)
+    i360_tradein_gm_threshold = fields.Monetary(related='company_id.i360_tradein_gm_threshold', readonly=False)
+    i360_tradein_validity_days = fields.Integer(related='company_id.i360_tradein_validity_days', readonly=False)
+    i360_fr07_confirmed = fields.Boolean(related='company_id.i360_fr07_confirmed', readonly=False)
+
+
+class StockWarehouse(models.Model):
+    _inherit = 'stock.warehouse'
+
+    i360_accessories_location_id = fields.Many2one(
+        'stock.location', string='Accessories Location', check_company=True,
+        domain="[('usage', '=', 'internal'), ('company_id', '=', company_id)]",
+        help='Accessories sold on a deal are delivered from this location.')
+    i360_used_location_id = fields.Many2one(
+        'stock.location', string='Used Cars Location', check_company=True,
+        domain="[('usage', '=', 'internal'), ('company_id', '=', company_id)]",
+        help='Trade-in vehicles are received into this location.')
+
+    @api.model
+    def _i360_deals_fill_locations(self):
+        """Accessories: the existing 'Accessories' location under the warehouse stock, if any.
+        Used Cars: created under the warehouse stock. Idempotent."""
+        Location = self.env['stock.location'].sudo()
+        for warehouse in self.sudo().search([]):
+            vals = {}
+            if not warehouse.i360_accessories_location_id:
+                accessories = Location.search([
+                    ('location_id', '=', warehouse.lot_stock_id.id), ('name', '=', 'Accessories')], limit=1)
+                if accessories:
+                    vals['i360_accessories_location_id'] = accessories.id
+            if not warehouse.i360_used_location_id:
+                used = Location.search([
+                    ('location_id', '=', warehouse.lot_stock_id.id), ('name', '=', 'Used Cars')], limit=1)
+                if not used:
+                    used = Location.create({
+                        'name': 'Used Cars', 'location_id': warehouse.lot_stock_id.id,
+                        'usage': 'internal', 'company_id': warehouse.company_id.id})
+                vals['i360_used_location_id'] = used.id
+            if vals:
+                warehouse.write(vals)
+        return True
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        warehouses = super().create(vals_list)
+        warehouses._i360_deals_fill_locations()
+        return warehouses

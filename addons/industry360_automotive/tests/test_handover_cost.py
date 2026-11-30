@@ -39,6 +39,10 @@ class Industry360DealCase(Industry360VehicleCase):
         })
         cls.finance_bank = cls.env['res.partner'].create({'name': 'Synthetic Finance Bank'})
         cls.pdi_template = cls.env.ref('industry360_automotive.pdi_template_standard')
+        # These tests cover the Phase 0 gates. When the Deals module is installed its document and
+        # handover checklists (tested there) are switched off here.
+        if 'industry360.deal.checklist.template' in cls.env:
+            cls.env['industry360.deal.checklist.template'].search([]).active = False
 
     # -- purchasing ------------------------------------------------------
     def _receive(self, vin_prices, one_line=False):
