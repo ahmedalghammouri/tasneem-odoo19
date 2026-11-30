@@ -430,7 +430,9 @@ class TestReturnsCost(Industry360DealCase):
         if self.env['res.lang']._lang_get('ar_001'):
             ar = dict(row.with_context(lang='ar_001')._fields['commercial_state']._description_selection(
                 self.env(context=dict(self.env.context, lang='ar_001'))))
-            self.assertNotEqual(ar['delivered'], 'delivered')
+            ar_env = self.env(context=dict(self.env.context, lang='ar_001'))
+            lot_ar = dict(self.env['stock.lot']._fields['commercial_state']._description_selection(ar_env))
+            self.assertEqual(ar['delivered'], lot_ar['delivered'], 'same Arabic label as on the vehicle')
         with self.assertRaises(AccessError):
             self.env['industry360.vin.margin.report'].with_user(self.vehicle_user).search([])
         self.assertTrue(self.env['industry360.vin.margin.report'].with_user(self.vehicle_manager).search(

@@ -72,6 +72,8 @@ class ImportOpeningVins(models.TransientModel):
 
     @api.model
     def _i360_find_variant(self, row):
+        # The CSV uses the English model and attribute names, whatever the user's language.
+        self = self.with_context(lang='en_US')
         templates = self.env['product.template'].sudo().search(
             [('name', '=ilike', row.get('model')), ('is_vehicle', '=', True)])
         wanted = {label.lower(): (row.get(key) or '').lower()

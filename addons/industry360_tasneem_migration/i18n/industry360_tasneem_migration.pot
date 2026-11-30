@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:47+0000\n"
-"PO-Revision-Date: 2026-11-29 17:47+0000\n"
+"POT-Creation-Date: 2026-11-30 00:17+0000\n"
+"PO-Revision-Date: 2026-11-30 00:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "%s vehicle(s) imported."
+msgstr ""
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins_line__commercial_state__available
+msgid "Available"
 msgstr ""
 
 #. module: industry360_tasneem_migration
@@ -159,6 +164,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "Missing columns: %s"
+msgstr ""
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins_line__commercial_state__on_hold
+msgid "On Hold"
 msgstr ""
 
 #. module: industry360_tasneem_migration
