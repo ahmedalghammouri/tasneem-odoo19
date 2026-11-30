@@ -1,3 +1,4 @@
+from markupsafe import Markup
 """SYNTHETIC extras for the user manual screens. Idempotent, runs on install and upgrade."""
 from odoo import Command, api, models
 
@@ -67,11 +68,15 @@ class ResCompany(models.Model):
             seller = self._i360_demo_user(s_login, s_name, company, [
                 'base.group_user', 'sales_team.group_sale_salesman', 'industry360_automotive.group_vehicle_user'])
             for deposit in Deposit.search([('company_id', '=', company.id), ('note', 'ilike', 'synthetic demo')]):
-                if deposit.received_by_id == cashier and marker in (deposit.note or ''):
+                note = (deposit.note or '').replace(f'\n{marker}', '')
+                if note != (deposit.note or ''):
+                    deposit._i360_write({'note': note})
+                if deposit.received_by_id == cashier and deposit.message_ids.filtered(
+                        lambda m: marker in (m.body or '')):
                     continue
                 order = deposit.sale_order_id.sudo()
                 order.with_context(tracking_disable=True).user_id = seller
-                vals = {'received_by_id': cashier.id, 'note': f'{deposit.note}\n{marker}'}
+                vals = {'received_by_id': cashier.id}
                 if not deposit.reservation_id:
                     reservation = order.i360_reservation_ids.sorted('id', reverse=True)[:1] \
                         or deposit.payment_id.i360_reservation_id
@@ -82,7 +87,7 @@ class ResCompany(models.Model):
                     ('model', '=', deposit._name), ('res_id', '=', deposit.id)]).unlink()
                 deposit.activity_ids.sudo().unlink()
                 ar = deposit.with_user(cashier).with_context(lang='ar_001')
-                ar.message_post(body='تم إنشاء العربون (بيانات اصطناعية).')
+                ar.message_post(body=Markup('تم إنشاء العربون (بيانات اصطناعية).<span class=\"d-none\">%s</span>') % marker)
                 ar._i360_post(self.env['industry360.vehicle.deposit']._i360_received_term(),
                               user=cashier.name, mode=dict(deposit._fields['mode']._description_selection(
                                   deposit.with_context(lang='ar_001').env))[deposit.mode or 'advance'])

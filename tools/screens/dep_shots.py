@@ -88,8 +88,12 @@ with sync_playwright() as p:
         if want('D02'):
             go(pg, f'/odoo/action-industry360_vehicle_management.action_vm_deposits/{DEP_APPLIED}')
             settle(pg, 2000)
+            pg.evaluate("""() => { const seps = [...document.querySelectorAll('.o_horizontal_separator')];
+                const sep = seps.find(s => ['Application', 'التطبيق'].includes(s.innerText.trim()));
+                const box = sep && (sep.closest('.o_group') || sep.parentElement);
+                if (box) { box.style.outline = '3px solid red'; box.style.outlineOffset = '2px'; } }""")
             snap(pg, 'D02', lang, 'Deposit form: applied to the invoice, payment, receipt button',
-                 'Sales > Deposits > a deposit', '[name="i360_application"]')
+                 'Sales > Deposits > a deposit')
         if want('D05'):
             go(pg, f'/odoo/action-industry360_vehicle_management.action_vm_deposits/{DEP_DECISION}')
             settle(pg, 2000)
@@ -97,7 +101,7 @@ with sync_playwright() as p:
                  'for the Order, and the activity for the branch manager', 'Sales > Deposits > Needs Decision',
                  '.alert-warning')
         if want('D06'):
-            go(pg, '/odoo/action-stock.action_stock_config_settings')
+            go(pg, '/odoo/action-industry360_vehicle_management.action_vm_settings')
             settle(pg, 1500)
             pg.evaluate("""() => { const s = document.querySelector('#i360_dep_mode'); if (!s) { return; }
                 s.scrollIntoView({block: 'start'}); window.scrollBy(0, -80);
@@ -105,7 +109,7 @@ with sync_playwright() as p:
                     .forEach(e => { if (e) { e.style.outline = '3px solid red'; e.style.outlineOffset = '2px'; } }); }""")
             settle(pg, 500)
             snap(pg, 'D06', lang, 'Settings: deposit accounting (pending the accountant, FR-06), deposit required to '
-                 'reserve and minimum, retained deposits account', 'Configuration > Settings > Vehicles')
+                 'reserve and minimum, retained deposits account', 'Vehicle Management > Configuration > Settings')
         if want('D03') or want('D04'):
             partner_ids = rpc(pg, 'sale.order', 'read', [[ORDER_PROFORMA], ['partner_id']])[0]['partner_id'][:1]
             old = rpc(pg, 'res.partner', 'read', [partner_ids, ['lang']])[0]['lang']
