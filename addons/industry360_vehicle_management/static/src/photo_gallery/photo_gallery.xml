@@ -35,7 +35,7 @@
                 <t t-foreach="groups" t-as="group" t-key="group.type.id">
                     <h6 class="mt-2 mb-2">
                         <t t-out="group.type.name"/>
-                        <span class="badge text-bg-light ms-1" t-out="group.photos.length"/>
+                        <span class="badge rounded-pill text-bg-secondary ms-1" t-out="group.photos.length"/>
                         <i t-if="group.type.protected" class="fa fa-lock ms-1 text-muted" title="Only a Vehicle Manager can delete these photos"/>
                     </h6>
                     <div class="o_i360_vm_grid d-flex flex-wrap gap-2 mb-2">

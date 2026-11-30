@@ -6,6 +6,7 @@ from odoo.addons.industry360_automotive.models.stock_lot import MANAGER_GROUP
 LIFECYCLE_STAGES = [
     ('incoming', 'Incoming'),
     ('available', 'Available'),
+    ('on_hold', 'On Hold'),
     ('reserved', 'Reserved'),
     ('ready', 'Ready for Handover'),
     ('delivered', 'Delivered'),
@@ -13,7 +14,12 @@ LIFECYCLE_STAGES = [
 HOLD_TYPES = [
     ('manual', 'Manual Hold'),
     ('receipt_defect', 'Received with Defects'),
+    ('customer_return', 'Customer Return'),
+    ('opening', 'Opening Stock'),
+    ('other', 'Other'),
 ]
+HOLD_CTX = 'i360_vm_hold'  # {'type': ..., 'reason': ...} for the next transition to On Hold
+NOT_RECORDED = 'Reason not recorded (before v0.5.1)'
 COLOUR_ATTRIBUTES = ('colour', 'color', 'exterior colour', 'exterior color')
 
 
@@ -53,7 +59,9 @@ class StockLot(models.Model):
     # -- specification and dealer extras
     i360_vm_colour_id = fields.Many2one(
         'product.attribute.value', string='Colour', compute='_compute_i360_vm_colour', store=True)
-    i360_vm_list_price = fields.Float(string='List Price', related='product_id.lst_price', digits='Product Price')
+    i360_vm_currency_id = fields.Many2one('res.currency', compute='_compute_i360_vm_currency_id')
+    i360_vm_list_price = fields.Monetary(string='List Price', compute='_compute_i360_vm_list_price',
+                                         currency_field='i360_vm_currency_id')
     i360_vm_keys_count = fields.Integer(string='Keys', tracking=True)
     i360_vm_accessory_ids = fields.Many2many(
         'industry360.vehicle.accessory', 'i360_vm_lot_accessory_rel', 'lot_id', 'accessory_id',
@@ -72,12 +80,12 @@ class StockLot(models.Model):
     i360_vm_move_line_count = fields.Integer(compute='_compute_i360_vm_counts')
 
     # -- cost and margin: Vehicle Managers only (field-level groups)
-    i360_vm_cost = fields.Float(string='Vehicle Cost', compute='_compute_i360_vm_margin',
-                                digits='Product Price', groups=MANAGER_GROUP)
-    i360_vm_revenue = fields.Float(string='Revenue', compute='_compute_i360_vm_margin',
-                                   digits='Product Price', groups=MANAGER_GROUP)
-    i360_vm_margin = fields.Float(string='Margin', compute='_compute_i360_vm_margin',
-                                  digits='Product Price', groups=MANAGER_GROUP)
+    i360_vm_cost = fields.Monetary(string='Vehicle Cost', compute='_compute_i360_vm_margin',
+                                   currency_field='i360_vm_currency_id', groups=MANAGER_GROUP)
+    i360_vm_revenue = fields.Monetary(string='Revenue', compute='_compute_i360_vm_margin',
+                                      currency_field='i360_vm_currency_id', groups=MANAGER_GROUP)
+    i360_vm_margin = fields.Monetary(string='Margin', compute='_compute_i360_vm_margin',
+                                     currency_field='i360_vm_currency_id', groups=MANAGER_GROUP)
     i360_vm_margin_percent = fields.Float(string='Margin %', compute='_compute_i360_vm_margin',
                                           digits=(16, 2), groups=MANAGER_GROUP)
 
@@ -127,11 +135,11 @@ class StockLot(models.Model):
             state = lot.commercial_state
             if not lot.is_vehicle:
                 stage = False
-            elif state in ('delivered', 'ready', 'reserved'):
+            elif state in ('delivered', 'ready', 'reserved', 'on_hold'):
                 stage = state
             elif state == 'incoming' or lot.i360_vm_location_id.usage == 'transit':
                 stage = 'incoming'
-            else:  # available or on hold
+            else:
                 stage = 'available'
             lot.i360_vm_stage = stage
             lot.i360_vm_on_hold = state == 'on_hold'
@@ -146,12 +154,23 @@ class StockLot(models.Model):
                     break
             lot.i360_vm_colour_id = colour
 
-    def _compute_i360_vm_photo_count(self):
-        data = self.env['industry360.vehicle.photo']._read_group(
-            [('lot_id', 'in', self.ids)], ['lot_id'], ['__count'])
-        counts = {lot.id: count for lot, count in data}
+    @api.depends('i360_vm_company_id')
+    def _compute_i360_vm_currency_id(self):
         for lot in self:
-            lot.i360_vm_photo_count = counts.get(lot.id, 0)
+            lot.i360_vm_currency_id = (lot.i360_vm_company_id or self.env.company).currency_id
+
+    @api.depends('product_id.lst_price')
+    def _compute_i360_vm_list_price(self):
+        for lot in self:
+            lot.i360_vm_list_price = lot.product_id.lst_price
+
+    def _compute_i360_vm_photo_count(self):
+        """Every photo the gallery shows: the vehicle's own and its specification's."""
+        Photo = self.env['industry360.vehicle.photo']
+        own = dict(Photo._read_group([('lot_id', 'in', self.ids)], ['lot_id'], ['__count']))
+        spec = dict(Photo._read_group([('product_id', 'in', self.product_id.ids)], ['product_id'], ['__count']))
+        for lot in self:
+            lot.i360_vm_photo_count = own.get(lot._origin, 0) + spec.get(lot.product_id, 0)
 
     @api.depends('i360_vm_photo_ids.is_main', 'i360_vm_photo_ids.image_1024', 'product_id')
     def _compute_i360_vm_images(self):
@@ -228,16 +247,61 @@ class StockLot(models.Model):
             raise AccessError(_('Only a Vehicle Manager can release a vehicle from hold.'))
         if not note:
             raise UserError(_('Give a release note.'))
-        self.action_i360_release_hold()
+        back_to = {lot.id: lot.i360_vm_hold_from_location_id for lot in self}
+        self.action_i360_release_hold()  # clears the hold details (see _i360_set_commercial_state)
         for lot in self:
-            back_to = lot.i360_vm_hold_from_location_id
-            if back_to and lot.i360_vm_location_id and lot.i360_vm_location_id != back_to:
-                lot._i360_vm_internal_move(back_to, _('Release from hold: %s', lot.name))
+            location = back_to[lot.id]
+            if location and lot.i360_vm_location_id and lot.i360_vm_location_id != location:
+                lot._i360_vm_internal_move(location, _('Release from hold: %s', lot.name))
             lot.sudo().message_post(body=_('Released from hold by %(user)s: %(note)s',
                                            user=self.env.user.name, note=note))
+        return True
+
+    # ------------------------------------------------------------------
+    # Every path to On Hold records type, reason, user and date
+    # ------------------------------------------------------------------
+    def _i360_set_commercial_state(self, state):
+        entering = self.filtered(lambda l: l.commercial_state != 'on_hold') if state == 'on_hold' else self.browse()
+        previous = {lot.id: lot.commercial_state for lot in entering}
+        leaving = self.filtered(lambda l: l.commercial_state == 'on_hold') if state != 'on_hold' else self.browse()
+        res = super()._i360_set_commercial_state(state)
+        info = self.env.context.get(HOLD_CTX) or {}
+        for lot in entering.filtered(lambda l: not l.i360_vm_hold_type):
+            if info.get('type'):
+                hold_type, reason = info['type'], info.get('reason')
+            elif previous[lot.id] == 'delivered':
+                hold_type = 'customer_return'
+                reason = _('Returned by the customer: a new inspection must pass before resale.')
+            else:
+                hold_type, reason = 'other', None
             lot.sudo().write({
+                'i360_vm_hold_type': hold_type,
+                'i360_vm_hold_reason': reason or _('Put on hold without a stated reason.'),
+                'i360_vm_hold_user_id': self.env.uid,
+                'i360_vm_hold_date': fields.Datetime.now(),
+            })
+        if leaving:
+            leaving.sudo().write({
                 'i360_vm_hold_type': False, 'i360_vm_hold_reason': False, 'i360_vm_hold_user_id': False,
                 'i360_vm_hold_date': False, 'i360_vm_hold_from_location_id': False,
+            })
+        return res
+
+    def action_i360_put_on_hold(self):
+        # The Inventory lot form's button (Vehicle Managers) asks for no reason.
+        return super(StockLot, self.with_context(**{HOLD_CTX: {
+            'type': 'manual', 'reason': _('Put on hold from the Inventory vehicle form.')}})).action_i360_put_on_hold()
+
+    @api.model
+    def _i360_vm_backfill_hold_details(self):
+        """Upgrade step: vehicles already on hold before v0.5.1 get a hold type and reason."""
+        lots = self.sudo().search([('is_vehicle', '=', True), ('commercial_state', '=', 'on_hold'),
+                                   ('i360_vm_hold_type', '=', False)])
+        for lot in lots:
+            lot.write({
+                'i360_vm_hold_type': 'customer_return' if lot.i360_needs_pdi else 'other',
+                'i360_vm_hold_reason': NOT_RECORDED,
+                'i360_vm_hold_date': lot.write_date,
             })
         return True
 
@@ -347,7 +411,7 @@ class StockLot(models.Model):
         return {
             'type': 'ir.actions.act_window', 'name': _('Photos of %s', self.name),
             'res_model': 'industry360.vehicle.photo', 'view_mode': 'kanban,list,form',
-            'domain': [('lot_id', '=', self.id)],
+            'domain': ['|', ('lot_id', '=', self.id), ('product_id', '=', self.product_id.id)],
             'context': {'default_lot_id': self.id},
         }
 

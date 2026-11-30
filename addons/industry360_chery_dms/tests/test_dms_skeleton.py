@@ -106,7 +106,8 @@ class TestDmsSkeleton(Industry360DealCase):
         """I18N-01: key Industry360 terms are translated when Arabic (ar_001) is loaded."""
         self.env['res.lang']._activate_lang('ar_001')
         ar = self.env(context=dict(self.env.context, lang='ar_001'))
-        self.assertEqual(ar.ref('industry360_automotive.menu_i360_vehicles_root').name, 'المركبات')
+        self.assertEqual(ar.ref('industry360_vehicle_management.menu_vm_root').name, 'إدارة السيارات')
+        self.assertEqual(ar.ref('industry360_vehicle_management.menu_vm_vehicles_root').name, 'السيارات')
         arch = ar.ref('industry360_automotive.view_order_form_inherit_i360_vehicle').arch
         self.assertIn('حجز رقم الهيكل', arch, 'button "Reserve VIN"')
         states = dict(ar['stock.lot']._fields['commercial_state']._description_selection(ar))

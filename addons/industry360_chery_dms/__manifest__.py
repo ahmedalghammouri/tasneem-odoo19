@@ -19,7 +19,7 @@ authentication method and field list have not been received yet
     'category': 'Industries',
     'author': 'Industry360',
     'license': 'Other proprietary',
-    'depends': ['industry360_automotive'],
+    'depends': ['industry360_automotive', 'industry360_vehicle_management'],
     'data': [
         'security/ir.model.access.csv',
         'views/dms_views.xml',

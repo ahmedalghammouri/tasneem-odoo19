@@ -38,11 +38,11 @@
                                        decoration-success="i360_vm_stage == 'available'"
                                        decoration-warning="i360_vm_stage == 'reserved'"
                                        decoration-primary="i360_vm_stage == 'ready'"
+                                       decoration-danger="i360_vm_stage == 'on_hold'"
                                        decoration-muted="i360_vm_stage == 'delivered'"/>
-                                <span t-if="record.i360_vm_on_hold.raw_value" class="badge rounded-pill text-bg-danger">On Hold</span>
                             </div>
                             <div class="d-flex justify-content-between mt-1">
-                                <field name="i360_vm_list_price" class="fw-bold"/>
+                                <field name="i360_vm_currency_id" invisible="1"/><field name="i360_vm_list_price" widget="monetary" options="{'currency_field': 'i360_vm_currency_id'}" class="fw-bold"/>
                                 <span t-if="record.i360_vm_stage.raw_value != 'delivered'" class="text-muted">
                                     Days in stock: <t t-out="record.i360_vm_days_in_stock.raw_value"/>
                                 </span>
@@ -68,14 +68,15 @@
                 <field name="i360_vm_location_id" optional="show"/>
                 <field name="i360_vm_in_stock_since" optional="hide"/>
                 <field name="i360_vm_days_in_stock" optional="show"/>
-                <field name="i360_vm_list_price" optional="show"/>
+                <field name="i360_vm_currency_id" column_invisible="1"/>
+                <field name="i360_vm_list_price" widget="monetary" options="{'currency_field': 'i360_vm_currency_id'}" optional="show"/>
                 <field name="i360_vm_stage" widget="badge"
                        decoration-info="i360_vm_stage == 'incoming'"
                        decoration-success="i360_vm_stage == 'available'"
                        decoration-warning="i360_vm_stage == 'reserved'"
                        decoration-primary="i360_vm_stage == 'ready'"
+                       decoration-danger="i360_vm_stage == 'on_hold'"
                        decoration-muted="i360_vm_stage == 'delivered'"/>
-                <field name="i360_vm_on_hold" optional="show"/>
                 <field name="i360_vm_photo_count" optional="hide"/>
             </list>
         </field>
@@ -117,11 +118,11 @@
                 <field name="model_year"/>
                 <field name="i360_vm_company_id"/>
                 <filter string="Incoming" name="stage_incoming" domain="[('i360_vm_stage', '=', 'incoming')]"/>
-                <filter string="Available" name="stage_available" domain="[('i360_vm_stage', '=', 'available'), ('i360_vm_on_hold', '=', False)]"/>
+                <filter string="Available" name="stage_available" domain="[('i360_vm_stage', '=', 'available')]"/>
                 <filter string="Reserved" name="stage_reserved" domain="[('i360_vm_stage', '=', 'reserved')]"/>
                 <filter string="Ready for Handover" name="stage_ready" domain="[('i360_vm_stage', '=', 'ready')]"/>
                 <filter string="Delivered" name="stage_delivered" domain="[('i360_vm_stage', '=', 'delivered')]"/>
-                <filter string="On Hold" name="on_hold" domain="[('i360_vm_on_hold', '=', True)]"/>
+                <filter string="On Hold" name="on_hold" domain="[('i360_vm_stage', '=', 'on_hold')]"/>
                 <separator/>
                 <filter string="In Stock" name="in_stock" domain="[('i360_vm_stage', '!=', 'delivered')]"/>
                 <filter string="More than 90 days in stock" name="over_90_days"
@@ -163,7 +164,7 @@
                             groups="industry360_automotive.group_vehicle_manager"/>
                     <button name="action_i360_ready_for_handover" type="object" string="Ready for Handover"
                             invisible="commercial_state != 'reserved'"/>
-                    <field name="i360_vm_stage" widget="statusbar"/>
+                    <field name="i360_vm_stage" widget="statusbar" statusbar_visible="incoming,available,reserved,ready,delivered"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -187,6 +188,7 @@
                     <widget name="web_ribbon" title="On Hold" bg_color="text-bg-danger" invisible="not i360_vm_on_hold"/>
                     <field name="is_vehicle" invisible="1"/>
                     <field name="commercial_state" invisible="1"/>
+                    <field name="i360_vm_currency_id" invisible="1"/>
                     <div class="o_i360_vm_hero">
                         <field name="i360_vm_image_1024" widget="image" class="o_i360_vm_main_photo" readonly="1"
                                options="{'img_class': 'object-fit-contain w-100 h-100'}"/>

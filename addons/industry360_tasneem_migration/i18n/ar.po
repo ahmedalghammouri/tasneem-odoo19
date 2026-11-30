@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:17+0000\n"
-"PO-Revision-Date: 2026-11-30 00:17+0000\n"
+"POT-Creation-Date: 2026-11-30 09:26+0000\n"
+"PO-Revision-Date: 2026-11-30 09:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -138,6 +138,12 @@ msgstr "صف استيراد الأرصدة الافتتاحية"
 #: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins__state__done
 msgid "Imported"
 msgstr "تم الاستيراد"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
+msgid "Imported On Hold with the opening stock (file %s)."
+msgstr "استُوردت موقوفة مع الرصيد الافتتاحي (الملف %s)."
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__write_uid

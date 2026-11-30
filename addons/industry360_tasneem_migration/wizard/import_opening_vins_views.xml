@@ -50,6 +50,6 @@
     </record>
 
     <menuitem id="menu_i360_import_opening_vins" name="Import Opening VINs"
-              parent="industry360_automotive.menu_i360_vehicles_root" action="action_import_opening_vins"
+              parent="industry360_vehicle_management.menu_vm_config" action="action_import_opening_vins"
               sequence="95" groups="industry360_automotive.group_vehicle_manager"/>
 </odoo>

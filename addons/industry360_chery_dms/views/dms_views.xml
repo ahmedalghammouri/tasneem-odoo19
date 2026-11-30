@@ -114,7 +114,7 @@
         </field>
     </record>
 
-    <menuitem id="menu_i360_dms_root" name="Chery DMS" parent="industry360_automotive.menu_i360_vehicles_root"
+    <menuitem id="menu_i360_dms_root" name="Brands and Chery DMS" parent="industry360_vehicle_management.menu_vm_config"
               sequence="80" groups="industry360_automotive.group_vehicle_manager"/>
     <menuitem id="menu_i360_vehicle_brand" name="Vehicle Brands" parent="menu_i360_dms_root"
               action="action_vehicle_brand" sequence="10"/>
