@@ -6,7 +6,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.industry360_automotive.models.stock_lot import (
-    MANAGER_GROUP, VIN_PATTERN, normalize_vin)
+    COMMERCIAL_STATES, MANAGER_GROUP, VIN_PATTERN, normalize_vin)
 
 COLUMNS = ['vin', 'model', 'model_year', 'trim', 'colour', 'branch', 'location',
            'unit_cost', 'landed_cost', 'commercial_state', 'received_date']
@@ -196,7 +196,8 @@ class ImportOpeningVinsLine(models.TransientModel):
     product_id = fields.Many2one('product.product', string='Variant')
     location_id = fields.Many2one('stock.location', string='Location')
     cost = fields.Float(string='Opening Cost')
-    commercial_state = fields.Char(string='Commercial Status')
+    commercial_state = fields.Selection(
+        [(key, label) for key, label in COMMERCIAL_STATES if key in OPENING_STATES], string='Commercial Status')
     received_date = fields.Datetime(string='Received')
     error = fields.Char(string='Error')
     lot_id = fields.Many2one('stock.lot', string='Created VIN')
