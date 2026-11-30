@@ -1,8 +1,11 @@
 P01 | Home screen with the Vehicle Management app icon | Home
-P02 | Vehicles kanban: photo, specification, colour, VIN, branch, location, price, days in stock, stage and On Hold badges | Vehicle Management > Vehicles
-P03 | Vehicle form: stage bar, header buttons, smart buttons, main photo with the gallery strip | Vehicles > open a vehicle
-P04 | Photos tab: photos grouped by type, star for the main photo, drag to reorder, add photos, specification photos | Vehicle > Photos
-P05 | Full-screen photo viewer with zoom and previous/next | Vehicle > Photos > click a photo
-P06 | Validated vehicle receipt with the Received with Defects button | Inventory > Receipts > a validated vehicle receipt
-P07 | Received with Defects: VIN, note and damage photo (puts the VIN On Hold and gives the branch manager an activity); not confirmed | Receipt > Received with Defects
-P08 | Vehicle On Hold: red ribbon, hold section, Release for Vehicle Managers | Vehicles > a vehicle on hold
+P02 | The app menu: Vehicles (All Vehicles, Reservations, Inspections, Handovers, VIN Corrections), Sales, Reporting, Configuration | Vehicle Management > Vehicles menu
+P03 | Vehicles kanban: photo, specification, colour, VIN, branch, location, price in SAR, days in stock and stage (On Hold in red) | Vehicle Management > Vehicles > All Vehicles
+P04 | Vehicle form: stage bar, header buttons, smart buttons (photos count vehicle and specification photos), main photo with the gallery strip | All Vehicles > open a vehicle
+P05 | Photos tab: photos grouped by type, star for the main photo, drag to reorder, add photos, specification photos | Vehicle > Photos
+P06 | Full-screen photo viewer with zoom and previous/next | Vehicle > Photos > click a photo
+P07 | Validated vehicle receipt (Inventory) with the Received with Defects button | Inventory > Operations > Receipts > a validated vehicle receipt
+P08 | Received with Defects: VIN, note and damage photo (puts the VIN On Hold and gives the branch manager an activity); not confirmed | Receipt > Received with Defects
+P09 | Vehicle On Hold: On Hold step and ribbon, hold type and reason, Release for Vehicle Managers | All Vehicles > a vehicle on hold
+P10 | Reservations list inside the app | Vehicle Management > Vehicles > Reservations
+P11 | Deposits list inside the app: customer, order, VIN, branch, journal, amount, state, decision | Vehicle Management > Sales > Deposits
