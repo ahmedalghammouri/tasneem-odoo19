@@ -2,6 +2,29 @@
 
 Local tags only (nothing pushed). Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.8.0-local (2026-11-30)
+Vehicle Management Phase 3, new addon `industry360_vehicle_crm` (depends on the deals addon, crm, sale_crm).
+- CRM-02 test drives: demo cars (Make Demo Car / End Demo Use, Vehicle Manager only) kept in a Demo
+  Cars location per branch and refused for reservation and sale; Sales > Test Drives with states
+  Booked, Out, Returned, Cancelled, No-show; overlapping bookings refused with a row lock on the car
+  taken before the insert (two users at the same moment: one succeeds, tested with two connections);
+  valid licence before Out; one drive Out per car; calendar by car and salesperson, list, today's
+  kanban; return photos (photo type "Test drive"); printed form EN/AR with signatures and a terms
+  placeholder; on return a follow-up activity and a note in the lead's chatter.
+- CRM-01 leads: model and spec of interest, payment preference, budget, trade-in, preferred branch;
+  Book Test Drive, New Deal (available VINs of the spec in the branch, oldest first, optional
+  reservation) and Trade-in Evaluation; Reporting > Vehicle Leads (pivot, graph) with conversion to deals.
+- Overview home screen (OWL client action, the app opens on it): available stock by model, reserved,
+  ready, deliveries this month, open deposits and deposits needing a decision, deals by stage, discount
+  approvals pending, test drives today, trade-ins in evaluation, over 90 days in stock; stock at cost for
+  Vehicle Managers only. All figures from one server method with the user's rights and branches.
+- Stock ageing: pivot and graph by branch, model, spec and age bucket, age from the first receipt into
+  the branch, buckets in Settings (default 30,60,90,180), cost tied up for Vehicle Managers, filters new
+  or used, on hold, demo cars; refreshed daily and when the buckets change.
+- Demo: two demo cars, six test drives around today, vehicle interest on the five demo leads, five
+  more vehicles available, demo receipts back-dated so every age bucket shows.
+- Tests: 144 passed, 0 failed (9 new).
+
 ## v0.7.0-local (2026-11-30)
 Vehicle Management Phase 2, new addon `industry360_vehicle_deals` (depends on the app; no core edits).
 - Deals (Sales > Deals): kanban by stage computed from the existing states (Quotation, Reserved,

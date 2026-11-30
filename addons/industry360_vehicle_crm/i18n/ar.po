@@ -1,0 +1,1264 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_vehicle_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 19:27+0000\n"
+"PO-Revision-Date: 2026-11-30 19:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_vehicle_crm
+#: model:ir.actions.report,print_report_name:industry360_vehicle_crm.action_report_test_drive
+msgid "'Test drive %s' % object.name"
+msgstr "'تجربة قيادة %s' % object.name"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_in__half
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_out__half
+msgid "1/2"
+msgstr "1/2"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_in__quarter
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_out__quarter
+msgid "1/4"
+msgstr "1/4"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_in__three_quarters
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_out__three_quarters
+msgid "3/4"
+msgstr "3/4"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_kanban
+msgid "<i class=\"fa fa-user-o me-1\" title=\"Customer\"/>"
+msgstr "<i class=\"fa fa-user-o me-1\" title=\"العميل\"/>"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "<strong>Damage note:</strong>"
+msgstr "<strong>ملاحظة الأضرار:</strong>"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "A finished test drive cannot be changed."
+msgstr "لا يمكن تعديل تجربة قيادة منتهية."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "A test drive starts as Booked."
+msgstr "تبدأ تجربة القيادة بحالة «محجوزة»."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_age_days
+msgid "Age (days)"
+msgstr "العمر (أيام)"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_age_bucket
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "Age Bucket"
+msgstr "فئة العمر"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/res_company.py:0
+msgid ""
+"Age buckets must be increasing whole numbers of days, for example "
+"30,60,90,180."
+msgstr "يجب أن تكون فئات العمر أعدادًا صحيحة متزايدة من الأيام، مثل 30,60,90,180."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__suggested_lot_ids
+msgid "Available VINs"
+msgstr "أرقام الهياكل المتاحة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_new_deal_wizard_form
+msgid "Available VINs of this spec in the branch (oldest in stock first)"
+msgstr "أرقام الهياكل المتاحة لهذه المواصفات في الفرع (الأقدم في المخزون أولًا)"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Available stock"
+msgstr "المخزون المتاح"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
+msgid "Average"
+msgstr "المتوسط"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_form_inherit_vehicle
+msgid "Book Test Drive"
+msgstr "حجز تجربة قيادة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_crm.action_test_drives
+msgid ""
+"Book a demo car for a customer. Overlapping bookings of the same car are "
+"refused."
+msgstr "احجز سيارة تجربة لعميل. يُرفض الحجز المتداخل لنفس السيارة."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__state__booked
+msgid "Booked"
+msgstr "محجوزة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "Booked or Out"
+msgstr "محجوزة أو خارج المعرض"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Booking"
+msgstr "الحجز"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__company_id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__company_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_budget
+msgid "Budget"
+msgstr "الميزانية"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Call %s about the test drive."
+msgstr "اتصل بـ %s بخصوص تجربة القيادة."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_new_deal_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__state__cancelled
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Car Out"
+msgstr "خروج السيارة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Car Returned"
+msgstr "عودة السيارة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__crm_lead__i360_payment_pref__cash
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+msgid "Choose the model (and if known the spec) of interest first."
+msgstr "اختر الطراز (والمواصفات إن عُرفت) أولًا."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_converted
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
+msgid "Converted to a Deal"
+msgstr "تحوّل إلى صفقة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_age_cost
+msgid "Cost Tied Up"
+msgstr "التكلفة المجمّدة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_new_deal_wizard_form
+msgid "Create Quotation"
+msgstr "إنشاء عرض سعر"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__partner_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Customer"
+msgstr "العميل"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__customer_signature
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Customer Signature"
+msgstr "توقيع العميل"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__damage_note
+msgid "Damage Note"
+msgstr "ملاحظة الأضرار"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Damage or remarks on return"
+msgstr "الأضرار أو الملاحظات عند العودة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__sale_order_id
+msgid "Deal"
+msgstr "الصفقة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/wizard/new_deal_wizard.py:0
+msgid "Deal %s created."
+msgstr "تم إنشاء الصفقة %s."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_deal_count
+msgid "Deals"
+msgstr "الصفقات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Deals by stage"
+msgstr "الصفقات حسب المرحلة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Deliveries this month"
+msgstr "تسليمات هذا الشهر"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__lot_id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_is_demo_car
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "Demo Car"
+msgstr "سيارة تجربة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "Demo Cars"
+msgstr "سيارات التجربة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_warehouse__i360_demo_location_id
+msgid "Demo Cars Location"
+msgstr "موقع سيارات التجربة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid ""
+"Demo car %(car)s is already booked from %(start)s to %(end)s (%(ref)s)."
+msgstr "سيارة التجربة %(car)s محجوزة من %(start)s إلى %(end)s (%(ref)s)."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Demo car %(car)s is already out on test drive %(ref)s."
+msgstr "سيارة التجربة %(car)s خارج المعرض في التجربة %(ref)s."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Demo car %s"
+msgstr "سيارة تجربة %s"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid ""
+"Demo car %s is being booked by another user right now. Please try again."
+msgstr "يحجز مستخدم آخر سيارة التجربة %s الآن. حاول مرة أخرى."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Demo car (VIN)"
+msgstr "سيارة التجربة (رقم الهيكل)"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_vehicle_form_inherit_crm
+msgid "Demo car: used for test drives, it cannot be reserved or sold."
+msgstr "سيارة تجربة: تُستخدم لتجارب القيادة ولا يمكن حجزها أو بيعها."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_stock_warehouse__i360_demo_location_id
+msgid "Demo cars of the branch are kept in this location."
+msgstr "تُحفظ سيارات التجربة للفرع في هذا الموقع."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Demo use ended by %s; the vehicle is back in stock for sale."
+msgstr "أنهى %s استخدام التجربة؛ عادت السيارة إلى مخزون البيع."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Deposits needing a decision"
+msgstr "عرابين تحتاج إلى قرار"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Discount approvals pending"
+msgstr "اعتمادات خصم معلّقة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_overview__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_photo__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_reservation__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_tradein__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Driving Licence"
+msgstr "رخصة القيادة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__licence_number
+msgid "Driving Licence Number"
+msgstr "رقم رخصة القيادة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Driving licence"
+msgstr "رخصة القيادة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_in__empty
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_out__empty
+msgid "Empty"
+msgstr "فارغ"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__date_end
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "End"
+msgstr "النهاية"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_vehicle_form_inherit_crm
+msgid "End Demo Use"
+msgstr "إنهاء استخدام التجربة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "End of demo use %s"
+msgstr "إنهاء استخدام التجربة %s"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Enter the driving licence number and expiry before the car goes out."
+msgstr "أدخل رقم رخصة القيادة وتاريخ انتهائها قبل خروج السيارة."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__crm_lead__i360_payment_pref__finance
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
+msgid "Finance"
+msgstr "تمويل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Follow up test drive %s"
+msgstr "متابعة تجربة القيادة %s"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__fuel_in
+msgid "Fuel In"
+msgstr "الوقود عند العودة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__fuel_out
+msgid "Fuel Out"
+msgstr "الوقود عند الخروج"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Fuel in"
+msgstr "الوقود عند العودة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Fuel out"
+msgstr "الوقود عند الخروج"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_in__full
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_out__full
+msgid "Full"
+msgstr "ممتلئ"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_has_tradein
+msgid "Has a Trade-in"
+msgstr "لديه سيارة للاستبدال"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_test_drive_count
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_test_drive_count
+msgid "I360 Test Drive Count"
+msgstr "عدد تجارب القيادة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_tradein_count
+msgid "I360 Tradein Count"
+msgstr "عدد سيارات الاستبدال"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_overview__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_photo__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_reservation__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_tradein__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_warehouse__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__message_has_error
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد رسائل بها خطأ في التسليم."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_age_since
+msgid "In the Company Since"
+msgstr "في الفرع منذ"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_crm_lead
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__lead_id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__lead_id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_tradein__i360_lead_id
+msgid "Lead"
+msgstr "العميل المحتمل"
+
+#. module: industry360_vehicle_crm
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_leads
+msgid "Leads"
+msgstr "العملاء المحتملون"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__licence_attachment
+msgid "Licence Copy"
+msgstr "صورة الرخصة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__licence_expiry
+msgid "Licence Expiry"
+msgstr "انتهاء الرخصة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__licence_filename
+msgid "Licence Filename"
+msgstr "اسم ملف الرخصة"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Licence expiry"
+msgstr "انتهاء الرخصة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Made a demo car by %s."
+msgstr "جعلها %s سيارة تجربة."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_vehicle_form_inherit_crm
+msgid "Make Demo Car"
+msgstr "جعلها سيارة تجربة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_spec_tmpl_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "Model"
+msgstr "الطراز"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__product_id
+msgid "Model and Spec"
+msgstr "الطراز والمواصفات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_interest_tmpl_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
+msgid "Model of Interest"
+msgstr "الطراز المطلوب"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "My Test Drives"
+msgstr "تجاربي"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "New"
+msgstr "جديدة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_form_inherit_vehicle
+msgid "New Deal"
+msgstr "صفقة جديدة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_new_deal_wizard
+msgid "New Deal from a Lead"
+msgstr "صفقة جديدة من عميل محتمل"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية النشاط التالي في التقويم"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_crm.action_test_drives
+msgid "No test drives yet"
+msgstr "لا توجد تجارب قيادة بعد"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__state__no_show
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "No-show"
+msgstr "لم يحضر"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "Not Demo Cars"
+msgstr "ليست سيارات تجربة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__odometer_in
+msgid "Odometer In (km)"
+msgstr "العداد عند العودة (كم)"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__odometer_out
+msgid "Odometer Out (km)"
+msgstr "العداد عند الخروج (كم)"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Odometer and Fuel"
+msgstr "العداد والوقود"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Odometer in (km)"
+msgstr "العداد عند العودة (كم)"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Odometer out (km)"
+msgstr "العداد عند الخروج (كم)"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "On Hold"
+msgstr "معلّقة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Only a Vehicle Manager can end the demo use of a vehicle."
+msgstr "لا ينهي استخدام التجربة إلا مدير السيارات."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Only a Vehicle Manager can make a vehicle a demo car."
+msgstr "لا يجعل السيارة سيارة تجربة إلا مدير السيارات."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Only an available new vehicle can become a demo car (%s)."
+msgstr "لا تصبح سيارة تجربة إلا سيارة جديدة متاحة (%s)."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Open deposits"
+msgstr "العرابين المفتوحة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_new_deal_wizard__lot_id
+msgid "Optional: the VIN is reserved on the new quotation."
+msgstr "اختياري: يُحجز رقم الهيكل على عرض السعر الجديد."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Other"
+msgstr "أخرى"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__state__out
+msgid "Out"
+msgstr "خارج المعرض"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__out_on
+msgid "Out at"
+msgstr "وقت الخروج"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Over 90 days in stock"
+msgstr "أكثر من 90 يومًا في المخزون"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/overview/overview.xml:0
+#: model:ir.actions.client,name:industry360_vehicle_crm.action_vm_overview
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_payment_pref
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
+msgid "Payment Preference"
+msgstr "طريقة الدفع المفضلة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_branch_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
+msgid "Preferred Branch"
+msgstr "الفرع المفضل"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Print Form"
+msgstr "طباعة النموذج"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Ready for handover"
+msgstr "جاهزة للتسليم"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/overview/overview.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Reserved"
+msgstr "محجوزة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Return"
+msgstr "العودة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__photo_ids
+msgid "Return Photos"
+msgstr "صور العودة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__state__returned
+msgid "Returned"
+msgstr "عادت"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__returned_on
+msgid "Returned at"
+msgstr "وقت العودة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في إرسال الرسائل النصية"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__user_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+msgid "Set the customer of the lead first."
+msgstr "حدد عميل الفرصة أولًا."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Signatures"
+msgstr "التوقيعات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__product_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "Spec"
+msgstr "المواصفات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_interest_product_id
+msgid "Spec of Interest"
+msgstr "المواصفات المطلوبة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__staff_signature
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Staff Signature"
+msgstr "توقيع الموظف"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__date_start
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Start"
+msgstr "البداية"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__state
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_graph
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_pivot
+msgid "Stock Ageing"
+msgstr "أعمار المخزون"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.res_config_settings_view_form_inherit_vehicle_crm
+msgid "Stock Ageing Buckets"
+msgstr "فئات أعمار المخزون"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_company__i360_age_buckets
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_config_settings__i360_age_buckets
+msgid "Stock Ageing Buckets (days)"
+msgstr "فئات أعمار المخزون (أيام)"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Stock at cost"
+msgstr "المخزون بالتكلفة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_test_drive
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_photo__i360_test_drive_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "Test Drive"
+msgstr "تجربة قيادة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.actions.report,name:industry360_vehicle_crm.action_report_test_drive
+msgid "Test Drive Form"
+msgstr "نموذج تجربة القيادة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+#: model:ir.actions.act_window,name:industry360_vehicle_crm.action_test_drives
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_test_drive_ids
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_test_drive_ids
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_test_drives
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_form_inherit_vehicle
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_calendar
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_vehicle_form_inherit_crm
+msgid "Test Drives"
+msgstr "تجارب القيادة"
+
+#. module: industry360_vehicle_crm
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_crm.photo_type_test_drive
+msgid "Test drive"
+msgstr "تجربة قيادة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Test drive %(ref)s booked with demo car %(car)s."
+msgstr "حُجزت تجربة القيادة %(ref)s بسيارة التجربة %(car)s."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Test drive %(ref)s is %(state)s; this action is not possible."
+msgstr "تجربة القيادة %(ref)s حالتها %(state)s؛ هذا الإجراء غير ممكن."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Test drive %(ref)s returned: %(car)s, %(km)s km. %(note)s"
+msgstr "عادت تجربة القيادة %(ref)s: %(car)s، %(km)s كم. %(note)s"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "Test drive terms to be provided by Tasneem (placeholder)."
+msgstr "شروط تجربة القيادة تقدمها تسنيم (نص مؤقت)."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Test drives today"
+msgstr "تجارب القيادة اليوم"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "The driving licence of %s has expired: the car cannot go out."
+msgstr "رخصة قيادة %s منتهية: لا يمكن خروج السيارة."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "The end of a test drive must be after its start."
+msgstr "يجب أن تكون نهاية تجربة القيادة بعد بدايتها."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "The odometer on return cannot be lower than when the car went out."
+msgstr "لا يمكن أن يكون العداد عند العودة أقل منه عند الخروج."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__is_today
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: industry360_vehicle_crm
+#: model:ir.actions.act_window,name:industry360_vehicle_crm.action_test_drives_today
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_test_drives_today
+msgid "Today's Test Drives"
+msgstr "تجارب القيادة اليوم"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_form_inherit_vehicle
+msgid "Trade-in Evaluation"
+msgstr "تقييم سيارة الاستبدال"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_vehicle_tradein
+msgid "Trade-in Vehicle"
+msgstr "سيارة الاستبدال"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_form_inherit_vehicle
+msgid "Trade-ins"
+msgstr "سيارات الاستبدال"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Trade-ins in evaluation"
+msgstr "سيارات استبدال قيد التقييم"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.res_config_settings_view_form_inherit_vehicle_crm
+msgid "Upper limits in days, separated by commas (default 30,60,90,180)."
+msgstr "الحدود العليا بالأيام مفصولة بفواصل (الافتراضي 30,60,90,180)."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_res_company__i360_age_buckets
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_res_config_settings__i360_age_buckets
+msgid ""
+"Upper limits of the age buckets in days, separated by commas. Default "
+"30,60,90,180 gives 0-30, 31-60, 61-90, 91-180 and >180."
+msgstr "الحدود العليا لفئات العمر بالأيام مفصولة بفواصل. الافتراضي 30,60,90,180 يعطي 0-30 و31-60 و61-90 و91-180 و>180."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Use \"Make Demo Car\" or \"End Demo Use\" to change the demo car flag."
+msgstr "استخدم «جعلها سيارة تجربة» أو «إنهاء استخدام التجربة» لتغيير حالة سيارة التجربة."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Use the test drive buttons to change its status."
+msgstr "استخدم أزرار تجربة القيادة لتغيير حالتها."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
+msgid "Used"
+msgstr "مستعملة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_stock_lot__i360_is_demo_car
+msgid "Used for test drives: cannot be reserved or sold while flagged."
+msgstr "تُستخدم لتجارب القيادة: لا تُحجز ولا تُباع طالما هي سيارة تجربة."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/wizard/new_deal_wizard.py:0
+msgid "VIN %s is not available for this spec in this branch."
+msgstr "رقم الهيكل %s غير متاح لهذه المواصفات في هذا الفرع."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__lot_id
+msgid "VIN to Reserve"
+msgstr "رقم الهيكل للحجز"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Vehicle %s has open test drives; cancel or finish them first."
+msgstr "للسيارة %s تجارب قيادة مفتوحة؛ ألغها أو أنهها أولًا."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid ""
+"Vehicle %s is a demo car: it cannot be reserved or sold. A Vehicle Manager "
+"must end its demo use first."
+msgstr "السيارة %s سيارة تجربة: لا يمكن حجزها أو بيعها. يجب أن ينهي مدير السيارات استخدام التجربة أولًا."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Vehicle %s is a demo car: it cannot be sold."
+msgstr "السيارة %s سيارة تجربة: لا يمكن بيعها."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Vehicle %s is not a demo car."
+msgstr "السيارة %s ليست سيارة تجربة."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Vehicle %s is not in stock."
+msgstr "السيارة %s غير موجودة في المخزون."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_form_inherit_vehicle
+msgid "Vehicle Interest"
+msgstr "اهتمام السيارة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.actions.act_window,name:industry360_vehicle_crm.action_vehicle_leads_report
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_leads_report
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vehicle_leads_graph
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vehicle_leads_pivot
+msgid "Vehicle Leads"
+msgstr "عملاء السيارات المحتملون"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_vehicle_overview
+msgid "Vehicle Management Overview"
+msgstr "نظرة عامة على إدارة السيارات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_vehicle_photo
+msgid "Vehicle Photo"
+msgstr "صورة السيارة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_vehicle_reservation
+msgid "Vehicle Reservation"
+msgstr "حجز سيارة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.actions.server,name:industry360_vehicle_crm.cron_vehicle_ageing_ir_actions_server
+msgid "Vehicles: refresh stock ageing"
+msgstr "السيارات: تحديث أعمار المخزون"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_stock_warehouse
+msgid "Warehouse"
+msgstr "المستودع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "Warehouse %s has no Demo Cars location."
+msgstr "المستودع %s ليس له موقع لسيارات التجربة."
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "company_id"
+msgstr "الفرع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+msgid "i360_lead_id"
+msgstr "العميل المحتمل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
+msgid "lead_id"
+msgstr "العميل المحتمل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
+msgid "lot_id"
+msgstr "lot_id"

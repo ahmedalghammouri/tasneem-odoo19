@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_vm_overview" model="ir.actions.client">
+        <field name="name">Overview</field>
+        <field name="tag">industry360_vehicle_overview</field>
+        <field name="path">vehicle-overview</field>
+    </record>
+</odoo>

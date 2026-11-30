@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Opening the app lands on the Overview. -->
+    <record id="industry360_vehicle_management.menu_vm_root" model="ir.ui.menu">
+        <field name="action" ref="action_vm_overview"/>
+    </record>
+    <menuitem id="menu_vm_test_drives" name="Test Drives" parent="industry360_vehicle_management.menu_vm_sales"
+              action="action_test_drives" sequence="5"/>
+    <menuitem id="menu_vm_test_drives_today" name="Today's Test Drives" parent="industry360_vehicle_management.menu_vm_sales"
+              action="action_test_drives_today" sequence="6"/>
+    <menuitem id="menu_vm_leads" name="Leads" parent="industry360_vehicle_management.menu_vm_sales"
+              action="crm.crm_lead_action_pipeline" sequence="0"/>
+    <menuitem id="menu_vm_leads_report" name="Vehicle Leads" parent="industry360_vehicle_management.menu_vm_reporting"
+              action="action_vehicle_leads_report" sequence="3"/>
+</odoo>

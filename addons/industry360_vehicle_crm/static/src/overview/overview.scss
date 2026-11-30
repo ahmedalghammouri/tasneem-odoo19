@@ -1,0 +1,21 @@
+.o_i360_overview {
+    background-color: $o-view-background-color;
+
+    .o_i360_overview_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+    }
+
+    .o_i360_tile {
+        min-height: 96px;
+        .card-body a:hover .fw-bold {
+            text-decoration: underline;
+        }
+    }
+
+    .o_i360_tile_available,
+    .o_i360_tile_deals {
+        grid-row: span 2;
+    }
+}
