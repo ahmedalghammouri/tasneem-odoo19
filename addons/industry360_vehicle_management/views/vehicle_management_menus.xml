@@ -64,6 +64,9 @@
     <menuitem id="menu_vm_bank_deals" name="Bank Deals" parent="menu_vm_reporting"
               action="action_vm_bank_deals" sequence="30"
               groups="industry360_automotive.group_vehicle_user"/>
+    <menuitem id="menu_vm_cashier_closing" name="Daily Cash Receipts" parent="menu_vm_reporting"
+              action="action_vm_cashier_closing" sequence="35"
+              groups="industry360_vehicle_management.group_vehicle_cashier,account.group_account_invoice,industry360_automotive.group_vehicle_manager"/>
     <menuitem id="menu_vm_analysis" name="Vehicle Analysis" parent="menu_vm_reporting"
               action="action_vm_vehicle_analysis" sequence="40"/>
 

@@ -28,7 +28,41 @@ class ResCompany(models.Model):
         self._i360_demo_draft_landed_cost(demo_receipt)
         self._i360_demo_photos()
         self._i360_demo_hold_reasons()
+        self._i360_demo_fix_deposits()
         return True
+
+    def _i360_demo_fix_deposits(self):
+        """v0.6.0: the demo deposits were posted in the parent company's bank. Recreate them as deposit
+        documents in their branch's bank journal (synthetic data), and point the retained deposits
+        account of the dev companies to an 'other income' account (pending the accountant)."""
+        if 'industry360.vehicle.deposit' not in self.env:
+            return
+        Deposit = self.env['industry360.vehicle.deposit'].sudo()
+        payments = self.env['account.payment'].sudo().search([
+            ('i360_sale_order_id', '!=', False), ('i360_vm_deposit_id', '=', False),
+            ('payment_type', '=', 'inbound'), ('state', 'in', ('in_process', 'paid'))]).filtered(
+            lambda p: p.company_id != p.i360_sale_order_id.company_id)
+        for payment in payments:
+            order = payment.i360_sale_order_id
+            receivable = payment.move_id.line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+            invoices = receivable.matched_debit_ids.debit_move_id.move_id.filtered(lambda m: m.move_type == 'out_invoice')
+            receivable.remove_move_reconcile()
+            payment.action_draft()
+            payment.action_cancel()
+            deposit = Deposit.with_company(order.company_id).create({
+                'sale_order_id': order.id, 'amount': payment.amount, 'payment_method': 'transfer',
+                'date': payment.date, 'note': 'Synthetic demo deposit recreated in the branch bank journal (v0.6.0); '
+                                              f'replaces payment {payment.name}.'})
+            deposit.action_confirm_receipt()
+            invoices.filtered(lambda m: m.state == 'posted')._i360_apply_deposits()
+            deposit._i360_refresh()
+            if order.state == 'cancel':
+                deposit._i360_needs_decision('The order was cancelled (synthetic demo).')
+        for company in self.env['res.company'].sudo().search([('i360_dep_retained_account_id', '=', False)]):
+            account = self.env['account.account'].sudo().with_company(company).search([
+                ('company_ids', 'in', company.root_id.id), ('account_type', '=', 'income_other')], limit=1)
+            if account:
+                company.i360_dep_retained_account_id = account
 
     # -- placeholder photos (plain drawings, no real brand images) --------------------------
     COLOURS = {'white': (236, 238, 241), 'black': (38, 41, 46), 'silver': (178, 184, 191)}

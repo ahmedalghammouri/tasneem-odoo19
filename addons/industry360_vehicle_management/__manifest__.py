@@ -27,6 +27,7 @@ vehicles with defects (INV-02) and manager-only reservation extension (RES-02).
         'security/ir.model.access.csv',
         'data/vehicle_photo_type_data.xml',
         'data/vehicle_management_data.xml',
+        'data/deposit_data.xml',
         'views/vehicle_photo_views.xml',
         'views/stock_lot_views.xml',
         'views/product_views.xml',
@@ -36,6 +37,7 @@ vehicles with defects (INV-02) and manager-only reservation extension (RES-02).
         'wizard/vehicle_hold_wizard_views.xml',
         'wizard/receipt_defect_wizard_views.xml',
         'report/sale_report_templates.xml',
+        'report/deposit_reports.xml',
         'views/vehicle_management_menus.xml',
     ],
     'assets': {

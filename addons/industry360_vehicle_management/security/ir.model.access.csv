@@ -14,3 +14,7 @@ access_vm_pdi_stock_user,vm.pdi.stock.user,industry360_automotive.model_industry
 access_vm_pdi_line_stock_user,vm.pdi.line.stock.user,industry360_automotive.model_industry360_vehicle_pdi_line,stock.group_stock_user,1,1,1,1
 access_vm_pdi_template_stock_user,vm.pdi.template.stock.user,industry360_automotive.model_industry360_pdi_template,stock.group_stock_user,1,0,0,0
 access_vm_pdi_template_item_stock_user,vm.pdi.template.item.stock.user,industry360_automotive.model_industry360_pdi_template_item,stock.group_stock_user,1,0,0,0
+access_vehicle_deposit_user,vehicle.deposit.user,model_industry360_vehicle_deposit,industry360_automotive.group_vehicle_user,1,1,1,1
+access_vehicle_deposit_accountant,vehicle.deposit.accountant,model_industry360_vehicle_deposit,account.group_account_invoice,1,1,1,0
+access_deposit_decision_wizard,deposit.decision.wizard,model_industry360_deposit_decision_wizard,industry360_automotive.group_vehicle_manager,1,1,1,1
+access_deposit_transfer_wizard,deposit.transfer.wizard,model_industry360_deposit_transfer_wizard,industry360_automotive.group_vehicle_manager,1,1,1,1
