@@ -1,0 +1,6 @@
+D01 | Deposits list: number per branch, customer, order, VIN, journal, amount, applied, open and status, with totals | Vehicle Management > Sales > Deposits
+D02 | Deposit form: received, applied to the invoice, payment and Print Receipt | Sales > Deposits > a deposit
+D03 | Deposit receipt in the customer language: amount in figures and in words, VIN, method, received by, terms placeholder | Deposit > Print Receipt
+D04 | Pro forma with the deposits received and the balance due | Sales order > Print > Pro Forma
+D05 | Deposit that needs a decision (order cancelled): Refund or Retain, Transfer, Keep for the Order, activities for the salesperson and the branch manager | Sales > Deposits > Needs Decision
+D06 | Settings: deposit accounting (pending the accountant, FR-06), deposit required to reserve with a minimum, retained deposits account | Configuration > Settings > Vehicles
