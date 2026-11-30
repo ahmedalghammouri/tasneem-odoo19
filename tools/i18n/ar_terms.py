@@ -96,6 +96,7 @@ AR.update({
     "Deposit decision needed": "يلزم قرار بشأن العربون",
     "Deposit excess: refund or apply": "زيادة في العربون: استرداد أو تطبيق",
     "Deposit received": "عربون مستلم",
+    "Less: deposit received": "يُخصم: عربون مستلم",
     "Deposit received by %(user)s (%(mode)s).": "استلم العربون %(user)s (%(mode)s).",
     "Deposit refund %(deposit)s: %(reason)s": "استرداد العربون %(deposit)s: %(reason)s",
     "Deposit transfer %s": "تحويل العربون %s",

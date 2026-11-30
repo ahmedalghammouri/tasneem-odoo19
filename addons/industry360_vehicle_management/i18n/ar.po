@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 13:56+0000\n"
-"PO-Revision-Date: 2026-11-30 13:56+0000\n"
+"POT-Creation-Date: 2026-11-30 14:44+0000\n"
+"PO-Revision-Date: 2026-11-30 14:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -656,11 +656,6 @@ msgid "Deposit excess: refund or apply"
 msgstr "زيادة في العربون: استرداد أو تطبيق"
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_proforma_document_deposits
-msgid "Deposit received"
-msgstr "عربون مستلم"
-
-#. module: industry360_vehicle_management
 #. odoo-python
 #: code:addons/industry360_vehicle_management/models/deposit.py:0
 msgid "Deposit received by %(user)s (%(mode)s)."
@@ -1095,6 +1090,11 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_proforma_document_deposits
+msgid "Less: deposit received"
+msgstr "يُخصم: عربون مستلم"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_list_price

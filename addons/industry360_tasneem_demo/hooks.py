@@ -186,6 +186,10 @@ class Demo:
 
     # -- scenario -------------------------------------------------------
     def run(self):
+        # The vehicle products must carry the company's default sales tax before any demo
+        # order is created, or the order lines are created without VAT (v0.6.2).
+        self.env['product.template']._i360_assign_default_taxes()
+        self.env['product.template'].invalidate_model(['taxes_id', 'supplier_taxes_id'])
         self.partners()
         # PO 1: Al Khobar, 6 vehicles, one landed cost on the receipt.
         _po1, receipt1, lots_khb = self.receive(self.khb, self.wh_khb, self.suppliers[0], [
@@ -262,6 +266,21 @@ class Demo:
         _logger.info('Tasneem synthetic demo data created.')
 
 
-def post_init_hook(env):
+def _run_demo(env):
     Demo(env).run()
     env['res.company']._i360_demo_manual_extras()
+
+
+def post_init_hook(env):
+    # When the setup module is installed in the same run, the Saudi chart of accounts (and with
+    # it the default sales tax and the journals) is only loaded once the registry is ready (see
+    # industry360_tasneem_setup._load_saudi_chart). The demo must run after it, or its orders are
+    # created without VAT and its landed costs without a journal.
+    pending = getattr(env.registry, '_auto_install_template', None)
+    if pending:
+        def chart_then_demo(env):
+            pending(env)
+            _run_demo(env)
+        env.registry._auto_install_template = chart_then_demo
+    else:
+        _run_demo(env)

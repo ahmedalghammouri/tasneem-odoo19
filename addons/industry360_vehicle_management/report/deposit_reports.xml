@@ -35,6 +35,7 @@
     </template>
 
     <template id="report_vehicle_deposit">
+        <t t-set="lang" t-value="docs[:1].partner_id.lang or 'ar_001'"/>
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
                 <t t-set="lang" t-value="doc.partner_id.lang or 'ar_001'"/>
@@ -110,8 +111,8 @@
             <t t-set="i360_deposits" t-value="order._i360_pro_forma_deposits()"/>
             <table t-if="i360_deposits" class="i360_table i360_proforma_deposits" style="width: 50%;">
                 <tr t-foreach="i360_deposits" t-as="dep">
-                    <td>Deposit received <span dir="ltr" t-field="dep.name"/></td>
-                    <td><span class="i360_deposit_amount" dir="ltr" t-out="-dep.amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                    <td>Less: deposit received <span dir="ltr" t-field="dep.name"/></td>
+                    <td><span class="i360_deposit_amount" t-out="dep.amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
                 </tr>
                 <tr><td><strong>Balance due</strong></td>
                     <td><strong><span class="i360_balance_due" t-out="order.amount_total - sum(i360_deposits.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></strong></td></tr>

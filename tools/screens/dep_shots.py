@@ -14,7 +14,7 @@ PW = open(os.path.join(ROOT, '.local', 'screens_secret.txt')).read().strip()
 BASE = 'http://127.0.0.1:8069'
 OUT = os.path.join(ROOT, 'docs', 'manual', 'screens_dep')
 os.makedirs(OUT, exist_ok=True)
-DEP_APPLIED, DEP_DECISION, ORDER_PROFORMA = 4, 2, 7
+DEP_APPLIED, DEP_DECISION, ORDER_PROFORMA = 4, 2, 10  # S00010: taxed quotation with a received deposit (v0.6.2)
 LANGS = sys.argv[1].split(',') if len(sys.argv) > 1 else ['en_US', 'ar_001']
 ONLY = set(sys.argv[2:])
 manifest = {}
@@ -110,17 +110,22 @@ with sync_playwright() as p:
             settle(pg, 500)
             snap(pg, 'D06', lang, 'Settings: deposit accounting (pending the accountant, FR-06), deposit required to '
                  'reserve and minimum, retained deposits account', 'Vehicle Management > Configuration > Settings')
-        if want('D03') or want('D04'):
-            partner_ids = rpc(pg, 'sale.order', 'read', [[ORDER_PROFORMA], ['partner_id']])[0]['partner_id'][:1]
+        for sid, model, rec_id in (('D03', 'industry360.vehicle.deposit', DEP_APPLIED),
+                                   ('D04', 'sale.order', ORDER_PROFORMA)):
+            if not want(sid):
+                continue
+            partner_ids = rpc(pg, model, 'read', [[rec_id], ['partner_id']])[0]['partner_id'][:1]
             old = rpc(pg, 'res.partner', 'read', [partner_ids, ['lang']])[0]['lang']
             rpc(pg, 'res.partner', 'write', [partner_ids, {'lang': lang}])
             try:
-                go(pg, f'/report/html/industry360_vehicle_management.report_vehicle_deposit/{DEP_APPLIED}')
-                snap(pg, 'D03', lang, 'Deposit receipt (customer language): amount in figures and words, VIN, '
-                     'payment method, received by, terms placeholder', 'Deposit > Print Receipt', full=True)
-                go(pg, f'/report/html/industry360_automotive_reports.report_vehicle_proforma/{ORDER_PROFORMA}')
-                snap(pg, 'D04', lang, 'Pro forma with the deposits received and the balance due',
-                     'Sales order > Print > Pro Forma', '.i360_proforma_deposits', full=True)
+                if sid == 'D03':
+                    go(pg, f'/report/html/industry360_vehicle_management.report_vehicle_deposit/{rec_id}')
+                    snap(pg, 'D03', lang, 'Deposit receipt (customer language): amount in figures and words, VIN, '
+                         'payment method, received by, terms placeholder', 'Deposit > Print Receipt', full=True)
+                else:
+                    go(pg, f'/report/html/industry360_automotive_reports.report_vehicle_proforma/{rec_id}')
+                    snap(pg, 'D04', lang, 'Pro forma with the deposits received and the balance due',
+                         'Sales order > Print > Pro Forma', '.i360_proforma_deposits', full=True)
             finally:
                 rpc(pg, 'res.partner', 'write', [partner_ids, {'lang': old}])
         ctx.close()
