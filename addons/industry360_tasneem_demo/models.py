@@ -64,10 +64,12 @@ class ResCompany(models.Model):
             deposit._i360_refresh()
             if order.state == 'cancel':
                 deposit._i360_needs_decision('The order was cancelled (synthetic demo).')
-        for company in self.env['res.company'].sudo().search([('i360_dep_retained_account_id', '=', False)]):
-            account = self.env['account.account'].sudo().with_company(company).search([
-                ('company_ids', 'in', company.root_id.id), ('account_type', '=', 'income_other')], limit=1)
-            if account:
+        # dev only: 'Other Income' of the Saudi chart, labelled pending the accountant (FR-06)
+        account = self.env['account.account'].sudo().with_context(lang='en_US').search([
+            ('name', '=', 'Other Income'), ('account_type', 'in', ('income', 'income_other'))], limit=1)
+        for company in self.env['res.company'].sudo().search([]):
+            current = company.i360_dep_retained_account_id
+            if account and (not current or current.with_context(lang='en_US').name == 'Cash Difference Gain'):
                 company.i360_dep_retained_account_id = account
 
     # -- placeholder photos (plain drawings, no real brand images) --------------------------
