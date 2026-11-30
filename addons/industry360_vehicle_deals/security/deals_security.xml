@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_used_car_evaluator" model="res.groups">
+        <field name="name">Used Car Evaluator</field>
+        <field name="sequence">16</field>
+        <field name="privilege_id" ref="industry360_automotive.res_groups_privilege_vehicles"/>
+        <field name="implied_ids" eval="[(4, ref('industry360_automotive.group_vehicle_user'))]"/>
+        <field name="comment">Evaluates trade-in vehicles (condition checklist and offered value).</field>
+    </record>
+
+    <record id="group_vehicle_general_manager" model="res.groups">
+        <field name="name">General Manager (Vehicles)</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="industry360_automotive.res_groups_privilege_vehicles"/>
+        <field name="implied_ids" eval="[(4, ref('industry360_automotive.group_vehicle_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Approves discounts above the Vehicle Manager limit and trade-ins above the threshold.</field>
+    </record>
+
+    <record id="rule_tradein_company" model="ir.rule">
+        <field name="name">Trade-in: multi-company</field>
+        <field name="model_id" ref="model_industry360_vehicle_tradein"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_checklist_line_company" model="ir.rule">
+        <field name="name">Deal checklist line: multi-company</field>
+        <field name="model_id" ref="model_industry360_deal_checklist_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_checklist_template_company" model="ir.rule">
+        <field name="name">Deal checklist template: multi-company</field>
+        <field name="model_id" ref="model_industry360_deal_checklist_template"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

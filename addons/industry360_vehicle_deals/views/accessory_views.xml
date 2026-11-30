@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_inherit_deals" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.vehicle.deals</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="i360_is_accessory"/>
+                <field name="i360_accessory_id" invisible="not i360_is_accessory"/>
+                <field name="i360_is_used" readonly="1" invisible="not i360_is_used"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_form_inherit_deals" model="ir.ui.view">
+        <field name="name">stock.lot.vm.form.inherit.deals</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="industry360_vehicle_management.view_vm_vehicle_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='history']" position="before">
+                <page string="Fitted Accessories" name="fitted_accessories">
+                    <field name="i360_fitted_accessory_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="accessory_id" optional="show"/>
+                            <field name="charge"/>
+                            <field name="order_id"/>
+                            <field name="date"/>
+                            <field name="source"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='history']" position="inside">
+                <group string="Delivery" name="i360_delivery" invisible="not i360_warranty_start">
+                    <group>
+                        <field name="i360_warranty_start"/>
+                        <field name="i360_plate"/>
+                        <field name="i360_istimara_number"/>
+                        <field name="i360_istimara_expiry"/>
+                    </group>
+                    <group>
+                        <field name="i360_insurer_id"/>
+                        <field name="i360_policy_number"/>
+                        <field name="i360_policy_expiry"/>
+                        <field name="i360_delivery_odometer"/>
+                        <field name="i360_keys_delivered"/>
+                    </group>
+                </group>
+                <group name="i360_tradein" invisible="not i360_tradein_id">
+                    <field name="i360_tradein_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

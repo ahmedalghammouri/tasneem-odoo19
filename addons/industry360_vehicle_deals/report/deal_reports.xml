@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- FNC-03: the bank pro forma shows the financed amount. -->
+    <template id="report_vehicle_proforma_document_financing"
+              inherit_id="industry360_automotive_reports.report_vehicle_proforma_document" priority="30">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-set="i360_fin" t-value="order._i360_financing()"/>
+            <table t-if="i360_fin" class="i360_table i360_proforma_financing" style="width: 50%;">
+                <tr><td>Finance provider</td><td><span dir="auto" t-field="i360_fin.provider_id.name"/></td></tr>
+                <tr><td>Total</td>
+                    <td><span t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td></tr>
+                <tr t-if="order.i360_vm_deposit_received"><td>Less: deposits received</td>
+                    <td><span t-out="order.i360_vm_deposit_received" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td></tr>
+                <tr t-if="order.i360_tradein_allowance"><td>Less: trade-in allowance</td>
+                    <td><span t-out="order.i360_tradein_allowance" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td></tr>
+                <tr t-if="i360_fin.customer_down_payment"><td>Less: customer down payment</td>
+                    <td><span t-out="i360_fin.customer_down_payment" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td></tr>
+                <tr><td><strong>Financed amount</strong></td>
+                    <td><strong><span class="i360_financed_amount" t-out="order.i360_bank_amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></strong></td></tr>
+            </table>
+        </xpath>
+    </template>
+
+    <!-- HND-02: dealer fields, fitted accessories and the handover checklist on the printed record. -->
+    <template id="report_handover_record_document_deals"
+              inherit_id="industry360_automotive_reports.report_handover_record_document" priority="30">
+        <xpath expr="//div[hasclass('i360_box')]" position="before">
+            <table class="i360_table i360_handover_dealer">
+                <tr><th>Plate number</th><td><span dir="ltr" t-field="handover.i360_plate"/></td>
+                    <th>Warranty start</th><td><span t-field="handover.lot_id.i360_warranty_start" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td></tr>
+                <tr><th>Istimara number</th><td><span dir="ltr" t-field="handover.i360_istimara_number"/></td>
+                    <th>Istimara expiry</th><td><span t-field="handover.i360_istimara_expiry" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td></tr>
+                <tr><th>Insurer</th><td><span dir="auto" t-field="handover.i360_insurer_id.name"/></td>
+                    <th>Policy number</th><td><span dir="ltr" t-field="handover.i360_policy_number"/></td></tr>
+                <tr><th>Policy expiry</th><td colspan="3"><span t-field="handover.i360_policy_expiry" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td></tr>
+            </table>
+            <t t-set="i360_lines" t-value="handover.sale_order_id.i360_handover_line_ids.filtered(lambda l: l.applicable)"/>
+            <table t-if="i360_lines" class="i360_table i360_handover_checklist">
+                <thead><tr><th>Handover checklist</th><th>Done</th><th>By</th><th>Note</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="i360_lines" t-as="line">
+                        <td><span t-out="line.name"/><t t-if="line.info"> (<span dir="auto" t-out="line.info"/>)</t></td>
+                        <td><t t-if="line.done">&#10004;</t><t t-else="">-</t></td>
+                        <td><span dir="auto" t-out="line.done_by_id.name or ''"/></td>
+                        <td><span dir="auto" t-out="line.note or ''"/></td>
+                    </tr>
+                </tbody>
+            </table>
+        </xpath>
+        <xpath expr="//div[hasclass('i360_box')]" position="inside">
+            <t t-if="handover.i360_fitted_accessories"><br/><strong>Fitted accessories:</strong>
+                <span dir="auto" t-out="handover.i360_fitted_accessories"/></t>
+        </xpath>
+    </template>
+</odoo>

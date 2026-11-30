@@ -2,6 +2,43 @@
 
 Local tags only (nothing pushed). Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.7.0-local (2026-11-30)
+Vehicle Management Phase 2, new addon `industry360_vehicle_deals` (depends on the app; no core edits).
+- Deals (Sales > Deals): kanban by stage computed from the existing states (Quotation, Reserved,
+  Deposit Received, Financing Approved, Invoiced, Ready for Handover, Delivered; Cancelled by filter),
+  cards with the vehicle photo, spec, VIN, customer, salesperson, branch, total, cash or finance, days in
+  stage and a red marker with what blocks the next step. Deal form with the existing buttons, price
+  breakdown and smart buttons. Reporting > Deals Pipeline (pivot, graph). Inter-branch transfers are
+  not deals.
+- SAL-01 discount approval: discount = any price below list price (line discount, lowered price,
+  complimentary accessories at list value), in SR and %. Per-branch limits for the salesperson and the
+  Vehicle Manager, General Manager group above; all 0 = every discount needs a Vehicle Manager (pending
+  Tasneem). Confirm refused server-side; request, approve and reject with a reason; any change resets
+  the approval. Reporting > Discounts with the approver.
+- Accessories: Vehicle Accessories category; lines Fitted or Loose, Paid or Complimentary; delivered
+  from the branch Accessories location; fitted accessories fill the vehicle's fitted-accessories list on
+  delivery. The Phase 1 accessory tags were copied once into that list (the tags stay).
+- Document and handover checklists (Configuration > Deal Checklists, draft seeds to be confirmed by
+  Tasneem): item required/optional, attachment required, cash/finance/both; who and when. Ready for
+  Handover blocked by missing required documents, Delivered blocked by open handover items; Vehicle
+  Manager override with a reason, logged. Handover dealer fields (plate, Istimara, insurer, policy) on
+  the handover, the vehicle and the printed record; warranty start = delivery date.
+- Trade-ins (Sales > Trade-ins): condition checklist with photos; Draft, Evaluated, Approved, Accepted,
+  Received, Rejected, Expired; Used Car Evaluator group, Vehicle Manager approval, General Manager above
+  a threshold (0 = none). Received: used serial-tracked variant in Used Vehicles, lot in the branch Used
+  Cars location at the approved value (Odoo's manual move value), draft vendor bill without taxes,
+  nothing posted (FR-07). Used cars kept out of the new-vehicle screens; Vehicles > Used Cars.
+- FNC-03: approved amount + down payment + deposits + trade-in = invoice total to the halala, else
+  Ready for Handover is refused with each figure (manager override with reason). The pro forma of a
+  financed deal shows the financed amount.
+- DMS switch: confirm, invoice and handover actions hidden and refused on the deal.
+- Phase 0 tests: the deal checklists are switched off in the Phase 0 gate tests; the report test of the
+  handover record uses a manager override (its synthetic financing does not add up).
+- Demo: four synthetic deals (A discount pending, B discount approved with a received trade-in, C
+  documents missing, D FNC-03 mismatch), a trade-in in evaluation, accessory products, handover dealer
+  fields and checklist on S00008.
+- Tests: 135 passed, 0 failed (16 new).
+
 ## v0.6.2-local (2026-11-30)
 Patch to the v0.6.1 deposits release.
 - Demo data: the vehicle products get the company's default sales tax before any demo order is

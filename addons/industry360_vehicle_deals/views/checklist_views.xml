@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_deal_checklist_template_list" model="ir.ui.view">
+        <field name="name">industry360.deal.checklist.template.list</field>
+        <field name="model">industry360.deal.checklist.template</field>
+        <field name="arch" type="xml">
+            <list string="Checklists">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="checklist_type"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_deal_checklist_template_form" model="ir.ui.view">
+        <field name="name">industry360.deal.checklist.template.form</field>
+        <field name="model">industry360.deal.checklist.template</field>
+        <field name="arch" type="xml">
+            <form string="Checklist">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="checklist_type"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="note"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="item_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="required"/>
+                            <field name="attachment_required"/>
+                            <field name="applies_to"/>
+                            <field name="code" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_deal_checklist_templates" model="ir.actions.act_window">
+        <field name="name">Checklists</field>
+        <field name="res_model">industry360.deal.checklist.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_deal_checklist_line_list" model="ir.ui.view">
+        <field name="name">industry360.deal.checklist.line.list</field>
+        <field name="model">industry360.deal.checklist.line</field>
+        <field name="arch" type="xml">
+            <list string="Checklist" editable="bottom" create="0" delete="0" decoration-success="done"
+                  decoration-muted="not applicable">
+                <field name="order_id" readonly="1"/>
+                <field name="checklist_type" readonly="1"/>
+                <field name="name" readonly="1" width="220px"/>
+                <field name="info" readonly="1"/>
+                <field name="required" readonly="1"/>
+                <field name="applicable" column_invisible="1"/>
+                <field name="attachment_ids" widget="many2many_binary"/>
+                <field name="note"/>
+                <field name="done" readonly="1"/>
+                <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
+                <field name="done_on" readonly="1"/>
+                <button name="action_mark_done" type="object" string="Done" icon="fa-check" invisible="done or not applicable"/>
+                <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo" invisible="not done"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_deal_checklist_line_search" model="ir.ui.view">
+        <field name="name">industry360.deal.checklist.line.search</field>
+        <field name="model">industry360.deal.checklist.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <filter string="Open" name="open" domain="[('done', '=', False)]"/>
+                <group>
+                    <filter string="Type" name="group_type" context="{'group_by': 'checklist_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_handover_form_inherit_deals" model="ir.ui.view">
+        <field name="name">industry360.vehicle.handover.form.inherit.deals</field>
+        <field name="model">industry360.vehicle.handover</field>
+        <field name="inherit_id" ref="industry360_automotive.view_vehicle_handover_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='keys_count']" position="after">
+                <field name="i360_warranty_start" invisible="not i360_warranty_start"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Registration and Insurance" name="i360_dealer_fields">
+                    <group>
+                        <field name="i360_plate" readonly="state == 'done'"/>
+                        <field name="i360_istimara_number" readonly="state == 'done'"/>
+                        <field name="i360_istimara_expiry" readonly="state == 'done'"/>
+                    </group>
+                    <group>
+                        <field name="i360_insurer_id" readonly="state == 'done'"/>
+                        <field name="i360_policy_number" readonly="state == 'done'"/>
+                        <field name="i360_policy_expiry" readonly="state == 'done'"/>
+                    </group>
+                </group>
+                <group string="Fitted Accessories" invisible="not i360_fitted_accessories">
+                    <field name="i360_fitted_accessories" nolabel="1" colspan="2"/>
+                </group>
+                <separator string="Handover Checklist"/>
+                <field name="i360_checklist_line_ids" readonly="state == 'done'">
+                    <list editable="bottom" create="0" delete="0" decoration-success="done" decoration-muted="not applicable">
+                        <field name="name" readonly="1" width="220px"/>
+                        <field name="info" readonly="1"/>
+                        <field name="required" readonly="1"/>
+                        <field name="applicable" column_invisible="1"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                        <field name="note"/>
+                        <field name="done" readonly="1"/>
+                        <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
+                        <field name="done_on" readonly="1"/>
+                        <button name="action_mark_done" type="object" string="Done" icon="fa-check"
+                                invisible="done or not applicable"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

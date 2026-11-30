@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_category_accessories" model="product.category">
+            <field name="name">Vehicle Accessories</field>
+        </record>
+        <record id="product_category_used_vehicles" model="product.category">
+            <field name="name">Used Vehicles</field>
+        </record>
+
+        <record id="seq_vehicle_tradein" model="ir.sequence">
+            <field name="name">Trade-in</field>
+            <field name="code">industry360.vehicle.tradein</field>
+            <field name="prefix">TI/%(range_year)s/</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Draft seeds, to be confirmed by Tasneem. -->
+        <record id="checklist_documents" model="industry360.deal.checklist.template">
+            <field name="name">Deal documents (draft, to be confirmed by Tasneem)</field>
+            <field name="checklist_type">documents</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="checklist_doc_id" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_documents"/>
+            <field name="sequence">10</field>
+            <field name="name">ID or Iqama copy</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_doc_licence" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_documents"/>
+            <field name="sequence">20</field>
+            <field name="name">Driving licence</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_doc_agreement" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_documents"/>
+            <field name="sequence">30</field>
+            <field name="name">Signed sales agreement</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_doc_finance_approval" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_documents"/>
+            <field name="sequence">40</field>
+            <field name="name">Finance approval letter or payment notice</field>
+            <field name="applies_to">finance</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_doc_down_payment" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_documents"/>
+            <field name="sequence">50</field>
+            <field name="name">Down-payment proof</field>
+            <field name="applies_to">finance</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_doc_insurance" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_documents"/>
+            <field name="sequence">60</field>
+            <field name="name">Insurance policy</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+
+        <record id="checklist_handover" model="industry360.deal.checklist.template">
+            <field name="name">Vehicle handover (draft, to be confirmed by Tasneem)</field>
+            <field name="checklist_type">handover</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="checklist_hnd_exterior" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">10</field>
+            <field name="name">Exterior walkaround with photos</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_hnd_interior" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">20</field>
+            <field name="name">Interior walkaround with photos</field>
+            <field name="attachment_required" eval="True"/>
+        </record>
+        <record id="checklist_hnd_accessories" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">30</field>
+            <field name="name">Fitted accessories checked</field>
+            <field name="code">fitted_accessories</field>
+        </record>
+        <record id="checklist_hnd_spare" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">40</field>
+            <field name="name">Spare tyre and tools</field>
+        </record>
+        <record id="checklist_hnd_manual" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">50</field>
+            <field name="name">Owner's manual and service booklet</field>
+        </record>
+        <record id="checklist_hnd_keys" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">60</field>
+            <field name="name">Keys handed over (count)</field>
+            <field name="code">keys</field>
+        </record>
+        <record id="checklist_hnd_fuel" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">70</field>
+            <field name="name">Fuel level</field>
+        </record>
+        <record id="checklist_hnd_warranty" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">80</field>
+            <field name="name">Warranty and first service explained</field>
+        </record>
+
+        <record id="cron_tradein_expire" model="ir.cron">
+            <field name="name">Vehicles: expire trade-in offers</field>
+            <field name="model_id" ref="model_industry360_vehicle_tradein"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expire()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>

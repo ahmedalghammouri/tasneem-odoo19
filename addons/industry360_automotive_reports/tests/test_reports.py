@@ -168,7 +168,9 @@ class TestReports(Industry360DealCase):
         self.assertIn(self.lot.name, invoice.invoice_line_ids.name, 'VIN in the invoice line description')
         self._pay(invoice)
         self._passed_pdi(self.lot)
-        self.lot.action_i360_ready_for_handover()
+        # The financing of this synthetic deal does not add up to the invoice (FNC-03 when the Deals
+        # module is installed): a manager override keeps the test on the printed record.
+        self.lot.action_i360_ready_for_handover(override_reason='Synthetic: report test')
         handover = self._handover(self.lot, self.lot.name)
         handover.action_validate()
         for lang in LANGS:

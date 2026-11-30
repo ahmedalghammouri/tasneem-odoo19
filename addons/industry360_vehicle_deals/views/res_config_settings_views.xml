@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_deals" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.vehicle.deals</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles"/>
+        <field name="arch" type="xml">
+            <block name="i360_vehicles_setting_container" position="after">
+                <block title="Deals" name="i360_deals_setting_container">
+                    <setting id="i360_disc_limits" company_dependent="1" string="Discount Approval (SAL-01)"
+                             help="Pending Tasneem: with 0 every discount needs a Vehicle Manager. Above the Vehicle Manager limit a General Manager approves (0 = no upper limit).">
+                        <div class="row mt8">
+                            <label for="i360_disc_sales_pct" class="col-lg-6 o_light_label"/>
+                            <field name="i360_disc_sales_pct" class="col-lg-3"/>
+                        </div>
+                        <div class="row">
+                            <label for="i360_disc_sales_amount" class="col-lg-6 o_light_label"/>
+                            <field name="i360_disc_sales_amount" class="col-lg-3"/>
+                        </div>
+                        <div class="row">
+                            <label for="i360_disc_manager_pct" class="col-lg-6 o_light_label"/>
+                            <field name="i360_disc_manager_pct" class="col-lg-3"/>
+                        </div>
+                        <div class="row">
+                            <label for="i360_disc_manager_amount" class="col-lg-6 o_light_label"/>
+                            <field name="i360_disc_manager_amount" class="col-lg-3"/>
+                        </div>
+                    </setting>
+                    <setting id="i360_tradein_settings" company_dependent="1" string="Trade-ins"
+                             help="Above the threshold a General Manager also approves the value (0 = no second level).">
+                        <div class="row mt8">
+                            <label for="i360_tradein_gm_threshold" class="col-lg-6 o_light_label"/>
+                            <field name="i360_tradein_gm_threshold" class="col-lg-3"/>
+                        </div>
+                        <div class="row">
+                            <label for="i360_tradein_validity_days" class="col-lg-6 o_light_label"/>
+                            <field name="i360_tradein_validity_days" class="col-lg-3"/>
+                        </div>
+                    </setting>
+                    <setting id="i360_fr07" company_dependent="1"
+                             help="Pending the accountant (FR-07): trade-in accounting and used-car VAT. Until it is set, deals selling a used car show a warning.">
+                        <field name="i360_fr07_confirmed"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

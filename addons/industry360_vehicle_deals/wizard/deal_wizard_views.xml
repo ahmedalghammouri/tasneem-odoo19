@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_deal_reason_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.deal.reason.wizard.form</field>
+        <field name="model">industry360.deal.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="operation" invisible="1"/>
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="not summary">
+                    <field name="summary" readonly="1"/>
+                </div>
+                <group>
+                    <field name="reason" placeholder="Why?"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
