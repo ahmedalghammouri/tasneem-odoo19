@@ -51,6 +51,8 @@
               groups="industry360_automotive.group_vehicle_user"/>
     <menuitem id="menu_vm_financing" name="Financing" parent="menu_vm_sales"
               action="industry360_automotive.action_vehicle_financing" sequence="10"/>
+    <menuitem id="menu_vm_deposits" name="Deposits" parent="menu_vm_sales"
+              action="action_vm_deposits" sequence="20"/>
 
     <!-- Reporting -->
     <menuitem id="menu_vm_reporting" name="Reporting" parent="menu_vm_root" sequence="80"/>

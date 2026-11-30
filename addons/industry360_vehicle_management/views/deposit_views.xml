@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Deposits (العرابين) = customer payments registered on a vehicle sales order. Views only. -->
+    <record id="view_vm_deposit_list" model="ir.ui.view">
+        <field name="name">account.payment.list.vehicle.deposit</field>
+        <field name="model">account.payment</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Deposits" create="false" decoration-muted="state in ('draft', 'canceled')">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="i360_sale_order_id"/>
+                <field name="i360_vm_lot_id"/>
+                <field name="company_id" string="Branch" groups="base.group_multi_company"/>
+                <field name="journal_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total" widget="monetary"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'" decoration-info="state == 'in_process'"/>
+                <field name="i360_vm_deposit_decision" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vm_deposit_search" model="ir.ui.view">
+        <field name="name">account.payment.search.vehicle.deposit</field>
+        <field name="model">account.payment</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Deposits">
+                <field name="partner_id" string="Customer"/>
+                <field name="i360_sale_order_id"/>
+                <field name="i360_reservation_id"/>
+                <field name="journal_id"/>
+                <filter string="Posted" name="posted" domain="[('state', 'in', ('in_process', 'paid'))]"/>
+                <filter string="With a decision" name="with_decision" domain="[('i360_sale_order_id.deposit_decision', '!=', False)]"/>
+                <group>
+                    <filter string="Branch" name="group_branch" context="{'group_by': 'company_id'}"/>
+                    <filter string="Customer" name="group_customer" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vm_deposits" model="ir.actions.act_window">
+        <field name="name">Deposits</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('i360_sale_order_id', '!=', False)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="search_view_id" ref="view_vm_deposit_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_deposit_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_account_payment_form')})]"/>
+        <field name="help" type="html">
+            <p>Deposits are registered on the quotation with "Register Deposit".</p>
+        </field>
+    </record>
+</odoo>

@@ -31,6 +31,7 @@ vehicles with defects (INV-02) and manager-only reservation extension (RES-02).
         'views/stock_lot_views.xml',
         'views/product_views.xml',
         'views/stock_picking_views.xml',
+        'views/deposit_views.xml',
         'views/res_config_settings_views.xml',
         'wizard/vehicle_hold_wizard_views.xml',
         'wizard/receipt_defect_wizard_views.xml',
