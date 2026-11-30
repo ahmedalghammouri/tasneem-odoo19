@@ -315,6 +315,13 @@ class TestVehicleManagement(Industry360VehicleCase):
         self.env['stock.lot']._i360_vm_backfill_hold_details()
         self.assertEqual(lot.i360_vm_hold_type, 'other')
         self.assertEqual(lot.i360_vm_hold_reason, 'Reason not recorded (before v0.5.1)')
+        # a stage stored before On Hold was a stage is recomputed
+        lot.flush_recordset()
+        self.env.cr.execute("UPDATE stock_lot SET i360_vm_stage = 'available' WHERE id = %s", [lot.id])
+        lot.invalidate_recordset()
+        self.env['stock.lot']._i360_vm_backfill_hold_details()
+        lot.invalidate_recordset()
+        self.assertEqual(lot.i360_vm_stage, 'on_hold')
 
     def test_vm_16_prices_in_company_currency(self):
         """VM-16: list price and cost are monetary in the vehicle's company currency."""

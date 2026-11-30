@@ -303,6 +303,13 @@ class StockLot(models.Model):
                 'i360_vm_hold_reason': NOT_RECORDED,
                 'i360_vm_hold_date': lot.write_date,
             })
+        # Vehicles on hold before v0.5.1 had the stage 'available' (On Hold was not a stage yet).
+        stale = self.sudo().search([('is_vehicle', '=', True), ('commercial_state', '=', 'on_hold'),
+                                    ('i360_vm_stage', '!=', 'on_hold')])
+        if stale:
+            self.env.add_to_compute(self._fields['i360_vm_stage'], stale)
+            self.env.add_to_compute(self._fields['i360_vm_on_hold'], stale)
+            stale.flush_recordset()
         return True
 
     def _i360_vm_state_label(self):
