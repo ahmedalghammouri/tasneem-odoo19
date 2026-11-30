@@ -1,0 +1,8 @@
+P01 | Home screen with the Vehicle Management app icon | Home
+P02 | Vehicles kanban: photo, specification, colour, VIN, branch, location, price, days in stock, stage and On Hold badges | Vehicle Management > Vehicles
+P03 | Vehicle form: stage bar, header buttons, smart buttons, main photo with the gallery strip | Vehicles > open a vehicle
+P04 | Photos tab: photos grouped by type, star for the main photo, drag to reorder, add photos, specification photos | Vehicle > Photos
+P05 | Full-screen photo viewer with zoom and previous/next | Vehicle > Photos > click a photo
+P06 | Validated vehicle receipt with the Received with Defects button | Inventory > Receipts > a validated vehicle receipt
+P07 | Received with Defects: VIN, note and damage photo (puts the VIN On Hold and gives the branch manager an activity); not confirmed | Receipt > Received with Defects
+P08 | Vehicle On Hold: red ribbon, hold section, Release for Vehicle Managers | Vehicles > a vehicle on hold
