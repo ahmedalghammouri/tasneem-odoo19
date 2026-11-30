@@ -27,14 +27,14 @@
                 <separator string="Handover Checklist"/>
                 <field name="i360_checklist_line_ids" readonly="state == 'done'">
                     <list editable="bottom" create="0" delete="0" decoration-success="done" decoration-muted="not applicable">
-                        <field name="name" readonly="1"/>
+                        <field name="name" readonly="1" width="220px"/>
                         <field name="info" readonly="1"/>
                         <field name="required" readonly="1"/>
                         <field name="applicable" column_invisible="1"/>
                         <field name="attachment_ids" widget="many2many_binary"/>
                         <field name="note"/>
                         <field name="done" readonly="1"/>
-                        <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                        <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
                         <field name="done_on" readonly="1"/>
                         <button name="action_mark_done" type="object" string="Done" icon="fa-check"
                                 invisible="done or not applicable"/>

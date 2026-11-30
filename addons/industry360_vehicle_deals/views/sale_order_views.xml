@@ -153,7 +153,7 @@
                     <field name="i360_deal_image" widget="image" class="oe_avatar" readonly="1"
                            options="{'preview_image': 'i360_deal_image', 'size': [180, 120]}"/>
                     <div class="oe_title">
-                        <h1><field name="name" readonly="1"/></h1>
+                        <h1><field name="name" readonly="1" width="220px"/></h1>
                         <h3><field name="i360_deal_spec" readonly="1"/></h3>
                     </div>
                     <group>
@@ -257,15 +257,15 @@
                             <field name="i360_doc_line_ids">
                                 <list editable="bottom" create="0" delete="0"
                                       decoration-muted="not applicable" decoration-success="done">
-                                    <field name="name" readonly="1"/>
-                                    <field name="applies_to" readonly="1" optional="show"/>
+                                    <field name="name" readonly="1" width="220px"/>
+                                    <field name="applies_to" readonly="1" optional="hide"/>
                                     <field name="required" readonly="1"/>
-                                    <field name="attachment_required" readonly="1" optional="show"/>
+                                    <field name="attachment_required" readonly="1" optional="hide"/>
                                     <field name="applicable" column_invisible="1"/>
                                     <field name="attachment_ids" widget="many2many_binary"/>
                                     <field name="note"/>
                                     <field name="done" readonly="1"/>
-                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
                                     <field name="done_on" readonly="1"/>
                                     <button name="action_mark_done" type="object" string="Done" icon="fa-check"
                                             invisible="done or not applicable"/>
@@ -278,15 +278,15 @@
                             <field name="i360_handover_line_ids">
                                 <list editable="bottom" create="0" delete="0"
                                       decoration-muted="not applicable" decoration-success="done">
-                                    <field name="name" readonly="1"/>
+                                    <field name="name" readonly="1" width="220px"/>
                                     <field name="info" readonly="1"/>
                                     <field name="required" readonly="1"/>
-                                    <field name="attachment_required" readonly="1" optional="show"/>
+                                    <field name="attachment_required" readonly="1" optional="hide"/>
                                     <field name="applicable" column_invisible="1"/>
                                     <field name="attachment_ids" widget="many2many_binary"/>
                                     <field name="note"/>
                                     <field name="done" readonly="1"/>
-                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
                                     <field name="done_on" readonly="1"/>
                                     <button name="action_mark_done" type="object" string="Done" icon="fa-check"
                                             invisible="done or not applicable"/>
@@ -315,9 +315,7 @@
                                 </group>
                                 <group>
                                     <div class="text-muted" colspan="2">
-                                        Approved amount + customer down payment + deposits + trade-in allowance must equal the
-                                        invoice total to the halala before the vehicle can be set Ready for Handover.
-                                        A Vehicle Manager can override the check with a reason.
+                                        Approved amount + customer down payment + deposits + trade-in allowance must equal the invoice total to the halala before the vehicle can be set Ready for Handover. A Vehicle Manager can override the check with a reason.
                                     </div>
                                 </group>
                             </group>
@@ -403,7 +401,7 @@
         <field name="res_model">sale.order</field>
         <field name="path">vehicle-deals</field>
         <field name="view_mode">kanban,list,form,pivot,graph</field>
-        <field name="domain">[('i360_has_vehicle', '=', True)]</field>
+        <field name="domain">[('i360_has_vehicle', '=', True), ('i360_internal_transfer', '=', False)]</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="search_view_id" ref="view_vm_deal_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -422,7 +420,7 @@
         <field name="name">Deals Pipeline</field>
         <field name="res_model">sale.order</field>
         <field name="view_mode">pivot,graph,list,form</field>
-        <field name="domain">[('i360_has_vehicle', '=', True)]</field>
+        <field name="domain">[('i360_has_vehicle', '=', True), ('i360_internal_transfer', '=', False)]</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="search_view_id" ref="view_vm_deal_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -473,7 +471,7 @@
         <field name="name">Discounts</field>
         <field name="res_model">sale.order</field>
         <field name="view_mode">list,pivot,form</field>
-        <field name="domain">[('i360_has_vehicle', '=', True), ('i360_disc_amount', '&gt;', 0)]</field>
+        <field name="domain">[('i360_has_vehicle', '=', True), ('i360_internal_transfer', '=', False), ('i360_disc_amount', '&gt;', 0)]</field>
         <field name="context">{'search_default_open': 1}</field>
         <field name="search_view_id" ref="view_vm_deal_search"/>
         <field name="view_ids" eval="[(5, 0, 0),

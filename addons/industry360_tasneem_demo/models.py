@@ -31,6 +31,7 @@ class ResCompany(models.Model):
         self._i360_demo_hold_reasons()
         self._i360_demo_fix_deposits()
         self._i360_demo_deposit_people()
+        self._i360_demo_deals()
         return True
 
     DEMO_PEOPLE = {

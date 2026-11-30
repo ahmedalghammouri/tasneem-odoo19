@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 ADDONS = os.path.join(ROOT, 'addons')
 MODULES = ['industry360_automotive', 'industry360_tasneem_setup', 'industry360_chery_dms',
            'industry360_tasneem_migration', 'industry360_vehicle_management',
-           'industry360_automotive_reports', 'industry360_automotive_service']
+           'industry360_automotive_reports', 'industry360_automotive_service', 'industry360_vehicle_deals', 'industry360_vehicle_crm']
 sys.path.insert(0, HERE)
 from ar_terms import AR, OVERRIDES, REPLACE  # noqa: E402
 

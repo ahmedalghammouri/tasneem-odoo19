@@ -54,14 +54,14 @@
                   decoration-muted="not applicable">
                 <field name="order_id" readonly="1"/>
                 <field name="checklist_type" readonly="1"/>
-                <field name="name" readonly="1"/>
+                <field name="name" readonly="1" width="220px"/>
                 <field name="info" readonly="1"/>
                 <field name="required" readonly="1"/>
                 <field name="applicable" column_invisible="1"/>
                 <field name="attachment_ids" widget="many2many_binary"/>
                 <field name="note"/>
                 <field name="done" readonly="1"/>
-                <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
                 <field name="done_on" readonly="1"/>
                 <button name="action_mark_done" type="object" string="Done" icon="fa-check" invisible="done or not applicable"/>
                 <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo" invisible="not done"/>

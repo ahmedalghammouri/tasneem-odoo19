@@ -1,0 +1,2480 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_vehicle_deals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 18:23+0000\n"
+"PO-Revision-Date: 2026-11-30 18:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/checklist.py:0
+msgid "\"%s\" needs an attachment or a photo before it can be marked done."
+msgstr "«%s» يحتاج إلى مرفق أو صورة قبل إتمامه."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "%(make)s %(model)s, offered %(value)s."
+msgstr "%(make)s %(model)s، القيمة المعروضة %(value)s."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/checklist.py:0
+msgid "%s keys"
+msgstr "%s مفاتيح"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "%s required document(s) missing."
+msgstr "%s مستند(ات) مطلوبة ناقصة."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "%s required handover item(s) open."
+msgstr "%s بند(بنود) تسليم مطلوبة مفتوحة."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "<br/><strong>Fitted accessories:</strong>"
+msgstr "<br/><strong>الإكسسوارات المركّبة:</strong>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
+msgid "<i class=\"fa fa-exclamation-circle\" role=\"img\" aria-label=\"Blocked\"/>"
+msgstr "<i class=\"fa fa-exclamation-circle\" role=\"img\" aria-label=\"متوقفة\"/>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
+msgid "<i class=\"fa fa-id-badge me-1\" title=\"Salesperson and branch\"/>"
+msgstr "<i class=\"fa fa-id-badge me-1\" title=\"مندوب المبيعات والفرع\"/>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
+msgid "<i class=\"fa fa-user-o me-1\" title=\"Customer\"/>"
+msgstr "<i class=\"fa fa-user-o me-1\" title=\"العميل\"/>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
+msgid "<span class=\"mx-1\">·</span>"
+msgstr "<span class=\"mx-1\">·</span>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "<span class=\"o_stat_text\">Documents</span>"
+msgstr "<span class=\"o_stat_text\">المستندات</span>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "<span class=\"o_stat_text\">Draft Bill</span>"
+msgstr "<span class=\"o_stat_text\">فاتورة مورد مسودة</span>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "<span class=\"o_stat_text\">Used Vehicle</span>"
+msgstr "<span class=\"o_stat_text\">السيارة المستعملة</span>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
+msgid "<span>days in stage</span>"
+msgstr "<span>يوم في المرحلة</span>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
+msgid "<strong>Financed amount</strong>"
+msgstr "<strong>المبلغ الممول</strong>"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_deals
+msgid ""
+"A deal is a quotation or sales order with a vehicle. Create a quotation and "
+"reserve a VIN."
+msgstr "الصفقة هي عرض سعر أو أمر بيع يتضمن سيارة. أنشئ عرض سعر واحجز رقم هيكل."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "A discount can only be approved on a quotation."
+msgstr "لا يُعتمد الخصم إلا على عرض سعر."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/res_company.py:0
+msgid "A discount limit in percent cannot exceed 100."
+msgstr "لا يمكن أن يتجاوز حد الخصم بالنسبة المئوية 100."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_disc_sales_pct
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_sales_pct
+msgid ""
+"A salesperson can confirm a deal without approval only within both "
+"salesperson limits. 0 = no discount without approval (pending Tasneem)."
+msgstr "يؤكد مندوب المبيعات الصفقة دون اعتماد فقط ضمن حدّي المندوب. 0 = لا خصم دون اعتماد (بانتظار تسنيم)."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "A trade-in starts as a draft."
+msgstr "تبدأ سيارة الاستبدال كمسودة."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_product_product__i360_is_used
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_product_template__i360_is_used
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_lot__i360_is_used
+msgid "A used (trade-in) vehicle. Kept out of the new-vehicle screens."
+msgstr "سيارة مستعملة (استبدال). لا تظهر في شاشات السيارات الجديدة."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"Above the threshold a General Manager also approves the value (0 = no second"
+" level)."
+msgstr "فوق الحد يعتمد المدير العام القيمة أيضًا (0 = لا يوجد مستوى ثانٍ)."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_disc_manager_pct
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_manager_pct
+msgid ""
+"Above this limit a General Manager approves. 0 = no upper limit (pending "
+"Tasneem)."
+msgstr "فوق هذا الحد يعتمد المدير العام. 0 = بلا حد أعلى (بانتظار تسنيم)."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__accepted
+msgid "Accepted by Customer"
+msgstr "مقبولة من العميل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_acc_total
+msgid "Accessories (list price)"
+msgstr "الإكسسوارات (سعر القائمة)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_fitted_accessory_ids
+msgid "Accessories Fitted"
+msgstr "الإكسسوارات المركّبة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_warehouse__i360_accessories_location_id
+msgid "Accessories Location"
+msgstr "موقع الإكسسوارات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_warehouse__i360_accessories_location_id
+msgid "Accessories sold on a deal are delivered from this location."
+msgstr "تُسلَّم الإكسسوارات المباعة في الصفقة من هذا الموقع."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__accessory_id
+msgid "Accessory"
+msgstr "الإكسسوار"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_product__i360_accessory_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__i360_accessory_id
+msgid "Accessory (catalogue)"
+msgstr "الإكسسوار (الكتالوج)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__active
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_bank_amount
+msgid "Amount for the Bank"
+msgstr "المبلغ المطلوب من البنك"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.constraint,message:industry360_vehicle_deals.constraint_industry360_deal_checklist_line_item_unique
+msgid "An item appears only once on a deal."
+msgstr "يظهر البند مرة واحدة فقط في الصفقة."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__applies_to
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__applies_to
+msgid "Applies to"
+msgstr "ينطبق على"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__applicable
+msgid "Applies to this Deal"
+msgstr "ينطبق على هذه الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_level_required
+msgid "Approval Needed"
+msgstr "الاعتماد المطلوب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_reason
+msgid "Approval Reason"
+msgstr "سبب الاعتماد"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__disc_approve
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Approve Discount"
+msgstr "اعتماد الخصم"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Approve discount on %s"
+msgstr "اعتماد الخصم على %s"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Approve trade-in %s"
+msgstr "اعتماد سيارة الاستبدال %s"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__approved
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__approved
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_approved_pct
+msgid "Approved Discount (%)"
+msgstr "الخصم المعتمد (%)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_approved_amount
+msgid "Approved Discount (SR)"
+msgstr "الخصم المعتمد (ريال)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__approved_value
+msgid "Approved Value"
+msgstr "القيمة المعتمدة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Approved amount (provider)"
+msgstr "المبلغ المعتمد (جهة التمويل)"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid ""
+"Approved amount + customer down payment + deposits + trade-in allowance must"
+" equal the invoice total to the halala before the vehicle can be set Ready "
+"for Handover. A Vehicle Manager can override the check with a reason."
+msgstr "يجب أن يساوي المبلغ المعتمد + الدفعة المقدمة من العميل + العرابين + قيمة الاستبدال إجمالي الفاتورة حتى الهللة قبل أن تصبح السيارة جاهزة للتسليم. يمكن لمدير السيارات تجاوز الفحص مع ذكر السبب."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_approval_level
+msgid "Approved at Level"
+msgstr "مستوى الاعتماد"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid ""
+"Approved by %(user)s. The value is above %(threshold)s: a General Manager "
+"must also approve."
+msgstr "اعتمدها %(user)s. القيمة أعلى من %(threshold)s: يجب أن يعتمدها المدير العام أيضًا."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Approved by %s"
+msgstr "اعتمدها %s"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__gm_approved_by_id
+msgid "Approved by (General Manager)"
+msgstr "اعتمدها (المدير العام)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__manager_approved_by_id
+msgid "Approved by (Manager)"
+msgstr "اعتمدها (المدير)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__approval_date
+msgid "Approved on"
+msgstr "تاريخ الاعتماد"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_approver_id
+msgid "Approver"
+msgstr "المعتمِد"
+
+#. module: industry360_vehicle_deals
+#: model:res.groups,comment:industry360_vehicle_deals.group_vehicle_general_manager
+msgid ""
+"Approves discounts above the Vehicle Manager limit and trade-ins above the "
+"threshold."
+msgstr "يعتمد الخصومات فوق حد مدير السيارات وسيارات الاستبدال فوق الحد."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_template_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__attachment_required
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__attachment_required
+msgid "Attachment or Photo Required"
+msgstr "مرفق أو صورة مطلوبة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__attachment_ids
+msgid "Attachments and Photos"
+msgstr "المرفقات والصور"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_discount_list
+msgid "Average"
+msgstr "المتوسط"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_balance_due
+msgid "Balance Due"
+msgstr "المبلغ المتبقي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_blocked
+msgid "Blocked"
+msgstr "متوقفة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__company_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__company_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "By"
+msgstr "بواسطة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_reason_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__cancel
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__applies_to__cash
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_payment_type__cash
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__applies_to__both
+msgid "Cash and Finance"
+msgstr "نقدي وتمويل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__charge
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order_line__i360_acc_charge
+msgid "Charge"
+msgstr "التحصيل"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_template_form
+msgid "Checklist"
+msgstr "قائمة الفحص"
+
+#. module: industry360_vehicle_deals
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_deal_checklist_templates
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_checklist_line_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_template_list
+msgid "Checklists"
+msgstr "قوائم التحقق"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__colour
+msgid "Colour"
+msgstr "اللون"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Complete Evaluation"
+msgstr "إتمام التقييم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_fitted_accessory__charge__complimentary
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order_line__i360_acc_charge__complimentary
+msgid "Complimentary"
+msgstr "مجاني"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_acc_compl_amount
+msgid "Complimentary Accessories"
+msgstr "إكسسوارات مجانية"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__condition_line_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Condition Checklist"
+msgstr "قائمة فحص الحالة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_reason_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_fnc_parts_total
+msgid "Covered by Financing, Deposits and Trade-in"
+msgstr "المغطى بالتمويل والعرابين والاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Create Invoice"
+msgstr "إنشاء فاتورة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__partner_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Customer"
+msgstr "العميل"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Customer Accepts"
+msgstr "العميل يوافق"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_down_payment
+msgid "Customer Down Payment"
+msgstr "الدفعة المقدمة من العميل"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Customer and Deal"
+msgstr "العميل والصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_days
+msgid "Days in Stage"
+msgstr "أيام في المرحلة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__order_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__order_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__sale_order_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Deal"
+msgstr "الصفقة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid ""
+"Deal %(order)s gives a discount of %(amount)s (%(pct)s%% of the list price),"
+" above your limit. Request the approval of a %(level)s first."
+msgstr "تمنح الصفقة %(order)s خصمًا قدره %(amount)s (%(pct)s%% من سعر القائمة)، وهو أعلى من حدّك. اطلب اعتماد %(level)s أولًا."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_deal_checklist_template_item
+msgid "Deal Checklist Item"
+msgstr "بند قائمة تحقق الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_deal_checklist_line
+msgid "Deal Checklist Line"
+msgstr "سطر قائمة تحقق الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_deal_checklist_template
+msgid "Deal Checklist Template"
+msgstr "قالب قائمة تحقق الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_checklists
+msgid "Deal Checklists"
+msgstr "قوائم تحقق الصفقات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_deal_reason_wizard
+msgid "Deal Decision with a Reason"
+msgstr "قرار الصفقة مع السبب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__sale_line_id
+msgid "Deal Line"
+msgstr "سطر الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_stage
+msgid "Deal Stage"
+msgstr "مرحلة الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_lot_id
+msgid "Deal Vehicle"
+msgstr "سيارة الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_fitted_accessory__source__deal
+msgid "Deal delivery"
+msgstr "تسليم الصفقة"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template,name:industry360_vehicle_deals.checklist_documents
+msgid "Deal documents (draft, to be confirmed by Tasneem)"
+msgstr "مستندات الصفقة (مسودة، بانتظار تأكيد تسنيم)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vm_deals
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Deals"
+msgstr "الصفقات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vm_deal_pipeline
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_deal_pipeline
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_graph
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_pivot
+msgid "Deals Pipeline"
+msgstr "مسار الصفقات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_decided_on
+msgid "Decided on"
+msgstr "تاريخ القرار"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__delivered
+msgid "Delivered"
+msgstr "مسلّمة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_vehicle_form_inherit_deals
+msgid "Delivery"
+msgstr "التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__deposit
+msgid "Deposit Received"
+msgstr "تم استلام العربون"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Deposits"
+msgstr "العرابين"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__info
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_fnc_difference
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Disc. %"
+msgstr "خصم %"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Discount %(amount)s (%(pct)s%%) approved by %(user)s: %(reason)s"
+msgstr "اعتمد %(user)s الخصم %(amount)s (%(pct)s%%): %(reason)s"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/wizard/deal_wizards.py:0
+msgid ""
+"Discount %(amount)s (%(pct)s%%) of list price %(list)s. Approval needed: "
+"%(level)s."
+msgstr "خصم %(amount)s (%(pct)s%%) من سعر القائمة %(list)s. الاعتماد المطلوب: %(level)s."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid ""
+"Discount %(amount)s (%(pct)s%%) of list price %(list)s; %(level)s approval "
+"needed."
+msgstr "خصم %(amount)s (%(pct)s%%) من سعر القائمة %(list)s؛ مطلوب اعتماد %(level)s."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Discount %(amount)s (%(pct)s%%) rejected by %(user)s: %(reason)s"
+msgstr "رفض %(user)s الخصم %(amount)s (%(pct)s%%): %(reason)s"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_pct
+msgid "Discount (%)"
+msgstr "الخصم (%)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_amount
+msgid "Discount (SR)"
+msgstr "الخصم (ريال)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_state
+msgid "Discount Approval"
+msgstr "اعتماد الخصم"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Discount Approval (SAL-01)"
+msgstr "اعتماد الخصم (SAL-01)"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Discount Approval Requested"
+msgstr "طلب اعتماد خصم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_ok
+msgid "Discount Covered"
+msgstr "الخصم معتمد"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Discount approval pending (%(level)s)."
+msgstr "اعتماد الخصم معلّق (%(level)s)."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Discount approval requested by %(user)s: %(amount)s (%(pct)s%%)."
+msgstr "طلب %(user)s اعتماد الخصم: %(amount)s (%(pct)s%%)."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Discount approval reset: the price, discount or accessories changed."
+msgstr "أُلغي اعتماد الخصم: تغيّر السعر أو الخصم أو الإكسسوارات."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/res_company.py:0
+msgid "Discount limits and thresholds cannot be negative."
+msgstr "لا يمكن أن تكون حدود الخصم والحدود الأخرى سالبة."
+
+#. module: industry360_vehicle_deals
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vm_discount_report
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_discount_report
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_discount_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_discount_pivot
+msgid "Discounts"
+msgstr "الخصومات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_category__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_move__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_doc_line_ids
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template__checklist_type__documents
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_docs_done
+msgid "Documents Done"
+msgstr "المستندات المكتملة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Documents and Handover Checklist"
+msgstr "المستندات وقائمة التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__done
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Done"
+msgstr "تم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__done_by_id
+msgid "Done by"
+msgstr "أتمّه"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__done_on
+msgid "Done on"
+msgstr "تاريخ الإتمام"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_down_payment
+msgid "Down-payment proof"
+msgstr "إثبات الدفعة المقدمة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_licence
+msgid "Driving licence"
+msgstr "رخصة القيادة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Enter the VIN of the trade-in vehicle before receiving it."
+msgstr "أدخل رقم هيكل سيارة الاستبدال قبل استلامها."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Enter the offered value before completing the evaluation."
+msgstr "أدخل القيمة المعروضة قبل إتمام التقييم."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__evaluated
+msgid "Evaluated"
+msgstr "مقيّمة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__evaluation_date
+msgid "Evaluated on"
+msgstr "تاريخ التقييم"
+
+#. module: industry360_vehicle_deals
+#: model:res.groups,comment:industry360_vehicle_deals.group_used_car_evaluator
+msgid "Evaluates trade-in vehicles (condition checklist and offered value)."
+msgstr "يقيّم سيارات الاستبدال (قائمة فحص الحالة والقيمة المعروضة)."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Evaluation"
+msgstr "التقييم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__evaluator_id
+msgid "Evaluator"
+msgstr "المقيّم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__expired
+msgid "Expired"
+msgstr "منتهية"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_exterior
+msgid "Exterior walkaround with photos"
+msgstr "جولة فحص خارجية مع صور"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__applies_to__finance
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_payment_type__finance
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Finance"
+msgstr "تمويل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_finance_provider_id
+msgid "Finance Provider"
+msgstr "جهة التمويل"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_finance_approval
+msgid "Finance approval letter or payment notice"
+msgstr "خطاب موافقة التمويل أو إشعار السداد"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
+msgid "Finance provider"
+msgstr "جهة التمويل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_financed_amount
+msgid "Financed Amount (approved)"
+msgstr "المبلغ الممول (المعتمد)"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Financing"
+msgstr "التمويل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__financing
+msgid "Financing Approved"
+msgstr "التمويل معتمد"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Financing Check (FNC-03)"
+msgstr "مطابقة التمويل (FNC-03)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_fnc_mismatch
+msgid "Financing Mismatch"
+msgstr "عدم مطابقة التمويل"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid ""
+"Financing does not match the invoice (FNC-03): invoice total %(total)s; "
+"approved amount %(approved)s + down payment %(down)s + deposits %(deposits)s"
+" + trade-in %(tradein)s = %(parts)s; difference %(diff)s."
+msgstr "التمويل لا يطابق الفاتورة (FNC-03): إجمالي الفاتورة %(total)s؛ المبلغ المعتمد %(approved)s + الدفعة المقدمة %(down)s + العرابين %(deposits)s + الاستبدال %(tradein)s = %(parts)s؛ الفرق %(diff)s."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Financing does not match the invoice (difference %s)."
+msgstr "التمويل لا يطابق الفاتورة (الفرق %s)."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order_line__i360_acc_fitting__fitted
+msgid "Fitted"
+msgstr "مركّب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_fitted_accessories
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_vehicle_form_inherit_deals
+msgid "Fitted Accessories"
+msgstr "الإكسسوارات السيارة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_vehicle_fitted_accessory
+msgid "Fitted Accessory"
+msgstr "إكسسوار مركّب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__fitted_accessories
+msgid "Fitted accessories"
+msgstr "الإكسسوارات المركّبة"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_accessories
+msgid "Fitted accessories checked"
+msgstr "فحص الإكسسوارات المركّبة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_deal_checklist_line__code
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__code
+msgid "Fitted accessories: the line lists the accessories fitted on the deal."
+msgstr "الإكسسوارات المركّبة: يعرض السطر الإكسسوارات المركّبة في الصفقة."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__date
+msgid "Fitted on"
+msgstr "تاريخ التركيب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order_line__i360_acc_fitting
+msgid "Fitting"
+msgstr "التركيب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_fuel
+msgid "Fuel level"
+msgstr "مستوى الوقود"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_approval_level__gm
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_level_required__gm
+msgid "General Manager"
+msgstr "المدير العام"
+
+#. module: industry360_vehicle_deals
+#: model:res.groups,name:industry360_vehicle_deals.group_vehicle_general_manager
+msgid "General Manager (Vehicles)"
+msgstr "المدير العام (السيارات)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__needs_gm
+msgid "General Manager Approval Needed"
+msgstr "مطلوب اعتماد المدير العام"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template__checklist_type__handover
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Handover"
+msgstr "التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_checklist_line_ids
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_line_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
+msgid "Handover Checklist"
+msgstr "قائمة التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_override_by_id
+msgid "Handover Checklist Overridden by"
+msgstr "تجاوز قائمة التسليم بواسطة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Handover checklist"
+msgstr "قائمة التسليم"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid ""
+"Handover checklist overridden by %(user)s. Reason: %(reason)s. Open items: "
+"%(items)s"
+msgstr "تجاوز %(user)s قائمة التسليم. السبب: %(reason)s. البنود المفتوحة: %(items)s"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Handovers"
+msgstr "محاضر التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_key
+msgid "I360 Disc Key"
+msgstr "مفتاح الخصم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_dms_locked
+msgid "I360 Dms Locked"
+msgstr "مقفلة بنظام DMS"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_financing_count
+msgid "I360 Financing Count"
+msgstr "عدد التمويلات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_fr07_pending
+msgid "I360 Fr07 Pending"
+msgstr "FR-07 معلّق"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_count
+msgid "I360 Handover Count"
+msgstr "عدد التسليمات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_reservation_count
+msgid "I360 Reservation Count"
+msgstr "عدد الحجوزات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_tradein_count
+msgid "I360 Tradein Count"
+msgstr "عدد سيارات الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_category__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order_line__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_move__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_warehouse__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_id
+msgid "ID or Iqama copy"
+msgstr "صورة الهوية أو الإقامة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد رسائل بها خطأ في التسليم."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
+msgid "In Evaluation"
+msgstr "قيد التقييم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_stage_date
+msgid "In Stage Since"
+msgstr "في المرحلة منذ"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_policy_number
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_policy_number
+msgid "Insurance Policy Number"
+msgstr "رقم وثيقة التأمين"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_insurance
+msgid "Insurance policy"
+msgstr "وثيقة التأمين"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_insurer_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_insurer_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Insurer"
+msgstr "شركة التأمين"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Intake"
+msgstr "الاستلام"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__picking_id
+msgid "Intake Receipt"
+msgstr "إيصال الاستلام"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_interior
+msgid "Interior walkaround with photos"
+msgstr "جولة فحص داخلية مع صور"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid ""
+"Invalid VIN \"%(vin)s\": a VIN has exactly 17 characters, using digits and "
+"capital letters except I, O and Q."
+msgstr "رقم هيكل غير صحيح \"%(vin)s\": رقم الهيكل 17 خانة من أرقام وحروف إنجليزية كبيرة عدا I و O و Q."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_fnc_invoice_total
+msgid "Invoice Total"
+msgstr "إجمالي الفاتورة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__invoiced
+msgid "Invoiced"
+msgstr "مفوترة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order_line__i360_is_accessory
+msgid "Is an Accessory"
+msgstr "إكسسوار"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein_condition__result__issue
+msgid "Issue"
+msgstr "ملاحظة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_istimara_expiry
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_istimara_expiry
+msgid "Istimara Expiry"
+msgstr "انتهاء الاستمارة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_istimara_number
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__istimara_number
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_istimara_number
+msgid "Istimara Number"
+msgstr "رقم الاستمارة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Istimara expiry"
+msgstr "انتهاء الاستمارة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Istimara number"
+msgstr "رقم الاستمارة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__item_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__name
+msgid "Item"
+msgstr "البند"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__name
+msgid "Item Name"
+msgstr "اسم البند"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__item_ids
+msgid "Items"
+msgstr "البنود"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_keys_delivered
+msgid "Keys Handed Over"
+msgstr "المفاتيح المسلّمة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__keys
+msgid "Keys handed over"
+msgstr "المفاتيح المسلّمة"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_keys
+msgid "Keys handed over (count)"
+msgstr "المفاتيح المسلّمة (العدد)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_deal_checklist_template__company_id
+msgid "Leave empty to use the template in every branch."
+msgstr "اتركه فارغًا لاستخدام القالب في كل الفروع."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
+msgid "Less: customer down payment"
+msgstr "يُخصم: الدفعة المقدمة من العميل"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
+msgid "Less: deposits received"
+msgstr "يُخصم: العرابين المستلمة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
+msgid "Less: trade-in allowance"
+msgstr "يُخصم: قيمة سيارة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Link the trade-in to the customer deal first."
+msgstr "اربط سيارة الاستبدال بصفقة العميل أولًا."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order_line__i360_list_price_unit
+msgid "List Price"
+msgstr "سعر البيع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_list_total
+msgid "List Price Total"
+msgstr "إجمالي سعر القائمة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Load Checklists"
+msgstr "تحميل قوائم التحقق"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order_line__i360_acc_fitting__loose
+msgid "Loose"
+msgstr "منفصل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__make
+msgid "Make"
+msgstr "الشركة المصنعة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_fitted_accessory__source__manual
+msgid "Manual"
+msgstr "يدوي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__model
+msgid "Model"
+msgstr "الطراز"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_spec
+msgid "Model and Spec"
+msgstr "الطراز والمواصفات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "My Deals"
+msgstr "صفقاتي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "New Evaluation"
+msgstr "تقييم جديد"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية النشاط التالي في التقويم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "No %(level)s is set up for %(branch)s to approve this discount."
+msgstr "لا يوجد %(level)s معرّف في %(branch)s لاعتماد هذا الخصم."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_deals
+msgid "No deals yet"
+msgstr "لا توجد صفقات بعد"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "No discount approval is pending on %s."
+msgstr "لا يوجد اعتماد خصم معلّق على %s."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/checklist.py:0
+msgid "No fitted accessories"
+msgstr "لا توجد إكسسوارات مركّبة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vehicle_tradeins
+msgid "No trade-ins yet"
+msgstr "لا توجد سيارات استبدال بعد"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_used_cars
+msgid "No used cars in stock"
+msgstr "لا توجد سيارات مستعملة في المخزون"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__none
+msgid "Not Requested"
+msgstr "لم يُطلب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__note
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__note
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__note
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__note
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/wizard/deal_wizards.py:0
+msgid "Nothing is open."
+msgstr "لا يوجد شيء مفتوح."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein_condition__result__ok
+msgid "OK"
+msgstr "سليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__odometer
+msgid "Odometer (km)"
+msgstr "عداد المسافة (كم)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_delivery_odometer
+msgid "Odometer at Delivery (km)"
+msgstr "عداد المسافة عند التسليم (كم)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__validity_date
+msgid "Offer Valid until"
+msgstr "العرض ساري حتى"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__offered_value
+msgid "Offered Value"
+msgstr "القيمة المعروضة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Only a Used Car Evaluator can evaluate a trade-in."
+msgstr "لا يقيّم سيارة الاستبدال إلا مقيّم السيارات المستعملة."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Only a Vehicle Manager can approve a trade-in."
+msgstr "لا يعتمد سيارة الاستبدال إلا مدير السيارات."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Only a Vehicle Manager can override the handover checklist."
+msgstr "لا يتجاوز قائمة التسليم إلا مدير السيارات."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Only a Vehicle Manager or a stock user can receive a trade-in."
+msgstr "لا يستلم سيارة الاستبدال إلا مدير السيارات أو مستخدم المخزون."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__operation
+msgid "Operation"
+msgstr "العملية"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_override_on
+msgid "Overridden on"
+msgstr "تاريخ التجاوز"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__handover_override
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Override Handover Checklist"
+msgstr "تجاوز قائمة التسليم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_override_reason
+msgid "Override Reason"
+msgstr "سبب التجاوز"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_manual
+msgid "Owner's manual and service booklet"
+msgstr "دليل المالك وكتيب الصيانة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_fitted_accessory__charge__paid
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order_line__i360_acc_charge__paid
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_payment_type
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"Pending Tasneem: with 0 every discount needs a Vehicle Manager. Above the "
+"Vehicle Manager limit a General Manager approves (0 = no upper limit)."
+msgstr "بانتظار تسنيم: مع القيمة 0 يحتاج كل خصم إلى مدير السيارات. فوق حد مدير السيارات يعتمد المدير العام (0 = بلا حد أعلى)."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"Pending the accountant (FR-07): trade-in accounting and used-car VAT. Until "
+"it is set, deals selling a used car show a warning."
+msgstr "بانتظار المحاسب (FR-07): محاسبة الاستبدال وضريبة السيارات المستعملة. حتى يُحدَّد ذلك تظهر صفقات بيع السيارات المستعملة بتنبيه."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__attachment_ids
+msgid "Photos"
+msgstr "الصور"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_plate
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_plate
+msgid "Plate Number"
+msgstr "رقم اللوحة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Plate number"
+msgstr "رقم اللوحة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Please give a reason."
+msgstr "يرجى ذكر السبب."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_policy_expiry
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_policy_expiry
+msgid "Policy Expiry"
+msgstr "انتهاء الوثيقة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Policy expiry"
+msgstr "انتهاء الوثيقة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Policy number"
+msgstr "رقم الوثيقة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Price"
+msgstr "السعر"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Price Breakdown"
+msgstr "تفصيل السعر"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Print Pro Forma"
+msgstr "طباعة الفاتورة المبدئية"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_product_template
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_product_category
+msgid "Product Category"
+msgstr "فئة المنتج"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__quotation
+msgid "Quotation"
+msgstr "عرض سعر"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__ready
+msgid "Ready for Handover"
+msgstr "جاهزة للتسليم"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Receive into Used Stock"
+msgstr "استلام في مخزون المستعمل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__received
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
+msgid "Received"
+msgstr "مستلمة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid ""
+"Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared"
+" (not posted, FR-07)."
+msgstr "استُلمت في %(location)s بقيمة %(value)s؛ أُعدّت فاتورة مورد مسودة %(bill)s (غير مرحّلة، FR-07)."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vehicle_tradeins
+msgid ""
+"Record the customer's car, evaluate it with the condition checklist and get "
+"the value approved."
+msgstr "سجّل سيارة العميل وقيّمها بقائمة فحص الحالة واحصل على اعتماد القيمة."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Register Deposit"
+msgstr "تسجيل عربون"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
+msgid "Registration and Insurance"
+msgstr "التسجيل والتأمين"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__disc_reject
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Reject Discount"
+msgstr "رفض الخصم"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__tradein_reject
+msgid "Reject Trade-in"
+msgstr "رفض سيارة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__rejected
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__rejected
+msgid "Rejected"
+msgstr "مرفوضة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Rejected by %(user)s: %(reason)s"
+msgstr "رفضها %(user)s: %(reason)s"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__reject_reason
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Request Discount Approval"
+msgstr "طلب اعتماد الخصم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__requested
+msgid "Requested"
+msgstr "مطلوب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_requested_by_id
+msgid "Requested by"
+msgstr "طلبه"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_requested_on
+msgid "Requested on"
+msgstr "تاريخ الطلب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__required
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__required
+msgid "Required"
+msgstr "مطلوب"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_docs_missing
+msgid "Required Documents Missing"
+msgstr "المستندات المطلوبة الناقصة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_missing
+msgid "Required Handover Items Missing"
+msgstr "بنود التسليم المطلوبة الناقصة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Required documents missing: %s."
+msgstr "مستندات مطلوبة ناقصة: %s."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Required handover items not done: %s."
+msgstr "بنود تسليم مطلوبة لم تكتمل: %s."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__res_id
+msgid "Res"
+msgstr "السجل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__res_model
+msgid "Res Model"
+msgstr "نموذج السجل"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Reservation"
+msgstr "الحجز"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Reservations"
+msgstr "الحجوزات"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Reserve VIN"
+msgstr "حجز رقم الهيكل"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Reserve a VIN on the deal first."
+msgstr "احجز رقم هيكل على الصفقة أولًا."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__reserved
+msgid "Reserved"
+msgstr "محجوزة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في إرسال الرسائل النصية"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر البيع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_sale_order_line__i360_list_price_unit
+msgid ""
+"Sales price of the product when it was put on the deal; discounts are "
+"measured against it."
+msgstr "سعر بيع المنتج عند إضافته للصفقة؛ يُقاس الخصم بالنسبة إليه."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_approval_level__none
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_level_required__none
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_disc_sales_pct
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_disc_sales_pct
+msgid "Salesperson Discount Limit (%)"
+msgstr "حد خصم مندوب المبيعات (%)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_disc_sales_amount
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_disc_sales_amount
+msgid "Salesperson Discount Limit (SR)"
+msgstr "حد خصم مندوب المبيعات (ريال)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_has_used_vehicle
+msgid "Sells a Used Car"
+msgstr "تبيع سيارة مستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__sequence
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__sequence
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__sequence
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_fr07_confirmed
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_fr07_confirmed
+msgid ""
+"Set by the accountant once the trade-in accounting and used-car VAT "
+"treatment (FR-07) is decided. Until then deals selling a used car show a "
+"warning."
+msgstr "يحدده المحاسب بعد تقرير محاسبة الاستبدال وضريبة السيارات المستعملة (FR-07). حتى ذلك تظهر صفقات بيع السيارات المستعملة بتنبيه."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Settlement"
+msgstr "السداد"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_agreement
+msgid "Signed sales agreement"
+msgstr "اتفاقية البيع الموقعة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_product_product__i360_is_accessory
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_product_template__i360_is_accessory
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_sale_order_line__i360_is_accessory
+msgid ""
+"Sold on vehicle deals as fitted or loose, paid or complimentary. Set "
+"automatically for products in the Accessories category."
+msgstr "يُباع في صفقات السيارات مركّبًا أو منفصلًا، مدفوعًا أو مجانيًا. يُضبط تلقائيًا لمنتجات فئة الإكسسوارات."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_spare
+msgid "Spare tyre and tools"
+msgstr "الإطار الاحتياطي والعدة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__code
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__code
+msgid "Special Item"
+msgstr "بند خاص"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__state
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_stock_move
+msgid "Stock Move"
+msgstr "حركة المخزون"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__template_id
+msgid "Template"
+msgstr "النموذج"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid ""
+"The condition checklist can only change before the trade-in is approved."
+msgstr "لا تتغير قائمة فحص الحالة إلا قبل اعتماد سيارة الاستبدال."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "The deal changed after the request; request the approval again."
+msgstr "تغيّرت الصفقة بعد الطلب؛ اطلب الاعتماد مرة أخرى."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_warranty_start
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_lot__i360_warranty_start
+msgid "The delivery date (handover)."
+msgstr "تاريخ التسليم."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "The discount of %s is within your limit: no approval is needed."
+msgstr "خصم %s ضمن حدّك: لا حاجة إلى اعتماد."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_product_product__i360_accessory_id
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_product_template__i360_accessory_id
+msgid ""
+"The entry of the accessories catalogue this product fits on the vehicle."
+msgstr "بند كتالوج الإكسسوارات الذي يركّبه هذا المنتج على السيارة."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "The offer of trade-in %s has expired."
+msgstr "انتهى عرض سيارة الاستبدال %s."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid ""
+"The offered value is above the branch threshold: a General Manager must also"
+" approve."
+msgstr "القيمة المعروضة أعلى من حد الفرع: يجب أن يعتمدها المدير العام أيضًا."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/wizard/deal_wizards.py:0
+msgid "The record no longer exists."
+msgstr "السجل لم يعد موجودًا."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/res_company.py:0
+msgid "The trade-in offer validity must be at least one day."
+msgstr "يجب أن تكون صلاحية عرض الاستبدال يومًا واحدًا على الأقل."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/handover.py:0
+msgid ""
+"The vehicle cannot be handed over yet:\n"
+"%(errors)s\n"
+"A Vehicle Manager can override the handover checklist with a reason."
+msgstr "لا يمكن تسليم السيارة بعد:\n%(errors)s\nيمكن لمدير السيارات تجاوز قائمة التسليم مع ذكر السبب."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid ""
+"The vehicle details and the value of a trade-in can only change before it is"
+" approved. Reject it and start a new evaluation instead."
+msgstr "لا تتغير بيانات سيارة الاستبدال وقيمتها إلا قبل الاعتماد. ارفضها وابدأ تقييمًا جديدًا بدلًا من ذلك."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.constraint,message:industry360_vehicle_deals.constraint_industry360_vehicle_fitted_accessory_deal_line_unique
+msgid "This deal line is already on the vehicle."
+msgstr "سطر الصفقة هذا مسجّل على السيارة."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "This discount needs a %s."
+msgstr "يحتاج هذا الخصم إلى %s."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_discount_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_sale_order__i360_bank_amount
+msgid "Total minus deposits, trade-in allowance and customer down payment."
+msgstr "الإجمالي ناقص العرابين وقيمة الاستبدال والدفعة المقدمة من العميل."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_tradein_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Trade-in"
+msgstr "سيارة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Trade-in %(name)s is %(state)s; this action is not possible."
+msgstr "سيارة الاستبدال %(name)s حالتها %(state)s؛ هذا الإجراء غير ممكن."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Trade-in %(name)s: %(make)s %(model)s, VIN %(vin)s"
+msgstr "استبدال %(name)s: %(make)s %(model)s، رقم الهيكل %(vin)s"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_tradein_allowance
+msgid "Trade-in Allowance"
+msgstr "قيمة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_vehicle_tradein_condition
+msgid "Trade-in Condition Item"
+msgstr "بند حالة سيارة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_tradein_gm_threshold
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_tradein_gm_threshold
+msgid "Trade-in General Manager Threshold"
+msgstr "حد اعتماد المدير العام للاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_tradein_validity_days
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_tradein_validity_days
+msgid "Trade-in Offer Validity (days)"
+msgstr "صلاحية عرض الاستبدال (أيام)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_vehicle_tradein
+msgid "Trade-in Vehicle"
+msgstr "سيارة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid ""
+"Trade-in accounting and used-car VAT are pending the accountant (FR-07): the"
+" vendor bill stays in draft."
+msgstr "محاسبة الاستبدال وضريبة السيارات المستعملة بانتظار المحاسب (FR-07): تبقى فاتورة المورد مسودة."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid ""
+"Trade-in allowance. Accounting and used-car VAT pending the accountant "
+"(FR-07)."
+msgstr "قيمة الاستبدال. المحاسبة وضريبة السيارات المستعملة بانتظار المحاسب (FR-07)."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_used_cars
+msgid "Trade-in vehicles appear here once they are received."
+msgstr "تظهر سيارات الاستبدال هنا بعد استلامها."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_warehouse__i360_used_location_id
+msgid "Trade-in vehicles are received into this location."
+msgstr "تُستلم سيارات الاستبدال في هذا الموقع."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vehicle_tradeins
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_tradein_ids
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_tradeins
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Trade-ins"
+msgstr "سيارات الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_tradein_gm_threshold
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_tradein_gm_threshold
+msgid ""
+"Trade-ins valued above this amount also need a General Manager. 0 = no "
+"second level."
+msgstr "سيارات الاستبدال التي تتجاوز قيمتها هذا المبلغ تحتاج أيضًا إلى المدير العام. 0 = لا يوجد مستوى ثانٍ."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__tradein_id
+msgid "Tradein"
+msgstr "سيارة الاستبدال"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__checklist_type
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__checklist_type
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__checklist_type
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Undo"
+msgstr "تراجع"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/checklist.py:0
+msgid "Use the Done button to complete a checklist item."
+msgstr "استخدم زر «تم» لإتمام بند قائمة التحقق."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Use the approval buttons to record a discount or override decision."
+msgstr "استخدم أزرار الاعتماد لتسجيل قرار الخصم أو التجاوز."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Use the trade-in buttons to change its status."
+msgstr "استخدم أزرار سيارة الاستبدال لتغيير حالتها."
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Used"
+msgstr "مستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_is_used
+msgid "Used Car"
+msgstr "سيارة مستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:res.groups,name:industry360_vehicle_deals.group_used_car_evaluator
+msgid "Used Car Evaluator"
+msgstr "مقيّم السيارات المستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vm_used_cars
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_used_cars
+msgid "Used Cars"
+msgstr "السيارات المستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_warehouse__i360_used_location_id
+msgid "Used Cars Location"
+msgstr "موقع السيارات المستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_product__i360_is_used
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__i360_is_used
+msgid "Used Vehicle"
+msgstr "سيارة مستعملة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__lot_id
+msgid "Used Vehicle (VIN)"
+msgstr "السيارة المستعملة (رقم الهيكل)"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Used car tax treatment pending the accountant (FR-07)."
+msgstr "المعالجة الضريبية للسيارة المستعملة بانتظار المحاسب (FR-07)."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_fr07_confirmed
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_fr07_confirmed
+msgid "Used-car Tax Treatment Confirmed (FR-07)"
+msgstr "تأكيد المعالجة الضريبية للسيارات المستعملة (FR-07)"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "VAT"
+msgstr "ضريبة القيمة المضافة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__vin
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "VIN"
+msgstr "رقم الهيكل"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
+msgid "Vehicle"
+msgstr "السيارة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__lot_id
+msgid "Vehicle (VIN)"
+msgstr "السيارة (رقم الهيكل)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_product__i360_is_accessory
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__i360_is_accessory
+msgid "Vehicle Accessory"
+msgstr "إكسسوار سيارة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_vehicle_handover
+msgid "Vehicle Handover"
+msgstr "تسليم السيارة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_approval_level__manager
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_level_required__manager
+msgid "Vehicle Manager"
+msgstr "مدير السيارات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_disc_manager_pct
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_disc_manager_pct
+msgid "Vehicle Manager Discount Limit (%)"
+msgstr "حد خصم مدير السيارات (%)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_disc_manager_amount
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_disc_manager_amount
+msgid "Vehicle Manager Discount Limit (SR)"
+msgstr "حد خصم مدير السيارات (ريال)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_image
+msgid "Vehicle Photo"
+msgstr "صورة السيارة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Vehicle and Accessories"
+msgstr "السيارة والإكسسوارات"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Vehicle and Payment"
+msgstr "السيارة والدفع"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template,name:industry360_vehicle_deals.checklist_handover
+msgid "Vehicle handover (draft, to be confirmed by Tasneem)"
+msgstr "تسليم السيارة (مسودة، بانتظار تأكيد تسنيم)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_fitted_accessory__source__phase1
+msgid "Vehicle record (before deals)"
+msgstr "سجل السيارة (قبل الصفقات)"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "Vehicle sales of %s are handled in the DMS."
+msgstr "مبيعات السيارات في %s تتم في نظام DMS."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid ""
+"Vehicle sales of this branch are handled in the DMS: confirming, invoicing "
+"and delivering are done there."
+msgstr "مبيعات السيارات في هذا الفرع تتم في نظام DMS: التأكيد والفوترة والتسليم تتم هناك."
+
+#. module: industry360_vehicle_deals
+#: model:ir.actions.server,name:industry360_vehicle_deals.cron_tradein_expire_ir_actions_server
+msgid "Vehicles: expire trade-in offers"
+msgstr "السيارات: إنهاء عروض الاستبدال المنتهية"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__bill_id
+msgid "Vendor Bill (draft)"
+msgstr "فاتورة المورد (مسودة)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_stock_warehouse
+msgid "Warehouse"
+msgstr "المستودع"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Warehouse %s has no Used Cars location."
+msgstr "المستودع %s ليس له موقع للسيارات المستعملة."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_warranty_start
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_warranty_start
+msgid "Warranty Start"
+msgstr "بداية الضمان"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_warranty
+msgid "Warranty and first service explained"
+msgstr "شرح الضمان والصيانة الأولى"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "Warranty start"
+msgstr "بداية الضمان"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_blockers
+msgid "What Blocks the Next Step"
+msgstr "ما يمنع الخطوة التالية"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_reason_wizard_form
+msgid "Why?"
+msgstr "لماذا؟"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
+msgid "With Discount"
+msgstr "بخصم"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__year
+msgid "Year"
+msgstr "السنة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "order_id"
+msgstr "الصفقة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid "sale_order_id"
+msgstr "sale_order_id"

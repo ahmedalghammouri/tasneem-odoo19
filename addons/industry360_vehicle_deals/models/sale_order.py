@@ -202,6 +202,9 @@ class SaleOrder(models.Model):
             order.i360_fr07_pending = used and not order.company_id.i360_fr07_confirmed
 
     def _i360_discount_lines(self):
+        if self.i360_internal_transfer:
+            # Inter-branch transfer at cost: not a customer deal, no discount.
+            return self.order_line.browse()
         return self.order_line.filtered(
             lambda l: not l.display_type and not l.is_downpayment and l.product_id and l.i360_list_price_unit)
 
@@ -268,7 +271,7 @@ class SaleOrder(models.Model):
 
     def _compute_i360_blockers(self):
         for order in self:
-            reasons = order._i360_deal_blocker_reasons() if order.i360_has_vehicle else []
+            reasons = order._i360_deal_blocker_reasons() if order.i360_has_vehicle and not order.i360_internal_transfer else []
             order.i360_deal_blocked = bool(reasons)
             order.i360_deal_blockers = '\n'.join(reasons)
 
@@ -287,7 +290,7 @@ class SaleOrder(models.Model):
         self.ensure_one()
         reasons = []
         if self.state in ('draft', 'sent') and not self.i360_disc_ok:
-            reasons.append(_('Discount approval pending (%(level)s).', level=dict(LEVELS)[self.i360_disc_level_required]))
+            reasons.append(_('Discount approval pending (%(level)s).', level=self._i360_level_label(self.i360_disc_level_required)))
         stage = self.i360_deal_stage
         if self.state == 'sale' and stage not in ('ready', 'delivered', 'cancel'):
             if self.i360_docs_missing:
@@ -325,6 +328,9 @@ class SaleOrder(models.Model):
                                or float_compare(disc, company.i360_disc_manager_amount,
                                                 precision_rounding=currency.rounding) <= 0))
         return 'manager' if within_manager else 'gm'
+
+    def _i360_level_label(self, level):
+        return dict(self._fields['i360_disc_level_required']._description_selection(self.env)).get(level, level)
 
     @api.model
     def _i360_user_disc_level(self, user=None):
@@ -372,7 +378,7 @@ class SaleOrder(models.Model):
             approvers = order._i360_disc_approvers(required)
             if not approvers:
                 raise UserError(_('No %(level)s is set up for %(branch)s to approve this discount.',
-                                  level=dict(LEVELS)[required], branch=order.company_id.name))
+                                  level=order._i360_level_label(required), branch=order.company_id.name))
             order._i360_disc_set({
                 'i360_disc_state': 'requested', 'i360_disc_requested_by_id': self.env.user.id,
                 'i360_disc_requested_on': fields.Datetime.now(), 'i360_disc_key': order._i360_disc_current_key(),
@@ -383,7 +389,7 @@ class SaleOrder(models.Model):
                 summary=_('Approve discount on %s', order.name),
                 note=_('Discount %(amount)s (%(pct)s%%) of list price %(list)s; %(level)s approval needed.',
                        amount=order.currency_id.format(order.i360_disc_amount), pct=order.i360_disc_pct,
-                       list=order.currency_id.format(order.i360_list_total), level=dict(LEVELS)[required]))
+                       list=order.currency_id.format(order.i360_list_total), level=order._i360_level_label(required)))
             order.message_post(body=_('Discount approval requested by %(user)s: %(amount)s (%(pct)s%%).',
                                       user=self.env.user.name, amount=order.currency_id.format(order.i360_disc_amount),
                                       pct=order.i360_disc_pct))
@@ -402,7 +408,7 @@ class SaleOrder(models.Model):
                 order._i360_disc_check_reset()
                 raise UserError(_('The deal changed after the request; request the approval again.'))
             if LEVEL_RANK[user_level] < max(LEVEL_RANK[required], 1):
-                raise AccessError(_('This discount needs a %s.', dict(LEVELS)[required]))
+                raise AccessError(_('This discount needs a %s.', order._i360_level_label(required)))
             order._i360_disc_set({
                 'i360_disc_state': 'approved' if approve else 'rejected',
                 'i360_disc_approver_id': self.env.user.id, 'i360_disc_decided_on': fields.Datetime.now(),
@@ -436,7 +442,7 @@ class SaleOrder(models.Model):
         return _('Deal %(order)s gives a discount of %(amount)s (%(pct)s%% of the list price), above your limit. '
                  'Request the approval of a %(level)s first.', order=self.name,
                  amount=self.currency_id.format(self.i360_disc_amount), pct=self.i360_disc_pct,
-                 level=dict(LEVELS)[required])
+                 level=self._i360_level_label(required))
 
     def action_i360_open_reason_wizard(self):
         self.ensure_one()
@@ -469,7 +475,7 @@ class SaleOrder(models.Model):
     def _i360_checklist_generate(self):
         Item = self.env['industry360.deal.checklist.template.item'].sudo()
         Line = self.env['industry360.deal.checklist.line'].sudo()
-        for order in self.filtered('i360_has_vehicle'):
+        for order in self.filtered(lambda o: o.i360_has_vehicle and not o.i360_internal_transfer):
             items = Item.search([
                 ('active', '=', True), ('template_id.active', '=', True),
                 '|', ('template_id.company_id', '=', False), ('template_id.company_id', '=', order.company_id.id)])

@@ -185,3 +185,13 @@ AR.update({
 
 # Vehicle wording: «السيارة / السيارات», never «المركبة / المركبات» (applied to every Arabic term).
 REPLACE = [('مركبات', 'سيارات'), ('مركبة', 'سيارة'), ('المركبه', 'السيارة')]
+
+# Vehicle Management Phase 2 (industry360_vehicle_deals).
+from ar_terms_deals import DEALS, DEALS_OVERRIDES  # noqa: E402
+AR.update({k: v for k, v in DEALS.items() if k not in AR})
+OVERRIDES['industry360_vehicle_deals'] = DEALS_OVERRIDES
+
+# Vehicle Management Phase 3 (industry360_vehicle_crm).
+from ar_terms_crm import CRM, CRM_OVERRIDES  # noqa: E402
+AR.update({k: v for k, v in CRM.items() if k not in AR})
+OVERRIDES['industry360_vehicle_crm'] = CRM_OVERRIDES

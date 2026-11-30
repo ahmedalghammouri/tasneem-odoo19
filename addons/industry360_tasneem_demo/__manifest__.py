@@ -14,7 +14,7 @@ Do not install this module in a production database.
     'category': 'Hidden',
     'author': 'Industry360',
     'license': 'Other proprietary',
-    'depends': ['industry360_tasneem_setup', 'sale_management', 'crm', 'industry360_vehicle_management'],
+    'depends': ['industry360_tasneem_setup', 'sale_management', 'crm', 'industry360_vehicle_management', 'industry360_vehicle_deals'],
     'data': ['data/manual_extras.xml'],
     'post_init_hook': 'post_init_hook',
     'installable': True,
