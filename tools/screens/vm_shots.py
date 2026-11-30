@@ -154,6 +154,15 @@ with sync_playwright() as p:
             pg.click('[data-menu-xmlid="industry360_vehicle_management.menu_vm_reservations"]')
             settle(pg, 2000)
             snap(pg, 'P10', lang, 'Reservations list inside the app', 'Vehicle Management > Vehicles > Reservations')
+
+        if want('P11'):
+            go(pg, '/odoo/vehicle-management')
+            pg.wait_for_selector('.o_kanban_record', timeout=30000)
+            pg.click('[data-menu-xmlid="industry360_vehicle_management.menu_vm_sales"]')
+            settle(pg, 800)
+            pg.click('[data-menu-xmlid="industry360_vehicle_management.menu_vm_deposits"]')
+            settle(pg, 2000)
+            snap(pg, 'P11', lang, 'Deposits list inside the app (Sales > Deposits)', 'Vehicle Management > Sales > Deposits')
         ctx.close()
     browser.close()
 

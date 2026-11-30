@@ -852,7 +852,7 @@ msgstr "مستلمة بعيوب"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Release"
-msgstr "صرف"
+msgstr "إفراج"
 
 #. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form

@@ -27,5 +27,6 @@ OVERRIDES = {
     'industry360_vehicle_management': {
         "Vehicles": "السيارات",
         "Vehicle Management": "إدارة السيارات",
+        "Release": "إفراج",
     },
 }
