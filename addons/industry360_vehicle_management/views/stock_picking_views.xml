@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_vm_defect" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.vehicle.defect</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="i360_vm_has_vehicles" invisible="1"/>
+                <button name="action_i360_vm_report_defect" type="object" string="Received with Defects"
+                        class="btn-secondary"
+                        invisible="state != 'done' or picking_type_code != 'incoming' or not i360_vm_has_vehicles"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

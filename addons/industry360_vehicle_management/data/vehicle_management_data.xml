@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on install and upgrade: warehouses use their 'On Hold' location for defective receipts. -->
+    <function model="stock.warehouse" name="_i360_vm_fill_hold_locations"/>
+</odoo>

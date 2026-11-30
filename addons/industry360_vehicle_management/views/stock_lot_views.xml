@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The app's own views of vehicles (stock.lot). The Inventory lot form stays as it is. -->
+    <record id="view_vm_vehicle_kanban" model="ir.ui.view">
+        <field name="name">stock.lot.kanban.vehicle.management</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <kanban class="o_i360_vm_kanban" sample="1" default_order="i360_vm_in_stock_since desc, id desc">
+                <field name="i360_vm_stage"/>
+                <field name="i360_vm_on_hold"/>
+                <field name="i360_vm_days_in_stock"/>
+                <field name="i360_vm_photo_count"/>
+                <field name="model_year"/>
+                <templates>
+                    <t t-name="card" class="flex-row p-0">
+                        <aside class="o_i360_vm_card_image">
+                            <field name="i360_vm_image_512" widget="image" class="h-100 w-100"
+                                   options="{'img_class': 'object-fit-cover w-100 h-100'}"/>
+                        </aside>
+                        <main class="p-2 small" style="min-width: 0;">
+                            <div class="d-flex align-items-start gap-1">
+                                <field name="product_id" class="fw-bold text-truncate"/>
+                            </div>
+                            <div class="text-muted"><field name="name" dir="ltr"/></div>
+                            <div>
+                                <i class="fa fa-paint-brush me-1" title="Colour"/><field name="i360_vm_colour_id"/>
+                                <span class="mx-1">·</span><span t-out="record.model_year.raw_value or ''"/>
+                            </div>
+                            <div class="text-truncate">
+                                <i class="fa fa-map-marker me-1" title="Branch and location"/>
+                                <field name="i360_vm_company_id"/>
+                                <span class="mx-1">·</span><field name="i360_vm_location_id"/>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
+                                <field name="i360_vm_stage" widget="badge"
+                                       decoration-info="i360_vm_stage == 'incoming'"
+                                       decoration-success="i360_vm_stage == 'available'"
+                                       decoration-warning="i360_vm_stage == 'reserved'"
+                                       decoration-primary="i360_vm_stage == 'ready'"
+                                       decoration-muted="i360_vm_stage == 'delivered'"/>
+                                <span t-if="record.i360_vm_on_hold.raw_value" class="badge rounded-pill text-bg-danger">On Hold</span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-1">
+                                <field name="i360_vm_list_price" class="fw-bold"/>
+                                <span t-if="record.i360_vm_stage.raw_value != 'delivered'" class="text-muted">
+                                    Days in stock: <t t-out="record.i360_vm_days_in_stock.raw_value"/>
+                                </span>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_list" model="ir.ui.view">
+        <field name="name">stock.lot.list.vehicle.management</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="name" string="VIN"/>
+                <field name="product_id" string="Specification"/>
+                <field name="model_year" options="{'enable_formatting': false}"/>
+                <field name="i360_vm_colour_id" optional="show"/>
+                <field name="i360_vm_company_id" optional="show"/>
+                <field name="i360_vm_location_id" optional="show"/>
+                <field name="i360_vm_in_stock_since" optional="hide"/>
+                <field name="i360_vm_days_in_stock" optional="show"/>
+                <field name="i360_vm_list_price" optional="show"/>
+                <field name="i360_vm_stage" widget="badge"
+                       decoration-info="i360_vm_stage == 'incoming'"
+                       decoration-success="i360_vm_stage == 'available'"
+                       decoration-warning="i360_vm_stage == 'reserved'"
+                       decoration-primary="i360_vm_stage == 'ready'"
+                       decoration-muted="i360_vm_stage == 'delivered'"/>
+                <field name="i360_vm_on_hold" optional="show"/>
+                <field name="i360_vm_photo_count" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_pivot" model="ir.ui.view">
+        <field name="name">stock.lot.pivot.vehicle.management</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <pivot string="Vehicles" sample="1">
+                <field name="i360_vm_company_id" type="row"/>
+                <field name="i360_vm_stage" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_graph" model="ir.ui.view">
+        <field name="name">stock.lot.graph.vehicle.management</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <graph string="Vehicles" type="bar" stacked="1" sample="1">
+                <field name="i360_vm_company_id"/>
+                <field name="i360_vm_stage"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_search" model="ir.ui.view">
+        <field name="name">stock.lot.search.vehicle.management</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Vehicles">
+                <field name="name" string="VIN" filter_domain="['|', ('name', 'ilike', self), ('vin', 'ilike', self)]"/>
+                <field name="product_id" string="Model"
+                       filter_domain="[('product_id.product_tmpl_id.name', 'ilike', self)]"/>
+                <field name="product_id" string="Specification"/>
+                <field name="i360_vm_colour_id"/>
+                <field name="model_year"/>
+                <field name="i360_vm_company_id"/>
+                <filter string="Incoming" name="stage_incoming" domain="[('i360_vm_stage', '=', 'incoming')]"/>
+                <filter string="Available" name="stage_available" domain="[('i360_vm_stage', '=', 'available'), ('i360_vm_on_hold', '=', False)]"/>
+                <filter string="Reserved" name="stage_reserved" domain="[('i360_vm_stage', '=', 'reserved')]"/>
+                <filter string="Ready for Handover" name="stage_ready" domain="[('i360_vm_stage', '=', 'ready')]"/>
+                <filter string="Delivered" name="stage_delivered" domain="[('i360_vm_stage', '=', 'delivered')]"/>
+                <filter string="On Hold" name="on_hold" domain="[('i360_vm_on_hold', '=', True)]"/>
+                <separator/>
+                <filter string="In Stock" name="in_stock" domain="[('i360_vm_stage', '!=', 'delivered')]"/>
+                <filter string="More than 90 days in stock" name="over_90_days"
+                        domain="[('i360_vm_stage', '!=', 'delivered'), ('i360_vm_in_stock_since', '&lt;', (context_today() - relativedelta(days=90)).strftime('%Y-%m-%d'))]"/>
+                <filter string="No photos" name="no_photos" domain="[('i360_vm_photo_ids', '=', False)]"/>
+                <group>
+                    <filter string="Branch" name="group_branch" context="{'group_by': 'i360_vm_company_id'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by': 'product_id'}"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'i360_vm_stage'}"/>
+                    <filter string="Colour" name="group_colour" context="{'group_by': 'i360_vm_colour_id'}"/>
+                    <filter string="Model Year" name="group_model_year" context="{'group_by': 'model_year'}"/>
+                </group>
+                <searchpanel>
+                    <field name="i360_vm_company_id" string="Branch" icon="fa-building"/>
+                    <field name="i360_vm_stage" string="Stage" icon="fa-flag" select="multi"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_form" model="ir.ui.view">
+        <field name="name">stock.lot.form.vehicle.management</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle" create="false">
+                <header>
+                    <button name="action_i360_vm_reserve" type="object" string="Reserve" class="btn-primary"
+                            invisible="commercial_state != 'available'"/>
+                    <button name="action_i360_vm_new_quotation" type="object" string="New Quotation"
+                            invisible="commercial_state != 'available'"/>
+                    <button name="action_i360_vm_transfer" type="object" string="Transfer to Branch"
+                            invisible="commercial_state != 'available'"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_i360_vm_hold" type="object" string="Put on Hold"
+                            invisible="commercial_state not in ('incoming', 'available')"/>
+                    <button name="action_i360_vm_release" type="object" string="Release"
+                            invisible="commercial_state != 'on_hold'"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_i360_ready_for_handover" type="object" string="Ready for Handover"
+                            invisible="commercial_state != 'reserved'"/>
+                    <field name="i360_vm_stage" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_i360_vm_photos" type="object" class="oe_stat_button" icon="fa-camera">
+                            <field name="i360_vm_photo_count" widget="statinfo" string="Photos"/>
+                        </button>
+                        <button name="action_i360_vm_sale_orders" type="object" class="oe_stat_button" icon="fa-dollar"
+                                invisible="not i360_vm_sale_order_count">
+                            <field name="i360_vm_sale_order_count" widget="statinfo" string="Sales Orders"/>
+                        </button>
+                        <button name="action_i360_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="i360_repair_count" widget="statinfo" string="Repairs"/>
+                        </button>
+                        <button name="action_i360_view_tickets" type="object" class="oe_stat_button" icon="fa-life-ring">
+                            <field name="i360_ticket_count" widget="statinfo" string="Tickets"/>
+                        </button>
+                        <button name="action_i360_vm_move_lines" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="i360_vm_move_line_count" widget="statinfo" string="Stock Moves"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="On Hold" bg_color="text-bg-danger" invisible="not i360_vm_on_hold"/>
+                    <field name="is_vehicle" invisible="1"/>
+                    <field name="commercial_state" invisible="1"/>
+                    <div class="o_i360_vm_hero">
+                        <field name="i360_vm_image_1024" widget="image" class="o_i360_vm_main_photo" readonly="1"
+                               options="{'img_class': 'object-fit-contain w-100 h-100'}"/>
+                        <field name="i360_vm_photo_count" widget="i360_vehicle_photos" options="{'mode': 'strip'}" nolabel="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="VIN"/>
+                        <h1><field name="name" readonly="1" dir="ltr"/></h1>
+                        <h3><field name="product_id" readonly="1" options="{'no_open': True}"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="i360_vm_company_id"/>
+                            <field name="i360_vm_location_id"/>
+                            <field name="i360_vm_in_stock_since"/>
+                            <field name="i360_vm_days_in_stock"/>
+                        </group>
+                        <group>
+                            <field name="commercial_state" string="Commercial Status" readonly="1"/>
+                            <field name="clearance_state" readonly="1"/>
+                            <field name="active_reservation_id"/>
+                            <field name="i360_vm_list_price"/>
+                        </group>
+                    </group>
+                    <group string="On Hold" invisible="not i360_vm_on_hold">
+                        <group>
+                            <field name="i360_vm_hold_type"/>
+                            <field name="i360_vm_hold_user_id"/>
+                            <field name="i360_vm_hold_date"/>
+                        </group>
+                        <group>
+                            <field name="i360_vm_hold_reason"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Specifications" name="specifications">
+                            <group>
+                                <group string="Vehicle">
+                                    <field name="vin"/>
+                                    <field name="model_year" options="{'enable_formatting': false}"/>
+                                    <field name="i360_vm_colour_id"/>
+                                    <field name="condition"/>
+                                    <field name="odometer"/>
+                                </group>
+                                <group string="Delivery Items">
+                                    <field name="i360_vm_keys_count"/>
+                                    <field name="i360_vm_accessory_ids" widget="many2many_tags"/>
+                                    <field name="supplier_id"/>
+                                    <field name="receipt_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Photos" name="photos">
+                            <field name="i360_vm_photo_ids" widget="i360_vehicle_photos" nolabel="1"/>
+                        </page>
+                        <page string="Documents" name="documents">
+                            <field name="i360_vm_document_ids" widget="many2many_binary" nolabel="1"/>
+                        </page>
+                        <page string="Cost and Margin" name="cost_margin" groups="industry360_automotive.group_vehicle_manager">
+                            <group>
+                                <group>
+                                    <field name="i360_vm_cost"/>
+                                    <field name="i360_vm_list_price"/>
+                                </group>
+                                <group>
+                                    <field name="i360_vm_revenue"/>
+                                    <field name="i360_vm_margin"/>
+                                    <field name="i360_vm_margin_percent"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="History" name="history">
+                            <field name="reservation_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="sale_order_id"/>
+                                    <field name="date_expiry"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                            <field name="pdi_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="inspector_id"/>
+                                    <field name="open_issue_count"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                            <field name="handover_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="recipient_name"/>
+                                    <field name="handover_datetime"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                            <field name="vin_correction_log_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="old_vin"/>
+                                    <field name="new_vin"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vm_vehicles" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">stock.lot</field>
+        <field name="path">vehicle-management</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="domain">[('is_vehicle', '=', True), '|', ('i360_vm_company_id', '=', False), ('i360_vm_company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'search_default_in_stock': 1, 'create': False}</field>
+        <field name="search_view_id" ref="view_vm_vehicle_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_vm_vehicle_kanban')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_vehicle_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_vm_vehicle_form')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vm_vehicle_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_vm_vehicle_graph')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No vehicles yet</p>
+            <p>Vehicles appear here when a vehicle is received with its VIN.</p>
+        </field>
+    </record>
+
+    <record id="action_vm_stock_ageing" model="ir.actions.act_window">
+        <field name="name">Stock Ageing</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">[('is_vehicle', '=', True), ('i360_vm_stage', '!=', 'delivered'), '|', ('i360_vm_company_id', '=', False), ('i360_vm_company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'search_default_group_branch': 1, 'create': False}</field>
+        <field name="search_view_id" ref="view_vm_vehicle_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_vehicle_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vm_vehicle_pivot')})]"/>
+        <field name="help" type="html">
+            <p>Vehicles in stock with the days since they arrived. Select vehicles and use Print, Stock Aging by VIN for the printed report.</p>
+        </field>
+    </record>
+</odoo>

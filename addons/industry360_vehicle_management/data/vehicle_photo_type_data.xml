@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="photo_type_exterior" model="industry360.vehicle.photo.type">
+        <field name="name">Exterior</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="photo_type_interior" model="industry360.vehicle.photo.type">
+        <field name="name">Interior</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="photo_type_damage_receipt" model="industry360.vehicle.photo.type">
+        <field name="name">Damage on Receipt</field>
+        <field name="sequence">30</field>
+        <field name="protected" eval="True"/>
+    </record>
+    <record id="photo_type_inspection" model="industry360.vehicle.photo.type">
+        <field name="name">Inspection (PDI)</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="photo_type_handover" model="industry360.vehicle.photo.type">
+        <field name="name">Handover</field>
+        <field name="sequence">50</field>
+        <field name="protected" eval="True"/>
+    </record>
+    <record id="photo_type_other" model="industry360.vehicle.photo.type">
+        <field name="name">Other</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <record id="accessory_floor_mats" model="industry360.vehicle.accessory">
+        <field name="name">Floor mats</field>
+    </record>
+    <record id="accessory_tinting" model="industry360.vehicle.accessory">
+        <field name="name">Window tinting</field>
+    </record>
+    <record id="accessory_dash_camera" model="industry360.vehicle.accessory">
+        <field name="name">Dash camera</field>
+    </record>
+    <record id="accessory_protection_film" model="industry360.vehicle.accessory">
+        <field name="name">Paint protection film</field>
+    </record>
+</odoo>

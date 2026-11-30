@@ -1,0 +1,53 @@
+.o_i360_vm_kanban .o_i360_vm_card_image {
+    width: 128px;
+    min-height: 120px;
+    flex: 0 0 128px;
+    overflow: hidden;
+    background-color: $gray-100;
+}
+
+.o_i360_vm_hero {
+    max-width: 720px;
+    margin-bottom: 8px;
+
+    .o_i360_vm_main_photo {
+        display: block;
+        width: 100%;
+        height: 260px;
+        background-color: $gray-100;
+        border-radius: 6px;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+        }
+    }
+}
+
+.o_i360_vm_strip_thumb {
+    width: 96px;
+    height: 64px;
+    object-fit: cover;
+    cursor: zoom-in;
+    flex: 0 0 auto;
+}
+
+.o_i360_vm_tile {
+    width: 168px;
+    height: 120px;
+    overflow: hidden;
+    cursor: grab;
+
+    .o_i360_vm_tile_img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: zoom-in;
+    }
+
+    .o_i360_vm_tile_actions {
+        opacity: 0.85;
+    }
+}
