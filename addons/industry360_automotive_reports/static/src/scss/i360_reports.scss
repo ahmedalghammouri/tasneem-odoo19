@@ -40,3 +40,14 @@
     text-align: right;
     table.i360_table th, table.i360_table td { text-align: right; }
 }
+
+// v0.6.2: the whole page, company header included, follows the document language set on the
+// body (dir attribute), also when the user's language differs. Not flipped by the RTL bundle.
+body[dir="rtl"] {
+    /*rtl:ignore*/
+    direction: rtl;
+}
+body[dir="ltr"] {
+    /*rtl:ignore*/
+    direction: ltr;
+}

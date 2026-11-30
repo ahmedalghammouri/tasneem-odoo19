@@ -115,6 +115,23 @@ class TestReports(Industry360DealCase):
             for marker in ('/report/barcode', 'qr_code', 'l10n_sa_qr', 'type=qr'):
                 self.assertNotIn(marker, html.lower(), 'no QR code on the pro forma')
 
+    def test_rpt_03b_header_follows_document_language(self):
+        """RPT-03b (v0.6.2): printed by an English user for an Arabic customer, the whole page, company
+        header and footer included, is right-to-left, in the HTML preview and in the PDF pages."""
+        order, _deposit, _fin = self._deal()
+        order.partner_id.lang = 'ar_001'
+        reports = self.env['ir.actions.report'].with_context(lang='en_US')
+        html = reports._render_qweb_html(f'{R}.report_vehicle_proforma', order.ids)[0]
+        self.assertRegex(html.decode()[:3000], r'<body[^>]*dir="rtl"')
+        report = reports._get_report(f'{R}.report_vehicle_proforma')
+        bodies, _ids, header, footer, _args = report._prepare_html(html, report_model=report.model)
+        for part in (bodies[0], header, footer):
+            self.assertRegex(str(part), r'<body[^>]*dir="rtl"')
+        order.partner_id.lang = 'en_US'
+        html = reports._render_qweb_html(f'{R}.report_vehicle_proforma', order.ids)[0]
+        _bodies, _ids, header, _footer, _args = report._prepare_html(html, report_model=report.model)
+        self.assertRegex(str(header), r'<body[^>]*dir="ltr"')
+
     def test_rpt_04_deposit_receipt(self):
         """RPT-04: deposit receipt with amount, order, VIN and payment method."""
         order, deposit, _fin = self._deal()

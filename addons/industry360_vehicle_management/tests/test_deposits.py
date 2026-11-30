@@ -299,4 +299,8 @@ class TestDeposits(Industry360VehicleCase):
             'industry360_automotive_reports.report_vehicle_proforma', order.ids)[0].decode()
         self.assertIn('dir="rtl"', proforma)
         i = proforma.find('i360_proforma_deposits')
-        self.assertRegex(proforma, r'i360_deposit_amount[\s\S]{0,160}?-\ufeff?10,000\.00', proforma[i:i + 700])
+        # v0.6.2: the deposit is a positive "Less: deposit received" line, formatted like the totals,
+        # and the whole page (company header included) follows the customer's language.
+        block = proforma[i:i + 900]
+        self.assertRegex(block, r'i360_deposit_amount[^>]*><span class="oe_currency_value">10,000\.00<', block)
+        self.assertRegex(proforma, r'<(?:html|body)[^>]*dir="rtl"', proforma[:600])
