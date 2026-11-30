@@ -58,7 +58,7 @@ class TestVehicleManagement(Industry360VehicleCase):
     def test_vm_02_stage_for_each_state(self):
         """VM-02: the lifecycle stage follows commercial status and location; On Hold is a flag."""
         expected = {
-            'incoming': ('incoming', False), 'available': ('available', False), 'on_hold': ('available', True),
+            'incoming': ('incoming', False), 'available': ('available', False), 'on_hold': ('on_hold', True),
             'reserved': ('reserved', False), 'ready': ('ready', False), 'delivered': ('delivered', False),
         }
         for number, (state, (stage, on_hold)) in enumerate(expected.items(), start=10):
@@ -101,7 +101,7 @@ class TestVehicleManagement(Industry360VehicleCase):
         own = self.Photo.create({'lot_id': lot.id, 'image_1920': png(colour=(10, 10, 10))})
         lot.invalidate_recordset()
         self.assertEqual(lot.i360_vm_image_1024, own.image_1024)
-        self.assertEqual(lot.i360_vm_photo_count, 1)
+        self.assertEqual(lot.i360_vm_photo_count, 2, 'own photo plus specification photo, as in the gallery')
 
     def test_vm_05_image_resize(self):
         """VM-05: a large upload is kept at most 1920 px, with thumbnails."""
@@ -266,3 +266,114 @@ class TestVehicleManagement(Industry360VehicleCase):
         html = self.env['ir.actions.report']._render_qweb_html(
             'industry360_automotive_reports.report_vehicle_quotation', order.ids)[0].decode()
         self.assertIn('i360_vm_quote_photo', html)
+
+    # -- v0.5.1: hold details on every path --------------------------------
+    def _assert_hold(self, lot, hold_type, user):
+        self.assertEqual(lot.commercial_state, 'on_hold')
+        self.assertEqual(lot.i360_vm_stage, 'on_hold')
+        self.assertEqual(lot.i360_vm_hold_type, hold_type)
+        self.assertTrue(lot.i360_vm_hold_reason)
+        self.assertEqual(lot.i360_vm_hold_user_id, user)
+        self.assertTrue(lot.i360_vm_hold_date)
+
+    def test_vm_13_hold_details_manual_and_defect(self):
+        """VM-13: manual hold and received-with-defects fill type, reason, user and date; release clears them."""
+        lot = self._stock_lot(130)
+        self.env['industry360.vehicle.hold.wizard'].with_user(self.vehicle_user).create(
+            {'lot_id': lot.id, 'mode': 'hold', 'reason': 'Waiting for a spare key'}).action_confirm()
+        self._assert_hold(lot, 'manual', self.vehicle_user)
+        self.assertEqual(lot.i360_vm_hold_reason, 'Waiting for a spare key')
+        lot.with_user(self.vehicle_manager)._i360_vm_release('Key arrived')
+        self.assertFalse(lot.i360_vm_hold_type or lot.i360_vm_hold_reason or lot.i360_vm_hold_user_id)
+        picking, lot2 = self._receive(131)
+        wizard = self.env['industry360.receipt.defect.wizard'].with_user(self.stock_user).create(
+            {'picking_id': picking.id, 'lot_id': lot2.id, 'note': 'Dent on the bonnet'})
+        wizard.attachment_ids = self.env['ir.attachment'].with_user(self.stock_user).create(
+            {'name': 'dent.png', 'datas': png(), 'mimetype': 'image/png'})
+        wizard.action_confirm()
+        self._assert_hold(lot2, 'receipt_defect', self.stock_user)
+        self.assertEqual(lot2.i360_vm_hold_reason, 'Dent on the bonnet')
+
+    def test_vm_14_hold_details_customer_return_and_inventory_button(self):
+        """VM-14: a customer return and the Inventory form's button also record the hold details."""
+        lot = self._stock_lot(140)
+        lot._i360_set_commercial_state('delivered')
+        lot._i360_set_commercial_state('on_hold')  # what the return of a delivery does (stock_move)
+        self._assert_hold(lot, 'customer_return', self.env.user)
+        lot2 = self._stock_lot(141)
+        lot2.with_user(self.vehicle_manager).action_i360_put_on_hold()
+        self._assert_hold(lot2, 'manual', self.vehicle_manager)
+        lot3 = self._stock_lot(142)
+        lot3._i360_set_commercial_state('on_hold')  # any other path
+        self._assert_hold(lot3, 'other', self.env.user)
+
+    def test_vm_15_backfill_hold_details(self):
+        """VM-15: vehicles already on hold without details get 'Reason not recorded (before v0.5.1)'."""
+        lot = self._stock_lot(150)
+        lot._i360_set_commercial_state('on_hold')
+        lot.write({'i360_vm_hold_type': False, 'i360_vm_hold_reason': False})
+        self.env['stock.lot']._i360_vm_backfill_hold_details()
+        self.assertEqual(lot.i360_vm_hold_type, 'other')
+        self.assertEqual(lot.i360_vm_hold_reason, 'Reason not recorded (before v0.5.1)')
+
+    def test_vm_16_prices_in_company_currency(self):
+        """VM-16: list price and cost are monetary in the vehicle's company currency."""
+        lot = self._stock_lot(160)
+        self.assertEqual(lot.i360_vm_currency_id, self.company.currency_id)
+        self.assertEqual(lot._fields['i360_vm_list_price'].type, 'monetary')
+        self.assertEqual(lot._fields['i360_vm_cost'].type, 'monetary')
+
+    # -- v0.5.1: every vehicle menu is in the app ---------------------------
+    def _app_menus(self, user=None):
+        Menu = self.env['ir.ui.menu']
+        root = self.env.ref('industry360_vehicle_management.menu_vm_root')
+        menus = Menu.search([('id', 'child_of', root.id)])
+        if user:  # what the user's menu bar shows
+            visible = Menu.with_user(user)._visible_menu_ids()
+            menus = menus.filtered(lambda m: m.id in visible)
+        return menus
+
+    def test_vm_17_menus_moved_to_the_app(self):
+        """VM-17: no vehicle menu remains under Inventory; each vehicle action opens from the app."""
+        inventory = self.env.ref('stock.menu_stock_root')
+        self.assertFalse(self.env.ref('industry360_automotive.menu_i360_vehicles_root', raise_if_not_found=False))
+        vehicle_models = ('industry360.vehicle.reservation', 'industry360.vehicle.pdi',
+                          'industry360.vehicle.handover', 'industry360.vehicle.financing',
+                          'industry360.vin.correction.log', 'industry360.vin.margin.report',
+                          'industry360.pdi.template', 'industry360.vehicle.brand',
+                          'industry360.import.opening.vins')
+        under_inventory = self.env['ir.ui.menu'].search([('id', 'child_of', inventory.id)])
+        for menu in under_inventory.filtered('action'):
+            self.assertNotIn(getattr(menu.action, 'res_model', False), vehicle_models,
+                             f'{menu.complete_name} is a vehicle menu under Inventory')
+        app_actions = self._app_menus().mapped('action')
+        for xmlid in ('industry360_vehicle_management.action_vm_vehicles',
+                      'industry360_automotive.action_vehicle_reservation',
+                      'industry360_automotive.action_vehicle_pdi',
+                      'industry360_automotive.action_vehicle_handover',
+                      'industry360_automotive.action_vehicle_financing',
+                      'industry360_automotive.action_vin_correction_log',
+                      'industry360_automotive.action_vin_margin_report',
+                      'industry360_automotive.action_pdi_template'):
+            self.assertIn(self.env.ref(xmlid), app_actions, xmlid)
+        actions = [menu.action for menu in self.env['ir.ui.menu'].search([('action', '!=', False)])]
+        for action in [a for a in app_actions if a and getattr(a, 'res_model', '') != 'res.config.settings']:
+            self.assertEqual(actions.count(action), 1, f'{action.name} has exactly one menu')
+
+    def test_vm_18_menus_per_role(self):
+        """VM-18: a salesperson does not see Margin; a warehouse user sees PDI and photos but not cost."""
+        salesperson = new_test_user(self.env, login='i360_vm_salesperson',
+                                    groups='sales_team.group_sale_salesman,industry360_automotive.group_vehicle_user')
+        margin = self.env.ref('industry360_vehicle_management.menu_vm_margin')
+        pdi = self.env.ref('industry360_vehicle_management.menu_vm_pdi')
+        self.assertNotIn(margin, self._app_menus(salesperson))
+        self.assertIn(margin, self._app_menus(self.vehicle_manager))
+        warehouse = new_test_user(self.env, login='i360_vm_warehouse', groups='stock.group_stock_user')
+        visible = self._app_menus(warehouse)
+        self.assertIn(pdi, visible)
+        self.assertNotIn(margin, visible)
+        lot = self._stock_lot(180)
+        self.env['industry360.vehicle.pdi'].with_user(warehouse).search([('lot_id', '=', lot.id)])
+        self.Photo.with_user(warehouse).create({'lot_id': lot.id, 'image_1920': png()})
+        with self.assertRaises(AccessError):
+            lot.with_user(warehouse).read(['i360_vm_cost'])

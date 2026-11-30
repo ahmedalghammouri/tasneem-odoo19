@@ -10,3 +10,7 @@ access_vehicle_accessory_manager,vehicle.accessory.manager,model_industry360_veh
 access_vehicle_hold_wizard,vehicle.hold.wizard,model_industry360_vehicle_hold_wizard,base.group_user,1,1,1,1
 access_receipt_defect_wizard,receipt.defect.wizard,model_industry360_receipt_defect_wizard,stock.group_stock_user,1,1,1,1
 access_receipt_defect_wizard_vehicle,receipt.defect.wizard.vehicle,model_industry360_receipt_defect_wizard,industry360_automotive.group_vehicle_user,1,1,1,1
+access_vm_pdi_stock_user,vm.pdi.stock.user,industry360_automotive.model_industry360_vehicle_pdi,stock.group_stock_user,1,1,1,0
+access_vm_pdi_line_stock_user,vm.pdi.line.stock.user,industry360_automotive.model_industry360_vehicle_pdi_line,stock.group_stock_user,1,1,1,1
+access_vm_pdi_template_stock_user,vm.pdi.template.stock.user,industry360_automotive.model_industry360_pdi_template,stock.group_stock_user,1,0,0,0
+access_vm_pdi_template_item_stock_user,vm.pdi.template.item.stock.user,industry360_automotive.model_industry360_pdi_template_item,stock.group_stock_user,1,0,0,0

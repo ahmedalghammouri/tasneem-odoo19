@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 00:17+0000\n"
-"PO-Revision-Date: 2026-11-30 00:17+0000\n"
+"POT-Creation-Date: 2026-11-30 09:25+0000\n"
+"PO-Revision-Date: 2026-11-30 09:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -722,7 +722,6 @@ msgstr "جهة التمويل"
 #. odoo-python
 #: code:addons/industry360_automotive/models/sale_order.py:0
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order__i360_financing_ids
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vehicle_financing
 msgid "Financing"
 msgstr "التمويل"
 
@@ -812,7 +811,6 @@ msgstr "التجهيز للتسليم"
 #. module: industry360_automotive
 #: model:ir.actions.act_window,name:industry360_automotive.action_vehicle_handover
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__handover_ids
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vehicle_handover
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_handover_list
 msgid "Handovers"
 msgstr "محاضر التسليم"
@@ -927,11 +925,6 @@ msgstr "تاريخ الفحص"
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_pdi_list
 msgid "Inspections"
 msgstr "الفحوصات"
-
-#. module: industry360_automotive
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vehicle_pdi
-msgid "Inspections (PDI)"
-msgstr "الفحص قبل التسليم (PDI)"
 
 #. module: industry360_automotive
 #. odoo-python
@@ -1082,7 +1075,6 @@ msgstr "نسبة الهامش %"
 
 #. module: industry360_automotive
 #: model:ir.actions.act_window,name:industry360_automotive.action_vin_margin_report
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vin_margin_report
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_list
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_pivot
 msgid "Margin by VIN"
@@ -1457,7 +1449,6 @@ msgstr "بند نموذج قائمة فحص PDI"
 
 #. module: industry360_automotive
 #: model:ir.actions.act_window,name:industry360_automotive.action_pdi_template
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_pdi_template
 msgid "PDI Checklists"
 msgstr "قوائم فحص PDI"
 
@@ -1659,7 +1650,6 @@ msgstr "الحجز"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__reservation_ids
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vehicle_reservations
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_production_lot_form_inherit_i360_vehicle
 msgid "Reservations"
 msgstr "الحجوزات"
@@ -2155,7 +2145,6 @@ msgstr "تصحيحات رقم الهيكل"
 
 #. module: industry360_automotive
 #: model:ir.actions.act_window,name:industry360_automotive.action_vin_correction_log
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vin_correction_log
 msgid "VIN Corrections Log"
 msgstr "سجل تصحيحات أرقام الهيكل"
 
@@ -2450,8 +2439,6 @@ msgstr "مبيعات مركبات %(company)s تتم في DMS. يجب أن يح�
 
 #. module: industry360_automotive
 #: model:ir.actions.act_window,name:industry360_automotive.action_i360_vehicles
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vehicles
-#: model:ir.ui.menu,name:industry360_automotive.menu_i360_vehicles_root
 #: model:res.groups.privilege,name:industry360_automotive.res_groups_privilege_vehicles
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.product_template_search_view_inherit_i360_vehicle
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles

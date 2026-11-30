@@ -176,7 +176,10 @@ class ImportOpeningVins(models.TransientModel):
                 order='id desc', limit=1)
             move.with_company(company).value_manual = line.cost
             if line.commercial_state and line.commercial_state != lot.commercial_state:
-                lot._i360_set_commercial_state(line.commercial_state)
+                lot.with_context(i360_vm_hold={
+                    'type': 'opening',
+                    'reason': _('Imported On Hold with the opening stock (file %s).', self.filename or '-'),
+                })._i360_set_commercial_state(line.commercial_state)
             line.lot_id = lot
         self.state = 'done'
         self.result_message = _('%s vehicle(s) imported.', len(self.line_ids))

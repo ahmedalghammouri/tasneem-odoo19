@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:30+0000\n"
-"PO-Revision-Date: 2026-11-30 07:30+0000\n"
+"POT-Creation-Date: 2026-11-30 09:25+0000\n"
+"PO-Revision-Date: 2026-11-30 09:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -89,6 +89,11 @@ msgid "Add at least one photo of the damage."
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
+msgid "All Vehicles"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__available
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Available"
@@ -97,6 +102,12 @@ msgstr ""
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__available_lot_ids
 msgid "Available Lot"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_bank_deals
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_bank_deals
+msgid "Bank Deals"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -162,6 +173,11 @@ msgstr ""
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_location_id
 msgid "Current Location"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__customer_return
+msgid "Customer Return"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -270,6 +286,18 @@ msgid "Exterior"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_bank_deals
+msgid ""
+"Financed sales by bank, with the Bank PO. Select records and use Print, Bank"
+" Deals for the printed report."
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_financing
+msgid "Financing"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_accessory_ids
 msgid "Fitted Accessories"
 msgstr ""
@@ -302,6 +330,11 @@ msgid "Handover"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_handovers
+msgid "Handovers"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "History"
 msgstr ""
@@ -320,6 +353,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Hold: %s"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_currency_id
+msgid "I360 Vm Currency"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -408,6 +446,11 @@ msgstr ""
 #. module: industry360_vehicle_management
 #: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_inspection
 msgid "Inspection (PDI)"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_pdi
+msgid "Inspections (PDI)"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -560,8 +603,8 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_on_hold
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__on_hold
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "On Hold"
 msgstr ""
@@ -602,8 +645,19 @@ msgid "Only a Vehicle Manager can release a vehicle from hold."
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__opening
+msgid "Opening Stock"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_other
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__other
 msgid "Other"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_pdi_templates
+msgid "PDI Checklists"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -706,6 +760,18 @@ msgid "Put on hold (%(type)s) by %(user)s: %(reason)s"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Put on hold from the Inventory vehicle form."
+msgstr ""
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Put on hold without a stated reason."
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__ready
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
@@ -778,6 +844,11 @@ msgid "Reporting"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_reservations
+msgid "Reservations"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Reserve"
 msgstr ""
@@ -795,8 +866,19 @@ msgid "Reserved"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Returned by the customer: a new inspection must pass before resale."
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_revenue
 msgid "Revenue"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_sales
+msgid "Sales"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -885,13 +967,6 @@ msgid "Stock Moves"
 msgstr ""
 
 #. module: industry360_vehicle_management
-#: model:ir.model.fields,help:industry360_vehicle_management.field_stock_lot__i360_vm_list_price
-msgid ""
-"The sale price is managed from the product template. Click on the 'Configure"
-" Variants' button to set the extra attribute prices."
-msgstr ""
-
-#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
 msgid ""
 "The vehicle goes On Hold (moved to the warehouse's On Hold location when one is set),\n"
@@ -945,6 +1020,11 @@ msgid "VIN"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vin_corrections
+msgid "VIN Corrections"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Vehicle"
 msgstr ""
@@ -966,6 +1046,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__lot_id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__lot_id
 msgid "Vehicle (VIN)"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicle_analysis
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_analysis
+msgid "Vehicle Analysis"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -1029,7 +1115,7 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicles
-#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles_root
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_graph
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_pivot
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search

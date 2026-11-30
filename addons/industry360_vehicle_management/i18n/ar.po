@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:30+0000\n"
-"PO-Revision-Date: 2026-11-30 07:30+0000\n"
+"POT-Creation-Date: 2026-11-30 09:25+0000\n"
+"PO-Revision-Date: 2026-11-30 09:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -90,6 +90,11 @@ msgid "Add at least one photo of the damage."
 msgstr "أضف صورة واحدة على الأقل للضرر."
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
+msgid "All Vehicles"
+msgstr "كل السيارات"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__available
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Available"
@@ -99,6 +104,12 @@ msgstr "متاحة"
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__available_lot_ids
 msgid "Available Lot"
 msgstr "المركبات المتاحة"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_bank_deals
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_bank_deals
+msgid "Bank Deals"
+msgstr "صفقات البنوك"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_company_id
@@ -164,6 +175,11 @@ msgstr "أنشئ في"
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_location_id
 msgid "Current Location"
 msgstr "الموقع الحالي"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__customer_return
+msgid "Customer Return"
+msgstr "إرجاع من العميل"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__attachment_ids
@@ -271,6 +287,18 @@ msgid "Exterior"
 msgstr "الخارجية"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_bank_deals
+msgid ""
+"Financed sales by bank, with the Bank PO. Select records and use Print, Bank"
+" Deals for the printed report."
+msgstr "المبيعات الممولة حسب البنك مع رقم أمر شراء البنك. حدد السجلات واستخدم طباعة، صفقات البنوك للتقرير المطبوع."
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_financing
+msgid "Financing"
+msgstr "التمويل"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_accessory_ids
 msgid "Fitted Accessories"
 msgstr "الإكسسوارات المركبة"
@@ -303,6 +331,11 @@ msgid "Handover"
 msgstr "التسليم"
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_handovers
+msgid "Handovers"
+msgstr "محاضر التسليم"
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "History"
 msgstr "السجل"
@@ -322,6 +355,11 @@ msgstr "نوع الإيقاف"
 #: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Hold: %s"
 msgstr "إيقاف: %s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_currency_id
+msgid "I360 Vm Currency"
+msgstr "العملة"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_picking__i360_vm_has_vehicles
@@ -410,6 +448,11 @@ msgstr "واردة"
 #: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_inspection
 msgid "Inspection (PDI)"
 msgstr "الفحص قبل التسليم"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_pdi
+msgid "Inspections (PDI)"
+msgstr "الفحص قبل التسليم (PDI)"
 
 #. module: industry360_vehicle_management
 #. odoo-python
@@ -561,8 +604,8 @@ msgstr "ملاحظة"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_on_hold
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__on_hold
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "On Hold"
 msgstr "موقوفة"
@@ -603,9 +646,20 @@ msgid "Only a Vehicle Manager can release a vehicle from hold."
 msgstr "الإفراج عن السيارة الموقوفة لمدير السيارات فقط."
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__opening
+msgid "Opening Stock"
+msgstr "رصيد افتتاحي"
+
+#. module: industry360_vehicle_management
 #: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_other
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__other
 msgid "Other"
 msgstr "أخرى"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_pdi_templates
+msgid "PDI Checklists"
+msgstr "قوائم فحص PDI"
 
 #. module: industry360_vehicle_management
 #: model:industry360.vehicle.accessory,name:industry360_vehicle_management.accessory_protection_film
@@ -707,6 +761,18 @@ msgid "Put on hold (%(type)s) by %(user)s: %(reason)s"
 msgstr "تم الإيقاف (%(type)s) بواسطة %(user)s: %(reason)s"
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Put on hold from the Inventory vehicle form."
+msgstr "تم الإيقاف من نموذج السيارة في المخزون."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Put on hold without a stated reason."
+msgstr "تم الإيقاف دون ذكر سبب."
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__ready
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
@@ -779,6 +845,11 @@ msgid "Reporting"
 msgstr "التقارير"
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_reservations
+msgid "Reservations"
+msgstr "الحجوزات"
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Reserve"
 msgstr "حجز"
@@ -796,9 +867,20 @@ msgid "Reserved"
 msgstr "محجوزة"
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Returned by the customer: a new inspection must pass before resale."
+msgstr "أعادها العميل: يجب اجتياز فحص جديد قبل إعادة البيع."
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_revenue
 msgid "Revenue"
 msgstr "الإيراد"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_sales
+msgid "Sales"
+msgstr "المبيعات"
 
 #. module: industry360_vehicle_management
 #: model:ir.model,name:industry360_vehicle_management.model_sale_order
@@ -886,13 +968,6 @@ msgid "Stock Moves"
 msgstr "حركات المخزون"
 
 #. module: industry360_vehicle_management
-#: model:ir.model.fields,help:industry360_vehicle_management.field_stock_lot__i360_vm_list_price
-msgid ""
-"The sale price is managed from the product template. Click on the 'Configure"
-" Variants' button to set the extra attribute prices."
-msgstr "يُدار سعر البيع من قالب المنتج. انقر على زر «تهيئة المتغيرات» لتعيين أسعار الخصائص الإضافية."
-
-#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
 msgid ""
 "The vehicle goes On Hold (moved to the warehouse's On Hold location when one is set),\n"
@@ -946,6 +1021,11 @@ msgid "VIN"
 msgstr "رقم الهيكل"
 
 #. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vin_corrections
+msgid "VIN Corrections"
+msgstr "تصحيحات رقم الهيكل"
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Vehicle"
 msgstr "المركبة"
@@ -968,6 +1048,12 @@ msgstr "السيارة %s ليست في هذا الاستلام."
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__lot_id
 msgid "Vehicle (VIN)"
 msgstr "المركبة (رقم الهيكل)"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicle_analysis
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_analysis
+msgid "Vehicle Analysis"
+msgstr "تحليل السيارات"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_cost
@@ -1030,12 +1116,12 @@ msgstr "سيارة مستلمة بعيوب: %s"
 
 #. module: industry360_vehicle_management
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicles
-#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles_root
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_graph
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_pivot
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Vehicles"
-msgstr "المركبات"
+msgstr "السيارات"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_warehouse__i360_vm_hold_location_id

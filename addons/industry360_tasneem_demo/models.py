@@ -27,43 +27,57 @@ class ResCompany(models.Model):
         self._i360_demo_leads()
         self._i360_demo_draft_landed_cost(demo_receipt)
         self._i360_demo_photos()
+        self._i360_demo_hold_reasons()
         return True
 
-    # -- placeholder photos (plain coloured car silhouettes, no real brand images) ----------
+    # -- placeholder photos (plain drawings, no real brand images) --------------------------
     COLOURS = {'white': (236, 238, 241), 'black': (38, 41, 46), 'silver': (178, 184, 191)}
+    DEMO_IMAGE_MARK = 'Synthetic demo image (v2)'
+    DEMO_HOLD_REASONS = {
+        'TSNDM000000001001': ('customer_return', 'Returned by the customer (synthetic): new inspection required.'),
+        'TSNDM000000001005': ('manual', 'Waiting for a missing spare key (synthetic).'),
+    }
 
     @api.model
-    def _i360_demo_image(self, title, colour_name, view='side'):
+    def _i360_demo_image(self, colour_name, view='side'):
+        """A centred drawing that survives cover-cropping, with only a small label at the bottom."""
         import base64
         import io
 
         from PIL import Image, ImageDraw, ImageFont
         body = self.COLOURS.get((colour_name or '').lower(), (60, 110, 160))
-        img = Image.new('RGB', (1280, 800), (222, 230, 236))
+        width, height = 1280, 800
+        img = Image.new('RGB', (width, height), (224, 231, 236))
         d = ImageDraw.Draw(img)
-        d.rectangle((0, 560, 1280, 800), fill=(196, 202, 208))
-        outline = (90, 96, 104)
+        d.rectangle((0, 560, width, height), fill=(198, 204, 210))
+        outline = (92, 98, 106)
         if view == 'interior':
-            d.rounded_rectangle((240, 180, 1040, 620), radius=60, fill=(70, 74, 80))
-            d.ellipse((330, 300, 590, 560), outline=(200, 200, 200), width=24)
-            d.rounded_rectangle((700, 300, 960, 420), radius=20, fill=(30, 140, 200))
+            d.rounded_rectangle((340, 190, 940, 600), radius=60, fill=(70, 74, 80))
+            d.ellipse((400, 300, 620, 520), outline=(205, 205, 205), width=22)
+            d.rounded_rectangle((680, 300, 880, 400), radius=18, fill=(30, 140, 200))
         else:
-            d.rounded_rectangle((180, 380, 1100, 560), radius=70, fill=body, outline=outline, width=4)
-            d.polygon([(360, 390), (470, 250), (830, 250), (960, 390)], fill=body, outline=outline)
-            d.polygon([(420, 380), (500, 275), (630, 275), (630, 380)], fill=(170, 205, 230))
-            d.polygon([(660, 380), (660, 275), (800, 275), (890, 380)], fill=(170, 205, 230))
-            for cx in (370, 910):
-                d.ellipse((cx - 85, 470, cx + 85, 640), fill=(35, 35, 38))
-                d.ellipse((cx - 40, 515, cx + 40, 595), fill=(170, 170, 175))
+            # centred car: body 340..940 so a square crop of the middle still shows the whole car
+            d.rounded_rectangle((330, 390, 950, 540), radius=60, fill=body, outline=outline, width=4)
+            d.polygon([(450, 398), (540, 285), (760, 285), (850, 398)], fill=body, outline=outline)
+            d.polygon([(495, 390), (560, 305), (640, 305), (640, 390)], fill=(170, 205, 230))
+            d.polygon([(660, 390), (660, 305), (740, 305), (805, 390)], fill=(170, 205, 230))
+            for cx in (465, 815):
+                d.ellipse((cx - 70, 470, cx + 70, 610), fill=(35, 35, 38))
+                d.ellipse((cx - 32, 508, cx + 32, 572), fill=(170, 170, 175))
         try:
-            font = ImageFont.load_default(size=44)
+            font = ImageFont.load_default(size=22)
         except TypeError:
             font = ImageFont.load_default()
-        d.text((40, 30), title, fill=(30, 35, 40), font=font)
-        d.text((40, 90), 'SYNTHETIC PLACEHOLDER', fill=(120, 126, 134), font=font)
+        label = 'Synthetic demo image'
+        box = d.textbbox((0, 0), label, font=font)
+        d.text(((width - (box[2] - box[0])) / 2, height - 44), label, fill=(110, 116, 124), font=font)
         buffer = io.BytesIO()
-        img.save(buffer, format='JPEG', quality=80)
+        img.save(buffer, format='JPEG', quality=82)
         return base64.b64encode(buffer.getvalue())
+
+    def _i360_demo_colour(self, product):
+        return product.with_context(lang='en_US').product_template_attribute_value_ids.filtered(
+            lambda v: v.attribute_id.name.lower() in ('colour', 'color')).name
 
     def _i360_demo_photos(self):
         if 'industry360.vehicle.photo' not in self.env:
@@ -73,26 +87,39 @@ class ResCompany(models.Model):
         interior = self.env.ref('industry360_vehicle_management.photo_type_interior')
         variants = self.env['product.product'].sudo().search([('is_vehicle', '=', True)])
         for variant in variants.with_context(lang='en_US'):
-            if Photo.search_count([('product_id', '=', variant.id)]):
-                continue
-            colour = variant.product_template_attribute_value_ids.filtered(
-                lambda v: v.attribute_id.name.lower() in ('colour', 'color')).name
-            Photo.create({'product_id': variant.id, 'photo_type_id': exterior.id, 'is_main': True,
-                          'name': variant.display_name,
-                          'image_1920': self._i360_demo_image(variant.display_name, colour)})
+            photos = Photo.search([('product_id', '=', variant.id)])
+            if not photos:
+                Photo.create({'product_id': variant.id, 'photo_type_id': exterior.id, 'is_main': True,
+                              'name': variant.display_name, 'note': self.DEMO_IMAGE_MARK,
+                              'image_1920': self._i360_demo_image(self._i360_demo_colour(variant))})
+            else:  # v1 demo images had large text: redraw them once
+                for photo in photos.filtered(lambda p: p.name == variant.display_name and p.note != self.DEMO_IMAGE_MARK):
+                    photo.write({'note': self.DEMO_IMAGE_MARK,
+                                 'image_1920': self._i360_demo_image(self._i360_demo_colour(variant))})
         for number in ('TSNDM000000001002', 'TSNDM000000002003'):
             lot = self.env['stock.lot'].sudo().with_context(lang='en_US').search([('name', '=', number)], limit=1)
-            if not lot or Photo.search_count([('lot_id', '=', lot.id)]):
+            if not lot:
                 continue
-            colour = lot.product_id.product_template_attribute_value_ids.filtered(
-                lambda v: v.attribute_id.name.lower() in ('colour', 'color')).name
-            Photo.create([
-                {'lot_id': lot.id, 'photo_type_id': exterior.id, 'is_main': True, 'name': f'{lot.name} front',
-                 'image_1920': self._i360_demo_image(f'{lot.name} (this vehicle)', colour)},
-                {'lot_id': lot.id, 'photo_type_id': interior.id, 'name': f'{lot.name} interior',
-                 'image_1920': self._i360_demo_image(f'{lot.name} interior', colour, view='interior')},
-            ])
+            colour = self._i360_demo_colour(lot.product_id)
+            views = {f'{lot.name} front': ('side', exterior, True), f'{lot.name} interior': ('interior', interior, False)}
+            existing = Photo.search([('lot_id', '=', lot.id)])
+            for name, (view, photo_type, main) in views.items():
+                photo = existing.filtered(lambda p: p.name == name)[:1]
+                if not photo:
+                    Photo.create({'lot_id': lot.id, 'photo_type_id': photo_type.id, 'is_main': main, 'name': name,
+                                  'note': self.DEMO_IMAGE_MARK, 'image_1920': self._i360_demo_image(colour, view)})
+                elif photo.note != self.DEMO_IMAGE_MARK:
+                    photo.write({'note': self.DEMO_IMAGE_MARK, 'image_1920': self._i360_demo_image(colour, view)})
 
+    def _i360_demo_hold_reasons(self):
+        """Demo vehicles on hold get a synthetic reason instead of 'not recorded'."""
+        if 'i360_vm_hold_type' not in self.env['stock.lot']._fields:
+            return
+        for number, (hold_type, reason) in self.DEMO_HOLD_REASONS.items():
+            lot = self.env['stock.lot'].sudo().search([('name', '=', number), ('commercial_state', '=', 'on_hold')])
+            if lot and (not lot.i360_vm_hold_reason or lot.i360_vm_hold_reason.startswith('Reason not recorded')):
+                lot.write({'i360_vm_hold_type': hold_type, 'i360_vm_hold_reason': reason,
+                           'i360_vm_hold_date': lot.i360_vm_hold_date or lot.write_date})
     def _i360_demo_brand(self):
         if 'industry360.vehicle.brand' not in self.env:
             return

@@ -12,7 +12,7 @@ Vehicle Managers only. Never load real client data in development or tests.
     'category': 'Industries',
     'author': 'Industry360',
     'license': 'Other proprietary',
-    'depends': ['industry360_automotive'],
+    'depends': ['industry360_automotive', 'industry360_vehicle_management'],
     'data': [
         'security/ir.model.access.csv',
         'wizard/import_opening_vins_views.xml',
