@@ -422,6 +422,15 @@ class TestReturnsCost(Industry360DealCase):
         self.assertAlmostEqual(row.cost, 71000.0)
         self.assertAlmostEqual(row.margin, 29000.0)
         self.assertAlmostEqual(row.margin_percent, 29.0)
+        # The status shows its label, not the technical key (EN and AR).
+        self.assertEqual(row._fields['commercial_state'].type, 'selection')
+        self.assertEqual(row.commercial_state, 'delivered')
+        labels = dict(row._fields['commercial_state']._description_selection(self.env))
+        self.assertEqual(labels['delivered'], 'Delivered')
+        if self.env['res.lang']._lang_get('ar_001'):
+            ar = dict(row.with_context(lang='ar_001')._fields['commercial_state']._description_selection(
+                self.env(context=dict(self.env.context, lang='ar_001'))))
+            self.assertNotEqual(ar['delivered'], 'delivered')
         with self.assertRaises(AccessError):
             self.env['industry360.vin.margin.report'].with_user(self.vehicle_user).search([])
         self.assertTrue(self.env['industry360.vin.margin.report'].with_user(self.vehicle_manager).search(

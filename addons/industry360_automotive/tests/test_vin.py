@@ -44,6 +44,17 @@ class TestVin(Industry360VehicleCase):
         self.assertTrue(all(lots.mapped('receipt_date')))
         self.assertEqual(set(lots.mapped('location_id').ids), {move.location_dest_id.id})
 
+    def test_tc_vin_11_model_year_without_thousands_separator(self):
+        """TC-VIN-11: every lot view shows the model year as 2026, not 2,026."""
+        from lxml import etree
+        views = self.env['stock.lot'].get_views([(False, 'form'), (False, 'list')])['views']
+        for view_type in ('form', 'list'):
+            nodes = etree.fromstring(views[view_type]['arch']).xpath("//field[@name='model_year']")
+            self.assertTrue(nodes, f'model_year is in the {view_type} view')
+            for node in nodes:
+                self.assertIn("'enable_formatting': false", node.get('options') or '',
+                              f'{view_type} view formats the model year without separator')
+
     def test_tc_vin_02_normalization(self):
         """TC-VIN-02: 'lsjw 54 4u5 nb 123456' is stored as LSJW544U5NB123456."""
         lot = self._make_lot('lsjw 54 4u5 nb 123456', state='incoming')

@@ -1,5 +1,7 @@
 from odoo import fields, models, tools
 
+from .stock_lot import COMMERCIAL_STATES
+
 
 class VinMarginReport(models.Model):
     """Margin per sold vehicle.
@@ -37,7 +39,7 @@ class VinMarginReport(models.Model):
     currency_id = fields.Many2one('res.currency', string='Currency', readonly=True)
     sale_order_id = fields.Many2one('sale.order', string='Sales Order', readonly=True)
     partner_id = fields.Many2one('res.partner', string='Customer', readonly=True)
-    commercial_state = fields.Char(string='Commercial Status', readonly=True)
+    commercial_state = fields.Selection(COMMERCIAL_STATES, string='Commercial Status', readonly=True)
     revenue = fields.Monetary(string='Revenue', readonly=True, currency_field='currency_id')
     cost = fields.Monetary(string='Vehicle Cost', readonly=True, currency_field='currency_id')
     margin = fields.Monetary(string='Margin', readonly=True, currency_field='currency_id')
