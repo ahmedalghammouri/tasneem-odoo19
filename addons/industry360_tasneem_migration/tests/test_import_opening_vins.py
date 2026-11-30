@@ -46,6 +46,20 @@ class TestImportOpeningVins(Industry360VehicleCase):
              location='Synthetic Yard', unit='70000', landed='1500', state='available', date='2026-01-15'):
         return ','.join([vin, model, year, '', colour, branch or self.code, location, unit, landed, state, date])
 
+    def test_mig_04_dry_run_in_arabic(self):
+        """MIG-04: an Arabic user's dry run matches the English model and attribute names of the CSV."""
+        if not self.env['res.lang']._lang_get('ar_001'):
+            self.skipTest('Arabic is not installed')
+        self.tmpl.with_context(lang='ar_001').name = 'سيارة اختبار اصطناعية'
+        attribute = self.tmpl.attribute_line_ids.attribute_id.filtered(lambda a: a.name == 'Colour')
+        attribute.with_context(lang='ar_001').name = 'اللون'
+        attribute.value_ids.with_context(lang='ar_001').name = 'أبيض'
+        wizard = self._wizard([self._row(make_vin(99301))]).with_context(lang='ar_001')
+        wizard.action_check()
+        self.assertEqual(wizard.valid_count, 1, wizard.line_ids.mapped('error'))
+        self.assertEqual(wizard.line_ids.product_id, self.tmpl.product_variant_ids.filtered(
+            lambda v: '2025' in v.product_template_attribute_value_ids.mapped('name')))
+
     def test_mig_01_dry_run_lists_errors_and_imports_nothing(self):
         """MIG-01: the dry run validates VIN, uniqueness, variant, branch, location and cost; nothing is created."""
         lots_before = self.env['stock.lot'].search_count([])
