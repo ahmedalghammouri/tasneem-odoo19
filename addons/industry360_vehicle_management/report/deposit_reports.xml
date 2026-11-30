@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Deposit receipt (سند قبض عربون) from the deposit document -->
+    <template id="report_vehicle_deposit_document">
+        <t t-set="o" t-value="doc"/>
+        <t t-call="web.external_layout">
+            <t t-set="deposit" t-value="doc"/>
+            <div class="page i360_doc">
+                <h2>Deposit Receipt <span dir="ltr" t-field="deposit.name"/></h2>
+                <table class="i360_table">
+                    <tr><th>Branch</th><td><span dir="auto" t-field="deposit.company_id.name"/></td></tr>
+                    <tr><th>Date</th><td><span t-field="deposit.date"/></td></tr>
+                    <tr><th>Customer</th><td><span dir="auto" t-field="deposit.partner_id.name"/></td></tr>
+                    <tr t-if="deposit.partner_id.vat or deposit.partner_id.ref"><th>Customer ID</th>
+                        <td><span dir="ltr" t-out="deposit.partner_id.vat or deposit.partner_id.ref"/></td></tr>
+                    <tr><th>Sales order</th><td><span dir="ltr" t-field="deposit.sale_order_id.name"/></td></tr>
+                    <tr><th>VIN</th><td><span dir="ltr" t-out="deposit.lot_id.name or '-'"/></td></tr>
+                    <tr><th>Vehicle</th><td><span dir="auto" t-out="(deposit.lot_id.product_id or deposit.sale_order_id.order_line.product_id.filtered('is_vehicle')[:1]).display_name or '-'"/></td></tr>
+                    <tr><th>Amount</th><td><strong><span t-field="deposit.amount" t-options="{'widget': 'monetary', 'display_currency': deposit.currency_id}"/></strong></td></tr>
+                    <tr><th>Amount in words</th><td><span class="i360_amount_words" t-out="deposit._i360_amount_in_words(lang)"/></td></tr>
+                    <tr><th>Payment method</th><td><span t-field="deposit.payment_method"/> - <span dir="auto" t-field="deposit.journal_id.name"/>
+                        <t t-if="deposit.reference"> (<span dir="ltr" t-field="deposit.reference"/>)</t></td></tr>
+                    <tr t-if="deposit.reservation_expiry"><th>Vehicle reserved until</th><td><span t-field="deposit.reservation_expiry"/></td></tr>
+                    <tr t-if="deposit.invoice_id"><th>Tax invoice</th><td><span dir="ltr" t-field="deposit.invoice_id.name"/></td></tr>
+                    <tr><th>Received by</th><td><span dir="auto" t-field="deposit.received_by_id.name"/></td></tr>
+                </table>
+                <p>This deposit is an advance on the vehicle price; it is deducted from the final invoice.</p>
+                <div class="i360_box"><strong>Terms:</strong> PLACEHOLDER - Deposit terms to be provided by Tasneem.</div>
+                <t t-call="industry360_automotive_reports.i360_signatures">
+                    <t t-set="customer_signature" t-value="False"/>
+                    <t t-set="staff_signature" t-value="False"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_vehicle_deposit">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lang" t-value="doc.partner_id.lang or 'ar_001'"/>
+                <t t-call="industry360_vehicle_management.report_vehicle_deposit_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_vehicle_deposit" model="ir.actions.report">
+        <field name="name">Deposit Receipt</field>
+        <field name="model">industry360.vehicle.deposit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_vehicle_management.report_vehicle_deposit</field>
+        <field name="report_file">industry360_vehicle_management.report_vehicle_deposit</field>
+        <field name="print_report_name">'Deposit Receipt - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_industry360_vehicle_deposit"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Daily cash receipts per branch and journal (cashier closing) -->
+    <template id="report_vehicle_deposit_closing">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-set="o" t-value="docs[:1]"/>
+                <div class="page i360_doc">
+                    <h2>Daily Cash Receipts</h2>
+                    <t t-foreach="docs.mapped('company_id')" t-as="company">
+                        <t t-foreach="docs.filtered(lambda d: d.company_id == company).mapped('journal_id')" t-as="journal">
+                            <t t-set="rows" t-value="docs.filtered(lambda d: d.company_id == company and d.journal_id == journal).sorted('date')"/>
+                            <h4><span dir="auto" t-out="company.name"/> - <span dir="auto" t-out="journal.name"/></h4>
+                            <table class="i360_table">
+                                <thead><tr><th>Date</th><th>Deposit</th><th>Customer</th><th>Order</th><th>Method</th><th>Received by</th><th>Amount</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="rows" t-as="row">
+                                        <td><span t-field="row.date"/></td>
+                                        <td><span dir="ltr" t-field="row.name"/></td>
+                                        <td><span dir="auto" t-field="row.partner_id.name"/></td>
+                                        <td><span dir="ltr" t-field="row.sale_order_id.name"/></td>
+                                        <td><span t-field="row.payment_method"/></td>
+                                        <td><span dir="auto" t-field="row.received_by_id.name"/></td>
+                                        <td><span t-field="row.amount"/></td>
+                                    </tr>
+                                    <tr><td colspan="6"><strong>Total</strong></td>
+                                        <td><strong><span t-out="sum(rows.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/></strong></td></tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </t>
+                    <t t-call="industry360_automotive_reports.i360_signatures">
+                        <t t-set="customer_signature" t-value="False"/>
+                        <t t-set="staff_signature" t-value="False"/>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_vehicle_deposit_closing" model="ir.actions.report">
+        <field name="name">Daily Cash Receipts</field>
+        <field name="model">industry360.vehicle.deposit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_vehicle_management.report_vehicle_deposit_closing</field>
+        <field name="report_file">industry360_vehicle_management.report_vehicle_deposit_closing</field>
+        <field name="print_report_name">'Daily Cash Receipts'</field>
+        <field name="binding_model_id" ref="model_industry360_vehicle_deposit"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Pro forma (FIN-09): deposits received and balance due -->
+    <template id="report_vehicle_proforma_document_deposits"
+              inherit_id="industry360_automotive_reports.report_vehicle_proforma_document">
+        <xpath expr="//t[@t-call='industry360_automotive_reports.i360_totals']" position="after">
+            <t t-set="i360_deposits" t-value="order._i360_pro_forma_deposits()"/>
+            <table t-if="i360_deposits" class="i360_table i360_proforma_deposits" style="width: 50%;">
+                <tr t-foreach="i360_deposits" t-as="dep">
+                    <td>Deposit received <span dir="ltr" t-field="dep.name"/></td>
+                    <td>- <span t-field="dep.amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                </tr>
+                <tr><td><strong>Balance due</strong></td>
+                    <td><strong><span class="i360_balance_due" t-out="order.amount_total - sum(i360_deposits.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></strong></td></tr>
+            </table>
+        </xpath>
+    </template>
+</odoo>

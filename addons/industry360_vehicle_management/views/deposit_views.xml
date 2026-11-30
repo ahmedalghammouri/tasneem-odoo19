@@ -1,61 +1,292 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Deposits (العرابين) = customer payments registered on a vehicle sales order. Views only. -->
-    <record id="view_vm_deposit_list" model="ir.ui.view">
-        <field name="name">account.payment.list.vehicle.deposit</field>
-        <field name="model">account.payment</field>
-        <field name="priority">100</field>
+    <record id="view_vehicle_deposit_list" model="ir.ui.view">
+        <field name="name">industry360.vehicle.deposit.list</field>
+        <field name="model">industry360.vehicle.deposit</field>
         <field name="arch" type="xml">
-            <list string="Deposits" create="false" decoration-muted="state in ('draft', 'canceled')">
+            <list string="Deposits" decoration-muted="state in ('cancelled', 'transferred')"
+                  decoration-danger="state == 'decision'">
                 <field name="date"/>
                 <field name="name"/>
-                <field name="partner_id" string="Customer"/>
-                <field name="i360_sale_order_id"/>
-                <field name="i360_vm_lot_id"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="lot_id" optional="show"/>
                 <field name="company_id" string="Branch" groups="base.group_multi_company"/>
-                <field name="journal_id"/>
+                <field name="journal_id" optional="show"/>
+                <field name="payment_method" optional="hide"/>
                 <field name="currency_id" column_invisible="1"/>
-                <field name="amount" sum="Total" widget="monetary"/>
+                <field name="amount" sum="Total"/>
+                <field name="amount_applied" sum="Total" optional="show"/>
+                <field name="amount_open" sum="Total"/>
                 <field name="state" widget="badge"
-                       decoration-success="state == 'paid'" decoration-info="state == 'in_process'"/>
-                <field name="i360_vm_deposit_decision" optional="show"/>
+                       decoration-info="state in ('draft', 'received')" decoration-warning="state == 'partial'"
+                       decoration-success="state in ('applied', 'refunded', 'retained')"
+                       decoration-danger="state in ('decision', 'refund_approved', 'retain_approved')"/>
+                <field name="decision_type" optional="hide"/>
             </list>
         </field>
     </record>
 
-    <record id="view_vm_deposit_search" model="ir.ui.view">
-        <field name="name">account.payment.search.vehicle.deposit</field>
-        <field name="model">account.payment</field>
-        <field name="priority">100</field>
+    <record id="view_vehicle_deposit_kanban" model="ir.ui.view">
+        <field name="name">industry360.vehicle.deposit.kanban</field>
+        <field name="model">industry360.vehicle.deposit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" sample="1">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="amount" widget="monetary"/>
+                        </div>
+                        <field name="partner_id"/>
+                        <div class="text-muted small"><field name="sale_order_id"/> · <field name="lot_id"/></div>
+                        <div class="small">Open: <field name="amount_open" widget="monetary"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_vehicle_deposit_search" model="ir.ui.view">
+        <field name="name">industry360.vehicle.deposit.search</field>
+        <field name="model">industry360.vehicle.deposit</field>
         <field name="arch" type="xml">
             <search string="Deposits">
-                <field name="partner_id" string="Customer"/>
-                <field name="i360_sale_order_id"/>
-                <field name="i360_reservation_id"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="lot_id"/>
                 <field name="journal_id"/>
-                <filter string="Posted" name="posted" domain="[('state', 'in', ('in_process', 'paid'))]"/>
-                <filter string="With a decision" name="with_decision" domain="[('i360_sale_order_id.deposit_decision', '!=', False)]"/>
+                <filter string="Open" name="open" domain="[('state', 'in', ('received', 'partial'))]"/>
+                <filter string="Needs Decision" name="decision" domain="[('state', '=', 'decision')]"/>
+                <filter string="Applied" name="applied" domain="[('state', '=', 'applied')]"/>
+                <filter string="Refunded" name="refunded" domain="[('state', 'in', ('refund_approved', 'refunded'))]"/>
+                <filter string="Retained" name="retained" domain="[('state', 'in', ('retain_approved', 'retained'))]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter string="Today" name="today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Older than 30 days" name="older_30"
+                        domain="[('date', '&lt;', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
                 <group>
                     <filter string="Branch" name="group_branch" context="{'group_by': 'company_id'}"/>
-                    <filter string="Customer" name="group_customer" context="{'group_by': 'partner_id'}"/>
                     <filter string="Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
                 </group>
             </search>
         </field>
     </record>
 
+    <record id="view_vehicle_deposit_form" model="ir.ui.view">
+        <field name="name">industry360.vehicle.deposit.form</field>
+        <field name="model">industry360.vehicle.deposit</field>
+        <field name="arch" type="xml">
+            <form string="Deposit">
+                <header>
+                    <button name="action_confirm_receipt" type="object" string="Confirm Receipt" class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="industry360_vehicle_management.group_vehicle_cashier,account.group_account_invoice"/>
+                    <button name="action_print_receipt" type="object" string="Print Receipt"
+                            invisible="state in ('draft', 'cancelled')"/>
+                    <button name="action_open_decision" type="object" string="Refund or Retain"
+                            invisible="state not in ('decision', 'received', 'partial')"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_open_transfer" type="object" string="Transfer Deposit"
+                            invisible="state not in ('decision', 'received', 'partial') or amount_applied"
+                            groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_back_to_open" type="object" string="Keep for the Order"
+                            invisible="state != 'decision'" groups="industry360_automotive.group_vehicle_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,received,partial,applied"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'decision'">
+                        A decision is needed for this deposit: keep it for the order, transfer it, refund it or retain it.
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="state not in ('refund_approved', 'retain_approved')">
+                        Approved. The accountant posts the draft document(s) below; the deposit then closes.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_order_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="reservation_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="lot_id"/>
+                            <field name="company_id" string="Branch" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="payment_method" readonly="state != 'draft'"/>
+                            <field name="journal_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="reference" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="received_by_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Application" invisible="state == 'draft'">
+                        <group>
+                            <field name="mode"/>
+                            <field name="amount_applied"/>
+                            <field name="amount_refunded" invisible="not amount_refunded"/>
+                            <field name="amount_retained" invisible="not amount_retained"/>
+                            <field name="amount_open"/>
+                        </group>
+                        <group>
+                            <field name="payment_id"/>
+                            <field name="invoice_id" invisible="not invoice_id"/>
+                            <field name="reservation_expiry"/>
+                            <field name="transferred_to_id" invisible="not transferred_to_id"/>
+                            <field name="transferred_from_id" invisible="not transferred_from_id"/>
+                        </group>
+                    </group>
+                    <group string="Decision" invisible="not decision_type">
+                        <group>
+                            <field name="decision_type"/>
+                            <field name="decision_amount"/>
+                            <field name="decision_user_id"/>
+                            <field name="decision_date"/>
+                        </group>
+                        <group>
+                            <field name="decision_reason"/>
+                            <field name="refund_payment_id" invisible="not refund_payment_id"/>
+                            <field name="refund_credit_note_id" invisible="not refund_credit_note_id"/>
+                            <field name="retain_move_id" invisible="not retain_move_id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
     <record id="action_vm_deposits" model="ir.actions.act_window">
         <field name="name">Deposits</field>
-        <field name="res_model">account.payment</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('i360_sale_order_id', '!=', False)]</field>
-        <field name="context">{'create': False}</field>
-        <field name="search_view_id" ref="view_vm_deposit_search"/>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_deposit_list')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_account_payment_form')})]"/>
+        <field name="res_model">industry360.vehicle.deposit</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="search_view_id" ref="view_vehicle_deposit_search"/>
+        <field name="view_ids" eval="[(5, 0, 0)]"/>
         <field name="help" type="html">
-            <p>Deposits are registered on the quotation with "Register Deposit".</p>
+            <p class="o_view_nocontent_smiling_face">No deposits yet</p>
+            <p>Register a deposit from the quotation; the cashier confirms the receipt.</p>
+        </field>
+    </record>
+
+    <record id="action_vm_cashier_closing" model="ir.actions.act_window">
+        <field name="name">Daily Cash Receipts</field>
+        <field name="res_model">industry360.vehicle.deposit</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'not in', ('draft', 'cancelled'))]</field>
+        <field name="context">{'search_default_today': 1, 'search_default_group_branch': 1, 'search_default_group_journal': 1}</field>
+        <field name="search_view_id" ref="view_vehicle_deposit_search"/>
+        <field name="help" type="html">
+            <p>Deposits received per branch and journal. Select them and use Print, Daily Cash Receipts.</p>
+        </field>
+    </record>
+
+    <!-- wizards -->
+    <record id="view_deposit_decision_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.deposit.decision.wizard.form</field>
+        <field name="model">industry360.deposit.decision.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="deposit_id"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="amount_open"/>
+                    <field name="decision" widget="radio"/>
+                    <field name="amount"/>
+                    <field name="retained_account_id" invisible="decision != 'retain'"/>
+                    <field name="reason"/>
+                </group>
+                <p class="text-muted">Draft documents are prepared for the accountant: a refund payment (and a credit note
+                    for a down-payment invoice), or a retention entry to the retained deposits account. Tax treatment
+                    of retention is pending the accountant's decision (FR-06).</p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Approve" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_deposit_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.deposit.transfer.wizard.form</field>
+        <field name="model">industry360.deposit.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="deposit_id"/>
+                    <field name="partner_id"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="source_order_id"/>
+                    <field name="target_order_id" options="{'no_create': True}"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Transfer" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- order and vehicle: deposits smart buttons; invoice: excess banner -->
+    <record id="view_order_form_inherit_vm_deposits" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.vehicle.deposits</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="industry360_automotive.view_order_form_inherit_i360_vehicle"/>
+        <field name="arch" type="xml">
+            <button name="action_i360_view_deposits" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </button>
+            <button name="action_i360_view_deposits" position="after">
+                <button name="action_i360_vm_deposits" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="not i360_vm_deposit_count">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="i360_vm_deposit_received" widget="monetary"/></span>
+                        <span class="o_stat_text">Deposits</span>
+                    </div>
+                </button>
+            </button>
+        </field>
+    </record>
+
+    <record id="view_vm_vehicle_form_inherit_deposits" model="ir.ui.view">
+        <field name="name">stock.lot.form.vehicle.management.deposits</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="view_vm_vehicle_form"/>
+        <field name="arch" type="xml">
+            <button name="action_i360_vm_move_lines" position="before">
+                <button name="action_i360_vm_deposits" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="not i360_vm_deposit_count">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="i360_vm_deposit_open" widget="monetary"/></span>
+                        <span class="o_stat_text">Open Deposits</span>
+                    </div>
+                </button>
+            </button>
+        </field>
+    </record>
+
+    <record id="view_move_form_inherit_vm_deposit_excess" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.vehicle.deposit.excess</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not i360_vm_deposit_excess">
+                    Deposits of this order exceed the invoice: <field name="i360_vm_deposit_excess" class="d-inline"/>
+                    remain open. Refund the excess or apply it.
+                </div>
+            </xpath>
         </field>
     </record>
 </odoo>

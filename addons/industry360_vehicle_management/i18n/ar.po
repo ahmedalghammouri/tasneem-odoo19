@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:55+0000\n"
-"PO-Revision-Date: 2026-11-30 09:55+0000\n"
+"POT-Creation-Date: 2026-11-30 10:52+0000\n"
+"PO-Revision-Date: 2026-11-30 10:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,6 +15,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"%(decision)s of %(amount)s approved by %(user)s: %(reason)s. Draft "
+"accounting document(s) were prepared for the accountant to post."
+msgstr "اعتُمد %(decision)s بمبلغ %(amount)s بواسطة %(user)s: %(reason)s. جُهّزت مستندات محاسبية مسودة ليرحّلها المحاسب."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"%(why)s Decide for deposit %(deposit)s (%(amount)s): extend the reservation,"
+" transfer, refund or retain."
+msgstr "%(why)s قرّر بشأن العربون %(deposit)s (%(amount)s): تمديد الحجز أو التحويل أو الاسترداد أو الاحتفاظ."
 
 #. module: industry360_vehicle_management
 #. odoo-python
@@ -27,6 +43,16 @@ msgstr "%s ليست مركبة."
 #: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
 msgid "%s photo(s) added."
 msgstr "تمت إضافة %s صورة."
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.report,print_report_name:industry360_vehicle_management.action_report_vehicle_deposit_closing
+msgid "'Daily Cash Receipts'"
+msgstr "'Daily Cash Receipts'"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.report,print_report_name:industry360_vehicle_management.action_report_vehicle_deposit
+msgid "'Deposit Receipt - %s' % object.name"
+msgstr "'Deposit Receipt - %s' % object.name"
 
 #. module: industry360_vehicle_management
 #. odoo-javascript
@@ -50,10 +76,78 @@ msgid "<span class=\"mx-1\">·</span>"
 msgstr "<span class=\"mx-1\">·</span>"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_order_form_inherit_vm_deposits
+msgid "<span class=\"o_stat_text\">Deposits</span>"
+msgstr "<span class=\"o_stat_text\">العرابين</span>"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form_inherit_deposits
+msgid "<span class=\"o_stat_text\">Open Deposits</span>"
+msgstr "<span class=\"o_stat_text\">عرابين مفتوحة</span>"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_proforma_document_deposits
+msgid "<strong>Balance due</strong>"
+msgstr "<strong>المبلغ المتبقي</strong>"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid ""
+"<strong>Terms:</strong> PLACEHOLDER - Deposit terms to be provided by "
+"Tasneem."
+msgstr "<strong>الشروط:</strong> مؤقت - شروط العربون ستقدمها تسنيم."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+msgid "<strong>Total</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid ""
+"A decision is needed for this deposit: keep it for the order, transfer it, "
+"refund it or retain it."
+msgstr "يلزم قرار لهذا العربون: إبقاؤه للطلب أو تحويله أو استرداده أو الاحتفاظ به."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "A deposit can only move to an order of the same branch."
+msgstr "لا يُحوَّل العربون إلا إلى طلب في نفس الفرع."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "A deposit can only move to an order of the same customer."
+msgstr "لا يُحوَّل العربون إلا إلى طلب لنفس العميل."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "A deposit is always created as a draft."
+msgstr "يُنشأ العربون دائمًا كمسودة."
+
+#. module: industry360_vehicle_management
 #: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_photo_one_target
 msgid ""
 "A photo belongs either to a vehicle (VIN) or to a specification, not both."
 msgstr "الصورة تخص إما سيارة (رقم هيكل) أو مواصفات، وليس الاثنين."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"A received deposit cannot be moved to another order, vehicle, customer or "
+"amount. Use \"Transfer Deposit\" (approved by a Vehicle Manager)."
+msgstr "لا يمكن نقل عربون مستلم إلى طلب أو سيارة أو عميل آخر أو تغيير مبلغه. استخدم «تحويل العربون» (باعتماد مدير السيارات)."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"A received deposit of at least %(minimum)s is required before reserving a "
+"vehicle (received: %(received)s)."
+msgstr "يلزم عربون مستلم لا يقل عن %(minimum)s قبل حجز السيارة (المستلم: %(received)s)."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_photo_one_main_per_spec
@@ -72,10 +166,40 @@ msgid "Accessories"
 msgstr "الملحقات"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__mode
+msgid "Accounting"
+msgstr "المعالجة المحاسبية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__active
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__active
 msgid "Active"
 msgstr "نشط"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
 
 #. module: industry360_vehicle_management
 #. odoo-javascript
@@ -90,9 +214,67 @@ msgid "Add at least one photo of the damage."
 msgstr "أضف صورة واحدة على الأقل للضرر."
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__mode__advance
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__res_company__i360_dep_mode__advance
+msgid "Advance payment (no VAT)"
+msgstr "دفعة مقدمة (بدون ضريبة)"
+
+#. module: industry360_vehicle_management
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
 msgid "All Vehicles"
 msgstr "كل السيارات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__amount
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__amount
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Amount in words"
+msgstr "المبلغ كتابة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Application"
+msgstr "التطبيق"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__amount_applied
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__applied
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Applied"
+msgstr "مطبّق"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_decision_wizard_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__decision_user_id
+msgid "Approved by"
+msgstr "اعتمده"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__decision_date
+msgid "Approved on"
+msgstr "تاريخ الاعتماد"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid ""
+"Approved. The accountant posts the draft document(s) below; the deposit then"
+" closes."
+msgstr "تم الاعتماد. يرحّل المحاسب المستندات المسودة أدناه، ثم يُقفل العربون."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__available
@@ -112,12 +294,57 @@ msgid "Bank Deals"
 msgstr "صفقات البنوك"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__payment_method__transfer
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__company_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__company_id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_company_id
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_list
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Branch"
 msgstr "الفرع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__cancelled
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__payment_method__card
+msgid "Card / mada"
+msgstr "بطاقة / مدى"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__reference
+msgid "Card slip, transfer or cheque number."
+msgstr "رقم إيصال البطاقة أو الحوالة أو الشيك."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__payment_method__cash
+msgid "Cash"
+msgstr "نقدًا"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__payment_method__cheque
+msgid "Cheque"
+msgstr "شيك"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Choose another order that is not cancelled."
+msgstr "اختر طلبًا آخر غير ملغى."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_colour_id
@@ -151,13 +378,26 @@ msgid "Configuration"
 msgstr "التهيئة"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Confirm Receipt"
+msgstr "تأكيد الاستلام"
+
+#. module: industry360_vehicle_management
+#: model:res.groups,comment:industry360_vehicle_management.group_vehicle_cashier
+msgid "Confirms the receipt of vehicle deposits (posts the payment)."
+msgstr "يؤكد استلام عرابين السيارات (يرحّل الدفعة)."
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Cost and Margin"
 msgstr "التكلفة والهامش"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__create_uid
@@ -165,8 +405,11 @@ msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__create_date
@@ -174,20 +417,41 @@ msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__currency_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_location_id
 msgid "Current Location"
 msgstr "الموقع الحالي"
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_list
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_search
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__partner_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__partner_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
 msgid "Customer"
 msgstr "العميل"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Customer ID"
+msgstr "هوية العميل"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__customer_return
 msgid "Customer Return"
 msgstr "إرجاع من العميل"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_cashier_closing
+#: model:ir.actions.report,name:industry360_vehicle_management.action_report_vehicle_deposit_closing
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_cashier_closing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+msgid "Daily Cash Receipts"
+msgstr "المقبوضات اليومية"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__attachment_ids
@@ -205,6 +469,14 @@ msgid "Dash camera"
 msgstr "كاميرا أمامية"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__date
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_days_in_stock
 msgid "Days in Stock"
 msgstr "أيام في المخزون"
@@ -213,6 +485,34 @@ msgstr "أيام في المخزون"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
 msgid "Days in stock:"
 msgstr "أيام في المخزون:"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__decision
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__decision_type
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Decision"
+msgstr "القرار"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__decision_amount
+msgid "Decision Amount"
+msgstr "مبلغ القرار"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__decision
+msgid "Decision Needed"
+msgstr "يلزم قرار"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__decision_reason
+msgid "Decision Reason"
+msgstr "سبب القرار"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Decision approved."
+msgstr "تم اعتماد القرار."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__note
@@ -250,22 +550,160 @@ msgid "Delivery Items"
 msgstr "مستلزمات التسليم"
 
 #. module: industry360_vehicle_management
-#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_payment__i360_vm_deposit_decision
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__deposit_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__deposit_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Deposit"
+msgstr "العربون"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit %(deposit)s %(order)s"
+msgstr "عربون %(deposit)s %(order)s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Deposit %(deposit)s exceeds the invoice: %(amount)s remain open. Refund the "
+"excess or apply it."
+msgstr "العربون %(deposit)s أكبر من الفاتورة: يتبقى %(amount)s مفتوحًا. أعد الزيادة أو طبّقها."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Deposit %(deposit)s: journal %(journal)s belongs to another branch. Use a "
+"cash or bank journal of %(company)s."
+msgstr "العربون %(deposit)s: اليومية %(journal)s تخص فرعًا آخر. استخدم يومية صندوق أو بنك لـ %(company)s."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Deposit %(deposit)s: the branch must be the branch of order %(order)s "
+"(%(company)s)."
+msgstr "العربون %(deposit)s: يجب أن يكون الفرع هو فرع الطلب %(order)s (%(company)s)."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Deposit %(old)s (%(amount)s) transferred from %(source)s to %(target)s by "
+"%(user)s: %(reason)s"
+msgstr "حُوّل العربون %(old)s (%(amount)s) من %(source)s إلى %(target)s بواسطة %(user)s: %(reason)s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit %s"
+msgstr "عربون %s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit %s has no open amount to decide on."
+msgstr "لا يوجد مبلغ مفتوح في العربون %s لاتخاذ قرار بشأنه."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit %s is already received."
+msgstr "العربون %s مستلم بالفعل."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__i360_dep_mode
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__i360_dep_mode
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
+msgid "Deposit Accounting"
+msgstr "المعالجة المحاسبية للعربون"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
 msgid "Deposit Decision"
 msgstr "قرار العربون"
 
 #. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_deposit_decision_wizard
+msgid "Deposit Decision (Refund or Retain)"
+msgstr "قرار العربون (استرداد أو احتفاظ)"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.report,name:industry360_vehicle_management.action_report_vehicle_deposit
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Deposit Receipt"
+msgstr "سند قبض عربون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__i360_dep_required
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__i360_dep_required
+msgid "Deposit Required to Reserve"
+msgstr "اشتراط العربون للحجز"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit decision needed"
+msgstr "يلزم قرار بشأن العربون"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit excess: refund or apply"
+msgstr "زيادة في العربون: استرداد أو تطبيق"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_proforma_document_deposits
+msgid "Deposit received"
+msgstr "عربون مستلم"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit received by %(user)s (%(mode)s)."
+msgstr "استلم العربون %(user)s (%(mode)s)."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit refund %(deposit)s: %(reason)s"
+msgstr "استرداد العربون %(deposit)s: %(reason)s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Deposit transfer %s"
+msgstr "تحويل العربون %s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_deposits
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_deposits
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_list
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
 msgid "Deposits"
 msgstr "العرابين"
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_deposits
-msgid "Deposits are registered on the quotation with \"Register Deposit\"."
-msgstr "تُسجَّل العرابين من عرض السعر بزر «تسجيل عربون»."
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_sale_order__i360_vm_deposit_received
+msgid "Deposits Received"
+msgstr "العرابين المستلمة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_move_form_inherit_vm_deposit_excess
+msgid "Deposits of this order exceed the invoice:"
+msgstr "عرابين هذا الطلب أكبر من الفاتورة:"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_cashier_closing
+msgid ""
+"Deposits received per branch and journal. Select them and use Print, Daily "
+"Cash Receipts."
+msgstr "العرابين المستلمة حسب الفرع واليومية. حددها واستخدم طباعة، المقبوضات اليومية."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__name
@@ -273,15 +711,21 @@ msgid "Description"
 msgstr "الوصف"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_decision_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_transfer_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
 msgid "Discard"
 msgstr "تجاهل"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_move__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_payment__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__display_name
@@ -301,6 +745,31 @@ msgstr "الاسم المعروض"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Documents"
 msgstr "المستندات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__invoice_id
+msgid "Down-payment Invoice"
+msgstr "فاتورة الدفعة المقدمة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__mode__downpayment
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__res_company__i360_dep_mode__downpayment
+msgid "Down-payment tax invoice"
+msgstr "فاتورة ضريبية للدفعة المقدمة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__draft
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_decision_wizard_form
+msgid ""
+"Draft documents are prepared for the accountant: a refund payment (and a credit note\n"
+"                    for a down-payment invoice), or a retention entry to the retained deposits account. Tax treatment\n"
+"                    of retention is pending the accountant's decision (FR-06)."
+msgstr "تُجهَّز مستندات مسودة للمحاسب: دفعة استرداد (وإشعار دائن لفاتورة الدفعة المقدمة)، أو قيد احتفاظ إلى حساب العرابين المحتفظ بها. المعالجة الضريبية للاحتفاظ بانتظار قرار المحاسب (FR-06)."
 
 #. module: industry360_vehicle_management
 #. odoo-javascript
@@ -341,6 +810,21 @@ msgid "Floor mats"
 msgstr "دواسات أرضية"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: industry360_vehicle_management
 #. odoo-python
 #: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Give a release note."
@@ -353,6 +837,18 @@ msgid "Give the reason for putting the vehicle on hold."
 msgstr "اكتب سبب إيقاف السيارة."
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Give the reason for the decision."
+msgstr "اكتب سبب القرار."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Give the reason for the transfer."
+msgstr "اكتب سبب التحويل."
+
+#. module: industry360_vehicle_management
 #: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_handover
 msgid "Handover"
 msgstr "التسليم"
@@ -361,6 +857,11 @@ msgstr "التسليم"
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_handovers
 msgid "Handovers"
 msgstr "محاضر التسليم"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
 
 #. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
@@ -389,6 +890,12 @@ msgid "I360 Vm Currency"
 msgstr "العملة"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_sale_order__i360_vm_deposit_count
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_deposit_count
+msgid "I360 Vm Deposit Count"
+msgstr "عدد العرابين"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_picking__i360_vm_has_vehicles
 msgid "I360 Vm Has Vehicles"
 msgstr "يحتوي على سيارات"
@@ -414,9 +921,13 @@ msgid "I360 Vm Sale Order Count"
 msgstr "عدد أوامر البيع"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_move__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_payment__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__id
@@ -430,6 +941,27 @@ msgstr "عدد أوامر البيع"
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_warehouse__id
 msgid "ID"
 msgstr "المعرف"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__message_has_error
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد رسائل بها خطأ في التسليم."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__image_1920
@@ -467,6 +999,16 @@ msgid "In Stock Since"
 msgstr "في المخزون منذ"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_deposit_decision_wizard__retained_account_id
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_dep_retained_account_id
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_config_settings__i360_dep_retained_account_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
+msgid ""
+"Income account for retained deposits. Pending the accountant's decision "
+"(FR-06)."
+msgstr "حساب إيراد العرابين المحتفظ بها. بانتظار قرار المحاسب (FR-06)."
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__incoming
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Incoming"
@@ -494,9 +1036,36 @@ msgid "Interior"
 msgstr "الداخلية"
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_search
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__journal_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
 msgid "Journal"
 msgstr "الدفتر"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__move_ids
+msgid "Journal Entries"
+msgstr "القيود المحاسبية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_account_move
+msgid "Journal Entry"
+msgstr "القيد المحاسبي"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Keep for the Order"
+msgstr "إبقاء للطلب"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Kept for the order by %s."
+msgstr "أُبقي للطلب بواسطة %s."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_keys_count
@@ -504,8 +1073,11 @@ msgid "Keys"
 msgstr "المفاتيح"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__write_uid
@@ -513,8 +1085,11 @@ msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__write_date
@@ -574,6 +1149,33 @@ msgid "Margin by VIN"
 msgstr "الهامش حسب رقم الهيكل"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+msgid "Method"
+msgstr "الطريقة"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Migrated from payment %s (before v0.6.0)."
+msgstr "نُقل من الدفعة %s (قبل v0.6.0)."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__i360_dep_min_amount
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__i360_dep_min_amount
+msgid "Minimum Deposit"
+msgstr "الحد الأدنى للعربون"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__mode
 msgid "Mode"
 msgstr "الوضع"
@@ -595,10 +1197,25 @@ msgid "More than 90 days in stock"
 msgstr "أكثر من 90 يومًا في المخزون"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__name
 msgid "Name"
 msgstr "الاسم"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Needs Decision"
+msgstr "يلزم قرار"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__target_order_id
+msgid "New Order"
+msgstr "الطلب الجديد"
 
 #. module: industry360_vehicle_management
 #. odoo-python
@@ -606,6 +1223,31 @@ msgstr "الاسم"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "New Quotation"
 msgstr "عرض سعر جديد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية النشاط التالي في التقويم"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_deposits
+msgid "No deposits yet"
+msgstr "لا توجد عرابين بعد"
 
 #. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
@@ -636,6 +1278,42 @@ msgid "Note"
 msgstr "ملاحظة"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__note
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Older than 30 days"
+msgstr "أقدم من 30 يومًا"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_on_hold
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__on_hold
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
@@ -647,6 +1325,20 @@ msgstr "موقوفة"
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_hold_date
 msgid "On Hold Since"
 msgstr "موقوفة منذ"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Only a Vehicle Cashier or an accountant can confirm the receipt of a "
+"deposit."
+msgstr "تأكيد استلام العربون لأمين صندوق السيارات أو المحاسب فقط."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Only a Vehicle Manager can approve this."
+msgstr "الاعتماد لمدير السيارات فقط."
 
 #. module: industry360_vehicle_management
 #. odoo-python
@@ -679,9 +1371,70 @@ msgid "Only a Vehicle Manager can release a vehicle from hold."
 msgstr "الإفراج عن السيارة الموقوفة لمدير السيارات فقط."
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Only a draft deposit can be cancelled."
+msgstr "لا يُلغى إلا العربون المسودة."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Only a received deposit that is not yet applied to an invoice can be "
+"transferred."
+msgstr "لا يُحوَّل إلا العربون المستلم غير المطبّق على فاتورة."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Only draft or cancelled deposits can be deleted."
+msgstr "لا يُحذف إلا العربون المسودة أو الملغى."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__amount_open
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__amount_open
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_sale_order__i360_vm_deposit_open
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_deposit_open
+msgid "Open Deposits"
+msgstr "عرابين مفتوحة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_bank_statement_line__i360_vm_deposit_excess
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_move__i360_vm_deposit_excess
+msgid "Open Deposits after this Invoice"
+msgstr "عرابين مفتوحة بعد هذه الفاتورة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_kanban
+msgid "Open:"
+msgstr "مفتوح:"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__opening
 msgid "Opening Stock"
 msgstr "رصيد افتتاحي"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+msgid "Order"
+msgstr "الطلب"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Order %s is cancelled."
+msgstr "الطلب %s ملغى."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Order %s is cancelled: refund, retain or transfer the deposit."
+msgstr "الطلب %s ملغى: استرد العربون أو احتفظ به أو حوّله."
 
 #. module: industry360_vehicle_management
 #: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_other
@@ -700,9 +1453,43 @@ msgid "Paint protection film"
 msgstr "فيلم حماية الطلاء"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__partial
+msgid "Partially Applied"
+msgstr "مطبّق جزئيًا"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__payment_id
+msgid "Payment"
+msgstr "الدفعة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__payment_method
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Payment method"
+msgstr "طريقة الدفع"
+
+#. module: industry360_vehicle_management
 #: model:ir.model,name:industry360_vehicle_management.model_account_payment
 msgid "Payments"
 msgstr "الدفعات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_dep_mode
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_config_settings__i360_dep_mode
+msgid "Pending the accountant's decision (FR-06)."
+msgstr "بانتظار قرار المحاسب (FR-06)."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
+msgid ""
+"Pending the accountant's decision (FR-06). Advance payment: customer "
+"payment, no VAT. Down-payment tax invoice: Odoo's standard down-payment "
+"invoice with the order's taxes."
+msgstr "بانتظار قرار المحاسب (FR-06). دفعة مقدمة: دفعة عميل بدون ضريبة. فاتورة ضريبية للدفعة المقدمة: فاتورة الدفعة المقدمة القياسية في أودو بضرائب الطلب."
 
 #. module: industry360_vehicle_management
 #. odoo-javascript
@@ -761,9 +1548,15 @@ msgid ""
 msgstr "صور هذا النوع دليل (مثل الضرر عند الاستلام أو التسليم): حذفها لمدير السيارات فقط."
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_search
-msgid "Posted"
-msgstr "مُرحّلة"
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Please enter a cancellation reason on order %s."
+msgstr "يرجى إدخال سبب الإلغاء في الطلب %s."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Print Receipt"
+msgstr "طباعة السند"
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_vm_quote_photo
@@ -816,6 +1609,11 @@ msgid "Put on hold without a stated reason."
 msgstr "تم الإيقاف دون ذكر سبب."
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__ready
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
@@ -823,6 +1621,8 @@ msgid "Ready for Handover"
 msgstr "جاهزة للتسليم"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__reason
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__reason
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__reason
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
 msgid "Reason"
@@ -840,12 +1640,79 @@ msgid "Receipt %(receipt)s. Defects: %(note)s"
 msgstr "الاستلام %(receipt)s. العيوب: %(note)s"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__received
+msgid "Received"
+msgstr "تاريخ الاستلام"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__received_by_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Received by"
+msgstr "استلمه"
+
+#. module: industry360_vehicle_management
 #. odoo-python
 #: code:addons/industry360_vehicle_management/models/misc.py:0
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__receipt_defect
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_picking_form_inherit_vm_defect
 msgid "Received with Defects"
 msgstr "مستلمة بعيوب"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__reference
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_deposit_decision_wizard__decision__refund
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__decision_type__refund
+msgid "Refund"
+msgstr "استرداد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__refund_approved
+msgid "Refund Approved"
+msgstr "استرداد معتمد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__refund_credit_note_id
+msgid "Refund Credit Note"
+msgstr "إشعار دائن للاسترداد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__refund_payment_id
+msgid "Refund Payment"
+msgstr "دفعة الاسترداد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_payment__i360_vm_refund_deposit_id
+msgid "Refund of Deposit"
+msgstr "استرداد العربون"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Refund of deposit %s"
+msgstr "استرداد العربون %s"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Refund or Retain"
+msgstr "استرداد أو احتفاظ"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__amount_refunded
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__refunded
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Refunded"
+msgstr "مُسترد"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_deposits
+msgid ""
+"Register a deposit from the quotation; the cashier confirms the receipt."
+msgstr "سجّل العربون من عرض السعر، ويؤكد أمين الصندوق الاستلام."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_hold_wizard__mode__release
@@ -888,6 +1755,30 @@ msgid "Reporting"
 msgstr "التقارير"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__reservation_id
+msgid "Reservation"
+msgstr "الحجز"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Reservation %(res)s expires on %(date)s and has deposit %(deposit)s: extend "
+"it, or decide on the deposit."
+msgstr "الحجز %(res)s ينتهي في %(date)s وعليه العربون %(deposit)s: مدّده أو قرّر بشأن العربون."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__reservation_expiry
+msgid "Reservation Valid Until"
+msgstr "الحجز ساري حتى"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Reservation with deposit expires soon"
+msgstr "حجز عليه عربون ينتهي قريبًا"
+
+#. module: industry360_vehicle_management
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_reservations
 msgid "Reservations"
 msgstr "الحجوزات"
@@ -904,10 +1795,64 @@ msgid "Reserve %s"
 msgstr "حجز %s"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
+msgid ""
+"Reserve VIN is refused until the order has a received deposit of at least "
+"the minimum."
+msgstr "يُرفض حجز رقم الهيكل حتى يكون على الطلب عربون مستلم لا يقل عن الحد الأدنى."
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__reserved
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Reserved"
 msgstr "محجوزة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_deposit_decision_wizard__decision__retain
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__decision_type__retain
+msgid "Retain"
+msgstr "احتفاظ"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__retain_approved
+msgid "Retain Approved"
+msgstr "احتفاظ معتمد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__amount_retained
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__retained
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Retained"
+msgstr "محتفظ به"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_bank_statement_line__i360_vm_retain_deposit_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_move__i360_vm_retain_deposit_id
+msgid "Retained Deposit"
+msgstr "عربون محتفظ به"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__retained_account_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__i360_dep_retained_account_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__i360_dep_retained_account_id
+msgid "Retained Deposits Account"
+msgstr "حساب العرابين المحتفظ بها"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "Retained deposit %(deposit)s: %(reason)s"
+msgstr "عربون محتفظ به %(deposit)s: %(reason)s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__retain_move_id
+msgid "Retention Entry"
+msgstr "قيد الاحتفاظ"
 
 #. module: industry360_vehicle_management
 #. odoo-python
@@ -921,12 +1866,19 @@ msgid "Revenue"
 msgstr "الإيراد"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في إرسال الرسائل النصية"
+
+#. module: industry360_vehicle_management
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_sales
 msgid "Sales"
 msgstr "المبيعات"
 
 #. module: industry360_vehicle_management
 #: model:ir.model,name:industry360_vehicle_management.model_sale_order
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__source_order_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__sale_order_id
 msgid "Sales Order"
 msgstr "أمر البيع"
 
@@ -936,6 +1888,16 @@ msgstr "أمر البيع"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Sales Orders"
 msgstr "أوامر البيع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Sales order"
+msgstr "أمر البيع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__user_id
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
 
 #. module: industry360_vehicle_management
 #. odoo-javascript
@@ -959,6 +1921,14 @@ msgstr "التسلسل"
 #: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
 msgid "Set as main photo"
 msgstr "تعيين كصورة رئيسية"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid ""
+"Set the \"Retained Deposits Account\" in Vehicle Management settings for %s "
+"before retaining a deposit (pending the accountant's decision, FR-06)."
+msgstr "حدّد «حساب العرابين المحتفظ بها» في إعدادات إدارة السيارات لـ %s قبل الاحتفاظ بعربون (بانتظار قرار المحاسب، FR-06)."
 
 #. module: industry360_vehicle_management
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_settings
@@ -998,6 +1968,21 @@ msgid "Stage"
 msgstr "المرحلة"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__state
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: industry360_vehicle_management
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_stock_ageing
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_ageing
 msgid "Stock Ageing"
@@ -1011,6 +1996,52 @@ msgid "Stock Moves"
 msgstr "حركات المخزون"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Tax invoice"
+msgstr "الفاتورة الضريبية"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "The amount must be between 0 and the open amount %s."
+msgstr "يجب أن يكون المبلغ بين 0 والمبلغ المفتوح %s."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_deposit_positive_amount
+msgid "The deposit amount must be positive."
+msgstr "يجب أن يكون مبلغ العربون موجبًا."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "The order invoice was reversed by credit note %s."
+msgstr "عُكست فاتورة الطلب بالإشعار الدائن %s."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "The order was cancelled before v0.6.0."
+msgstr "أُلغي الطلب قبل v0.6.0."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "The order was cancelled."
+msgstr "أُلغي الطلب."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "The reservation expired and the vehicle is available again."
+msgstr "انتهى الحجز وعادت السيارة متاحة."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "The status of a deposit changes only through its buttons."
+msgstr "تتغير حالة العربون من أزراره فقط."
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
 msgid ""
 "The vehicle goes On Hold (moved to the warehouse's On Hold location when one is set),\n"
@@ -1019,24 +2050,75 @@ msgid ""
 msgstr "تصبح السيارة موقوفة (وتُنقل إلى موقع الإيقاف في المستودع إن وُجد)، ولا يمكن حجزها أو بيعها، ويصل نشاط لمدير السيارات في الفرع. الإفراج عنها لمدير السيارات فقط."
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid ""
+"This deposit is an advance on the vehicle price; it is deducted from the "
+"final invoice."
+msgstr "هذا العربون دفعة مقدمة من سعر السيارة، ويُخصم من الفاتورة النهائية."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "This payment belongs to a received deposit: use \"Transfer Deposit\"."
+msgstr "هذه الدفعة تخص عربونًا مستلمًا: استخدم «تحويل العربون»."
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Tickets"
 msgstr "التذاكر"
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_list
 msgid "Total"
 msgstr "الإجمالي"
 
 #. module: industry360_vehicle_management
 #: model:ir.model,name:industry360_vehicle_management.model_stock_picking
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_transfer_wizard_form
 msgid "Transfer"
 msgstr "تحويل"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_form
+msgid "Transfer Deposit"
+msgstr "تحويل العربون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_deposit_transfer_wizard
+msgid "Transfer a Deposit to Another Order"
+msgstr "تحويل عربون إلى طلب آخر"
 
 #. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Transfer to Branch"
 msgstr "تحويل إلى فرع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_deposit__state__transferred
+msgid "Transferred"
+msgstr "محوّل"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__transferred_from_id
+msgid "Transferred from"
+msgstr "محوّل من"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__transferred_to_id
+msgid "Transferred to"
+msgstr "محوّل إلى"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__user_id
@@ -1062,7 +2144,8 @@ msgid "Uploading..."
 msgstr "جارٍ الرفع..."
 
 #. module: industry360_vehicle_management
-#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_payment__i360_vm_lot_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__lot_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_list
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
@@ -1075,6 +2158,7 @@ msgid "VIN Corrections"
 msgstr "تصحيحات رقم الهيكل"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 msgid "Vehicle"
 msgstr "المركبة"
@@ -1105,9 +2189,25 @@ msgid "Vehicle Analysis"
 msgstr "تحليل السيارات"
 
 #. module: industry360_vehicle_management
+#: model:res.groups,name:industry360_vehicle_management.group_vehicle_cashier
+msgid "Vehicle Cashier"
+msgstr "أمين صندوق السيارات"
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_cost
 msgid "Vehicle Cost"
 msgstr "تكلفة المركبة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_deposit
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_account_payment__i360_vm_deposit_id
+msgid "Vehicle Deposit"
+msgstr "عربون السيارة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_sale_order__i360_vm_deposit_ids
+msgid "Vehicle Deposits"
+msgstr "عرابين السيارات"
 
 #. module: industry360_vehicle_management
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_root
@@ -1164,6 +2264,11 @@ msgid "Vehicle received with defects: %s"
 msgstr "سيارة مستلمة بعيوب: %s"
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
+msgid "Vehicle reserved until"
+msgstr "السيارة محجوزة حتى"
+
+#. module: industry360_vehicle_management
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicles
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles_root
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_graph
@@ -1201,6 +2306,16 @@ msgid "Warehouse"
 msgstr "المستودع"
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
 msgid "What was fixed or decided"
 msgstr "ما الذي تم إصلاحه أو تقريره"
@@ -1216,11 +2331,6 @@ msgid "Window tinting"
 msgstr "تظليل النوافذ"
 
 #. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_deposit_search
-msgid "With a decision"
-msgstr "عليها قرار"
-
-#. module: industry360_vehicle_management
 #. odoo-python
 #: code:addons/industry360_vehicle_management/models/vehicle_photo.py:0
 msgid "You can only delete photos you uploaded yourself."
@@ -1234,6 +2344,18 @@ msgstr "المعرّف"
 
 #. module: industry360_vehicle_management
 #. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
 #: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "lot_id"
 msgstr "lot_id"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_move_form_inherit_vm_deposit_excess
+msgid "remain open. Refund the excess or apply it."
+msgstr "يتبقى مفتوحًا. أعد الزيادة أو طبّقها."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/deposit.py:0
+msgid "sale_order_id"
+msgstr "sale_order_id"

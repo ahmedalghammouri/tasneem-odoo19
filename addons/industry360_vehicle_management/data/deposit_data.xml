@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Upgrade step (idempotent): deposit payments made before v0.6.0 become deposit documents. -->
+    <function model="industry360.vehicle.deposit" name="_i360_migrate_payments"/>
+</odoo>
