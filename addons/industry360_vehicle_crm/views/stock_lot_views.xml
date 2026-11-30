@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vm_vehicle_form_inherit_crm" model="ir.ui.view">
+        <field name="name">stock.lot.vm.form.inherit.crm</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="industry360_vehicle_management.view_vm_vehicle_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_i360_make_demo_car" type="object" string="Make Demo Car"
+                        groups="industry360_automotive.group_vehicle_manager"
+                        invisible="i360_is_demo_car or commercial_state != 'available' or i360_is_used"/>
+                <button name="action_i360_end_demo_car" type="object" string="End Demo Use"
+                        groups="industry360_automotive.group_vehicle_manager" invisible="not i360_is_demo_car"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_i360_view_test_drives" type="object" class="oe_stat_button" icon="fa-road"
+                        invisible="not i360_is_demo_car and not i360_test_drive_count">
+                    <field name="i360_test_drive_count" widget="statinfo" string="Test Drives"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="alert" invisible="not i360_is_demo_car">
+                    Demo car: used for test drives, it cannot be reserved or sold.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Interactive stock ageing (replaces the Phase 1 list/pivot action). -->
+    <record id="view_vm_ageing_pivot" model="ir.ui.view">
+        <field name="name">stock.lot.vm.ageing.pivot</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Stock Ageing" sample="1">
+                <field name="i360_vm_company_id" type="row"/>
+                <field name="i360_spec_tmpl_id" type="row"/>
+                <field name="i360_age_bucket" type="col"/>
+                <field name="i360_age_days" type="measure"/>
+                <field name="i360_age_cost" type="measure" groups="industry360_automotive.group_vehicle_manager"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_vm_ageing_graph" model="ir.ui.view">
+        <field name="name">stock.lot.vm.ageing.graph</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Stock Ageing" type="bar" stacked="1" sample="1">
+                <field name="i360_age_bucket"/>
+                <field name="i360_vm_company_id"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_vm_ageing_list" model="ir.ui.view">
+        <field name="name">stock.lot.vm.ageing.list</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Stock Ageing" create="0">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="i360_vm_company_id"/>
+                <field name="i360_vm_location_id"/>
+                <field name="i360_vm_stage" widget="badge"/>
+                <field name="i360_age_since"/>
+                <field name="i360_age_days" avg="Average"/>
+                <field name="i360_age_bucket"/>
+                <field name="i360_age_cost" sum="Total" groups="industry360_automotive.group_vehicle_manager"/>
+                <field name="i360_vm_currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_vm_ageing_search" model="ir.ui.view">
+        <field name="name">stock.lot.vm.ageing.search</field>
+        <field name="model">stock.lot</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="industry360_vehicle_management.view_vm_vehicle_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="New" name="i360_new" domain="[('i360_is_used', '=', False)]"/>
+                <filter string="Used" name="i360_used" domain="[('i360_is_used', '=', True)]"/>
+                <separator/>
+                <filter string="On Hold" name="i360_on_hold" domain="[('i360_vm_stage', '=', 'on_hold')]"/>
+                <filter string="Demo Cars" name="i360_demo" domain="[('i360_is_demo_car', '=', True)]"/>
+                <filter string="Not Demo Cars" name="i360_not_demo" domain="[('i360_is_demo_car', '=', False)]"/>
+                <group>
+                    <filter string="Age Bucket" name="group_age_bucket" context="{'group_by': 'i360_age_bucket'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by': 'i360_spec_tmpl_id'}"/>
+                    <filter string="Spec" name="group_spec" context="{'group_by': 'product_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="industry360_vehicle_management.action_vm_stock_ageing" model="ir.actions.act_window">
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="domain">[('is_vehicle', '=', True), ('i360_age_bucket', '!=', False), '|', ('i360_vm_company_id', '=', False), ('i360_vm_company_id', 'in', allowed_company_ids)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="search_view_id" ref="view_vm_ageing_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vm_ageing_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_vm_ageing_graph')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_ageing_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('industry360_vehicle_management.view_vm_vehicle_form')})]"/>
+        <field name="help" type="html">
+            <p>Vehicles in stock by branch, model, spec and age bucket, counted from the first receipt into the branch. Click a cell to open its vehicles. The buckets are set in Settings.</p>
+        </field>
+    </record>
+</odoo>

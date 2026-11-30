@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="industry360_vehicle_crm.VehicleOverview">
+        <div class="o_action o_i360_overview h-100 overflow-auto">
+            <div class="container-fluid py-3">
+                <div class="d-flex align-items-baseline gap-3 mb-3">
+                    <h2 class="m-0">Overview</h2>
+                    <span class="text-muted small" t-out="state.data.companies and state.data.companies.join(' · ')"/>
+                    <button class="btn btn-secondary btn-sm ms-auto" t-on-click="() => this.load()">
+                        <i class="fa fa-refresh me-1"/>Refresh
+                    </button>
+                </div>
+                <div class="o_i360_overview_grid">
+                    <t t-foreach="state.data.tiles" t-as="tile" t-key="tile.key">
+                        <div t-attf-class="card o_i360_tile o_i360_tile_{{tile.key}}">
+                            <div class="card-body">
+                                <a href="#" class="d-flex align-items-center gap-2 text-reset text-decoration-none"
+                                   t-on-click.prevent="() => this.open(tile.label, tile.model, tile.domain)">
+                                    <i t-attf-class="fa {{tile.icon}} fa-lg text-primary"/>
+                                    <span class="fw-bold" t-out="tile.label"/>
+                                    <span class="ms-auto fs-3 fw-bold" t-out="tile.value or tile.count"/>
+                                </a>
+                                <ul t-if="tile.group.length" class="list-unstyled small mb-0 mt-2">
+                                    <li t-foreach="tile.group" t-as="row" t-key="row_index">
+                                        <a href="#" class="d-flex text-reset text-decoration-none"
+                                           t-on-click.prevent="() => this.open(row.label, tile.model, row.domain)">
+                                            <span t-out="row.label"/>
+                                            <span class="ms-auto fw-bold" t-out="row.count"/>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

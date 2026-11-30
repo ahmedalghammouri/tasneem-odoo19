@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_vehicle" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.vehicle</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_i360_book_test_drive" type="object" string="Book Test Drive"
+                        invisible="type != 'opportunity' or not active"/>
+                <button name="action_i360_new_deal" type="object" string="New Deal"
+                        invisible="type != 'opportunity' or not active"/>
+                <button name="action_i360_tradein_evaluation" type="object" string="Trade-in Evaluation"
+                        invisible="type != 'opportunity' or not active or not i360_has_tradein"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_i360_view_test_drives" type="object" class="oe_stat_button" icon="fa-road"
+                        invisible="not i360_test_drive_count">
+                    <field name="i360_test_drive_count" widget="statinfo" string="Test Drives"/>
+                </button>
+                <button name="action_i360_view_tradeins" type="object" class="oe_stat_button" icon="fa-exchange"
+                        invisible="not i360_tradein_count">
+                    <field name="i360_tradein_count" widget="statinfo" string="Trade-ins"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Vehicle Interest" name="i360_vehicle_interest">
+                    <group>
+                        <group>
+                            <field name="i360_interest_tmpl_id" options="{'no_create': True}"/>
+                            <field name="i360_interest_product_id" options="{'no_create': True}"
+                                   invisible="not i360_interest_tmpl_id"/>
+                            <field name="i360_branch_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="i360_payment_pref" widget="radio" options="{'horizontal': true}"/>
+                            <field name="i360_budget"/>
+                            <field name="i360_has_tradein"/>
+                            <field name="i360_converted" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_search_inherit_vehicle" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.vehicle</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="i360_interest_tmpl_id"/>
+                <filter string="Cash" name="i360_cash" domain="[('i360_payment_pref', '=', 'cash')]"/>
+                <filter string="Finance" name="i360_finance" domain="[('i360_payment_pref', '=', 'finance')]"/>
+                <filter string="Converted to a Deal" name="i360_converted" domain="[('i360_converted', '=', True)]"/>
+                <group>
+                    <filter string="Model of Interest" name="group_i360_model" context="{'group_by': 'i360_interest_tmpl_id'}"/>
+                    <filter string="Payment Preference" name="group_i360_payment" context="{'group_by': 'i360_payment_pref'}"/>
+                    <filter string="Preferred Branch" name="group_i360_branch" context="{'group_by': 'i360_branch_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_vehicle_leads_pivot" model="ir.ui.view">
+        <field name="name">crm.lead.vehicle.pivot</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Vehicle Leads" sample="1">
+                <field name="i360_branch_id" type="row"/>
+                <field name="user_id" type="row"/>
+                <field name="i360_interest_tmpl_id" type="col"/>
+                <field name="i360_deal_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_vehicle_leads_graph" model="ir.ui.view">
+        <field name="name">crm.lead.vehicle.graph</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <graph string="Vehicle Leads" type="bar" sample="1">
+                <field name="source_id"/>
+                <field name="i360_converted"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_vehicle_leads_report" model="ir.actions.act_window">
+        <field name="name">Vehicle Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="domain">[('i360_interest_tmpl_id', '!=', False)]</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vehicle_leads_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_vehicle_leads_graph')})]"/>
+    </record>
+</odoo>

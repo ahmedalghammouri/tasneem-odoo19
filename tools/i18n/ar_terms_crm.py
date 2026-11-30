@@ -143,7 +143,7 @@ CRM = {
         "السيارة %s سيارة تجربة: لا يمكن حجزها أو بيعها. يجب أن ينهي مدير السيارات استخدام التجربة أولًا.",
     "Vehicle %s is a demo car: it cannot be sold.": "السيارة %s سيارة تجربة: لا يمكن بيعها.",
     "Vehicle %s is not a demo car.": "السيارة %s ليست سيارة تجربة.",
-    "Vehicle Interest": "اهتمام السيارة",
+    "Vehicle Interest": "السيارة المطلوبة",
     "Vehicle Leads": "عملاء السيارات المحتملون",
     "Vehicle Management Overview": "نظرة عامة على إدارة السيارات",
     "Vehicles: refresh stock ageing": "السيارات: تحديث أعمار المخزون",

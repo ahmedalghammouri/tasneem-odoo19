@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_test_drive" model="ir.sequence">
+            <field name="name">Test Drive</field>
+            <field name="code">industry360.test.drive</field>
+            <field name="prefix">TD/%(range_year)s/</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="photo_type_test_drive" model="industry360.vehicle.photo.type">
+            <field name="name">Test drive</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="cron_vehicle_ageing" model="ir.cron">
+            <field name="name">Vehicles: refresh stock ageing</field>
+            <field name="model_id" ref="stock.model_stock_lot"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_i360_ageing()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>

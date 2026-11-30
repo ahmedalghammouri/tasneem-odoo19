@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_test_drive" model="ir.actions.report">
+        <field name="name">Test Drive Form</field>
+        <field name="model">industry360.test.drive</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_vehicle_crm.report_test_drive</field>
+        <field name="report_file">industry360_vehicle_crm.report_test_drive</field>
+        <field name="print_report_name">'Test drive %s' % object.name</field>
+        <field name="binding_model_id" ref="model_industry360_test_drive"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_test_drive_document">
+        <t t-set="o" t-value="doc"/>
+        <t t-call="web.external_layout">
+            <div class="page i360_doc" t-att-dir="'rtl' if (doc.partner_id.lang or '').startswith('ar') else 'ltr'">
+                <h2>Test Drive <span dir="ltr" t-field="doc.name"/></h2>
+                <table class="i360_table">
+                    <tr><th>Customer</th><td><span dir="auto" t-field="doc.partner_id.name"/></td>
+                        <th>Salesperson</th><td><span dir="auto" t-field="doc.user_id.name"/></td></tr>
+                    <tr><th>Demo car (VIN)</th><td><span dir="ltr" t-field="doc.lot_id.name"/></td>
+                        <th>Model</th><td><span dir="auto" t-field="doc.product_id.display_name"/></td></tr>
+                    <tr><th>Start</th><td><span t-field="doc.date_start" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></td>
+                        <th>End</th><td><span t-field="doc.date_end" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></td></tr>
+                    <tr><th>Driving licence</th><td><span dir="ltr" t-field="doc.licence_number"/></td>
+                        <th>Licence expiry</th><td><span t-field="doc.licence_expiry" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td></tr>
+                    <tr><th>Odometer out (km)</th><td><span t-out="doc.odometer_out or ''"/></td>
+                        <th>Fuel out</th><td><span t-field="doc.fuel_out"/></td></tr>
+                    <tr><th>Odometer in (km)</th><td><span t-out="doc.odometer_in or ''"/></td>
+                        <th>Fuel in</th><td><span t-field="doc.fuel_in"/></td></tr>
+                    <tr><th>Branch</th><td colspan="3"><span dir="auto" t-field="doc.company_id.name"/></td></tr>
+                </table>
+                <div class="i360_box" t-if="doc.damage_note"><strong>Damage note:</strong> <span dir="auto" t-field="doc.damage_note"/></div>
+                <div class="i360_placeholder">Test drive terms to be provided by Tasneem (placeholder).</div>
+                <t t-call="industry360_automotive_reports.i360_signatures">
+                    <t t-set="customer_signature" t-value="doc.customer_signature"/>
+                    <t t-set="staff_signature" t-value="doc.staff_signature"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_test_drive">
+        <t t-set="lang" t-value="docs[:1].partner_id.lang or lang"/>
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="industry360_vehicle_crm.report_test_drive_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>
