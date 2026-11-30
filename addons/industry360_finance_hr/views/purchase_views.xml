@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_prepayment" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.i360.prepayment</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_i360_register_prepayment" type="object" string="Register Supplier Prepayment"
+                        invisible="state not in ('purchase', 'done')" groups="purchase.group_purchase_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_i360_view_prepayments" type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="not i360_prepayment_count">
+                    <field name="i360_prepayment_count" widget="statinfo" string="Prepayments"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Supplier Prepayments" name="i360_prepayments" invisible="not i360_prepayment_count">
+                    <field name="i360_prepayment_ids" readonly="1">
+                        <list decoration-muted="state in ('draft', 'canceled')">
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="journal_id"/>
+                            <field name="amount" sum="Total"/>
+                            <field name="i360_prepayment_open" sum="Total"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="i360_prepaid"/>
+                        <field name="i360_prepaid_open"/>
+                        <field name="i360_balance" class="oe_subtotal_footer_separator"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_supplier_prepayment_list" model="ir.ui.view">
+        <field name="name">account.payment.i360.prepayment.list</field>
+        <field name="model">account.payment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Prepayments" create="0">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="company_id"/>
+                <field name="i360_purchase_order_id"/>
+                <field name="amount" sum="Total"/>
+                <field name="i360_prepayment_open" sum="Total"/>
+                <field name="i360_prepayment_age"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_supplier_prepayment_pivot" model="ir.ui.view">
+        <field name="name">account.payment.i360.prepayment.pivot</field>
+        <field name="model">account.payment</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Supplier Prepayments">
+                <field name="partner_id" type="row"/>
+                <field name="company_id" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_supplier_prepayments" model="ir.actions.act_window">
+        <field name="name">Supplier Prepayments</field>
+        <field name="res_model">account.payment</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('i360_purchase_order_id', '!=', False), ('state', '!=', 'canceled')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_supplier_prepayment_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_supplier_prepayment_pivot')})]"/>
+        <field name="help" type="html">
+            <p>Prepayments to suppliers by supplier and branch, with the part not yet applied to a bill and its age.</p>
+        </field>
+    </record>
+</odoo>

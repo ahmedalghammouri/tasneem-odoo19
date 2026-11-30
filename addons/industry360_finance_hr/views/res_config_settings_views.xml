@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_finance_hr" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.i360.finance.hr</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="industry360_vehicle_deals.res_config_settings_view_form_inherit_deals"/>
+        <field name="arch" type="xml">
+            <block name="i360_deals_setting_container" position="inside">
+                <setting id="i360_company_use_asset_model" company_dependent="1" string="Company-use Vehicles (FIN-08)"
+                         help="Pending the accountant: the asset model for vehicles moved to company use. While empty, Move to Company Use is refused.">
+                    <field name="i360_company_use_asset_model_id" options="{'no_create': True}"/>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>
