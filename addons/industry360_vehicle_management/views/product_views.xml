@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vehicle specifications = vehicle product variants (model, year, trim, colour). -->
+    <record id="view_vm_spec_list" model="ir.ui.view">
+        <field name="name">product.product.list.vehicle.spec</field>
+        <field name="model">product.product</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="image_128" widget="image" options="{'size': [48, 48]}" string=" "/>
+                <field name="display_name" string="Specification"/>
+                <field name="lst_price"/>
+                <field name="i360_vm_photo_count" string="Photos"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vm_spec_form" model="ir.ui.view">
+        <field name="name">product.product.form.vehicle.spec</field>
+        <field name="model">product.product</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Specification" create="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id" readonly="1" string="Model"/>
+                            <field name="product_template_attribute_value_ids" widget="many2many_tags" readonly="1" string="Specification"/>
+                        </group>
+                        <group>
+                            <field name="lst_price" readonly="1"/>
+                            <field name="i360_vm_photo_count" readonly="1" string="Photos"/>
+                        </group>
+                    </group>
+                    <separator string="Specification Photos"/>
+                    <p class="text-muted">Uploaded once and shown for every vehicle (VIN) of this specification that has no photo of its own.</p>
+                    <field name="i360_vm_photo_ids" widget="i360_vehicle_photos" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vm_specs" model="ir.actions.act_window">
+        <field name="name">Vehicle Specs</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_vehicle', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vm_spec_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_vm_spec_form')})]"/>
+    </record>
+</odoo>

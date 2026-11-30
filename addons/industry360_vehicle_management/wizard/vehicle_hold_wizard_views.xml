@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_hold_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.vehicle.hold.wizard.form</field>
+        <field name="model">industry360.vehicle.hold.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="lot_id"/>
+                    <field name="mode" invisible="1"/>
+                    <field name="reason" string="Reason" invisible="mode != 'hold'"
+                           placeholder="Why the vehicle cannot be sold for now"/>
+                    <field name="reason" string="Release Note" invisible="mode != 'release'"
+                           placeholder="What was fixed or decided"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Put on Hold" class="btn-primary"
+                            invisible="mode != 'hold'"/>
+                    <button name="action_confirm" type="object" string="Release" class="btn-primary"
+                            invisible="mode != 'release'"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

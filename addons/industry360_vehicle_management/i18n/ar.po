@@ -1,0 +1,1099 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_vehicle_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 07:30+0000\n"
+"PO-Revision-Date: 2026-11-30 07:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "%s is not a vehicle."
+msgstr "%s ليست مركبة."
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
+msgid "%s photo(s) added."
+msgstr "تمت إضافة %s صورة."
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "(shared by every vehicle of this specification)"
+msgstr "(مشتركة لكل سيارة بهذه المواصفات)"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
+msgid "<i class=\"fa fa-map-marker me-1\" title=\"Branch and location\"/>"
+msgstr "<i class=\"fa fa-map-marker me-1\" title=\"الفرع والموقع\"/>"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
+msgid "<i class=\"fa fa-paint-brush me-1\" title=\"Colour\"/>"
+msgstr "<i class=\"fa fa-paint-brush me-1\" title=\"اللون\"/>"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
+msgid "<span class=\"mx-1\">·</span>"
+msgstr "<span class=\"mx-1\">·</span>"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_photo_one_target
+msgid ""
+"A photo belongs either to a vehicle (VIN) or to a specification, not both."
+msgstr "الصورة تخص إما سيارة (رقم هيكل) أو مواصفات، وليس الاثنين."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_photo_one_main_per_spec
+msgid "A specification has only one main photo."
+msgstr "للمواصفات صورة رئيسية واحدة فقط."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_photo_one_main_per_vehicle
+msgid "A vehicle has only one main photo."
+msgstr "للسيارة صورة رئيسية واحدة فقط."
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vehicle_accessory
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_accessories
+msgid "Accessories"
+msgstr "الملحقات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__active
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Add Photos"
+msgstr "إضافة صور"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Add at least one photo of the damage."
+msgstr "أضف صورة واحدة على الأقل للضرر."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__available
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Available"
+msgstr "متاحة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__available_lot_ids
+msgid "Available Lot"
+msgstr "المركبات المتاحة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_company_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_colour_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Colour"
+msgstr "اللون"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Commercial Status"
+msgstr "الحالة التجارية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_config
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Cost and Margin"
+msgstr "التكلفة والهامش"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_location_id
+msgid "Current Location"
+msgstr "الموقع الحالي"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__attachment_ids
+msgid "Damage Photos"
+msgstr "صور الضرر"
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_damage_receipt
+msgid "Damage on Receipt"
+msgstr "ضرر عند الاستلام"
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.accessory,name:industry360_vehicle_management.accessory_dash_camera
+msgid "Dash camera"
+msgstr "كاميرا أمامية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_days_in_stock
+msgid "Days in Stock"
+msgstr "أيام في المخزون"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
+msgid "Days in stock:"
+msgstr "أيام في المخزون:"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__note
+msgid "Defects Found"
+msgstr "العيوب المكتشفة"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Defects are reported on a validated vehicle receipt."
+msgstr "يتم تسجيل العيوب على استلام سيارات مُعتمد."
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Delete"
+msgstr "حذف"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
+msgid "Delete this photo?"
+msgstr "حذف هذه الصورة؟"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__delivered
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Delivered"
+msgstr "مسلّمة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Delivery Items"
+msgstr "مستلزمات التسليم"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_reservation__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_product_product__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_document_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Drag to reorder, star to set the main photo, click to enlarge."
+msgstr "اسحب لإعادة الترتيب، والنجمة لتعيين الصورة الرئيسية، وانقر للتكبير."
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_exterior
+msgid "Exterior"
+msgstr "الخارجية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_accessory_ids
+msgid "Fitted Accessories"
+msgstr "الإكسسوارات المركبة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_accessory
+msgid "Fitted Vehicle Accessory"
+msgstr "إكسسوار مركب على السيارة"
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.accessory,name:industry360_vehicle_management.accessory_floor_mats
+msgid "Floor mats"
+msgstr "دواسات أرضية"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Give a release note."
+msgstr "اكتب ملاحظة الإفراج."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Give the reason for putting the vehicle on hold."
+msgstr "اكتب سبب إيقاف السيارة."
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_handover
+msgid "Handover"
+msgstr "التسليم"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "History"
+msgstr "السجل"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_hold_reason
+msgid "Hold Reason"
+msgstr "سبب الإيقاف"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_hold_type
+msgid "Hold Type"
+msgstr "نوع الإيقاف"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Hold: %s"
+msgstr "إيقاف: %s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_picking__i360_vm_has_vehicles
+msgid "I360 Vm Has Vehicles"
+msgstr "يحتوي على سيارات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_hold_from_location_id
+msgid "I360 Vm Hold From Location"
+msgstr "الموقع قبل الإيقاف"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_move_line_count
+msgid "I360 Vm Move Line Count"
+msgstr "عدد حركات المخزون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_product_product__i360_vm_photo_count
+msgid "I360 Vm Photo Count"
+msgstr "عدد الصور"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_sale_order_count
+msgid "I360 Vm Sale Order Count"
+msgstr "عدد أوامر البيع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_reservation__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_product_product__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_picking__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_warehouse__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__image_1920
+msgid "Image"
+msgstr "الصورة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__image_1024
+msgid "Image 1024"
+msgstr "صورة 1024"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__image_128
+msgid "Image 128"
+msgstr "صورة 128"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__image_256
+msgid "Image 256"
+msgstr "صورة 256"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__image_512
+msgid "Image 512"
+msgstr "صورة 512"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "In Stock"
+msgstr "في المخزون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_in_stock_since
+msgid "In Stock Since"
+msgstr "في المخزون منذ"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__incoming
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Incoming"
+msgstr "واردة"
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_inspection
+msgid "Inspection (PDI)"
+msgstr "الفحص قبل التسليم"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Inter-branch transfers are not set up in this database."
+msgstr "التحويل بين الفروع غير مُعد في قاعدة البيانات هذه."
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_interior
+msgid "Interior"
+msgstr "الداخلية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_keys_count
+msgid "Keys"
+msgstr "المفاتيح"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_list_price
+msgid "List Price"
+msgstr "سعر البيع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_photo_kanban
+msgid "Main"
+msgstr "رئيسية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__is_main
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_image_1024
+msgid "Main Photo"
+msgstr "الصورة الرئيسية"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_image_512
+msgid "Main Photo (512)"
+msgstr "الصورة الرئيسية (512)"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__protected
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__protected
+msgid "Manager-only Deletion"
+msgstr "الحذف للمدير فقط"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__manual
+msgid "Manual Hold"
+msgstr "إيقاف يدوي"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_margin
+msgid "Margin"
+msgstr "الهامش"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_margin_percent
+msgid "Margin %"
+msgstr "نسبة الهامش %"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_margin
+msgid "Margin by VIN"
+msgstr "الهامش حسب رقم الهيكل"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__mode
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Model"
+msgstr "الطراز"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Model Year"
+msgstr "سنة الصنع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "More than 90 days in stock"
+msgstr "أكثر من 90 يومًا في المخزون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "New Quotation"
+msgstr "عرض سعر جديد"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "No photos"
+msgstr "بدون صور"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "No photos of this vehicle yet."
+msgstr "لا توجد صور لهذه السيارة بعد."
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "No photos yet: add them in the Photos tab."
+msgstr "لا توجد صور بعد: أضفها من تبويب الصور."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_vehicles
+msgid "No vehicles yet"
+msgstr "لا توجد مركبات بعد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__note
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_photo_form
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_on_hold
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_kanban
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "On Hold"
+msgstr "موقوفة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_hold_date
+msgid "On Hold Since"
+msgstr "موقوفة منذ"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/vehicle_photo.py:0
+msgid "Only a Vehicle Manager can delete \"%s\" photos: they are evidence."
+msgstr "حذف صور «%s» لمدير السيارات فقط لأنها دليل."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/vehicle_photo.py:0
+msgid "Only a Vehicle Manager can delete specification photos."
+msgstr "حذف صور المواصفات لمدير السيارات فقط."
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Only a Vehicle Manager can delete these photos"
+msgstr "حذف هذه الصور لمدير السيارات فقط"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/misc.py:0
+msgid "Only a Vehicle Manager can extend or shorten an active reservation."
+msgstr "تمديد أو تقصير الحجز النشط لمدير السيارات فقط."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Only a Vehicle Manager can release a vehicle from hold."
+msgstr "الإفراج عن السيارة الموقوفة لمدير السيارات فقط."
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.photo.type,name:industry360_vehicle_management.photo_type_other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.accessory,name:industry360_vehicle_management.accessory_protection_film
+msgid "Paint protection film"
+msgstr "فيلم حماية الطلاء"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
+msgid "Photo %s"
+msgstr "صورة %s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_photo_count
+msgid "Photo Count"
+msgstr "عدد الصور"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__photo_type_id
+msgid "Photo Type"
+msgstr "نوع الصورة"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vehicle_photo_type
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_photo_types
+msgid "Photo Types"
+msgstr "أنواع الصور"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Photo type"
+msgstr "نوع الصورة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_photo_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Photos"
+msgstr "الصور"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Photos of %s"
+msgstr "صور %s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/vehicle_photo.py:0
+msgid "Photos of a delivered vehicle cannot be deleted."
+msgstr "لا يمكن حذف صور سيارة مُسلّمة."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_photo__protected
+#: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_photo_type__protected
+msgid ""
+"Photos of this type are evidence (for example damage on receipt or "
+"handover): only a Vehicle Manager can delete them."
+msgstr "صور هذا النوع دليل (مثل الضرر عند الاستلام أو التسليم): حذفها لمدير السيارات فقط."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_vm_quote_photo
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_config_settings__i360_vm_quote_photo
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
+msgid "Print the main photo of each vehicle on the printed vehicle quotation."
+msgstr "طباعة الصورة الرئيسية لكل سيارة في عرض السعر المطبوع."
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_hold_wizard
+msgid "Put a Vehicle on Hold or Release it"
+msgstr "إيقاف سيارة أو الإفراج عنها"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_hold_wizard__mode__hold
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Put on Hold"
+msgstr "إيقاف"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_hold_user_id
+msgid "Put on Hold by"
+msgstr "أوقفها"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Put on hold (%(type)s) by %(user)s: %(reason)s"
+msgstr "تم الإيقاف (%(type)s) بواسطة %(user)s: %(reason)s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__ready
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Ready for Handover"
+msgstr "جاهزة للتسليم"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__reason
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+msgid "Reason"
+msgstr "السبب"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__picking_id
+msgid "Receipt"
+msgstr "الاستلام"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Receipt %(receipt)s. Defects: %(note)s"
+msgstr "الاستلام %(receipt)s. العيوب: %(note)s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/misc.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__receipt_defect
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_picking_form_inherit_vm_defect
+msgid "Received with Defects"
+msgstr "مستلمة بعيوب"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_vehicle_hold_wizard__mode__release
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Release"
+msgstr "صرف"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+msgid "Release Note"
+msgstr "ملاحظة الإفراج"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Release from Hold"
+msgstr "الإفراج عن السيارة"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Release from hold: %s"
+msgstr "إفراج: %s"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Released from hold by %(user)s: %(note)s"
+msgstr "تم الإفراج بواسطة %(user)s: %(note)s"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Repairs"
+msgstr "الإصلاحات"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_reporting
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Reserve"
+msgstr "حجز"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Reserve %s"
+msgstr "حجز %s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__reserved
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Reserved"
+msgstr "محجوزة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_revenue
+msgid "Revenue"
+msgstr "الإيراد"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Sales Orders"
+msgstr "أوامر البيع"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Save the record before adding photos."
+msgstr "احفظ السجل قبل إضافة الصور."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
+msgid "Scratches, dents, missing items..."
+msgstr "خدوش، صدمات، نواقص..."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__sequence
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo_type__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Set as main photo"
+msgstr "تعيين كصورة رئيسية"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__product_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Specification"
+msgstr "المواصفات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_product_product__i360_vm_photo_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
+msgid "Specification Photos"
+msgstr "صور المواصفات"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Specification photos"
+msgstr "صور المواصفات"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Specifications"
+msgstr "المواصفات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_stage
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_stock_ageing
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_ageing
+msgid "Stock Ageing"
+msgstr "أعمار المخزون"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Stock Moves"
+msgstr "حركات المخزون"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_stock_lot__i360_vm_list_price
+msgid ""
+"The sale price is managed from the product template. Click on the 'Configure"
+" Variants' button to set the extra attribute prices."
+msgstr "يُدار سعر البيع من قالب المنتج. انقر على زر «تهيئة المتغيرات» لتعيين أسعار الخصائص الإضافية."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
+msgid ""
+"The vehicle goes On Hold (moved to the warehouse's On Hold location when one is set),\n"
+"                    cannot be reserved or sold, and the branch Vehicle Manager gets an activity.\n"
+"                    Only a Vehicle Manager can release it."
+msgstr "تصبح السيارة موقوفة (وتُنقل إلى موقع الإيقاف في المستودع إن وُجد)، ولا يمكن حجزها أو بيعها، ويصل نشاط لمدير السيارات في الفرع. الإفراج عنها لمدير السيارات فقط."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Tickets"
+msgstr "التذاكر"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_stock_picking
+msgid "Transfer"
+msgstr "تحويل"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Transfer to Branch"
+msgstr "تحويل إلى فرع"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__user_id
+msgid "Uploaded by"
+msgstr "رفعها"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__upload_date
+msgid "Uploaded on"
+msgstr "تاريخ الرفع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
+msgid ""
+"Uploaded once and shown for every vehicle (VIN) of this specification that "
+"has no photo of its own."
+msgstr "تُرفع مرة واحدة وتظهر لكل سيارة (رقم هيكل) بهذه المواصفات ليس لها صور خاصة."
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.xml:0
+msgid "Uploading..."
+msgstr "جارٍ الرفع..."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "VIN"
+msgstr "رقم الهيكل"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Vehicle"
+msgstr "المركبة"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Vehicle %(vin)s cannot be put on hold in status %(state)s."
+msgstr "لا يمكن إيقاف السيارة %(vin)s وهي في الحالة %(state)s."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Vehicle %s is not on this receipt."
+msgstr "السيارة %s ليست في هذا الاستلام."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__lot_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__lot_id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__lot_id
+msgid "Vehicle (VIN)"
+msgstr "المركبة (رقم الهيكل)"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_cost
+msgid "Vehicle Cost"
+msgstr "تكلفة المركبة"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_root
+msgid "Vehicle Management"
+msgstr "إدارة السيارات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_photo
+msgid "Vehicle Photo"
+msgstr "صورة السيارة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_photo_type
+msgid "Vehicle Photo Type"
+msgstr "نوع صورة السيارة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_company__i360_vm_quote_photo
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_res_config_settings__i360_vm_quote_photo
+msgid "Vehicle Photo on Quotations"
+msgstr "صورة السيارة في عروض الأسعار"
+
+#. module: industry360_vehicle_management
+#. odoo-javascript
+#: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
+msgid "Vehicle Photos"
+msgstr "صور السيارة"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_receipt_defect_wizard
+msgid "Vehicle Received with Defects"
+msgstr "سيارة مستلمة بعيوب"
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_reservation
+msgid "Vehicle Reservation"
+msgstr "حجز مركبة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
+msgid "Vehicle Specification"
+msgstr "مواصفات السيارة"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_specs
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_specs
+msgid "Vehicle Specs"
+msgstr "مواصفات السيارات"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Vehicle received with defects: %s"
+msgstr "سيارة مستلمة بعيوب: %s"
+
+#. module: industry360_vehicle_management
+#: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicles
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_graph
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_pivot
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Vehicles"
+msgstr "المركبات"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_warehouse__i360_vm_hold_location_id
+msgid "Vehicles On Hold Location"
+msgstr "موقع السيارات الموقوفة"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_vehicles
+msgid "Vehicles appear here when a vehicle is received with its VIN."
+msgstr "تظهر السيارات هنا عند استلام السيارة برقم هيكلها."
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_stock_ageing
+msgid ""
+"Vehicles in stock with the days since they arrived. Select vehicles and use "
+"Print, Stock Aging by VIN for the printed report."
+msgstr "السيارات في المخزون مع عدد الأيام منذ وصولها. حدد السيارات واستخدم طباعة، أعمار المخزون حسب رقم الهيكل للتقرير المطبوع."
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_stock_warehouse__i360_vm_hold_location_id
+msgid "Vehicles received with defects are moved here while they are on hold."
+msgstr "تُنقل السيارات المستلمة بعيوب إلى هنا أثناء إيقافها."
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_stock_warehouse
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_warehouse_id
+msgid "Warehouse"
+msgstr "المستودع"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+msgid "What was fixed or decided"
+msgstr "ما الذي تم إصلاحه أو تقريره"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
+msgid "Why the vehicle cannot be sold for now"
+msgstr "لماذا لا يمكن بيع السيارة الآن"
+
+#. module: industry360_vehicle_management
+#: model:industry360.vehicle.accessory,name:industry360_vehicle_management.accessory_tinting
+msgid "Window tinting"
+msgstr "تظليل النوافذ"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/vehicle_photo.py:0
+msgid "You can only delete photos you uploaded yourself."
+msgstr "يمكنك حذف الصور التي رفعتها بنفسك فقط."
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "id"
+msgstr "المعرّف"
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "lot_id"
+msgstr "lot_id"

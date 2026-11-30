@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_receipt_defect_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.receipt.defect.wizard.form</field>
+        <field name="model">industry360.receipt.defect.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">
+                    The vehicle goes On Hold (moved to the warehouse's On Hold location when one is set),
+                    cannot be reserved or sold, and the branch Vehicle Manager gets an activity.
+                    Only a Vehicle Manager can release it.
+                </p>
+                <group>
+                    <field name="picking_id"/>
+                    <field name="available_lot_ids" invisible="1"/>
+                    <field name="lot_id" options="{'no_create': True}"/>
+                    <field name="note" placeholder="Scratches, dents, missing items..."/>
+                    <field name="attachment_ids" widget="many2many_binary"
+                           options="{'accepted_file_extensions': 'image/*'}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Put on Hold" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

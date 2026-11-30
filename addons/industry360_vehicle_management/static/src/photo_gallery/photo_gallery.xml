@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="industry360_vehicle_management.VehiclePhotoGallery">
+        <!-- Strip under the main photo: every photo of the vehicle, then of its specification -->
+        <div t-if="props.mode === 'strip'" class="o_i360_vm_strip d-flex gap-2 overflow-auto py-2">
+            <t t-foreach="allPhotos" t-as="photo" t-key="photo.id">
+                <img t-att-src="thumbUrl(photo, 'image_128')" t-att-alt="photo.name or ''"
+                     class="o_i360_vm_strip_thumb rounded border" t-att-class="{'border-warning border-2': photo.is_main}"
+                     t-on-click="() => this.openStripViewer(photo)"/>
+            </t>
+            <span t-if="!allPhotos.length" class="text-muted small">No photos yet: add them in the Photos tab.</span>
+        </div>
+
+        <!-- Full gallery -->
+        <div t-else="" class="o_i360_vm_gallery">
+            <div t-if="!resId" class="alert alert-info mb-0">Save the record before adding photos.</div>
+            <t t-else="">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <label class="mb-0" for="i360_vm_photo_type">Photo type</label>
+                    <select id="i360_vm_photo_type" class="form-select form-select-sm w-auto" t-on-change="onTypeChange">
+                        <t t-foreach="state.types" t-as="type" t-key="type.id">
+                            <option t-att-value="type.id" t-att-selected="type.id === state.typeId" t-out="type.name"/>
+                        </t>
+                    </select>
+                    <label class="btn btn-primary btn-sm mb-0" t-att-class="{'disabled': state.uploading}">
+                        <i class="fa fa-camera me-1"/>
+                        <t t-if="state.uploading">Uploading...</t>
+                        <t t-else="">Add Photos</t>
+                        <input type="file" accept="image/*" multiple="multiple" class="d-none"
+                               t-on-change="onFilesSelected"/>
+                    </label>
+                    <span class="text-muted small">Drag to reorder, star to set the main photo, click to enlarge.</span>
+                </div>
+                <div t-if="!state.photos.length" class="text-muted mb-3">No photos of this vehicle yet.</div>
+                <t t-foreach="groups" t-as="group" t-key="group.type.id">
+                    <h6 class="mt-2 mb-2">
+                        <t t-out="group.type.name"/>
+                        <span class="badge text-bg-light ms-1" t-out="group.photos.length"/>
+                        <i t-if="group.type.protected" class="fa fa-lock ms-1 text-muted" title="Only a Vehicle Manager can delete these photos"/>
+                    </h6>
+                    <div class="o_i360_vm_grid d-flex flex-wrap gap-2 mb-2">
+                        <t t-foreach="group.photos" t-as="photo" t-key="photo.id">
+                            <div class="o_i360_vm_tile position-relative border rounded"
+                                 t-att-class="{'border-warning border-2': photo.is_main, 'opacity-50': state.dragId === photo.id}"
+                                 draggable="true"
+                                 t-on-dragstart="() => this.onDragStart(photo)"
+                                 t-on-dragover.prevent="() => {}"
+                                 t-on-drop.prevent="() => this.onDrop(photo)">
+                                <img t-att-src="thumbUrl(photo)" t-att-alt="photo.name or ''" class="o_i360_vm_tile_img rounded"
+                                     t-on-click="() => this.openViewer(photo)"/>
+                                <div class="o_i360_vm_tile_actions position-absolute top-0 end-0 d-flex gap-1 p-1">
+                                    <button type="button" class="btn btn-sm btn-light" title="Set as main photo"
+                                            t-on-click.stop="() => this.setMain(photo)">
+                                        <i t-att-class="photo.is_main ? 'fa fa-star text-warning' : 'fa fa-star-o'"/>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-light" title="Delete"
+                                            t-on-click.stop="() => this.deletePhoto(photo)">
+                                        <i class="fa fa-trash"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-if="state.specPhotos.length">
+                    <h6 class="mt-3 mb-2">Specification photos <small class="text-muted">(shared by every vehicle of this specification)</small></h6>
+                    <div class="o_i360_vm_grid d-flex flex-wrap gap-2">
+                        <t t-foreach="state.specPhotos" t-as="photo" t-key="photo.id">
+                            <div class="o_i360_vm_tile border rounded" t-att-class="{'border-warning border-2': photo.is_main}">
+                                <img t-att-src="thumbUrl(photo)" t-att-alt="photo.name or ''" class="o_i360_vm_tile_img rounded"
+                                     t-on-click="() => this.openViewer(photo)"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

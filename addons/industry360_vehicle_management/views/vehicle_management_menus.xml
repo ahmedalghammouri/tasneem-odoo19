@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vm_root" name="Vehicle Management"
+              web_icon="industry360_vehicle_management,static/description/icon.png"
+              sequence="15"
+              groups="industry360_automotive.group_vehicle_user,stock.group_stock_user"/>
+
+    <menuitem id="menu_vm_vehicles" name="Vehicles" parent="menu_vm_root"
+              action="action_vm_vehicles" sequence="10"/>
+    <!-- Phase 2 and 3: Overview, Deals, Trade-ins and Test Drives come here (sequence 5, 20, 30, 40). -->
+
+    <menuitem id="menu_vm_reporting" name="Reporting" parent="menu_vm_root" sequence="80"/>
+    <menuitem id="menu_vm_margin" name="Margin by VIN" parent="menu_vm_reporting"
+              action="industry360_automotive.action_vin_margin_report" sequence="10"
+              groups="industry360_automotive.group_vehicle_manager"/>
+    <menuitem id="menu_vm_ageing" name="Stock Ageing" parent="menu_vm_reporting"
+              action="action_vm_stock_ageing" sequence="20"/>
+
+    <menuitem id="menu_vm_config" name="Configuration" parent="menu_vm_root" sequence="90"
+              groups="industry360_automotive.group_vehicle_manager"/>
+    <menuitem id="menu_vm_settings" name="Settings" parent="menu_vm_config"
+              action="stock.action_stock_config_settings" sequence="5" groups="base.group_system"/>
+    <menuitem id="menu_vm_specs" name="Vehicle Specs" parent="menu_vm_config"
+              action="action_vm_specs" sequence="10"/>
+    <menuitem id="menu_vm_photo_types" name="Photo Types" parent="menu_vm_config"
+              action="action_vehicle_photo_type" sequence="20"/>
+    <menuitem id="menu_vm_accessories" name="Accessories" parent="menu_vm_config"
+              action="action_vehicle_accessory" sequence="30"/>
+</odoo>

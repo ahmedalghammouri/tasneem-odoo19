@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vehicle_photo_vehicle_user,vehicle.photo.vehicle.user,model_industry360_vehicle_photo,industry360_automotive.group_vehicle_user,1,1,1,1
+access_vehicle_photo_stock_user,vehicle.photo.stock.user,model_industry360_vehicle_photo,stock.group_stock_user,1,1,1,1
+access_vehicle_photo_salesman,vehicle.photo.salesman,model_industry360_vehicle_photo,sales_team.group_sale_salesman,1,1,1,1
+access_vehicle_photo_internal,vehicle.photo.internal,model_industry360_vehicle_photo,base.group_user,1,0,0,0
+access_vehicle_photo_type_user,vehicle.photo.type.user,model_industry360_vehicle_photo_type,base.group_user,1,0,0,0
+access_vehicle_photo_type_manager,vehicle.photo.type.manager,model_industry360_vehicle_photo_type,industry360_automotive.group_vehicle_manager,1,1,1,1
+access_vehicle_accessory_user,vehicle.accessory.user,model_industry360_vehicle_accessory,base.group_user,1,0,0,0
+access_vehicle_accessory_manager,vehicle.accessory.manager,model_industry360_vehicle_accessory,industry360_automotive.group_vehicle_manager,1,1,1,1
+access_vehicle_hold_wizard,vehicle.hold.wizard,model_industry360_vehicle_hold_wizard,base.group_user,1,1,1,1
+access_receipt_defect_wizard,receipt.defect.wizard,model_industry360_receipt_defect_wizard,stock.group_stock_user,1,1,1,1
+access_receipt_defect_wizard_vehicle,receipt.defect.wizard.vehicle,model_industry360_receipt_defect_wizard,industry360_automotive.group_vehicle_user,1,1,1,1
