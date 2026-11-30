@@ -53,7 +53,13 @@ class ResCompany(models.Model):
                 'sale_order_id': order.id, 'amount': payment.amount, 'payment_method': 'transfer',
                 'date': payment.date, 'note': 'Synthetic demo deposit recreated in the branch bank journal (v0.6.0); '
                                               f'replaces payment {payment.name}.'})
-            deposit.action_confirm_receipt()
+            if order.state == 'cancel':
+                # the order was cancelled after the deposit was received: recreate the receipt as it was
+                received = deposit._i360_receive_as_advance()
+                deposit._i360_write({'state': 'received', 'mode': 'advance', 'payment_id': received.id,
+                                     'amount_open': deposit.amount})
+            else:
+                deposit.action_confirm_receipt()
             invoices.filtered(lambda m: m.state == 'posted')._i360_apply_deposits()
             deposit._i360_refresh()
             if order.state == 'cancel':
