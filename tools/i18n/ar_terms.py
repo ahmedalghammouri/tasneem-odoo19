@@ -4,6 +4,9 @@ Everything already translated in addons/*/i18n/ar.po is reused automatically by 
 """
 AR = {
     "All Vehicles": "كل السيارات",
+    "Deposits are registered on the quotation with \"Register Deposit\".": "تُسجَّل العرابين من عرض السعر بزر «تسجيل عربون».",
+    "Posted": "مُرحّلة",
+    "With a decision": "عليها قرار",
     "I360 Vm Currency": "العملة",
     "Bank Deals": "صفقات البنوك",
     "Vehicle Analysis": "تحليل السيارات",

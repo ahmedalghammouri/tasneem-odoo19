@@ -74,3 +74,12 @@ class SaleOrder(models.Model):
             if image:
                 photos.append((line.product_id.display_name, image))
         return photos
+
+
+class AccountPayment(models.Model):
+    _inherit = 'account.payment'
+
+    # Display only (Deposits list of the app); the deposit logic stays in industry360_automotive.
+    i360_vm_lot_id = fields.Many2one(related='i360_reservation_id.lot_id', string='VIN')
+    i360_vm_deposit_decision = fields.Selection(related='i360_sale_order_id.deposit_decision',
+                                                string='Deposit Decision')

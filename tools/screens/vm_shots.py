@@ -83,36 +83,43 @@ with sync_playwright() as p:
         snap(pg, 'P01', lang, 'Home screen with the Vehicle Management app icon', 'Home',
              'a.o_app[data-menu-xmlid="industry360_vehicle_management.menu_vm_root"]')
 
+        go(pg, '/odoo/vehicle-management')
+        pg.wait_for_selector('.o_kanban_record', timeout=30000)
+        settle(pg)
         if want('P02'):
-            go(pg, '/odoo/vehicle-management')
-            pg.wait_for_selector('.o_kanban_record', timeout=30000)
-            settle(pg)
-            snap(pg, 'P02', lang, 'Vehicles kanban: photo, spec, colour, VIN, branch, location, price, days in stock, '
-                 'stage and On Hold badges', 'Vehicle Management > Vehicles')
+            pg.click('[data-menu-xmlid="industry360_vehicle_management.menu_vm_vehicles_root"]')
+            settle(pg, 800)
+            snap(pg, 'P02', lang, 'The app menu: Vehicles (All Vehicles, Reservations, Inspections, Handovers, '
+                 'VIN Corrections), Sales, Reporting, Configuration', 'Vehicle Management > Vehicles menu',
+                 '.o-dropdown--menu')
+            pg.keyboard.press('Escape')
+            settle(pg, 500)
+        snap(pg, 'P03', lang, 'Vehicles kanban: photo, specification, colour, VIN, branch, location, price, '
+             'days in stock and stage (On Hold in red)', 'Vehicle Management > Vehicles > All Vehicles')
 
-        if want('P03') or want('P04') or want('P05'):
+        if want('P04') or want('P05') or want('P06'):
             go(pg, f'/odoo/vehicle-management/{LOT}')
             settle(pg, 2500)
-            snap(pg, 'P03', lang, 'Vehicle form: stage bar, header buttons, smart buttons, main photo with the '
-                 'gallery strip', 'Vehicles > open a vehicle', '.o_form_statusbar')
+            snap(pg, 'P04', lang, 'Vehicle form: stage bar, header buttons, smart buttons, main photo with the '
+                 'gallery strip', 'All Vehicles > open a vehicle', '.o_form_statusbar')
             pg.click('.o_notebook a[name="photos"]')
             settle(pg)
             pg.evaluate("document.querySelector('.o_i360_vm_gallery').scrollIntoView({block: 'start'})")
             pg.wait_for_timeout(500)
-            snap(pg, 'P04', lang, 'Photos tab: photos grouped by type, star for the main photo, drag to reorder, '
+            snap(pg, 'P05', lang, 'Photos tab: photos grouped by type, star for the main photo, drag to reorder, '
                  'add photos, specification photos', 'Vehicle > Photos', '.o_i360_vm_gallery')
             pg.click('.o_i360_vm_tile_img')
             settle(pg)
-            snap(pg, 'P05', lang, 'Full-screen photo viewer with zoom and previous/next',
+            snap(pg, 'P06', lang, 'Full-screen photo viewer with zoom and previous/next',
                  'Vehicle > Photos > click a photo')
             pg.keyboard.press('Escape')
             settle(pg, 500)
 
-        if want('P06') or want('P07'):
+        if want('P07') or want('P08'):
             go(pg, f'/odoo/action-stock.action_picking_tree_all/{RECEIPT}')
             settle(pg)
-            snap(pg, 'P06', lang, 'Validated vehicle receipt with the Received with Defects button',
-                 'Inventory > Receipts > a validated vehicle receipt',
+            snap(pg, 'P07', lang, 'Validated vehicle receipt (Inventory) with the Received with Defects button',
+                 'Inventory > Operations > Receipts > a validated vehicle receipt',
                  'button[name="action_i360_vm_report_defect"]')
             pg.click('button[name="action_i360_vm_report_defect"]')
             settle(pg)
@@ -128,16 +135,25 @@ with sync_playwright() as p:
                                files=[{'name': 'damage_synthetic.jpg', 'mimeType': 'image/jpeg',
                                        'buffer': buffer.getvalue()}])
             settle(pg, 1500)
-            snap(pg, 'P07', lang, 'Received with Defects: VIN, note and damage photo (puts the VIN On Hold, '
+            snap(pg, 'P08', lang, 'Received with Defects: VIN, note and damage photo (puts the VIN On Hold, '
                  'manager activity); not confirmed', 'Receipt > Received with Defects', '.modal-content')
             pg.keyboard.press('Escape')
             settle(pg, 500)
 
-        if want('P08'):
+        if want('P09'):
             go(pg, f'/odoo/vehicle-management/{LOT_HOLD}')
             settle(pg, 2500)
-            snap(pg, 'P08', lang, 'Vehicle On Hold: red ribbon, hold section, Release for Vehicle Managers',
-                 'Vehicles > a vehicle on hold', 'button[name="action_i360_vm_release"]')
+            snap(pg, 'P09', lang, 'Vehicle On Hold: On Hold step and ribbon, hold type, reason, who and when; '
+                 'Release for Vehicle Managers', 'All Vehicles > a vehicle on hold', '.o_form_statusbar')
+
+        if want('P10'):
+            go(pg, '/odoo/vehicle-management')
+            pg.wait_for_selector('.o_kanban_record', timeout=30000)
+            pg.click('[data-menu-xmlid="industry360_vehicle_management.menu_vm_vehicles_root"]')
+            settle(pg, 800)
+            pg.click('[data-menu-xmlid="industry360_vehicle_management.menu_vm_reservations"]')
+            settle(pg, 2000)
+            snap(pg, 'P10', lang, 'Reservations list inside the app', 'Vehicle Management > Vehicles > Reservations')
         ctx.close()
     browser.close()
 

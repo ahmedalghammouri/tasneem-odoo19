@@ -359,6 +359,7 @@ class TestVehicleManagement(Industry360VehicleCase):
                       'industry360_automotive.action_vehicle_pdi',
                       'industry360_automotive.action_vehicle_handover',
                       'industry360_automotive.action_vehicle_financing',
+                      'industry360_vehicle_management.action_vm_deposits',
                       'industry360_automotive.action_vin_correction_log',
                       'industry360_automotive.action_vin_margin_report',
                       'industry360_automotive.action_pdi_template'):
