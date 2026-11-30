@@ -5,11 +5,11 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="deposit" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'">
                 <h2>Deposit Receipt <span dir="ltr" t-field="deposit.name"/></h2>
                 <table class="i360_table">
                     <tr><th>Branch</th><td><span dir="auto" t-field="deposit.company_id.name"/></td></tr>
-                    <tr><th>Date</th><td><span t-field="deposit.date"/></td></tr>
+                    <tr><th>Date</th><td><span dir="ltr" t-field="deposit.date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td></tr>
                     <tr><th>Customer</th><td><span dir="auto" t-field="deposit.partner_id.name"/></td></tr>
                     <tr t-if="deposit.partner_id.vat or deposit.partner_id.ref"><th>Customer ID</th>
                         <td><span dir="ltr" t-out="deposit.partner_id.vat or deposit.partner_id.ref"/></td></tr>
@@ -20,7 +20,7 @@
                     <tr><th>Amount in words</th><td><span class="i360_amount_words" t-out="deposit._i360_amount_in_words(lang)"/></td></tr>
                     <tr><th>Payment method</th><td><span t-field="deposit.payment_method"/> - <span dir="auto" t-field="deposit.journal_id.name"/>
                         <t t-if="deposit.reference"> (<span dir="ltr" t-field="deposit.reference"/>)</t></td></tr>
-                    <tr t-if="deposit.reservation_expiry"><th>Vehicle reserved until</th><td><span t-field="deposit.reservation_expiry"/></td></tr>
+                    <tr t-if="deposit.reservation_expiry"><th>Vehicle reserved until</th><td><span dir="ltr" t-field="deposit.reservation_expiry" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></td></tr>
                     <tr t-if="deposit.invoice_id"><th>Tax invoice</th><td><span dir="ltr" t-field="deposit.invoice_id.name"/></td></tr>
                     <tr><th>Received by</th><td><span dir="auto" t-field="deposit.received_by_id.name"/></td></tr>
                 </table>
@@ -59,7 +59,7 @@
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
                 <t t-set="o" t-value="docs[:1]"/>
-                <div class="page i360_doc">
+                <div class="page i360_doc" t-att-dir="'rtl' if (user.lang or '').startswith('ar') else 'ltr'">
                     <h2>Daily Cash Receipts</h2>
                     <t t-foreach="docs.mapped('company_id')" t-as="company">
                         <t t-foreach="docs.filtered(lambda d: d.company_id == company).mapped('journal_id')" t-as="journal">
@@ -69,7 +69,7 @@
                                 <thead><tr><th>Date</th><th>Deposit</th><th>Customer</th><th>Order</th><th>Method</th><th>Received by</th><th>Amount</th></tr></thead>
                                 <tbody>
                                     <tr t-foreach="rows" t-as="row">
-                                        <td><span t-field="row.date"/></td>
+                                        <td><span dir="ltr" t-field="row.date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td>
                                         <td><span dir="ltr" t-field="row.name"/></td>
                                         <td><span dir="auto" t-field="row.partner_id.name"/></td>
                                         <td><span dir="ltr" t-field="row.sale_order_id.name"/></td>
@@ -111,7 +111,7 @@
             <table t-if="i360_deposits" class="i360_table i360_proforma_deposits" style="width: 50%;">
                 <tr t-foreach="i360_deposits" t-as="dep">
                     <td>Deposit received <span dir="ltr" t-field="dep.name"/></td>
-                    <td>- <span t-field="dep.amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
+                    <td><span class="i360_deposit_amount" dir="ltr" t-out="-dep.amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
                 </tr>
                 <tr><td><strong>Balance due</strong></td>
                     <td><strong><span class="i360_balance_due" t-out="order.amount_total - sum(i360_deposits.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></strong></td></tr>

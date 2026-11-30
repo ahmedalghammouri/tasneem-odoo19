@@ -7,18 +7,18 @@
             <list string="Deposits" decoration-muted="state in ('cancelled', 'transferred')"
                   decoration-danger="state == 'decision'">
                 <field name="date"/>
-                <field name="name"/>
-                <field name="partner_id"/>
-                <field name="sale_order_id"/>
-                <field name="lot_id" optional="show"/>
-                <field name="company_id" string="Branch" groups="base.group_multi_company"/>
-                <field name="journal_id" optional="show"/>
+                <field name="name" width="170px"/>
+                <field name="partner_id" width="190px"/>
+                <field name="sale_order_id" width="90px"/>
+                <field name="lot_id" width="190px"/>
+                <field name="company_id" string="Branch" groups="base.group_multi_company" optional="show" width="170px"/>
+                <field name="journal_id" optional="hide"/>
                 <field name="payment_method" optional="hide"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="amount" sum="Total"/>
                 <field name="amount_applied" sum="Total" optional="show"/>
                 <field name="amount_open" sum="Total"/>
-                <field name="state" widget="badge"
+                <field name="state" widget="badge" width="150px"
                        decoration-info="state in ('draft', 'received')" decoration-warning="state == 'partial'"
                        decoration-success="state in ('applied', 'refunded', 'retained')"
                        decoration-danger="state in ('decision', 'refund_approved', 'retain_approved')"/>
@@ -128,7 +128,7 @@
                             <field name="received_by_id" readonly="1"/>
                         </group>
                     </group>
-                    <group string="Application" invisible="state == 'draft'">
+                    <group string="Application" name="i360_application" invisible="state == 'draft'">
                         <group>
                             <field name="mode"/>
                             <field name="amount_applied"/>

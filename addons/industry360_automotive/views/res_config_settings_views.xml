@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- The vehicle settings have their own entry in the Settings sidebar ("Vehicle Management"),
+         opened from the app's Configuration > Settings. -->
     <record id="res_config_settings_view_form_inherit_i360_vehicles" model="ir.ui.view">
         <field name="name">res.config.settings.form.inherit.industry360.vehicles</field>
         <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority">90</field>
         <field name="arch" type="xml">
-            <xpath expr="//app[@name='stock']" position="inside">
-                <block title="Vehicles" name="i360_vehicles_setting_container">
-                    <setting id="i360_dms_owns_vehicle_sales" company_dependent="1"
-                             help="Vehicle sales are confirmed in the DMS; Odoo only confirms orders flagged as a standalone channel.">
-                        <field name="dms_owns_vehicle_sales"/>
-                    </setting>
-                    <setting id="i360_reservation_days" company_dependent="1"
-                             help="Default validity of a vehicle reservation.">
-                        <field name="reservation_days"/>
-                    </setting>
-                </block>
+            <xpath expr="//form" position="inside">
+                <app data-string="Vehicle Management" string="Vehicle Management" name="industry360_vehicle_management"
+                     logo="/industry360_vehicle_management/static/description/icon.png"
+                     groups="industry360_automotive.group_vehicle_manager">
+                    <block title="Vehicles" name="i360_vehicles_setting_container">
+                        <setting id="i360_dms_owns_vehicle_sales" company_dependent="1"
+                                 help="Vehicle sales are confirmed in the DMS; Odoo only confirms orders flagged as a standalone channel.">
+                            <field name="dms_owns_vehicle_sales"/>
+                        </setting>
+                        <setting id="i360_reservation_days" company_dependent="1"
+                                 help="Default validity of a vehicle reservation.">
+                            <field name="reservation_days"/>
+                        </setting>
+                    </block>
+                </app>
             </xpath>
         </field>
     </record>

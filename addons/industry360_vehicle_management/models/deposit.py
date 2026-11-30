@@ -12,7 +12,22 @@ from datetime import timedelta
 from odoo import SUPERUSER_ID, Command, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from odoo.tools.translate import LazyGettext, LazyTranslate
+
 from odoo.addons.industry360_automotive.models.stock_lot import MANAGER_GROUP
+
+_lt = LazyTranslate(__name__)
+T_DECISION_SUMMARY = _lt('Deposit decision needed')
+T_DECISION_NOTE = _lt('%(why)s Decide for deposit %(deposit)s (%(amount)s): extend the reservation, transfer, refund or retain.')
+T_EXCESS_SUMMARY = _lt('Deposit excess: refund or apply')
+T_EXCESS_NOTE = _lt('Deposit %(deposit)s exceeds the invoice: %(amount)s remain open. Refund the excess or apply it.')
+T_EXPIRING_SUMMARY = _lt('Reservation with deposit expires soon')
+T_EXPIRING_NOTE = _lt('Reservation %(res)s expires on %(date)s and has deposit %(deposit)s: extend it, or decide on the deposit.')
+T_WHY_CANCELLED = _lt('The order was cancelled.')
+T_WHY_CANCELLED_BEFORE = _lt('The order was cancelled before v0.6.0.')
+T_WHY_EXPIRED = _lt('The reservation expired and the vehicle is available again.')
+T_WHY_REVERSED = _lt('The order invoice was reversed by credit note %(note)s.')
+T_RECEIVED = _lt('Deposit received by %(user)s (%(mode)s).')
 
 CASHIER_GROUP = 'industry360_vehicle_management.group_vehicle_cashier'
 ACCOUNTANT_GROUP = 'account.group_account_invoice'
@@ -138,8 +153,10 @@ class VehicleDeposit(models.Model):
             deposit.company_id = order.company_id
             deposit.partner_id = order.partner_invoice_id.commercial_partner_id or order.partner_id
             if not deposit.reservation_id or deposit.reservation_id.sale_order_id != order:
-                deposit.reservation_id = order.i360_reservation_ids.filtered(
-                    lambda r: r.state in ('active', 'converted'))[:1]
+                reservations = order.i360_reservation_ids.sorted('id', reverse=True)
+                # the live reservation, else the latest one (kept as history once the order is cancelled)
+                deposit.reservation_id = reservations.filtered(lambda r: r.state in ('active', 'converted'))[:1] \
+                    or reservations[:1]
 
     @api.depends('company_id', 'payment_method')
     def _compute_journal_id(self):
@@ -258,8 +275,8 @@ class VehicleDeposit(models.Model):
                 'state': 'received', 'mode': mode, 'payment_id': payment.id, 'invoice_id': invoice.id,
                 'received_by_id': user.id, 'amount_open': deposit.amount,
             })
-            deposit.message_post(body=_('Deposit received by %(user)s (%(mode)s).', user=user.name,
-                                        mode=dict(MODES)[mode]))
+            deposit._i360_post(T_RECEIVED, user=user.name, mode=dict(deposit._fields['mode']._description_selection(
+                deposit.with_context(lang=self.env.user.lang).env))[mode])
         self.sudo()._i360_refresh()
         return True
 
@@ -361,39 +378,71 @@ class VehicleDeposit(models.Model):
         for deposit in self.filtered(lambda d: d.state == 'partial'):
             paid = all(inv.payment_state in ('paid', 'in_payment') for inv in invoices)
             if paid and deposit.amount_open > 0:
-                deposit._i360_activity(
-                    _('Deposit excess: refund or apply'),
-                    _('Deposit %(deposit)s exceeds the invoice: %(amount)s remain open. Refund the excess or '
-                      'apply it.', deposit=deposit.name, amount=deposit._i360_fmt(deposit.amount_open)))
+                deposit._i360_activity(T_EXCESS_SUMMARY, T_EXCESS_NOTE, deposit=deposit.name,
+                                       amount=deposit._i360_fmt(deposit.amount_open))
 
     def _i360_fmt(self, amount):
         return f'{amount:,.2f} {self.currency_id.symbol or ""}'.strip()
 
     # ------------------------------------------------------------------
-    # Activities
+    # Activities and messages in the reader's language
     # ------------------------------------------------------------------
+    @api.model
+    def _i360_tr(self, text, lang, **params):
+        """Translate a lazy term (and lazy parameters) into ``lang``."""
+        lang = lang or 'en_US'
+        if isinstance(text, LazyGettext):
+            text = text._translate(lang)
+        params = {key: (value._translate(lang) if isinstance(value, LazyGettext) else value)
+                  for key, value in params.items()}
+        return text % params if params else text
+
     def _i360_branch_manager(self):
         self.ensure_one()
         return self.env['industry360.receipt.defect.wizard']._i360_branch_manager(self.company_id)
 
-    def _i360_activity(self, summary, note):
+    def _i360_activity(self, summary, note, **params):
+        """One activity per assignee (salesperson and branch manager), in the assignee's language."""
         for deposit in self:
             users = (deposit.user_id | deposit._i360_branch_manager()).filtered(lambda u: u and not u.share)
-            existing = deposit.activity_ids.filtered(lambda a: a.summary == summary)
-            for user in users - existing.user_id:
-                deposit.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id,
-                                                 summary=summary, note=note)
+            for user in users:
+                text = self._i360_tr(summary, user.lang)
+                if deposit.activity_ids.filtered(lambda a: a.user_id == user and a.summary == text):
+                    continue
+                deposit.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=text,
+                                                 note=self._i360_tr(note, user.lang, **params))
 
-    def _i360_needs_decision(self, why):
+    @api.model
+    def _i360_received_term(self):
+        return T_RECEIVED
+
+    @api.model
+    def _i360_cancelled_term(self):
+        return T_WHY_CANCELLED
+
+    def _i360_post(self, message, **params):
+        """Chatter message in the acting user's language."""
+        for record in self:
+            record.message_post(body=self._i360_tr(message, self.env.user.lang, **params))
+
+    def _i360_needs_decision(self, why, **why_params):
         deposits = self.filtered(lambda d: d.state in OPEN_STATES)
         deposits._i360_write({'state': 'decision'})
         for deposit in deposits:
-            deposit.message_post(body=why)
-            deposit._i360_activity(
-                _('Deposit decision needed'),
-                _('%(why)s Decide for deposit %(deposit)s (%(amount)s): extend the reservation, transfer, '
-                  'refund or retain.', why=why, deposit=deposit.name, amount=deposit._i360_fmt(deposit.amount_open)))
+            lang = self.env.user.lang
+            deposit.message_post(body=self._i360_tr(why, lang, **why_params))
+            for user in (deposit.user_id | deposit._i360_branch_manager()).filtered(lambda u: u and not u.share):
+                reason = self._i360_tr(why, user.lang, **why_params)
+                deposit._i360_activity_for(user, T_DECISION_SUMMARY, T_DECISION_NOTE, why=reason,
+                                           deposit=deposit.name, amount=deposit._i360_fmt(deposit.amount_open))
         return deposits
+
+    def _i360_activity_for(self, user, summary, note, **params):
+        self.ensure_one()
+        text = self._i360_tr(summary, user.lang)
+        if not self.activity_ids.filtered(lambda a: a.user_id == user and a.summary == text):
+            self.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=text,
+                                          note=self._i360_tr(note, user.lang, **params))
 
     # ------------------------------------------------------------------
     # Decisions (Vehicle Manager)
@@ -458,7 +507,7 @@ class VehicleDeposit(models.Model):
             '%(decision)s of %(amount)s approved by %(user)s: %(reason)s. Draft accounting document(s) were '
             'prepared for the accountant to post.', decision=dict(self._fields['decision_type'].selection)[decision],
             amount=deposit._i360_fmt(amount), user=self.env.user.name, reason=reason))
-        deposit.activity_ids.filtered(lambda a: a.summary == _('Deposit decision needed')).action_feedback(
+        deposit.activity_ids.action_feedback(
             feedback=_('Decision approved.'))
         return True
 
@@ -620,7 +669,7 @@ class VehicleDeposit(models.Model):
             payment.with_context(**{DEPOSIT_CTX: True}).write({'i360_vm_deposit_id': deposit.id})
             deposit._i360_refresh()
             if order.state == 'cancel':
-                deposit._i360_needs_decision(_('The order was cancelled before v0.6.0.'))
+                deposit._i360_needs_decision(T_WHY_CANCELLED_BEFORE)
         return True
 
     # ------------------------------------------------------------------
@@ -635,10 +684,8 @@ class VehicleDeposit(models.Model):
                                        ('state', 'in', OPEN_STATES)])
         for deposit in deposits:
             reservation = reservations.filtered(lambda r: r.sale_order_id == deposit.sale_order_id)[:1]
-            deposit._i360_activity(
-                _('Reservation with deposit expires soon'),
-                _('Reservation %(res)s expires on %(date)s and has deposit %(deposit)s: extend it, or decide on the '
-                  'deposit.', res=reservation.name, date=reservation.date_expiry, deposit=deposit.name))
+            deposit._i360_activity(T_EXPIRING_SUMMARY, T_EXPIRING_NOTE, res=reservation.name,
+                                   date=reservation.date_expiry.strftime('%d/%m/%Y %H:%M'), deposit=deposit.name)
         return True
 
 
@@ -725,7 +772,7 @@ class AccountMove(models.Model):
                 affected = deposits.filtered(lambda d: d.sale_order_id in refund._i360_orders()
                                              and d.state in ('applied', 'partial'))
                 affected._i360_write({'state': 'received'})
-                affected._i360_needs_decision(_('The order invoice was reversed by credit note %s.', refund.name))
+                affected._i360_needs_decision(T_WHY_REVERSED, note=refund.name)
         posted.i360_vm_retain_deposit_id._i360_on_retention_posted()
         refunds = posted.filtered(lambda m: m.move_type == 'out_refund')
         Deposit.search([('refund_credit_note_id', 'in', refunds.ids)])._i360_on_refund_posted() if refunds else None
@@ -780,7 +827,7 @@ class SaleOrder(models.Model):
                     order.i360_cancel_reason or '').strip():
                 raise UserError(_('Please enter a cancellation reason on order %s.', order.name))
         res = super()._action_cancel()
-        open_deposits.sudo()._i360_needs_decision(_('The order was cancelled.'))
+        open_deposits.sudo()._i360_needs_decision(T_WHY_CANCELLED)
         return res
 
 
@@ -806,7 +853,7 @@ class VehicleReservation(models.Model):
         if state == 'expired':
             deposits = self.env['industry360.vehicle.deposit'].sudo().search([
                 ('sale_order_id', 'in', self.sale_order_id.ids), ('state', 'in', OPEN_STATES)])
-            deposits._i360_needs_decision(_('The reservation expired and the vehicle is available again.'))
+            deposits._i360_needs_decision(T_WHY_EXPIRED)
         return res
 
     @api.model

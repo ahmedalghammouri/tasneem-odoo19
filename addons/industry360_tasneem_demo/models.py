@@ -29,7 +29,67 @@ class ResCompany(models.Model):
         self._i360_demo_photos()
         self._i360_demo_hold_reasons()
         self._i360_demo_fix_deposits()
+        self._i360_demo_deposit_people()
         return True
+
+    DEMO_PEOPLE = {
+        # branch company xmlid: (cashier login, cashier name, salesperson login, salesperson name)
+        'company_branch_khobar': ('demo.cashier.khb', 'Demo Cashier Al Khobar (synthetic)',
+                                  'demo.sales.khb', 'Demo Salesperson Al Khobar (synthetic)'),
+        'company_branch_ahsa': ('demo.cashier.ahs', 'Demo Cashier Al Ahsa (synthetic)',
+                                'demo.sales.ahs', 'Demo Salesperson Al Ahsa (synthetic)'),
+    }
+
+    def _i360_demo_user(self, login, name, company, groups):
+        Users = self.env['res.users'].sudo().with_context(active_test=False, no_reset_password=True)
+        user = Users.search([('login', '=', login)], limit=1)
+        if not user:
+            user = Users.create({
+                'login': login, 'name': name, 'lang': 'ar_001', 'company_id': company.id,
+                'company_ids': [Command.set(company.ids)],
+                'group_ids': [Command.set([self.env.ref(g).id for g in groups])],
+            })
+        return user
+
+    def _i360_demo_deposit_people(self):
+        """v0.6.1: synthetic cashier and salesperson per branch (Arabic), used as the receiver and the
+        salesperson of the demo deposits; the demo deposits' chatter and activities are rewritten in
+        Arabic; the cancelled demo order keeps its VIN and reservation on its deposit."""
+        if 'industry360.vehicle.deposit' not in self.env:
+            return
+        S = 'industry360_tasneem_setup'
+        Deposit = self.env['industry360.vehicle.deposit'].sudo()
+        marker = 'i360-demo-ar-v061'
+        for xmlid, (c_login, c_name, s_login, s_name) in self.DEMO_PEOPLE.items():
+            company = self.env.ref(f'{S}.{xmlid}')
+            cashier = self._i360_demo_user(c_login, c_name, company, [
+                'base.group_user', 'industry360_vehicle_management.group_vehicle_cashier'])
+            seller = self._i360_demo_user(s_login, s_name, company, [
+                'base.group_user', 'sales_team.group_sale_salesman', 'industry360_automotive.group_vehicle_user'])
+            for deposit in Deposit.search([('company_id', '=', company.id), ('note', 'ilike', 'synthetic demo')]):
+                if deposit.received_by_id == cashier and marker in (deposit.note or ''):
+                    continue
+                order = deposit.sale_order_id.sudo()
+                order.with_context(tracking_disable=True).user_id = seller
+                vals = {'received_by_id': cashier.id, 'note': f'{deposit.note}\n{marker}'}
+                if not deposit.reservation_id:
+                    reservation = order.i360_reservation_ids.sorted('id', reverse=True)[:1] \
+                        or deposit.payment_id.i360_reservation_id
+                    vals['reservation_id'] = reservation.id
+                deposit._i360_write(vals)
+                # chatter and activities in Arabic (the demo users read Arabic)
+                self.env['mail.message'].sudo().search([
+                    ('model', '=', deposit._name), ('res_id', '=', deposit.id)]).unlink()
+                deposit.activity_ids.sudo().unlink()
+                ar = deposit.with_user(cashier).with_context(lang='ar_001')
+                ar.message_post(body='تم إنشاء العربون (بيانات اصطناعية).')
+                ar._i360_post(self.env['industry360.vehicle.deposit']._i360_received_term(),
+                              user=cashier.name, mode=dict(deposit._fields['mode']._description_selection(
+                                  deposit.with_context(lang='ar_001').env))[deposit.mode or 'advance'])
+                if deposit.state == 'decision':
+                    deposit._i360_write({'state': 'received'})
+                    deposit.with_user(cashier).with_context(lang='ar_001')._i360_needs_decision(
+                        self.env['industry360.vehicle.deposit']._i360_cancelled_term())
 
     def _i360_demo_fix_deposits(self):
         """v0.6.0: the demo deposits were posted in the parent company's bank. Recreate them as deposit

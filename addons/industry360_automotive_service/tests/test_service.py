@@ -110,5 +110,5 @@ class TestService(TransactionCase):
         self.env['res.lang']._activate_lang('ar_001')
         ar = self.env(context=dict(self.env.context, lang='ar_001'))
         self.assertEqual(ar['helpdesk.ticket']._fields['i360_lot_id'].get_description(ar)['string'],
-                         'المركبة (رقم الهيكل)')
+                         'السيارة (رقم الهيكل)')
         self.assertEqual(ar['stock.lot']._fields['i360_repair_count'].get_description(ar)['string'], 'الإصلاحات')

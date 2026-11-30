@@ -30,7 +30,7 @@ msgstr "إعدادات التهيئة"
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_res_company__i360_repair_parts_enabled
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_res_config_settings__i360_repair_parts_enabled
 msgid "Consume Parts on Vehicle Repairs"
-msgstr "صرف قطع الغيار في إصلاحات المركبات"
+msgstr "صرف قطع الغيار في إصلاحات السيارات"
 
 #. module: industry360_automotive_service
 #: model:helpdesk.team,name:industry360_automotive_service.team_customer_care
@@ -50,7 +50,7 @@ msgstr "الاسم المعروض"
 #. module: industry360_automotive_service
 #: model:ir.model.fields,help:industry360_automotive_service.field_repair_order__i360_is_vehicle
 msgid "Each unit is a physical vehicle tracked by its VIN (serial number)."
-msgstr "كل وحدة مركبة فعلية تُتابع برقم هيكلها (الرقم التسلسلي)."
+msgstr "كل وحدة سيارة فعلية تُتابع برقم هيكلها (الرقم التسلسلي)."
 
 #. module: industry360_automotive_service
 #: model:ir.model,name:industry360_automotive_service.model_helpdesk_ticket
@@ -88,7 +88,7 @@ msgstr "رقم الهيكل"
 msgid ""
 "Off until the DMS decision: the DMS executes repairs and owns spare-parts "
 "quantities, so vehicle repair orders in Odoo do not consume parts stock."
-msgstr "متوقف حتى قرار DMS: نظام DMS ينفذ الإصلاحات ويملك كميات قطع الغيار، لذلك لا تصرف أوامر إصلاح المركبات في Odoo قطع غيار من المخزون."
+msgstr "متوقف حتى قرار DMS: نظام DMS ينفذ الإصلاحات ويملك كميات قطع الغيار، لذلك لا تصرف أوامر إصلاح السيارات في Odoo قطع غيار من المخزون."
 
 #. module: industry360_automotive_service
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_service.res_config_settings_view_form_inherit_i360_service
@@ -120,7 +120,7 @@ msgid ""
 "Spare parts are not consumed on vehicle repairs in Odoo: the DMS executes "
 "the repair and owns parts quantities (pending decision). Record the work "
 "only."
-msgstr "لا تُصرف قطع الغيار في إصلاحات المركبات في Odoo: نظام DMS ينفذ الإصلاح ويملك كميات القطع (بانتظار القرار). سجّل العمل فقط."
+msgstr "لا تُصرف قطع الغيار في إصلاحات السيارات في Odoo: نظام DMS ينفذ الإصلاح ويملك كميات القطع (بانتظار القرار). سجّل العمل فقط."
 
 #. module: industry360_automotive_service
 #: model:ir.model,name:industry360_automotive_service.model_stock_move
@@ -138,12 +138,12 @@ msgstr "التذاكر"
 #. module: industry360_automotive_service
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__i360_lot_id
 msgid "Vehicle (VIN)"
-msgstr "المركبة (رقم الهيكل)"
+msgstr "السيارة (رقم الهيكل)"
 
 #. module: industry360_automotive_service
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__i360_is_vehicle
 msgid "Vehicle Repair"
-msgstr "إصلاح مركبة"
+msgstr "إصلاح سيارة"
 
 #. module: industry360_automotive_service
 #. odoo-python

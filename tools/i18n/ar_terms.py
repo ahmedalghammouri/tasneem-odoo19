@@ -3,6 +3,8 @@
 Everything already translated in addons/*/i18n/ar.po is reused automatically by make_ar_po.py.
 """
 AR = {
+    "The order invoice was reversed by credit note %(note)s.": "عُكست فاتورة الطلب بالإشعار الدائن %(note)s.",
+    "Vehicle Management": "إدارة السيارات",
     "All Vehicles": "كل السيارات",
     "Deposits are registered on the quotation with \"Register Deposit\".": "تُسجَّل العرابين من عرض السعر بزر «تسجيل عربون».",
     "Posted": "مُرحّلة",
@@ -28,6 +30,14 @@ OVERRIDES = {
         "Vehicles": "السيارات",
         "Vehicle Management": "إدارة السيارات",
         "Release": "إفراج",
+        "Received": "مستلم",
+        "Draft": "مسودة",
+        "Cancelled": "ملغى",
+        "Applied": "مطبّق",
+        "Open": "مفتوح",
+        "Transferred": "محوّل",
+        "Refunded": "مُسترد",
+        "Retained": "محتفظ به",
     },
 }
 
@@ -171,3 +181,6 @@ AR.update({
     "Vehicle reserved until": "السيارة محجوزة حتى",
     "remain open. Refund the excess or apply it.": "يتبقى مفتوحًا. أعد الزيادة أو طبّقها.",
 })
+
+# Vehicle wording: «السيارة / السيارات», never «المركبة / المركبات» (applied to every Arabic term).
+REPLACE = [('مركبات', 'سيارات'), ('مركبة', 'سيارة'), ('المركبه', 'السيارة')]

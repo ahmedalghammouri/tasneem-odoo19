@@ -88,7 +88,7 @@ msgid ""
 "Customer sales of %(brands)s vehicles are owned by the Chery DMS (decision "
 "S-01). Confirm this sale in the DMS; order %(order)s cannot be confirmed in "
 "Odoo."
-msgstr "مبيعات مركبات %(brands)s للعملاء تتم عبر نظام Chery DMS (القرار S-01). أكّد هذا البيع في نظام DMS؛ لا يمكن تأكيد الطلب %(order)s في Odoo."
+msgstr "مبيعات سيارات %(brands)s للعملاء تتم عبر نظام Chery DMS (القرار S-01). أكّد هذا البيع في نظام DMS؛ لا يمكن تأكيد الطلب %(order)s في Odoo."
 
 #. module: industry360_chery_dms
 #: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_field_mapping
@@ -115,7 +115,7 @@ msgstr "سجل مزامنة DMS"
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__i360_dms_vehicle_id
 msgid "DMS Vehicle ID"
-msgstr "معرّف المركبة في DMS"
+msgstr "معرّف السيارة في DMS"
 
 #. module: industry360_chery_dms
 #. odoo-python
@@ -144,7 +144,7 @@ msgid ""
 "Decision S-01: customer sales of this brand are made in the DMS. Odoo "
 "refuses to confirm customer sales orders for its vehicles; purchases, stock,"
 " inter-branch transfers and service are not affected."
-msgstr "القرار S-01: مبيعات هذه العلامة للعملاء تتم في نظام DMS. يرفض Odoo تأكيد أوامر بيع مركباتها للعملاء؛ ولا يتأثر الشراء والمخزون والتحويل بين الفروع والخدمة."
+msgstr "القرار S-01: مبيعات هذه العلامة للعملاء تتم في نظام DMS. يرفض Odoo تأكيد أوامر بيع سياراتها للعملاء؛ ولا يتأثر الشراء والمخزون والتحويل بين الفروع والخدمة."
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__direction
@@ -294,7 +294,7 @@ msgstr "مرجع هذا البيع في Chery DMS للمطابقة لاحقاً.
 msgid ""
 "Reference of this vehicle in the Chery DMS, for later matching. Empty until "
 "the integration exists."
-msgstr "مرجع هذه المركبة في Chery DMS للمطابقة لاحقاً. فارغ حتى يتوفر التكامل."
+msgstr "مرجع هذه السيارة في Chery DMS للمطابقة لاحقاً. فارغ حتى يتوفر التكامل."
 
 #. module: industry360_chery_dms
 #: model:ir.model,name:industry360_chery_dms.model_sale_order

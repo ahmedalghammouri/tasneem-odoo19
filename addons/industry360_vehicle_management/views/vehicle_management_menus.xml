@@ -74,7 +74,7 @@
     <menuitem id="menu_vm_config" name="Configuration" parent="menu_vm_root" sequence="90"
               groups="industry360_automotive.group_vehicle_manager"/>
     <menuitem id="menu_vm_settings" name="Settings" parent="menu_vm_config"
-              action="stock.action_stock_config_settings" sequence="5" groups="base.group_system"/>
+              action="action_vm_settings" sequence="5" groups="base.group_system"/>
     <menuitem id="menu_vm_specs" name="Vehicle Specs" parent="menu_vm_config"
               action="action_vm_specs" sequence="10"/>
     <menuitem id="menu_vm_photo_types" name="Photo Types" parent="menu_vm_config"

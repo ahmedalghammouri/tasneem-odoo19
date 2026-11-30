@@ -14,9 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 ADDONS = os.path.join(ROOT, 'addons')
 MODULES = ['industry360_automotive', 'industry360_tasneem_setup', 'industry360_chery_dms',
-           'industry360_tasneem_migration', 'industry360_vehicle_management']
+           'industry360_tasneem_migration', 'industry360_vehicle_management',
+           'industry360_automotive_reports', 'industry360_automotive_service']
 sys.path.insert(0, HERE)
-from ar_terms import AR, OVERRIDES  # noqa: E402
+from ar_terms import AR, OVERRIDES, REPLACE  # noqa: E402
 
 
 def unquote(s):
@@ -65,6 +66,12 @@ for module in MODULES:
     if not os.path.exists(pot):
         continue
     out, missing = [], []
+    own = {}
+    own_po = os.path.join(ADDONS, module, 'i18n', 'ar.po')
+    if os.path.exists(own_po):
+        for lines, msgid, j in entries(own_po):
+            if msgid and msgstr_of(lines, j):
+                own[msgid] = msgstr_of(lines, j)
     for lines, msgid, j in entries(pot):
         if msgid is None:
             out.append('\n'.join(lines))
@@ -77,7 +84,9 @@ for module in MODULES:
                     header = header.replace('"Content-Type:', '"Language: ar\\n"\n"Content-Type:')
             out.append(header)
             continue
-        value = OVERRIDES.get(module, {}).get(msgid) or known.get(msgid)
+        value = OVERRIDES.get(module, {}).get(msgid) or own.get(msgid) or AR.get(msgid) or known.get(msgid)
+        for old, new in REPLACE:
+            value = value.replace(old, new) if value else value
         if not value:
             missing.append(msgid)
             value = ''
