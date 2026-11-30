@@ -19,11 +19,12 @@ class SaleOrder(models.Model):
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
-    def _i360_spec(self):
-        """Variant attributes (model year, trim, colour) as 'Attribute: value' pairs."""
+    def _i360_spec(self, lang=None):
+        """Variant attributes (model year, trim, colour) as 'Attribute: value' pairs, in `lang`."""
         self.ensure_one()
+        product = self.product_id.with_context(lang=lang) if lang else self.product_id
         return [(ptav.attribute_id.name, ptav.name)
-                for ptav in self.product_id.product_template_attribute_value_ids]
+                for ptav in product.product_template_attribute_value_ids]
 
     def _prepare_invoice_line(self, **optional_values):
         # The VIN goes into the invoice line description; the Saudi invoice layout is untouched.

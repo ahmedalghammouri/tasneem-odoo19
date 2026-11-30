@@ -5,13 +5,13 @@
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
                 <t t-set="o" t-value="docs[:1]"/>
-                <div class="page i360_doc">
+                <div class="page i360_doc" t-att-dir="'rtl' if (user.lang or '').startswith('ar') else 'ltr'">
                     <h2>Bank Deals</h2>
                     <p>
                         <strong>Branches:</strong> <span t-out="', '.join(docs.company_id.mapped('name'))"/>
                         <t t-if="docs"> - <strong>Period:</strong>
-                            <span t-out="min(docs.mapped('create_date'))" t-options="{'widget': 'date'}"/> -
-                            <span t-out="max(docs.mapped('create_date'))" t-options="{'widget': 'date'}"/></t>
+                            <span t-out="min(docs.mapped('create_date'))" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/> -
+                            <span t-out="max(docs.mapped('create_date'))" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></t>
                     </p>
                     <t t-foreach="docs.provider_id" t-as="bank">
                         <h3><span dir="auto" t-out="bank.name"/></h3>
@@ -31,7 +31,7 @@
                                     <td><span t-field="deal.state"/></td>
                                     <td><span t-field="deal.approved_amount"/></td>
                                     <td><span t-field="deal.customer_down_payment"/></td>
-                                    <td><span t-field="deal.create_date" t-options="{'widget': 'date'}"/></td>
+                                    <td><span t-field="deal.create_date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td>
                                 </tr>
                                 <tr>
                                     <td colspan="6"><strong>Total</strong></td>
@@ -52,7 +52,7 @@
             <t t-call="web.external_layout">
                 <t t-set="o" t-value="docs[:1]"/>
                 <t t-set="vehicles" t-value="docs.filtered(lambda l: l.is_vehicle and l._i360_stock_quant())"/>
-                <div class="page i360_doc">
+                <div class="page i360_doc" t-att-dir="'rtl' if (user.lang or '').startswith('ar') else 'ltr'">
                     <h2>Stock Aging by VIN</h2>
                     <table class="i360_table">
                         <thead><tr>
@@ -67,7 +67,7 @@
                                 <td><span dir="auto" t-out="quant.company_id.name"/></td>
                                 <td><span dir="auto" t-out="quant.location_id.complete_name"/></td>
                                 <td><span t-field="lot.commercial_state"/></td>
-                                <td><span t-field="lot.receipt_date" t-options="{'widget': 'date'}"/></td>
+                                <td><span t-field="lot.receipt_date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td>
                                 <td><span t-out="lot._i360_age_days()"/></td>
                                 <td><span t-out="lot._i360_age_bucket()"/></td>
                                 <td><span t-out="lot._i360_cost()" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/></td>
@@ -86,7 +86,7 @@
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
                 <t t-set="o" t-value="docs[:1]"/>
-                <div class="page i360_doc">
+                <div class="page i360_doc" t-att-dir="'rtl' if (user.lang or '').startswith('ar') else 'ltr'">
                     <h2>Margin by VIN</h2>
                     <table class="i360_table">
                         <thead><tr>

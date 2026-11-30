@@ -5,11 +5,11 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="payment" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (doc.partner_id.lang or '').startswith('ar') else 'ltr'">
                 <h2>Deposit Receipt <span dir="ltr" t-field="payment.name"/></h2>
                 <table class="i360_table">
                     <tr><th>Customer</th><td><span dir="auto" t-field="payment.partner_id.name"/></td></tr>
-                    <tr><th>Date</th><td><span t-field="payment.date"/></td></tr>
+                    <tr><th>Date</th><td><span t-field="payment.date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/></td></tr>
                     <tr><th>Amount</th><td><strong><span t-field="payment.amount" t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"/></strong></td></tr>
                     <tr><th>Payment method</th><td><span dir="auto" t-field="payment.journal_id.name"/> - <span dir="auto" t-field="payment.payment_method_line_id.name"/></td></tr>
                     <tr><th>Sales order</th><td><span dir="ltr" t-field="payment.i360_sale_order_id.name"/></td></tr>

@@ -6,7 +6,7 @@
         <t t-call="web.external_layout">
             <t t-set="picking" t-value="doc"/>
             <t t-foreach="picking.move_line_ids.filtered(lambda ml: ml.lot_id and ml.product_id.is_vehicle)" t-as="ml">
-                <div class="page i360_doc" style="page-break-after: always;">
+                <div class="page i360_doc" style="page-break-after: always;" t-att-dir="'rtl' if (user.lang or '').startswith('ar') else 'ltr'">
                     <h2>Vehicle Receipt <span dir="ltr" t-field="picking.name"/></h2>
                     <table class="i360_table">
                         <tr><th>VIN</th><td><strong><span dir="ltr" t-field="ml.lot_id.name"/></strong></td></tr>
@@ -17,7 +17,7 @@
                             </t></td></tr>
                         <tr><th>Model year</th><td><span t-out="ml.lot_id.model_year or '-'"/></td></tr>
                         <tr><th>Supplier</th><td><span dir="auto" t-field="picking.partner_id.name"/></td></tr>
-                        <tr><th>Received on</th><td><span t-field="picking.date_done"/></td></tr>
+                        <tr><th>Received on</th><td><span t-field="picking.date_done" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></td></tr>
                         <tr><th>Received into</th><td><span dir="auto" t-field="ml.location_dest_id.complete_name"/></td></tr>
                         <tr><th>Condition</th><td><span t-field="ml.lot_id.condition"/></td></tr>
                         <tr><th>Odometer (km)</th><td><span t-out="ml.lot_id.odometer"/></td></tr>
@@ -45,13 +45,13 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="pdi" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (user.lang or '').startswith('ar') else 'ltr'">
                 <h2>Pre-Delivery Inspection</h2>
                 <table class="i360_table">
                     <tr><th>VIN</th><td><strong><span dir="ltr" t-field="pdi.lot_id.name"/></strong></td>
                         <th>Model</th><td><span dir="auto" t-field="pdi.lot_id.product_id.display_name"/></td></tr>
                     <tr><th>Inspector</th><td><span dir="auto" t-field="pdi.inspector_id.name"/></td>
-                        <th>Date</th><td><span t-field="pdi.date"/></td></tr>
+                        <th>Date</th><td><span t-field="pdi.date" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></td></tr>
                     <tr><th>Result</th><td colspan="3"><strong><span t-field="pdi.state"/></strong></td></tr>
                 </table>
                 <table class="i360_table">
@@ -86,7 +86,7 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="handover" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (doc.partner_id.lang or '').startswith('ar') else 'ltr'">
                 <h2>Vehicle Handover Record</h2>
                 <table class="i360_table">
                     <tr><th>Customer</th><td><span dir="auto" t-field="handover.partner_id.name"/></td>
@@ -96,7 +96,7 @@
                     <tr><th>Received by</th><td><span dir="auto" t-field="handover.recipient_name"/></td>
                         <th>ID number</th><td><span dir="ltr" t-field="handover.recipient_id_number"/></td></tr>
                     <tr><th>Capacity</th><td><span t-field="handover.capacity"/></td>
-                        <th>Date</th><td><span t-field="handover.handover_datetime"/></td></tr>
+                        <th>Date</th><td><span t-field="handover.handover_datetime" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></td></tr>
                     <tr><th>Odometer (km)</th><td><span t-out="handover.odometer"/></td>
                         <th>Keys</th><td><span t-out="handover.keys_count"/></td></tr>
                     <tr><th>Branch</th><td colspan="3"><span dir="auto" t-field="handover.warehouse_id.name"/></td></tr>

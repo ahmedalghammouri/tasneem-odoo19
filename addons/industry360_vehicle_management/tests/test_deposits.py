@@ -251,3 +251,52 @@ class TestDeposits(Industry360VehicleCase):
         deposit2.refund_credit_note_id.action_post()
         deposit2.refund_payment_id.action_post()
         self.assertEqual(deposit2.state, 'refunded')
+
+    # -- v0.6.1 ---------------------------------------------------------------
+    def test_dep_16_activity_in_assignee_language(self):
+        """DEP-16: an Arabic-speaking assignee receives the activity in Arabic, an English one in English."""
+        self.env['res.lang']._activate_lang('ar_001')
+        arabic = new_test_user(self.env, login='i360_dep_ar_manager', lang='ar_001',
+                               groups='industry360_automotive.group_vehicle_manager')
+        deposit = self._deposit(self._order(), 1000.0)
+        from odoo.addons.industry360_vehicle_management.models.deposit import T_DECISION_NOTE, T_DECISION_SUMMARY
+        deposit._i360_activity_for(arabic, T_DECISION_SUMMARY, T_DECISION_NOTE, why='-', deposit=deposit.name,
+                                   amount='1,000.00')
+        deposit._i360_activity_for(self.vehicle_manager, T_DECISION_SUMMARY, T_DECISION_NOTE, why='-',
+                                   deposit=deposit.name, amount='1,000.00')
+        ar = deposit.activity_ids.filtered(lambda a: a.user_id == arabic)
+        en = deposit.activity_ids.filtered(lambda a: a.user_id == self.vehicle_manager)
+        self.assertEqual(en.summary, 'Deposit decision needed')
+        self.assertEqual(ar.summary, T_DECISION_SUMMARY._translate('ar_001'))
+        self.assertNotEqual(ar.summary, en.summary, 'the Arabic translation is loaded')
+
+    def test_dep_17_vin_and_reservation_kept_after_cancel(self):
+        """DEP-17: cancelling the order keeps the deposit's VIN and reservation as history (and on the receipt)."""
+        order = self._order()
+        deposit = self._deposit(order, 1000.0)
+        lot = deposit.lot_id
+        self.assertTrue(lot)
+        order.write({'i360_cancel_reason': 'Synthetic'})
+        order._action_cancel()
+        deposit.invalidate_recordset()
+        self.assertEqual(deposit.lot_id, lot)
+        self.assertEqual(deposit.reservation_id.state, 'cancelled')
+        html = self.env['ir.actions.report']._render_qweb_html(
+            'industry360_vehicle_management.report_vehicle_deposit', deposit.ids)[0].decode()
+        self.assertIn(lot.name, html)
+
+    def test_dep_18_printouts_rtl_dates_and_minus(self):
+        """DEP-18: Arabic printouts are right-to-left; dates are dd/mm/yyyy; the deposit line reads -amount."""
+        self.env['res.lang']._activate_lang('ar_001')
+        order = self._order()
+        deposit = self._deposit(order, 10000.0)
+        self.customer.lang = 'ar_001'
+        receipt = self.env['ir.actions.report']._render_qweb_html(
+            'industry360_vehicle_management.report_vehicle_deposit', deposit.ids)[0].decode()
+        self.assertIn('dir="rtl"', receipt)
+        self.assertIn(deposit.date.strftime('%d/%m/%Y'), receipt)
+        proforma = self.env['ir.actions.report']._render_qweb_html(
+            'industry360_automotive_reports.report_vehicle_proforma', order.ids)[0].decode()
+        self.assertIn('dir="rtl"', proforma)
+        i = proforma.find('i360_proforma_deposits')
+        self.assertRegex(proforma, r'i360_deposit_amount[\s\S]{0,160}?-\ufeff?10,000\.00', proforma[i:i + 700])

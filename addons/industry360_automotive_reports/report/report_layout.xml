@@ -31,7 +31,7 @@
                 <tr t-foreach="lines" t-as="line">
                     <td><span dir="auto" t-field="line.product_id.product_tmpl_id.name"/></td>
                     <td>
-                        <t t-foreach="line._i360_spec()" t-as="spec">
+                        <t t-foreach="line._i360_spec(order.partner_id.lang)" t-as="spec">
                             <span t-out="spec[0]"/>: <span t-out="spec[1]"/><br/>
                         </t>
                     </td>

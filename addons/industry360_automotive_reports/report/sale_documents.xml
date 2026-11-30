@@ -5,14 +5,14 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (doc.partner_id.lang or '').startswith('ar') else 'ltr'">
                 <h2>Vehicle Quotation <span dir="ltr" t-field="order.name"/></h2>
                 <div class="i360_box">
                     <strong>Customer:</strong> <span dir="auto" t-field="order.partner_id.name"/><br/>
-                    <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date'}"/><br/>
-                    <strong>Valid until:</strong> <span t-field="order.validity_date"/><br/>
+                    <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/><br/>
+                    <strong>Valid until:</strong> <span t-field="order.validity_date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/><br/>
                     <t t-set="expiry" t-value="order._i360_reservation_expiry()"/>
-                    <t t-if="expiry"><strong>Vehicle reserved until:</strong> <span t-out="expiry" t-options="{'widget': 'datetime'}"/><br/></t>
+                    <t t-if="expiry"><strong>Vehicle reserved until:</strong> <span t-out="expiry" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/><br/></t>
                     <strong>Salesperson:</strong> <span dir="auto" t-field="order.user_id.name"/>
                 </div>
                 <t t-call="industry360_automotive_reports.i360_vehicle_table">
@@ -37,7 +37,7 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (doc.partner_id.lang or '').startswith('ar') else 'ltr'">
                 <h2>Vehicle Sales Agreement <span dir="ltr" t-field="order.name"/></h2>
                 <div class="row">
                     <div class="col-6 i360_box">
@@ -98,12 +98,12 @@
         <t t-set="o" t-value="doc"/>
         <t t-call="web.external_layout">
             <t t-set="order" t-value="doc"/>
-            <div class="page i360_doc">
+            <div class="page i360_doc" t-att-dir="'rtl' if (doc.partner_id.lang or '').startswith('ar') else 'ltr'">
                 <div class="i360_notice">This is not a tax invoice</div>
                 <h2>Pro Forma <span dir="ltr" t-field="order.name"/></h2>
                 <div class="i360_box">
                     <strong>Customer:</strong> <span dir="auto" t-field="order.partner_id.name"/><br/>
-                    <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date'}"/><br/>
+                    <strong>Date:</strong> <span t-field="order.date_order" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/><br/>
                     <t t-set="financing" t-value="order._i360_financing()"/>
                     <t t-if="financing and financing.bank_po_number"><strong>Bank PO:</strong> <span dir="ltr" t-field="financing.bank_po_number"/><br/></t>
                 </div>

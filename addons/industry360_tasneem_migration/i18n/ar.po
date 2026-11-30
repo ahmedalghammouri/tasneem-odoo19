@@ -20,7 +20,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "%s vehicle(s) imported."
-msgstr "تم استيراد %s مركبة."
+msgstr "تم استيراد %s سيارة."
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins_line__commercial_state__available
@@ -60,7 +60,7 @@ msgstr "تأكيد الاستيراد"
 #. module: industry360_tasneem_migration
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
 msgid "Create these vehicles and their opening stock?"
-msgstr "هل تريد إنشاء هذه المركبات وأرصدتها الافتتاحية؟"
+msgstr "هل تريد إنشاء هذه السيارات وأرصدتها الافتتاحية؟"
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__lot_id
@@ -127,7 +127,7 @@ msgstr "المعرف"
 #: model:ir.ui.menu,name:industry360_tasneem_migration.menu_i360_import_opening_vins
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
 msgid "Import Opening VINs"
-msgstr "استيراد أرصدة المركبات الافتتاحية"
+msgstr "استيراد أرصدة السيارات الافتتاحية"
 
 #. module: industry360_tasneem_migration
 #: model:ir.model,name:industry360_tasneem_migration.model_industry360_import_opening_vins_line
@@ -182,7 +182,7 @@ msgstr "موقوفة"
 #. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "Only Vehicle Managers can import opening vehicles."
-msgstr "استيراد المركبات الافتتاحية لمديري المركبات فقط."
+msgstr "استيراد السيارات الافتتاحية لمديري السيارات فقط."
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__cost
@@ -199,7 +199,7 @@ msgstr "تاريخ الاستلام الافتتاحي"
 msgid ""
 "Original receipt date of a vehicle loaded as opening stock (it has no "
 "purchase receipt in Odoo)."
-msgstr "تاريخ الاستلام الأصلي لمركبة محمّلة كرصيد افتتاحي (لا يوجد لها إيصال شراء في Odoo)."
+msgstr "تاريخ الاستلام الأصلي لسيارة محمّلة كرصيد افتتاحي (لا يوجد لها إيصال شراء في Odoo)."
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__received_date

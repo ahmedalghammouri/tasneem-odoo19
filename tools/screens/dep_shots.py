@@ -89,7 +89,7 @@ with sync_playwright() as p:
             go(pg, f'/odoo/action-industry360_vehicle_management.action_vm_deposits/{DEP_APPLIED}')
             settle(pg, 2000)
             snap(pg, 'D02', lang, 'Deposit form: applied to the invoice, payment, receipt button',
-                 'Sales > Deposits > a deposit', '.o_form_statusbar')
+                 'Sales > Deposits > a deposit', '[name="i360_application"]')
         if want('D05'):
             go(pg, f'/odoo/action-industry360_vehicle_management.action_vm_deposits/{DEP_DECISION}')
             settle(pg, 2000)

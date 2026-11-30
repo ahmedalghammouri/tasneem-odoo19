@@ -9,13 +9,13 @@ from odoo.addons.industry360_automotive.tests.test_handover_cost import Industry
 R = 'industry360_automotive_reports'
 LANGS = ('en_US', 'ar_001')
 TITLES = {
-    'report_vehicle_quotation': ('Vehicle Quotation', 'عرض سعر مركبة'),
-    'report_sales_agreement': ('Vehicle Sales Agreement', 'اتفاقية بيع مركبة'),
+    'report_vehicle_quotation': ('Vehicle Quotation', 'عرض سعر سيارة'),
+    'report_sales_agreement': ('Vehicle Sales Agreement', 'اتفاقية بيع سيارة'),
     'report_vehicle_proforma': ('Pro Forma', 'فاتورة مبدئية'),
     'report_deposit_receipt': ('Deposit Receipt', 'إيصال عربون'),
-    'report_vin_receipt': ('Vehicle Receipt', 'استلام مركبة'),
+    'report_vin_receipt': ('Vehicle Receipt', 'استلام سيارة'),
     'report_pdi_sheet': ('Pre-Delivery Inspection', 'فحص ما قبل التسليم'),
-    'report_handover_record': ('Vehicle Handover Record', 'محضر تسليم مركبة'),
+    'report_handover_record': ('Vehicle Handover Record', 'محضر تسليم سيارة'),
     'report_bank_deals': ('Bank Deals', 'صفقات البنوك'),
     'report_stock_aging': ('Stock Aging by VIN', 'أعمار المخزون حسب رقم الهيكل'),
     'report_vin_margin': ('Margin by VIN', 'الهامش حسب رقم الهيكل'),
@@ -91,7 +91,7 @@ class TestReports(Industry360DealCase):
             html = self._render('report_vehicle_quotation', order, lang)
             self.assertIn(self.lot.name, html)
             self.assertIn('ضريبة القيمة المضافة' if lang == 'ar_001' else 'VAT', html)
-            self.assertIn('المركبة محجوزة حتى' if lang == 'ar_001' else 'Vehicle reserved until', html)
+            self.assertIn('السيارة محجوزة حتى' if lang == 'ar_001' else 'Vehicle reserved until', html)
 
     def test_rpt_02_sales_agreement(self):
         """RPT-02: sales agreement with deposit, financing, Bank PO and the legal placeholder in both languages."""

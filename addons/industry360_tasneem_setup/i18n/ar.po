@@ -296,7 +296,7 @@ msgstr "لا رد من العميل"
 #. odoo-python
 #: code:addons/industry360_tasneem_setup/models/inter_branch.py:0
 msgid "Only an available vehicle can be transferred (status: %s)."
-msgstr "يمكن تحويل المركبة المتاحة فقط (الحالة: %s)."
+msgstr "يمكن تحويل السيارة المتاحة فقط (الحالة: %s)."
 
 #. module: industry360_tasneem_setup
 #: model:hr.job,name:industry360_tasneem_setup.job_pdi_inspector
@@ -388,7 +388,7 @@ msgstr "تجربة قيادة"
 msgid ""
 "The vehicle is sold to the other branch at its current cost (no VAT, pending the\n"
 "                    accountant) and stays in transit until the receiving branch validates its receipt."
-msgstr "تُباع المركبة للفرع الآخر بتكلفتها الحالية (بدون ضريبة، بانتظار اعتماد\n                    المحاسب) وتبقى قيد النقل حتى يصدّق الفرع المستلم الإيصال."
+msgstr "تُباع السيارة للفرع الآخر بتكلفتها الحالية (بدون ضريبة، بانتظار اعتماد\n                    المحاسب) وتبقى قيد النقل حتى يصدّق الفرع المستلم الإيصال."
 
 #. module: industry360_tasneem_setup
 #: model:ir.model.fields,field_description:industry360_tasneem_setup.field_industry360_branch_transfer_wizard__dest_company_id
@@ -403,7 +403,7 @@ msgstr "تحويل"
 #. module: industry360_tasneem_setup
 #: model:ir.model,name:industry360_tasneem_setup.model_industry360_branch_transfer_wizard
 msgid "Transfer a Vehicle to Another Branch"
-msgstr "تحويل مركبة إلى فرع آخر"
+msgstr "تحويل سيارة إلى فرع آخر"
 
 #. module: industry360_tasneem_setup
 #. odoo-python
@@ -428,12 +428,12 @@ msgstr "يُستخدم للتحويلات بين الفروع فقط؛ ولا ي
 #: code:addons/industry360_tasneem_setup/models/inter_branch.py:0
 #: code:addons/industry360_tasneem_setup/models/transfer_wizard.py:0
 msgid "Vehicle %s is not in stock."
-msgstr "المركبة %s غير موجودة في المخزون."
+msgstr "السيارة %s غير موجودة في المخزون."
 
 #. module: industry360_tasneem_setup
 #: model:crm.lost.reason,name:industry360_tasneem_setup.lost_reason_availability
 msgid "Vehicle not available"
-msgstr "المركبة غير متاحة"
+msgstr "السيارة غير متاحة"
 
 #. module: industry360_tasneem_setup
 #: model:account.analytic.account,name:industry360_tasneem_setup.analytic_dept_warehouse
