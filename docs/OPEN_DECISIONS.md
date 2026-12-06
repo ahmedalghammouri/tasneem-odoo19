@@ -8,4 +8,4 @@
 | DEC-13 | Invoice addressee in financed sales | Customer. | Confirm. |
 | DEC-14 | Deposit refund/retain | Decision and approver recorded; no payment created. | Confirm. |
 | DEC-20 | Bank PO uniqueness | Unique per company. | Confirm. |
-| FR-01..05 | Finance review points | See `docs/FINANCE_REVIEW.md`. | Accountant approval. |
+| FR-01..08 | Finance review points | See `docs/FINANCE_REVIEW.md`. | Accountant approval. |

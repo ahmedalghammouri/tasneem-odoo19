@@ -109,7 +109,7 @@
               inherit_id="industry360_automotive_reports.report_vehicle_proforma_document">
         <xpath expr="//t[@t-call='industry360_automotive_reports.i360_totals']" position="after">
             <t t-set="i360_deposits" t-value="order._i360_pro_forma_deposits()"/>
-            <table t-if="i360_deposits" class="i360_table i360_proforma_deposits" style="width: 50%;">
+            <table t-if="i360_deposits and not order._i360_financing()" class="i360_table i360_proforma_deposits" style="width: 50%;">
                 <tr t-foreach="i360_deposits" t-as="dep">
                     <td>Less: deposit received <span dir="ltr" t-field="dep.name"/></td>
                     <td><span class="i360_deposit_amount" t-out="dep.amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>

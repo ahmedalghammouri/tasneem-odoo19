@@ -111,6 +111,38 @@
             <field name="sequence">80</field>
             <field name="name">Warranty and first service explained</field>
         </record>
+        <!-- v0.8.1: the v0.4 handover check boxes, now items of the handover checklist. -->
+        <record id="checklist_hnd_registration" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">90</field>
+            <field name="name">Registration (Istimara) handed over</field>
+            <field name="code">doc_registration</field>
+        </record>
+        <record id="checklist_hnd_plates" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">91</field>
+            <field name="name">Plates fitted</field>
+            <field name="code">doc_plates</field>
+        </record>
+        <record id="checklist_hnd_warranty_booklet" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">92</field>
+            <field name="name">Warranty booklet handed over</field>
+            <field name="code">doc_warranty_booklet</field>
+        </record>
+        <record id="checklist_hnd_tax_invoice" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">93</field>
+            <field name="name">Tax invoice handed over</field>
+            <field name="code">doc_tax_invoice</field>
+        </record>
+        <record id="checklist_hnd_finance_documents" model="industry360.deal.checklist.template.item">
+            <field name="template_id" ref="checklist_handover"/>
+            <field name="sequence">94</field>
+            <field name="name">Finance documents handed over</field>
+            <field name="code">doc_finance_documents</field>
+            <field name="applies_to">finance</field>
+        </record>
 
         <record id="cron_tradein_expire" model="ir.cron">
             <field name="name">Vehicles: expire trade-in offers</field>
@@ -121,4 +153,6 @@
             <field name="interval_type">days</field>
         </record>
     </data>
+    <!-- Upgrade steps (idempotent), run on install and on every update. -->
+    <function model="res.company" name="_i360_deals_upgrade_steps"/>
 </odoo>

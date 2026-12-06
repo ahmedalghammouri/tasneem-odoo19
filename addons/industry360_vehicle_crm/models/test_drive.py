@@ -3,6 +3,13 @@ import psycopg2.errors
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import SQL
+from odoo.tools.translate import LazyTranslate
+
+from odoo.addons.industry360_vehicle_deals.models.i18n import activity_for
+
+_lt = LazyTranslate('odoo.addons.industry360_vehicle_crm')
+T_FOLLOW_SUMMARY = _lt('Follow up test drive %(ref)s')
+T_FOLLOW_NOTE = _lt('Call %(customer)s about the test drive.')
 
 STATES = [('booked', 'Booked'), ('out', 'Out'), ('returned', 'Returned'), ('cancelled', 'Cancelled'),
           ('no_show', 'No-show')]
@@ -48,6 +55,13 @@ class TestDrive(models.Model):
     state = fields.Selection(STATES, string='Status', default='booked', required=True, readonly=True, copy=False,
                              index=True, tracking=True)
     is_today = fields.Boolean(compute='_compute_is_today', search='_search_is_today', string='Today')
+
+    @api.depends('name', 'product_id', 'partner_id')
+    def _compute_display_name(self):
+        # Calendar events show the model and the customer, not only the number (v0.8.1).
+        for drive in self:
+            parts = [drive.name, drive.product_id.product_tmpl_id.name, drive.partner_id.name]
+            drive.display_name = ' · '.join(p for p in parts if p)
 
     @api.constrains('date_start', 'date_end')
     def _check_dates(self):
@@ -145,6 +159,8 @@ class TestDrive(models.Model):
         for drive in self:
             if not drive.licence_number or not drive.licence_expiry:
                 raise UserError(_('Enter the driving licence number and expiry before the car goes out.'))
+            if not drive.licence_attachment:
+                raise UserError(_('Attach a copy of the driving licence before the car goes out.'))
             if drive.licence_expiry <= today:
                 raise UserError(_('The driving licence of %s has expired: the car cannot go out.', drive.partner_id.name))
             drive._i360_lock_car(drive.lot_id)
@@ -162,15 +178,15 @@ class TestDrive(models.Model):
             if drive.odometer_in and drive.odometer_out and drive.odometer_in < drive.odometer_out:
                 raise UserError(_('The odometer on return cannot be lower than when the car went out.'))
             drive._i360_set({'state': 'returned', 'returned_on': fields.Datetime.now()})
-            drive.activity_schedule('mail.mail_activity_data_todo', user_id=drive.user_id.id,
-                                    summary=_('Follow up test drive %s', drive.name),
-                                    note=_('Call %s about the test drive.', drive.partner_id.name))
+            # The follow-up is written in the salesperson's language (v0.8.1).
+            activity_for(drive, drive.user_id, T_FOLLOW_SUMMARY, T_FOLLOW_NOTE, ref=drive.name,
+                         customer=drive.partner_id.name)
             if drive.lead_id:
                 drive.lead_id.message_post(body=_(
                     'Test drive %(ref)s returned: %(car)s, %(km)s km. %(note)s', ref=drive.name, car=drive.lot_id.name,
                     km=max(drive.odometer_in - drive.odometer_out, 0), note=drive.damage_note or ''))
-                drive.lead_id.activity_schedule('mail.mail_activity_data_todo', user_id=drive.user_id.id,
-                                                summary=_('Follow up test drive %s', drive.name))
+                activity_for(drive.lead_id, drive.user_id, T_FOLLOW_SUMMARY, T_FOLLOW_NOTE, ref=drive.name,
+                             customer=drive.partner_id.name)
         return True
 
     def action_cancel(self):

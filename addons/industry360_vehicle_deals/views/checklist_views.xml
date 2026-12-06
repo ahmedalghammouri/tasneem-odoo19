@@ -56,16 +56,35 @@
                 <field name="checklist_type" readonly="1"/>
                 <field name="name" readonly="1" width="220px"/>
                 <field name="info" readonly="1"/>
-                <field name="required" readonly="1"/>
+                <field name="required" readonly="1" widget="boolean_icon" options="{'icon': 'fa-asterisk'}" nolabel="1"/>
                 <field name="applicable" column_invisible="1"/>
-                <field name="attachment_ids" widget="many2many_binary"/>
-                <field name="note"/>
-                <field name="done" readonly="1"/>
-                <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
-                <field name="done_on" readonly="1"/>
+                <field name="attachment_count" string="Files" width="50px"/>
+                <button name="action_open_attachments" type="object" icon="fa-paperclip" title="Attachments and photos"/>
+                <field name="note" optional="hide"/>
+                <field name="done" column_invisible="1"/>
+                <field name="done_summary" width="190px"/>
                 <button name="action_mark_done" type="object" string="Done" icon="fa-check" invisible="done or not applicable"/>
                 <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo" invisible="not done"/>
             </list>
+        </field>
+    </record>
+    <record id="view_deal_checklist_line_attachments" model="ir.ui.view">
+        <field name="name">industry360.deal.checklist.line.attachments</field>
+        <field name="model">industry360.deal.checklist.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" readonly="1"/>
+                    <field name="attachment_required" readonly="1"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button special="save" string="Save" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
         </field>
     </record>
     <record id="view_deal_checklist_line_search" model="ir.ui.view">

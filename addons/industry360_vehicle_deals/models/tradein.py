@@ -2,9 +2,11 @@ from datetime import timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.translate import LazyTranslate
 
 from odoo.addons.industry360_automotive.models.stock_lot import VIN_PATTERN, normalize_vin
 
+from .i18n import T_TRADEIN_NOTE, T_TRADEIN_SUMMARY, activity_for, money
 from .res_company import EVALUATOR_GROUP, GM_GROUP, MANAGER_GROUP
 
 TRADEIN_STATES = [
@@ -16,6 +18,9 @@ TRADEIN_STATES = [
     ('rejected', 'Rejected'),
     ('expired', 'Expired'),
 ]
+_lt = LazyTranslate('odoo.addons.industry360_vehicle_deals')
+DEFAULT_ITEMS = (_lt('Exterior body and paint'), _lt('Interior and seats'), _lt('Engine and gearbox'),
+                 _lt('Tyres and brakes'), _lt('Electrical and air conditioning'), _lt('Service history and documents'))
 VALUE_FIELDS = {'offered_value', 'odometer', 'vin', 'make', 'model', 'year', 'colour'}
 STATE_CTX = 'i360_tradein_state'
 
@@ -140,11 +145,8 @@ class VehicleTradein(models.Model):
         users = group.sudo().all_user_ids.filtered(
             lambda u: self.company_id in u.company_ids and u.active and not u.share and u.id != 1)
         if users:
-            self.sudo().activity_schedule(
-                'mail.mail_activity_data_todo', user_id=users[:1].id,
-                summary=_('Approve trade-in %s', self.name),
-                note=_('%(make)s %(model)s, offered %(value)s.', make=self.make, model=self.model,
-                       value=self.offered_value))
+            activity_for(self, users[:1], T_TRADEIN_SUMMARY, T_TRADEIN_NOTE, name=self.name, make=self.make,
+                         model=self.model, value=money(self.currency_id, self.offered_value))
 
     def action_approve(self):
         self._i360_require(('evaluated',))
@@ -164,7 +166,7 @@ class VehicleTradein(models.Model):
                     tradein._i360_set(vals)
                     tradein.message_post(body=_(
                         'Approved by %(user)s. The value is above %(threshold)s: a General Manager must also '
-                        'approve.', user=user.name, threshold=tradein.company_id.i360_tradein_gm_threshold))
+                        'approve.', user=user.name, threshold=tradein.currency_id.format(tradein.company_id.i360_tradein_gm_threshold)))
                     continue
             vals.update({'state': 'approved', 'approved_value': tradein.offered_value,
                          'approval_date': fields.Datetime.now()})
@@ -222,7 +224,7 @@ class VehicleTradein(models.Model):
             template = Template.create({
                 'name': name, 'type': 'consu', 'is_storable': True, 'tracking': 'serial',
                 'is_vehicle': True, 'i360_is_used': True, 'categ_id': category.id, 'sale_ok': True,
-                'purchase_ok': False, 'taxes_id': [(5, 0, 0)], 'supplier_taxes_id': [(5, 0, 0)],
+                'purchase_ok': False, 'list_price': 0.0, 'taxes_id': [(5, 0, 0)], 'supplier_taxes_id': [(5, 0, 0)],
                 'lot_valuated': True, 'company_id': False,
             })
         return template.product_variant_id
@@ -285,7 +287,8 @@ class VehicleTradein(models.Model):
             tradein._i360_set({'state': 'received', 'lot_id': lot.id, 'picking_id': picking.id, 'bill_id': bill.id})
             tradein.message_post(body=_(
                 'Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared (not posted, FR-07).',
-                location=location.display_name, value=tradein.approved_value, bill=bill.display_name))
+                location=location.display_name, value=tradein.currency_id.format(tradein.approved_value),
+                bill=bill.display_name))
         return True
 
     def action_view_lot(self):
@@ -313,20 +316,31 @@ class VehicleTradeinCondition(models.Model):
 
     tradein_id = fields.Many2one('industry360.vehicle.tradein', required=True, ondelete='cascade', index=True)
     sequence = fields.Integer(default=10)
-    name = fields.Char(string='Item', required=True)
+    name = fields.Char(string='Item', required=True, translate=True)
     result = fields.Selection([('ok', 'OK'), ('issue', 'Issue')], string='Result', default='ok', required=True)
     note = fields.Char(string='Note')
     attachment_ids = fields.Many2many('ir.attachment', 'i360_tradein_condition_attachment_rel', 'line_id',
                                       'attachment_id', string='Photos')
 
     def write(self, vals):
-        if self.tradein_id.filtered(lambda t: t.state not in ('draft', 'evaluated')):
+        if self.tradein_id.filtered(lambda t: t.state not in ('draft', 'evaluated')) \
+                and not self.env.context.get('i360_condition_translation'):
             raise UserError(_('The condition checklist can only change before the trade-in is approved.'))
         return super().write(vals)
 
-    DEFAULT_ITEMS = ('Exterior body and paint', 'Interior and seats', 'Engine and gearbox', 'Tyres and brakes',
-                     'Electrical and air conditioning', 'Service history and documents')
-
     @api.model
     def _i360_default_lines(self):
-        return [(0, 0, {'sequence': i, 'name': name}) for i, name in enumerate(self.DEFAULT_ITEMS)]
+        """The seeded condition items, in every installed language (v0.8.1: the name is translatable)."""
+        return [(0, 0, {'sequence': i, 'name': term._translate('en_US')}) for i, term in enumerate(DEFAULT_ITEMS)]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        seeds = {term._translate('en_US'): term for term in DEFAULT_ITEMS}
+        langs = [code for code, _name in self.env['res.lang'].get_installed() if code != 'en_US']
+        for line in lines:
+            term = seeds.get(line.with_context(lang='en_US').name)
+            if term:
+                line.with_context(i360_condition_translation=True).update_field_translations(
+                    'name', {code: term._translate(code) for code in langs})
+        return lines
