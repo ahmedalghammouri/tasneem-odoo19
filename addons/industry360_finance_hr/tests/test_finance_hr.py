@@ -1,5 +1,7 @@
 import base64
 
+from dateutil.relativedelta import relativedelta
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
@@ -136,9 +138,18 @@ class TestFinanceHr(Industry360DealCase):
         """FH-04 (FIN-10): seeded tasks with live figures; Close Month refused while tasks are open and for
         non-finance managers; closing sets the lock date."""
         _picking, _lots = self._receive([(make_vin(88201), 70000.0)])
+        # A database with demo data already has this month's checklist: start from a clean month.
+        self.env['industry360.month.close'].search([('company_id', '=', self.company.id)]).unlink()
         close = self.env['industry360.month.close'].with_user(self.accountant).create(
             {'company_id': self.company.id, 'date_from': fields.Date.today()})
         self.assertEqual(len(close.task_ids), 9)
+        self.env['res.lang']._activate_lang('ar_001')
+        close_ar = self.env['industry360.month.close'].create(
+            {'company_id': self.company.id, 'date_from': fields.Date.today().replace(day=1) - relativedelta(months=2)})
+        bank = close_ar.task_ids.filtered(lambda t: t.code == 'bank_reconciliation')
+        self.assertEqual(bank.with_context(lang='en_US').name, 'Bank reconciliation of every branch bank journal')
+        self.assertNotEqual(bank.with_context(lang='ar_001').name, bank.with_context(lang='en_US').name,
+                            'seeded tasks carry their Arabic')
         self.assertEqual(close.date_from.day, 1)
         landed = close.task_ids.filtered(lambda t: t.code == 'landed_costs')
         self.assertGreaterEqual(landed.live_count, 1, 'the receipt of this month has no landed cost')

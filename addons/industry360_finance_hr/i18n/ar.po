@@ -1,0 +1,939 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_finance_hr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 11:24+0000\n"
+"PO-Revision-Date: 2026-12-06 11:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "%s is already closed."
+msgstr "%s مغلق بالفعل."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_payment__i360_prepayment_age
+msgid "Age (days)"
+msgstr "العمر (أيام)"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__i360_balance
+msgid "Balance after Prepayments"
+msgstr "الرصيد بعد الدفعات المقدمة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Bank reconciliation of every branch bank journal"
+msgstr "تسوية بنكية لكل دفتر بنك في الفروع"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__company_id
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+msgid "Branch %s has no bank journal."
+msgstr "الفرع %s ليس له دفتر بنك."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_finance_reason_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__close_id
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Close Month"
+msgstr "إقفال الشهر"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Close the month and set the lock date to its last day?"
+msgstr "إقفال الشهر وتحديد تاريخ الإقفال بآخر يوم فيه؟"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_month_close__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__closed_by_id
+msgid "Closed by"
+msgstr "أقفله"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__closed_on
+msgid "Closed on"
+msgstr "تاريخ الإقفال"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__company_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_warehouse__i360_company_use_location_id
+msgid "Company Use Location"
+msgstr "موقع الاستخدام الداخلي"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Company use %s"
+msgstr "استخدام داخلي %s"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_lot__i360_asset_id
+msgid "Company-use Asset"
+msgstr "أصل الاستخدام الداخلي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_company_use_asset_model_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__i360_company_use_asset_model_id
+msgid "Company-use Vehicle Asset Model"
+msgstr "نموذج أصل سيارات الاستخدام الداخلي"
+
+#. module: industry360_finance_hr
+#: model:ir.actions.act_window,name:industry360_finance_hr.action_company_use_vehicles
+#: model:ir.ui.menu,name:industry360_finance_hr.menu_vm_company_use
+msgid "Company-use Vehicles"
+msgstr "سيارات الاستخدام الداخلي"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
+msgid "Company-use Vehicles (FIN-08)"
+msgstr "سيارات الاستخدام الداخلي (FIN-08)"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Company-use vehicle %(vin)s (%(model)s)"
+msgstr "سيارة استخدام داخلي %(vin)s (%(model)s)"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Company-use vehicle %(vin)s back in stock"
+msgstr "عادت سيارة الاستخدام الداخلي %(vin)s إلى المخزون"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+msgid "Confirm the purchase order before registering a supplier prepayment."
+msgstr "أكّد أمر الشراء قبل تسجيل دفعة مقدمة للمورد."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Counts"
+msgstr "يعدّ"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.actions.act_window,help:industry360_finance_hr.action_month_close
+msgid ""
+"Create one per company and month; the tasks and their live figures are added"
+" automatically."
+msgstr "أنشئ قائمة لكل شركة وشهر؛ تُضاف المهام وأرقامها الحية تلقائيًا."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__create_uid
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__create_date
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__order_id
+msgid "Deal"
+msgstr "الصفقة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__deal_count
+msgid "Deals"
+msgstr "الصفقات"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_list
+msgid "Delivered Deals"
+msgstr "الصفقات المسلّمة"
+
+#. module: industry360_finance_hr
+#: model:ir.actions.act_window,name:industry360_finance_hr.action_commission_report
+#: model:ir.model,name:industry360_finance_hr.model_industry360_commission_report
+#: model:ir.ui.menu,name:industry360_finance_hr.menu_vm_commission_report
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_pivot
+msgid "Delivered Deals per Salesperson"
+msgstr "الصفقات المسلّمة لكل مندوب مبيعات"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.actions.act_window,help:industry360_finance_hr.action_commission_report
+msgid ""
+"Delivered deals per salesperson and month, with the count, the total and the"
+" discount given. For the \"Sales Commission\" payslip input; nothing is "
+"calculated here."
+msgstr "الصفقات المسلّمة لكل مندوب مبيعات وشهر، مع العدد والإجمالي والخصم الممنوح. لإدخال «عمولة المبيعات» في قسيمة الراتب؛ لا يُحسب هنا شيء."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__delivery_date
+msgid "Delivered on"
+msgstr "تاريخ التسليم"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__month
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_search
+msgid "Delivery Month"
+msgstr "شهر التسليم"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__discount
+msgid "Discount Given"
+msgstr "الخصم الممنوح"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_move__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_payment__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_vehicle_reservation__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__done
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Done"
+msgstr "تم"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__done_by_id
+msgid "Done by"
+msgstr "أتمّه"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__done_on
+msgid "Done on"
+msgstr "تاريخ الإتمام"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__attachment_ids
+msgid "Evidence"
+msgstr "الإثبات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid ""
+"Handle the asset (sale or disposal) in standard Odoo. Reason: %(reason)s"
+msgstr "عالج الأصل (بيع أو استبعاد) في أودو القياسي. السبب: %(reason)s"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__i360_prepayment_count
+msgid "I360 Prepayment Count"
+msgstr "عدد الدفعات المقدمة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_move__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_payment__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_vehicle_reservation__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_lot__id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_warehouse__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_industry360_month_close__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "عند التحديد، تتطلب الرسائل الجديدة انتباهك."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_industry360_month_close__message_has_error
+#: model:ir.model.fields,help:industry360_finance_hr.field_industry360_month_close__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "عند التحديد، توجد رسائل بها خطأ في التسليم."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_stock_lot__i360_company_use
+msgid "In Company Use"
+msgstr "في الاستخدام الداخلي"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_vm_vehicle_form_inherit_company_use
+msgid "In company use: this vehicle cannot be reserved or sold. Asset:"
+msgstr "في الاستخدام الداخلي: لا يمكن حجز هذه السيارة أو بيعها. الأصل:"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_account_move
+msgid "Journal Entry"
+msgstr "القيد المحاسبي"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Landed costs posted for every received VIN"
+msgstr "ترحيل التكاليف الإضافية لكل رقم هيكل مستلم"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__write_uid
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__write_date
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Live"
+msgstr "حي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__live_count
+msgid "Live Figure"
+msgstr "الرقم الحي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__live_label
+msgid "Live Figure Means"
+msgstr "معنى الرقم الحي"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Lock date set"
+msgstr "تحديد تاريخ الإقفال"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__lot_id
+msgid "Lot"
+msgstr "رقم الهيكل"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الهيكل"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__date_from
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__date_to
+msgid "Month End"
+msgstr "نهاية الشهر"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Month closed by %(user)s; lock date set to %(date)s."
+msgstr "أقفل %(user)s الشهر؛ تاريخ الإقفال %(date)s."
+
+#. module: industry360_finance_hr
+#: model:ir.actions.act_window,name:industry360_finance_hr.action_month_close
+#: model:ir.ui.menu,name:industry360_finance_hr.menu_month_close
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_list
+msgid "Month-end Close"
+msgstr "إقفال نهاية الشهر"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_industry360_month_close
+msgid "Month-end Close Checklist"
+msgstr "قائمة إقفال نهاية الشهر"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_industry360_month_close_task
+msgid "Month-end Close Task"
+msgstr "مهمة إقفال نهاية الشهر"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_vm_vehicle_form_inherit_company_use
+msgid "Move to Company Use"
+msgstr "نقل إلى الاستخدام الداخلي"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid ""
+"Moved to company use by %(user)s (%(picking)s); draft asset %(asset)s at "
+"%(cost)s. Nothing posted."
+msgstr "نقلها %(user)s إلى الاستخدام الداخلي (%(picking)s)؛ أصل مسودة %(asset)s بقيمة %(cost)s. لم يُرحّل شيء."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.actions.act_window,help:industry360_finance_hr.action_month_close
+msgid "No month-end checklist yet"
+msgstr "لا توجد قائمة إقفال بعد"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_payment__i360_prepayment_open
+msgid "Not yet applied"
+msgstr "غير مطبّق بعد"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_industry360_month_close__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_industry360_month_close__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Odoo cannot count this task."
+msgstr "لا يستطيع أودو عدّ هذه المهمة."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid ""
+"Only a Vehicle Manager can return a company-use vehicle to stock for sale."
+msgstr "لا يعيد سيارة الاستخدام الداخلي إلى مخزون البيع إلا مدير السيارات."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid ""
+"Only a Vehicle Manager or an accountant can move a vehicle to company use."
+msgstr "لا ينقل السيارة إلى الاستخدام الداخلي إلا مدير السيارات أو المحاسب."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+msgid "Only an accountant can post a supplier prepayment."
+msgstr "لا يرحّل الدفعة المقدمة للمورد إلا المحاسب."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Only an available vehicle can move to company use (%s)."
+msgstr "لا تُنقل إلى الاستخدام الداخلي إلا سيارة متاحة (%s)."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Only the finance manager can close a month."
+msgstr "لا يقفل الشهر إلا المدير المالي."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_month_close__state__open
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Open deposits and deposits needing a decision reviewed"
+msgstr "مراجعة العرابين المفتوحة والعرابين التي تحتاج إلى قرار"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Open supplier prepayments reviewed"
+msgstr "مراجعة الدفعات المقدمة المفتوحة للموردين"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Open the list"
+msgstr "فتح القائمة"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Payroll posted"
+msgstr "ترحيل الرواتب"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_company_use_asset_model_id
+#: model:ir.model.fields,help:industry360_finance_hr.field_res_config_settings__i360_company_use_asset_model_id
+msgid ""
+"Pending the accountant (FIN-08): the asset model used for vehicles moved to "
+"company use. While empty, \"Move to Company Use\" is refused."
+msgstr "بانتظار المحاسب (FIN-08): نموذج الأصل لسيارات الاستخدام الداخلي. طالما هو فارغ يُرفض «نقل إلى الاستخدام الداخلي»."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
+msgid ""
+"Pending the accountant: the asset model for vehicles moved to company use. "
+"While empty, Move to Company Use is refused."
+msgstr "بانتظار المحاسب: نموذج الأصل لسيارات الاستخدام الداخلي. طالما هو فارغ يُرفض النقل إلى الاستخدام الداخلي."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Please give a reason."
+msgstr "يرجى ذكر السبب."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__i360_prepaid
+msgid "Prepaid"
+msgstr "المدفوع مقدمًا"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+msgid "Prepayment %s"
+msgstr "دفعة مقدمة %s"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__i360_prepaid_open
+msgid "Prepayment not yet applied"
+msgstr "الدفعة المقدمة غير المطبّقة"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.purchase_order_form_inherit_prepayment
+msgid "Prepayments"
+msgstr "الدفعات المقدمة"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.actions.act_window,help:industry360_finance_hr.action_supplier_prepayments
+msgid ""
+"Prepayments to suppliers by supplier and branch, with the part not yet "
+"applied to a bill and its age."
+msgstr "الدفعات المقدمة للموردين حسب المورد والفرع، مع الجزء غير المطبّق على فاتورة وعمره."
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_account_payment__i360_purchase_order_id
+msgid "Purchase Order (prepayment)"
+msgstr "أمر الشراء (دفعة مقدمة)"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.purchase_order_form_inherit_prepayment
+msgid "Register Supplier Prepayment"
+msgstr "تسجيل دفعة مقدمة للمورد"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__required
+msgid "Required"
+msgstr "مطلوب"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__open_required
+msgid "Required Tasks Open"
+msgstr "مهام مطلوبة مفتوحة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__responsible_id
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_industry360_finance_reason_wizard
+msgid "Return a Company-use Vehicle to Stock"
+msgstr "إعادة سيارة استخدام داخلي إلى المخزون"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_finance_reason_wizard_form
+msgid "Return to Stock"
+msgstr "إعادة إلى المخزون"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_vm_vehicle_form_inherit_company_use
+msgid "Return to Stock for Sale"
+msgstr "إعادة إلى مخزون البيع"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Return to stock %s"
+msgstr "إعادة إلى المخزون %s"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid ""
+"Returned to stock for sale by %(user)s (%(picking)s). Reason: %(reason)s"
+msgstr "أعادها %(user)s إلى مخزون البيع (%(picking)s). السبب: %(reason)s"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في إرسال الرسائل النصية"
+
+#. module: industry360_finance_hr
+#: model:hr.payslip.input.type,name:industry360_finance_hr.input_type_sales_commission
+msgid "Sales Commission"
+msgstr "عمولة المبيعات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__user_id
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_search
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+msgid "Supplier Prepayment"
+msgstr "دفعة مقدمة للمورد"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+#: model:ir.actions.act_window,name:industry360_finance_hr.action_supplier_prepayments
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_purchase_order__i360_prepayment_ids
+#: model:ir.ui.menu,name:industry360_finance_hr.menu_supplier_prepayments
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.purchase_order_form_inherit_prepayment
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_supplier_prepayment_list
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_supplier_prepayment_pivot
+msgid "Supplier Prepayments"
+msgstr "الدفعات المقدمة للموردين"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__name
+msgid "Task"
+msgstr "المهمة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__task_ids
+msgid "Tasks"
+msgstr "المهام"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Tasks are a draft, to be confirmed by the accountant."
+msgstr "المهام مسودة، بانتظار تأكيد المحاسب."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_finance_reason_wizard_form
+msgid ""
+"The accountant gets an activity to handle the asset (sale or disposal) in "
+"standard Odoo. Nothing is posted automatically."
+msgstr "يحصل المحاسب على نشاط لمعالجة الأصل (بيع أو استبعاد) في أودو القياسي. لا يُرحّل شيء تلقائيًا."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid ""
+"The asset model for company-use vehicles is not set for %s (pending the "
+"accountant, FIN-08). Ask the accountant to set it in Settings."
+msgstr "نموذج أصل سيارات الاستخدام الداخلي غير محدد لـ %s (بانتظار المحاسب، FIN-08). اطلب من المحاسب تحديده في الإعدادات."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid ""
+"The month cannot be closed while required tasks are open:\n"
+"%s"
+msgstr "لا يمكن إقفال الشهر والمهام المطلوبة مفتوحة:\n%s"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "The month is closed."
+msgstr "الشهر مغلق."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_vm_vehicle_form_inherit_company_use
+msgid ""
+"The vehicle leaves the saleable stock and a draft asset is prepared at its "
+"cost. Continue?"
+msgstr "تخرج السيارة من مخزون البيع ويُعد أصل مسودة بتكلفتها. متابعة؟"
+
+#. module: industry360_finance_hr
+#: model:ir.model.constraint,message:industry360_finance_hr.constraint_industry360_month_close_month_unique
+msgid "There is already a checklist for this month."
+msgstr "توجد قائمة لهذا الشهر بالفعل."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__amount_total
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.purchase_order_form_inherit_prepayment
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_list
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_supplier_prepayment_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__amount_untaxed
+msgid "Total (untaxed)"
+msgstr "الإجمالي (دون ضريبة)"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Undo"
+msgstr "تراجع"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Use \"Move to Company Use\" or \"Return to Stock for Sale\"."
+msgstr "استخدم «نقل إلى الاستخدام الداخلي» أو «إعادة إلى مخزون البيع»."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Use the Done button."
+msgstr "استخدم زر «تم»."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "VAT return draft prepared"
+msgstr "إعداد مسودة إقرار ضريبة القيمة المضافة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "VIN valuation agreed with the stock account"
+msgstr "مطابقة تقييم أرقام الهياكل مع حساب المخزون"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "VINs in transit"
+msgstr "أرقام هياكل قيد النقل"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Vehicle %s is in company use: it cannot be reserved or sold."
+msgstr "السيارة %s في الاستخدام الداخلي: لا يمكن حجزها أو بيعها."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "Vehicle %s is not in stock."
+msgstr "السيارة %s غير موجودة في المخزون."
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_industry360_vehicle_reservation
+msgid "Vehicle Reservation"
+msgstr "حجز سيارة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_stock_warehouse__i360_company_use_location_id
+msgid "Vehicles in company use: outside the saleable stock of the branch."
+msgstr "سيارات الاستخدام الداخلي: خارج مخزون البيع في الفرع."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Vehicles in transit between branches reviewed"
+msgstr "مراجعة السيارات قيد النقل بين الفروع"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_stock_warehouse
+msgid "Warehouse"
+msgstr "المستودع"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_industry360_month_close__website_message_ids
+msgid "Website communication history"
+msgstr "سجل التواصل عبر الموقع"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_finance_reason_wizard_form
+msgid "Why?"
+msgstr "لماذا؟"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "difference between VIN valuation and the stock account"
+msgstr "الفرق بين تقييم أرقام الهياكل وحساب المخزون"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/purchase.py:0
+msgid "i360_purchase_order_id"
+msgstr "أمر الشراء"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "id"
+msgstr "المعرّف"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "is_vehicle"
+msgstr "سيارة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "open deposits"
+msgstr "عرابين مفتوحة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "open supplier prepayments"
+msgstr "دفعات مقدمة مفتوحة للموردين"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "received VINs without landed cost"
+msgstr "أرقام هياكل مستلمة دون تكاليف إضافية"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "unreconciled bank lines"
+msgstr "سطور بنك غير مسوّاة"

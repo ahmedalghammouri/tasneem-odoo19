@@ -3,20 +3,32 @@ from dateutil.relativedelta import relativedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.tools.translate import LazyTranslate
+
 from .res_company import FINANCE_MANAGER_GROUP
 
-# Seeded tasks, draft, to be confirmed by the accountant: (code, name, required)
+_lt = LazyTranslate('odoo.addons.industry360_finance_hr')
+# Seeded tasks, draft, to be confirmed by the accountant: (code, name, required). Names are written in every
+# installed language.
 SEED_TASKS = [
-    ('bank_reconciliation', 'Bank reconciliation of every branch bank journal', True),
-    ('deposits', 'Open deposits and deposits needing a decision reviewed', True),
-    ('landed_costs', 'Landed costs posted for every received VIN', True),
-    ('in_transit', 'Vehicles in transit between branches reviewed', True),
-    ('vin_valuation', 'VIN valuation agreed with the stock account', True),
-    ('prepayments', 'Open supplier prepayments reviewed', True),
-    ('payroll', 'Payroll posted', True),
-    ('vat', 'VAT return draft prepared', True),
-    ('lock_date', 'Lock date set', False),
+    ('bank_reconciliation', _lt('Bank reconciliation of every branch bank journal'), True),
+    ('deposits', _lt('Open deposits and deposits needing a decision reviewed'), True),
+    ('landed_costs', _lt('Landed costs posted for every received VIN'), True),
+    ('in_transit', _lt('Vehicles in transit between branches reviewed'), True),
+    ('vin_valuation', _lt('VIN valuation agreed with the stock account'), True),
+    ('prepayments', _lt('Open supplier prepayments reviewed'), True),
+    ('payroll', _lt('Payroll posted'), True),
+    ('vat', _lt('VAT return draft prepared'), True),
+    ('lock_date', _lt('Lock date set'), False),
 ]
+LIVE_LABELS = {
+    'bank_reconciliation': _lt('unreconciled bank lines'),
+    'deposits': _lt('open deposits'),
+    'in_transit': _lt('VINs in transit'),
+    'landed_costs': _lt('received VINs without landed cost'),
+    'prepayments': _lt('open supplier prepayments'),
+    'vin_valuation': _lt('difference between VIN valuation and the stock account'),
+}
 
 
 class MonthClose(models.Model):
@@ -57,9 +69,16 @@ class MonthClose(models.Model):
         for vals in vals_list:
             if vals.get('date_from'):
                 vals['date_from'] = fields.Date.to_date(vals['date_from']).replace(day=1)
-            vals.setdefault('task_ids', [(0, 0, {'code': code, 'name': name, 'required': required, 'sequence': i})
+            vals.setdefault('task_ids', [(0, 0, {'code': code, 'name': name._translate('en_US'), 'required': required,
+                                                 'sequence': i})
                                          for i, (code, name, required) in enumerate(SEED_TASKS)])
-        return super().create(vals_list)
+        closes = super(MonthClose, self.with_context(lang='en_US')).create(vals_list)
+        seeds = {code: name for code, name, _required in SEED_TASKS}
+        langs = [code for code, _name in self.env['res.lang'].get_installed() if code != 'en_US']
+        for task in closes.task_ids.filtered(lambda t: t.code in seeds):
+            task.with_context(i360_close_task=True).update_field_translations(
+                'name', {lang: seeds[task.code]._translate(lang) for lang in langs})
+        return closes.with_env(self.env)
 
     def action_close_month(self):
         if not self.env.user.has_group(FINANCE_MANAGER_GROUP):
@@ -91,7 +110,7 @@ class MonthCloseTask(models.Model):
     company_id = fields.Many2one(related='close_id.company_id', store=True)
     sequence = fields.Integer(default=10)
     code = fields.Char(readonly=True)
-    name = fields.Char(string='Task', required=True)
+    name = fields.Char(string='Task', required=True, translate=True)
     required = fields.Boolean(string='Required', default=True)
     responsible_id = fields.Many2one('res.users', string='Responsible')
     done = fields.Boolean(string='Done', readonly=True)

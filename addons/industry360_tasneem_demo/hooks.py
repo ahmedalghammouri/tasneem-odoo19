@@ -147,6 +147,7 @@ class Demo:
         return pdi
 
     def ready(self, lot):
+        self.complete_checklists(lot._i360_sale_reservation().sale_order_id)
         errors = lot._i360_handover_gate_errors()
         if errors:
             # In development ZATCA is not onboarded, so cleared invoices cannot exist.
@@ -165,8 +166,21 @@ class Demo:
             'doc_owner_manual': True, 'doc_tax_invoice': True,
             'employee_signature': FAKE_SIGNATURE, 'customer_signature': FAKE_SIGNATURE,
         })
+        self.complete_checklists(handover.sale_order_id)
         handover.action_validate()
         return handover
+
+    def complete_checklists(self, order):
+        """With the Deals module, the deal's document and handover items are completed (synthetic evidence)."""
+        if not order or 'i360_checklist_line_ids' not in order._fields:
+            return
+        order._i360_checklist_generate()
+        attachment = self.env['ir.attachment'].sudo().create({
+            'name': 'synthetic-evidence.pdf', 'datas': FAKE_PDF, 'mimetype': 'application/pdf'})
+        for line in order.sudo().i360_checklist_line_ids.filtered(lambda l: l.applicable and not l.done):
+            if line.attachment_required:
+                line.attachment_ids = [Command.link(attachment.id)]
+            line.action_mark_done()
 
     def customer_return(self, picking, lot):
         wizard = self.env['stock.return.picking'].with_context(

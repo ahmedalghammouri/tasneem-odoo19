@@ -6,6 +6,8 @@ from odoo import api, fields, models
 from .hooks import Demo, vin
 
 JOBS = ['Sales Consultant', 'Vehicle Cashier', 'PDI Inspector', 'Service Advisor']
+JOBS_AR = {'Sales Consultant': 'مستشار مبيعات', 'Vehicle Cashier': 'أمين صندوق السيارات',
+           'PDI Inspector': 'فاحص ما قبل التسليم', 'Service Advisor': 'مستشار خدمة'}
 
 
 class ResCompanyFin(models.Model):
@@ -77,8 +79,10 @@ class ResCompanyFin(models.Model):
         for branch in (demo.khb, demo.ahs):
             for name in JOBS:
                 if not Job.search_count([('name', '=', name), ('company_id', '=', branch.id)]):
-                    Job.create({'name': name, 'company_id': branch.id, 'no_of_recruitment': 1,
-                                'description': '<p>Draft position (synthetic), to be confirmed by Tasneem HR.</p>'})
+                    job = Job.with_context(lang='en_US').create({
+                        'name': name, 'company_id': branch.id, 'no_of_recruitment': 1,
+                        'description': '<p>Draft position (synthetic), to be confirmed by Tasneem HR.</p>'})
+                    job.update_field_translations('name', {'ar_001': JOBS_AR[name]})
         if 'hr.appraisal.template' in env:
             env['hr.appraisal.template'].sudo().create({
                 'description': 'Dealership staff appraisal (draft, synthetic)', 'company_id': demo.main.id,

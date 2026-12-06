@@ -62,8 +62,25 @@ class ResCompanyDeals(models.Model):
             dep.with_user(cashier).with_context(allowed_company_ids=order.company_id.ids).action_confirm_receipt()
             return dep
 
+        used = set()
+
+        def pick(warehouse, vin):
+            """The preferred VIN if it is available in that branch, else another available vehicle there (a fresh
+            install leaves one demo vehicle in transit)."""
+            def available(candidate):
+                quants = candidate.quant_ids.filtered(
+                    lambda q: q.quantity > 0 and q.location_id.usage == 'internal'
+                    and q.location_id.warehouse_id == warehouse)
+                return candidate.commercial_state == 'available' and quants and candidate.id not in used
+            choice = lot.get(vin)
+            if not (choice and available(choice)):
+                choice = Lot.search([('is_vehicle', '=', True), ('commercial_state', '=', 'available')]) \
+                    .filtered(available)[:1]
+            used.add(choice.id)
+            return choice
+
         def quote(company, warehouse, customer, vin, price, lines=(), ref=None, user=None):
-            order = demo.quotation(company, warehouse, customer, lot[vin], price)
+            order = demo.quotation(company, warehouse, customer, pick(warehouse, vin), price)
             order.write({'client_order_ref': ref, 'user_id': (user or admin).id,
                          'order_line': [Command.create(dict(vals)) for vals in lines]})
             return order
@@ -104,7 +121,7 @@ class ResCompanyDeals(models.Model):
         deal_c.with_user(admin).action_confirm()
         invoice_c = demo.invoice(deal_c)
         demo.pay_balance(invoice_c)
-        demo.pdi(lot['TSNDM000000001004'])
+        demo.pdi(deal_c.i360_deal_lot_id)
         docs = deal_c.i360_doc_line_ids.filtered(lambda l: l.applicable)
         for line in docs[:2]:
             line.sudo().attachment_ids = [Command.link(self._i360_demo_attachment(env, line.name, FAKE_PDF,
@@ -124,7 +141,7 @@ class ResCompanyDeals(models.Model):
         financing.action_approve()
         deal_d.with_user(admin).action_confirm()
         demo.invoice(deal_d)
-        demo.pdi(lot['TSNDM000000001006'])
+        demo.pdi(deal_d.i360_deal_lot_id)
         for line in deal_d.i360_doc_line_ids.filtered(lambda l: l.applicable):
             if line.attachment_required:
                 line.sudo().attachment_ids = [Command.link(self._i360_demo_attachment(env, line.name, FAKE_PDF,

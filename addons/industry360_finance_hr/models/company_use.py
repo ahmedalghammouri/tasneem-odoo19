@@ -1,11 +1,17 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.tools.translate import LazyTranslate
+
+from odoo.addons.industry360_vehicle_deals.models.i18n import activity_for
 from odoo.addons.industry360_vehicle_deals.models.res_company import MANAGER_GROUP
 
 from .res_company import ACCOUNTANT_GROUP, FINANCE_MANAGER_GROUP
 
 USE_CTX = 'i360_company_use_engine'
+_lt = LazyTranslate('odoo.addons.industry360_finance_hr')
+T_BACK_SUMMARY = _lt('Company-use vehicle %(vin)s back in stock')
+T_BACK_NOTE = _lt('Handle the asset (sale or disposal) in standard Odoo. Reason: %(reason)s')
 
 
 class StockLot(models.Model):
@@ -87,10 +93,8 @@ class StockLot(models.Model):
             accountant = self.env.ref(FINANCE_MANAGER_GROUP).sudo().all_user_ids.filtered(
                 lambda u: company in u.company_ids and u.active and not u.share and u.id != 1)[:1] or self.env.user
             target = asset.sudo() if asset else lot.sudo()
-            target.activity_schedule(
-                'mail.mail_activity_data_todo', user_id=accountant.id,
-                summary=_('Company-use vehicle %s back in stock', lot.name),
-                note=_('Handle the asset (sale or disposal) in standard Odoo. Reason: %s', reason))
+            # In the accountant's language (as all activities since v0.8.1).
+            activity_for(target, accountant, T_BACK_SUMMARY, T_BACK_NOTE, vin=lot.name, reason=reason)
             lot.sudo().with_context(**{USE_CTX: True}).write({'i360_company_use': False})
             lot.sudo().message_post(body=_('Returned to stock for sale by %(user)s (%(picking)s). Reason: %(reason)s',
                                            user=self.env.user.name, picking=picking.name, reason=reason))

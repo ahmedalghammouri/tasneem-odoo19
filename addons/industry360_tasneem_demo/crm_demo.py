@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 
-from .hooks import FAKE_SIGNATURE, Demo, vin
+from .hooks import FAKE_PDF, FAKE_SIGNATURE, Demo, vin
 
 AGE_DAYS = {  # VIN: days since the receipt (synthetic)
     'TSNDM000000001002': 40, 'TSNDM000000001004': 75, 'TSNDM000000001005': 120, 'TSNDM000000002002': 200,
@@ -69,7 +69,8 @@ class ResCompanyCrm(models.Model):
         today = fields.Datetime.to_datetime(fields.Date.context_today(self))
         Drive = env['industry360.test.drive'].sudo()
         licence = {'licence_number': 'LIC-DEMO-0001 (synthetic)',
-                   'licence_expiry': fields.Date.context_today(self) + timedelta(days=400)}
+                   'licence_expiry': fields.Date.context_today(self) + timedelta(days=400),
+                   'licence_attachment': FAKE_PDF, 'licence_filename': 'licence-synthetic.pdf'}
 
         def drive(car, company, customer, user, hour, days=0, lead=None, **vals):
             start = today + timedelta(days=days, hours=hour)

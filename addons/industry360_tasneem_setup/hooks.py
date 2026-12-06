@@ -151,6 +151,15 @@ def _load_saudi_chart(env):
     _setup_inter_branch(env)
     env['res.company']._i360_setup_branch_accounting()
     env['product.template']._i360_assign_default_taxes()
+    _setup_service_teams(env)
+
+
+def _setup_service_teams(env):
+    """The branch logistics teams need the branch companies: on a fresh install the service module may load
+    before this one, so they are created here too once everything is installed (idempotent)."""
+    Team = env.get('helpdesk.team')
+    if Team is not None and hasattr(Team, '_i360_setup_service_teams'):
+        Team._i360_setup_service_teams()
 
 
 def post_init_hook(env):
@@ -167,3 +176,4 @@ def post_init_hook(env):
     else:
         _setup_inter_branch(env)
         env['res.company']._i360_setup_branch_accounting()
+        _setup_service_teams(env)
