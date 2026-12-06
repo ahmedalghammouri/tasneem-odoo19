@@ -2,6 +2,41 @@
 
 Local tags only (nothing pushed). Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.9.0-local (2026-12-06)
+Phase 4, new addon `industry360_finance_hr` (finance and HR gaps). No screenshots (on GEMY's instruction,
+the screen pass comes after all phases).
+- PUR-04 supplier prepayment: "Register Supplier Prepayment" on a confirmed PO prepares a draft outbound
+  vendor payment in the branch's own bank journal, linked to the PO (purchase user); only an accountant
+  posts it. The PO shows prepaid, not yet applied and balance; posting a bill of the PO reconciles the
+  prepayment with it (a partial bill takes what it needs, the rest stays open). Purchase > Reporting >
+  Supplier Prepayments (by supplier and branch, open part, age).
+- FIN-08 company use: "Move to Company Use" (Vehicle Manager or accountant) moves the VIN to the branch
+  Company Use location (outside saleable stock) and prepares a draft asset at the VIN's value with the
+  asset model of the settings; refused while that model is empty (pending the accountant). A vehicle in
+  company use cannot be reserved or sold. "Return to Stock for Sale" (Vehicle Manager, reason) moves it
+  back and gives the accountant a To-Do on the asset, in the accountant's language. Nothing is posted.
+- FIN-10 month-end close (Accounting > Month-end Close): one checklist per company and month with nine
+  seeded tasks (draft, to be confirmed by the accountant; Arabic and English), responsible, done by/on,
+  evidence and note; live figures with a link to their list (unreconciled bank lines, open deposits, VINs
+  in transit, received VINs without landed cost, VIN valuation against the stock account, open supplier
+  prepayments). Close Month: finance manager only, refused while required tasks are open, sets the global
+  lock date.
+- HR-02 / HR-06: Recruitment and Appraisals installed (both in the local Enterprise checkout); branch
+  isolation by Odoo's company rules. Demo (tasneem_dev): four draft job positions per branch in English
+  and Arabic, one draft appraisal template.
+- PAY-05: payslip input type "Sales Commission" on the Saudi structure (no rate, no formula) and Vehicle
+  Management > Reporting > Delivered Deals per Salesperson (count, total, discount; calculates nothing).
+- Demo (tasneem_dev only): two prepaid POs (one billed and reconciled), a DEMO asset model marked "not for
+  production" with one company-use vehicle, this month's close checklist.
+- Fresh install fixes found by the clean-install check: the branch helpdesk teams are now created after the
+  branch companies exist (setup hook); the demo completes the deal checklists, attaches a synthetic licence
+  copy and picks vehicles that are available in the branch (one demo vehicle is still in transit on a
+  fresh install).
+- Tests: 6 new. Clean install of all modules without demo on a throwaway database: 155 passed, 0 failed.
+  Clean install with demo data also succeeds. Running the tests on the demo database fails one cost test
+  (TC-CST-05, demo receipts of the same spec change the average cost); tests are meant for a database
+  without demo data. Throwaway databases dropped.
+
 ## v0.8.1-local (2026-12-01)
 Patch: the coordinator's review of the Phase 2 and 3 screens (17 items).
 - Years shown without thousands separators (trade-in year in list, form and deal).

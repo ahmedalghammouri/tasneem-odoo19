@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_month_close_list" model="ir.ui.view">
+        <field name="name">industry360.month.close.list</field>
+        <field name="model">industry360.month.close</field>
+        <field name="arch" type="xml">
+            <list string="Month-end Close">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="date_from" widget="date"/>
+                <field name="open_required"/>
+                <field name="closed_by_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'closed'" decoration-warning="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_month_close_form" model="ir.ui.view">
+        <field name="name">industry360.month.close.form</field>
+        <field name="model">industry360.month.close</field>
+        <field name="arch" type="xml">
+            <form string="Month-end Close">
+                <header>
+                    <button name="action_close_month" type="object" string="Close Month" class="btn-primary"
+                            groups="account.group_account_manager" invisible="state != 'open'"
+                            confirm="Close the month and set the lock date to its last day?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state != 'open'">
+                    Tasks are a draft, to be confirmed by the accountant.
+                </div>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="state != 'open'"/>
+                            <field name="date_from" readonly="state != 'open'"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="open_required"/>
+                            <field name="closed_by_id" invisible="state != 'closed'"/>
+                            <field name="closed_on" invisible="state != 'closed'"/>
+                        </group>
+                    </group>
+                    <field name="task_ids" readonly="state != 'open'">
+                        <list editable="bottom" create="0" decoration-success="done">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name" width="320px"/>
+                            <field name="required"/>
+                            <field name="responsible_id" widget="many2one_avatar_user"/>
+                            <field name="live_count" string="Live" decoration-danger="live_count != 0"/>
+                            <field name="live_label" string="Counts"/>
+                            <button name="action_open_live" type="object" icon="fa-external-link" title="Open the list"
+                                    invisible="not live_label"/>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                            <field name="note"/>
+                            <field name="done" readonly="1"/>
+                            <field name="done_by_id" readonly="1" widget="many2one_avatar_user"/>
+                            <field name="done_on" readonly="1"/>
+                            <button name="action_done" type="object" string="Done" icon="fa-check" invisible="done"/>
+                            <button name="action_undo" type="object" string="Undo" icon="fa-undo" invisible="not done"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_month_close" model="ir.actions.act_window">
+        <field name="name">Month-end Close</field>
+        <field name="res_model">industry360.month.close</field>
+        <field name="path">month-end-close</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No month-end checklist yet</p>
+            <p>Create one per company and month; the tasks and their live figures are added automatically.</p>
+        </field>
+    </record>
+</odoo>

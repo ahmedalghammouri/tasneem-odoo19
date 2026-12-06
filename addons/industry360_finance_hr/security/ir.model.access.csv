@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_month_close_accountant,month close accountant,model_industry360_month_close,account.group_account_invoice,1,1,1,0
+access_month_close_manager,month close manager,model_industry360_month_close,account.group_account_manager,1,1,1,1
+access_month_close_task_accountant,month close task accountant,model_industry360_month_close_task,account.group_account_invoice,1,1,1,0
+access_month_close_task_manager,month close task manager,model_industry360_month_close_task,account.group_account_manager,1,1,1,1
+access_commission_report_manager,commission report vehicle manager,model_industry360_commission_report,industry360_automotive.group_vehicle_manager,1,0,0,0
+access_commission_report_payroll,commission report payroll,model_industry360_commission_report,hr_payroll.group_hr_payroll_user,1,0,0,0
+access_finance_reason_wizard,finance reason wizard,model_industry360_finance_reason_wizard,industry360_automotive.group_vehicle_manager,1,1,1,0

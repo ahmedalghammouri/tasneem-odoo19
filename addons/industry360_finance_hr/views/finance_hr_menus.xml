@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vm_company_use" name="Company-use Vehicles" parent="industry360_vehicle_management.menu_vm_vehicles_root"
+              action="action_company_use_vehicles" sequence="16"/>
+    <menuitem id="menu_vm_commission_report" name="Delivered Deals per Salesperson"
+              parent="industry360_vehicle_management.menu_vm_reporting" action="action_commission_report" sequence="4"
+              groups="industry360_automotive.group_vehicle_manager,hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_supplier_prepayments" name="Supplier Prepayments" parent="purchase.purchase_report_main"
+              action="action_supplier_prepayments" sequence="30"/>
+    <menuitem id="menu_month_close" name="Month-end Close" parent="account.menu_finance_entries"
+              action="action_month_close" sequence="90" groups="account.group_account_invoice"/>
+</odoo>

@@ -195,3 +195,8 @@ OVERRIDES['industry360_vehicle_deals'] = DEALS_OVERRIDES
 from ar_terms_crm import CRM, CRM_OVERRIDES  # noqa: E402
 AR.update({k: v for k, v in CRM.items() if k not in AR})
 OVERRIDES['industry360_vehicle_crm'] = CRM_OVERRIDES
+
+# Phase 4 (industry360_finance_hr).
+from ar_terms_fin import FIN, FIN_OVERRIDES  # noqa: E402
+AR.update({k: v for k, v in FIN.items() if k not in AR})
+OVERRIDES['industry360_finance_hr'] = FIN_OVERRIDES
