@@ -90,18 +90,37 @@ with sync_playwright() as p:
             go(pg, f'/odoo/test-drives/{drives["out"]}')
             snap(pg, 'T02', lang, '.o_statusbar_status')
         if want('T03'):
-            # Duplicating a booked test drive books the same car at the same time: the server refuses it.
-            go(pg, f'/odoo/test-drives/{drives["booked"]}')
-            pg.click('.o_cp_action_menus .dropdown-toggle')
-            settle(pg, 600)
-            pg.click('.o-dropdown-item:has(i.fa-clone), .dropdown-item:has(i.fa-clone)')
+            # A new booking of the same demo car for the same time: the server refuses it on save.
+            booked = rpc(pg, 'industry360.test.drive', 'read', [[drives['booked']],
+                         ['lot_id', 'date_start', 'date_end', 'company_id', 'licence_number', 'licence_expiry']])[0]
+            customer = rpc(pg, 'res.partner', 'search', [[['name', '=', 'Demo Customer 06 (synthetic)']]])[0]
+            go(pg, '/odoo/test-drives')
+            pg.evaluate('''(b) => odoo.__WOWL_DEBUG__.root.env.services.action.doAction({
+                type: 'ir.actions.act_window', res_model: 'industry360.test.drive', views: [[false, 'form']],
+                target: 'current', context: {default_lot_id: b.lot_id[0], default_partner_id: b.customer,
+                default_company_id: b.company_id[0], default_date_start: b.date_start, default_date_end: b.date_end,
+                default_licence_number: b.licence_number, default_licence_expiry: b.licence_expiry}})''',
+                        dict(booked, customer=customer))
+            settle(pg, 2000)
+            pg.click('.o_form_button_save')
             settle(pg, 2000)
             snap(pg, 'T03', lang, '.o_dialog .modal-content')
             pg.keyboard.press('Escape')
             settle(pg, 500)
+            try:
+                pg.click('.o_form_button_cancel', timeout=3000)
+            except Exception:
+                pass
         if want('T04'):
-            go(pg, f'/report/html/industry360_vehicle_crm.report_test_drive/{returned}')
-            snap(pg, 'T04', lang, '.i360_placeholder', full=True)
+            # The printed form follows the customer's language: an Arabic customer for the Arabic shot.
+            partner = rpc(pg, 'industry360.test.drive', 'read', [[returned], ['partner_id']])[0]['partner_id'][0]
+            old = rpc(pg, 'res.partner', 'read', [[partner], ['lang']])[0]['lang']
+            rpc(pg, 'res.partner', 'write', [[partner], {'lang': lang}])
+            try:
+                go(pg, f'/report/html/industry360_vehicle_crm.report_test_drive/{returned}')
+                snap(pg, 'T04', lang, '.i360_placeholder', full=True)
+            finally:
+                rpc(pg, 'res.partner', 'write', [[partner], {'lang': old}])
         if want('T05'):
             lead = rpc(pg, 'crm.lead', 'search', [[['name', '=', 'Sedan B test drive (synthetic)']]])[0]
             tall(pg, 1150)

@@ -9,6 +9,28 @@ EVALUATOR_GROUP = 'industry360_vehicle_deals.group_used_car_evaluator'
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
+    @api.model
+    def _i360_deals_upgrade_steps(self):
+        """v0.8.1 upgrade steps, idempotent: handover numbers, v0.4 handover check boxes into the checklist,
+        the owner's manual item code, Arabic of the seeded trade-in condition items."""
+        manual = self.env.ref('industry360_vehicle_deals.checklist_hnd_manual', raise_if_not_found=False)
+        if manual and not manual.code:
+            manual.sudo().code = 'doc_owner_manual'
+        Handover = self.env['industry360.vehicle.handover']
+        Handover._i360_number_existing()
+        Handover._i360_migrate_handover_documents()
+        Condition = self.env['industry360.vehicle.tradein.condition'].sudo()
+        from .tradein import DEFAULT_ITEMS
+        langs = [code for code, _name in self.env['res.lang'].get_installed() if code != 'en_US']
+        for term in DEFAULT_ITEMS:
+            english = term._translate('en_US')
+            for line in Condition.with_context(lang='en_US').search([('name', '=', english)]):
+                for code in langs:
+                    if line.with_context(lang=code).name == english:
+                        line.with_context(i360_condition_translation=True).update_field_translations(
+                            'name', {code: term._translate(code)})
+        return True
+
     # SAL-01. Pending Tasneem: until values are given, every discount needs a Vehicle Manager.
     i360_disc_sales_pct = fields.Float(
         string='Salesperson Discount Limit (%)', default=0.0,

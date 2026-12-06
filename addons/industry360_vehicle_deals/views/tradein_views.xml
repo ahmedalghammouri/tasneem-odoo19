@@ -10,7 +10,7 @@
                 <field name="sale_order_id"/>
                 <field name="make"/>
                 <field name="model"/>
-                <field name="year"/>
+                <field name="year" options="{'enable_formatting': false}"/>
                 <field name="vin" optional="show"/>
                 <field name="evaluator_id" optional="show"/>
                 <field name="offered_value" sum="Total"/>
@@ -73,7 +73,7 @@
                         <group string="Vehicle">
                             <field name="make" readonly="state not in ('draft', 'evaluated')"/>
                             <field name="model" readonly="state not in ('draft', 'evaluated')"/>
-                            <field name="year" readonly="state not in ('draft', 'evaluated')" options="{'format': false}"/>
+                            <field name="year" readonly="state not in ('draft', 'evaluated')" options="{'enable_formatting': false}"/>
                             <field name="colour" readonly="state not in ('draft', 'evaluated')"/>
                             <field name="vin" readonly="state not in ('draft', 'evaluated')" dir="ltr"/>
                             <field name="odometer" readonly="state not in ('draft', 'evaluated')"/>

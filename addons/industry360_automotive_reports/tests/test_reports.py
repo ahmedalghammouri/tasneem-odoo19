@@ -70,7 +70,7 @@ class TestReports(Industry360DealCase):
         financing = self.env['industry360.vehicle.financing'].create({
             'sale_order_id': order.id, 'provider_id': self.finance_bank.id,
             'application_number': 'APP-RPT-1', 'approved_amount': 80000.0,
-            'customer_down_payment': 20000.0, 'bank_po_number': 'BPO-RPT-0001'})
+            'customer_down_payment': 35000.0, 'bank_po_number': 'BPO-RPT-0001'})
         return order, deposit, financing
 
     def _render(self, report, records, lang):
@@ -168,9 +168,10 @@ class TestReports(Industry360DealCase):
         self.assertIn(self.lot.name, invoice.invoice_line_ids.name, 'VIN in the invoice line description')
         self._pay(invoice)
         self._passed_pdi(self.lot)
-        # The financing of this synthetic deal does not add up to the invoice (FNC-03 when the Deals
-        # module is installed): a manager override keeps the test on the printed record.
-        self.lot.action_i360_ready_for_handover(override_reason='Synthetic: report test')
+        # v0.8.1: the synthetic financing adds up (80,000 approved + 35,000 down payment = 115,000 invoice)
+        # and the checklists are completed, so no override is needed.
+        self._complete_checklists(order)
+        self.lot.action_i360_ready_for_handover()
         handover = self._handover(self.lot, self.lot.name)
         handover.action_validate()
         for lang in LANGS:

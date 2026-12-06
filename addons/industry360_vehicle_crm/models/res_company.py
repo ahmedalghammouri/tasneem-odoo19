@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools.translate import LazyTranslate
 
 DEFAULT_BUCKETS = '30,60,90,180'
 
@@ -12,22 +13,34 @@ def parse_buckets(text):
     return limits
 
 
-def bucket_labels(limits):
-    labels, low = [], 0
+_lt = LazyTranslate('odoo.addons.industry360_vehicle_crm')
+T_OVER = _lt('Over %s')
+
+
+def bucket_keys(limits):
+    """Bucket keys in order: '000-030', '031-060', ..., 'over-180' (zero-padded so they sort)."""
+    keys, low = [], 0
     for limit in limits:
-        labels.append('%s-%s' % (low, limit))
+        keys.append('%03d-%03d' % (low, limit))
         low = limit + 1
-    labels.append('>%s' % limits[-1])
-    return labels
+    keys.append('over-%03d' % limits[-1])
+    return keys
+
+
+def bucket_label(key, lang):
+    """'000-030' -> '0-30'; 'over-180' -> 'Over 180' / «أكثر من 180» (v0.8.1: no '>' that flips in RTL)."""
+    if key.startswith('over-'):
+        return T_OVER._translate(lang or 'en_US') % int(key[5:])
+    low, high = key.split('-')
+    return '%s-%s' % (int(low), int(high))
 
 
 def bucket_for(days, limits):
-    low = 0
-    for limit in limits:
+    keys = bucket_keys(limits)
+    for limit, key in zip(limits, keys):
         if days <= limit:
-            return '%s-%s' % (low, limit)
-        low = limit + 1
-    return '>%s' % limits[-1]
+            return key
+    return keys[-1]
 
 
 class ResCompany(models.Model):

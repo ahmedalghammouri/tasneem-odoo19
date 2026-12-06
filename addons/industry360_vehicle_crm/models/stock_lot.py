@@ -3,7 +3,7 @@ from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.industry360_vehicle_deals.models.res_company import MANAGER_GROUP
 
-from .res_company import bucket_for, parse_buckets
+from .res_company import DEFAULT_BUCKETS, bucket_for, bucket_keys, bucket_label, parse_buckets
 
 DEMO_CTX = 'i360_demo_car_engine'
 
@@ -18,11 +18,24 @@ class StockLot(models.Model):
     # Stock ageing (counted from the first receipt into the company; refreshed daily).
     i360_age_since = fields.Date(string='In the Company Since', readonly=True, copy=False)
     i360_age_days = fields.Integer(string='Age (days)', readonly=True, copy=False, aggregator='avg')
-    i360_age_bucket = fields.Char(string='Age Bucket', readonly=True, copy=False, index=True)
+    i360_age_bucket = fields.Selection('_i360_age_bucket_selection', string='Age Bucket', readonly=True, copy=False,
+                                       index=True)
     # Float (not Monetary): the pivot needs a stored currency to sum a Monetary; amounts are in SAR.
     i360_age_cost = fields.Float(string='Cost Tied Up', readonly=True, copy=False, aggregator='sum', digits=(16, 2),
                                  groups=MANAGER_GROUP)
     i360_spec_tmpl_id = fields.Many2one(related='product_id.product_tmpl_id', string='Model', store=True)
+
+    @api.model
+    def _i360_age_bucket_selection(self):
+        """Buckets of every company (they are a per-company setting), labels in the user's language."""
+        keys = set()
+        for text in set(self.env['res.company'].sudo().search([]).mapped('i360_age_buckets')) | {DEFAULT_BUCKETS}:
+            try:
+                keys.update(bucket_keys(parse_buckets(text)))
+            except ValueError:
+                continue
+        lang = self.env.lang or 'en_US'
+        return [(key, bucket_label(key, lang)) for key in sorted(keys, key=lambda k: (k.startswith('over'), k))]
 
     def _compute_i360_test_drive_count(self):
         for lot in self:

@@ -47,9 +47,12 @@
                 </tbody>
             </table>
         </xpath>
-        <xpath expr="//div[hasclass('i360_box')]" position="inside">
-            <t t-if="handover.i360_fitted_accessories"><br/><strong>Fitted accessories:</strong>
-                <span dir="auto" t-out="handover.i360_fitted_accessories"/></t>
+        <!-- v0.8.1: the v0.4 document check boxes and free-text accessories give way to the checklist above and
+             the fitted-accessory lines. -->
+        <xpath expr="//t[@t-if='handover.doc_registration']/ancestor::table" position="replace"/>
+        <xpath expr="//div[hasclass('i360_box')]" position="replace">
+            <div t-if="handover.i360_fitted_accessories" class="i360_box"><strong>Fitted accessories:</strong>
+                <span dir="auto" t-out="handover.i360_fitted_accessories"/></div>
         </xpath>
     </template>
 </odoo>

@@ -1,3 +1,4 @@
+import base64
 from datetime import timedelta
 
 from odoo import Command, fields
@@ -38,7 +39,8 @@ class TestVehicleCrm(Industry360DealCase):
         return self.env['industry360.test.drive'].with_user(user or self.seller).create(dict({
             'lot_id': lot.id, 'partner_id': self.customer.id, 'company_id': self.company.id,
             'date_start': start, 'date_end': start + timedelta(hours=hours),
-            'licence_number': 'LIC-0001', 'licence_expiry': fields.Date.today() + timedelta(days=200)}, **vals))
+            'licence_number': 'LIC-0001', 'licence_expiry': fields.Date.today() + timedelta(days=200),
+            'licence_attachment': base64.b64encode(b'%PDF synthetic licence')}, **vals))
 
     # -- demo cars --------------------------------------------------------------------
     def test_crm_01_demo_car(self):
@@ -178,7 +180,7 @@ class TestVehicleCrm(Industry360DealCase):
         """CRM-07: age in days from the first receipt into the company, in the configured buckets."""
         lot = self._lot()
         self.env['stock.lot']._cron_i360_ageing()
-        self.assertEqual(lot.i360_age_bucket, '0-30')
+        self.assertEqual(lot.i360_age_bucket, '000-030')
         line = self.env['stock.move.line'].search([('lot_id', '=', lot.id)], limit=1)
         old = fields.Datetime.now() - timedelta(days=95)
         if line:
@@ -188,10 +190,10 @@ class TestVehicleCrm(Industry360DealCase):
         self.env['stock.lot']._cron_i360_ageing()
         if line:
             self.assertEqual(lot.i360_age_days, 95)
-            self.assertEqual(lot.i360_age_bucket, '91-180')
+            self.assertEqual(lot.i360_age_bucket, '091-180')
         self.company.i360_age_buckets = '45,100'
         if line:
-            self.assertEqual(lot.i360_age_bucket, '46-100')
+            self.assertEqual(lot.i360_age_bucket, '046-100')
         with self.assertRaises(ValidationError):
             self.company.i360_age_buckets = '60,30'
         self.assertTrue(lot.with_user(self.manager).i360_age_cost >= 0)
@@ -209,3 +211,50 @@ class TestVehicleCrm(Industry360DealCase):
         visible = self.env['industry360.test.drive'].with_user(self.seller).search([])
         self.assertIn(mine, visible)
         self.assertNotIn(theirs, visible)
+
+    # -- v0.8.1 review fixes -----------------------------------------------------------------------
+    def test_crm_09_v081_drive_rules(self):
+        """CRM-09 (v0.8.1): licence copy required before Out; a duplicate gets a new number; the calendar title
+        shows the model and the customer; the follow-up is in the salesperson's language."""
+        self.env['res.lang']._activate_lang('ar_001')
+        car = self._demo_car()
+        start = fields.Datetime.now().replace(microsecond=0) + timedelta(hours=1)
+        drive = self._drive(car, start, licence_attachment=False)
+        with self.assertRaises(UserError):
+            drive.action_out()
+        copy = drive.copy({'date_start': start + timedelta(days=2), 'date_end': start + timedelta(days=2, hours=1)})
+        self.assertNotEqual(copy.name, drive.name)
+        self.assertTrue(copy.name.startswith('TD/'))
+        self.assertIn(self.customer.name, drive.display_name)
+        self.assertIn(self.vehicle_tmpl.name, drive.display_name)
+        self.seller.lang = 'ar_001'
+        drive.licence_attachment = base64.b64encode(b'%PDF synthetic licence')
+        drive.action_out()
+        drive.action_return()
+        activity = drive.activity_ids.filtered(lambda a: a.user_id == self.seller)
+        self.assertTrue(activity)
+        self.assertIn('متابعة', activity.summary, 'the follow-up is in Arabic for an Arabic salesperson')
+
+    def test_crm_10_v081_overview_deliveries_and_buckets(self):
+        """CRM-10 (v0.8.1): a handover dated this month counts in Deliveries this month; the last age bucket is
+        "Over 180" (no '>' that flips in Arabic)."""
+        _picking, lots = self._receive([(make_vin(77101, 'TSTCR'), 70000.0)])
+        lot = lots[make_vin(77101, 'TSTCR')]
+        order, _inv = self._sale(lot)
+        lot.with_user(self.manager).action_i360_ready_for_handover()
+        before = {t['key']: t for t in self.env['industry360.vehicle.overview'].with_user(self.manager)
+                  .get_overview()['tiles']}['delivered_month']['count']
+        self.env['industry360.vehicle.handover'].create({
+            'lot_id': lot.id, 'scanned_vin': lot.name, 'recipient_name': 'Synthetic', 'recipient_id_number': '1',
+            'employee_signature': base64.b64encode(b'sig'), 'customer_signature': base64.b64encode(b'sig')}
+        ).action_validate()
+        after = {t['key']: t for t in self.env['industry360.vehicle.overview'].with_user(self.manager)
+                 .get_overview()['tiles']}['delivered_month']['count']
+        self.assertEqual(after, before + 1)
+        self.env['res.lang']._activate_lang('ar_001')
+        labels_en = dict(self.env['stock.lot']._fields['i360_age_bucket']._description_selection(self.env))
+        labels_ar = dict(self.env['stock.lot']._fields['i360_age_bucket']._description_selection(
+            self.env(context={'lang': 'ar_001'})))
+        self.assertEqual(labels_en['over-180'], 'Over 180')
+        self.assertNotIn('>', labels_ar['over-180'])
+        self.assertEqual(labels_en['000-030'], '0-30')

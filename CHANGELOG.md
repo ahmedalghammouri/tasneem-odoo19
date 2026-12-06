@@ -2,6 +2,38 @@
 
 Local tags only (nothing pushed). Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.8.1-local (2026-12-01)
+Patch: the coordinator's review of the Phase 2 and 3 screens (17 items).
+- Years shown without thousands separators (trade-in year in list, form and deal).
+- To-Dos (discount and trade-in approval, test drive follow-up) are written in the assignee's language,
+  with amounts formatted with grouping and currency and the approval level translated; chatter amounts
+  formatted too.
+- Arabic: seeded trade-in condition items translatable; "Bank PO" label «رقم أمر شراء البنك»; handovers
+  numbered per branch (HND/KHB/2026/0001); the last age bucket reads "Over 180" / «أكثر من 180»;
+  every new term translated. Demo (tasneem_dev only): the chatter of the demo records was rewritten in
+  Arabic from the modules' own translations; English text typed as data (a damage note) stays as typed.
+- Handover: the v0.4 document check boxes are handover checklist items now (values migrated); the old
+  boxes and the free-text accessories are hidden from the form and the printed record, kept in the
+  database. The Phase 1 accessory tags are hidden; fitted-accessory lines are the source.
+- Lists and cards: compact checklists (required as an icon, files as a paperclip count opening a small
+  window, done by and date in one column), wider product column on deal lines and the VIN only on
+  vehicle lines, deal cards with the customer on its own line, the salesperson as an avatar and the branch
+  for multi-branch users only; photo fallback ends with a neutral car silhouette.
+- Checklist items that do not apply to the deal's payment type are hidden. Confirm is hidden while a
+  discount approval is pending (the server check stays).
+- Financed pro forma: one block (total, less deposits, less trade-in, less down payment, financed amount);
+  cash deals keep the deposit and balance block.
+- Used cars: no sale price after intake, "Price not set" on card and form, a Vehicle Manager sets it on
+  the vehicle; a deal for an unpriced used car cannot be confirmed.
+- Overview: deliveries this month counted by the deal's branch with the month in the user's time zone
+  (handovers had no stored branch).
+- Test drives: licence copy required before Out; a duplicate gets a new number; calendar events show the
+  model and the customer.
+- Tests: the Phase 0 gate tests run with the deal checklists on (completed in their setup); the handover
+  report test's financing adds up, so it needs no override. FR-06, FR-07 and FR-08 (VAT on complimentary
+  accessories) added to docs/FINANCE_REVIEW.md; deals with complimentary accessories show an FR-08 note.
+- Tests: 149 passed, 0 failed.
+
 ## v0.8.0-local (2026-11-30)
 Vehicle Management Phase 3, new addon `industry360_vehicle_crm` (depends on the deals addon, crm, sale_crm).
 - CRM-02 test drives: demo cars (Make Demo Car / End Demo Use, Vehicle Manager only) kept in a Demo

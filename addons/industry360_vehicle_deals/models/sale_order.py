@@ -1,8 +1,12 @@
+import base64
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import file_path
 from odoo.tools import float_compare, float_is_zero
 from odoo.tools.sql import column_exists
 
+from .i18n import T_DISC_NOTE, T_DISC_SUMMARY, activity_for, money, selection_label
 from .res_company import GM_GROUP, MANAGER_GROUP
 
 DEAL_STAGES = [
@@ -86,9 +90,9 @@ class SaleOrder(models.Model):
     # ------------------------------------------------------------------
     i360_checklist_line_ids = fields.One2many('industry360.deal.checklist.line', 'order_id', string='Checklists')
     i360_doc_line_ids = fields.One2many('industry360.deal.checklist.line', 'order_id', string='Documents',
-                                        domain=[('checklist_type', '=', 'documents')])
+                                        domain=[('checklist_type', '=', 'documents'), ('applicable', '=', True)])
     i360_handover_line_ids = fields.One2many('industry360.deal.checklist.line', 'order_id',
-                                             string='Handover Checklist', domain=[('checklist_type', '=', 'handover')])
+                                             string='Handover Checklist', domain=[('checklist_type', '=', 'handover'), ('applicable', '=', True)])
     i360_docs_missing = fields.Integer(string='Required Documents Missing', compute='_compute_i360_checklists')
     i360_handover_missing = fields.Integer(string='Required Handover Items Missing',
                                            compute='_compute_i360_checklists')
@@ -179,8 +183,16 @@ class SaleOrder(models.Model):
             lot = order._i360_deal_lots()[:1]
             vehicle_line = order.order_line.filtered(lambda l: l.product_id.is_vehicle)[:1]
             order.i360_deal_lot_id = lot
-            order.i360_deal_image = lot.i360_vm_image_512 if lot else vehicle_line.product_id.image_512
+            # v0.8.1 fallback: vehicle photo, spec image, model image, then a neutral car silhouette.
+            product = lot.product_id or vehicle_line.product_id
+            order.i360_deal_image = (lot.i360_vm_image_512 if lot else False) or product.image_512 \
+                or product.product_tmpl_id.image_512 or self._i360_silhouette()
             order.i360_deal_spec = (lot.product_id or vehicle_line.product_id).display_name or False
+
+    @api.model
+    def _i360_silhouette(self):
+        with open(file_path('industry360_vehicle_deals/static/src/img/car_silhouette.png'), 'rb') as image:
+            return base64.b64encode(image.read())
 
     @api.depends('i360_financing_ids.state')
     def _compute_i360_payment_type(self):
@@ -384,12 +396,11 @@ class SaleOrder(models.Model):
                 'i360_disc_requested_on': fields.Datetime.now(), 'i360_disc_key': order._i360_disc_current_key(),
                 'i360_disc_approver_id': False, 'i360_disc_decided_on': False, 'i360_disc_reason': False,
                 'i360_disc_approval_level': False})
-            order.sudo().activity_schedule(
-                'mail.mail_activity_data_todo', user_id=approvers[:1].id,
-                summary=_('Approve discount on %s', order.name),
-                note=_('Discount %(amount)s (%(pct)s%%) of list price %(list)s; %(level)s approval needed.',
-                       amount=order.currency_id.format(order.i360_disc_amount), pct=order.i360_disc_pct,
-                       list=order.currency_id.format(order.i360_list_total), level=order._i360_level_label(required)))
+            # In the approver's language, amounts formatted in that language (v0.8.1).
+            activity_for(order, approvers[:1], T_DISC_SUMMARY, T_DISC_NOTE, order=order.name,
+                         amount=money(order.currency_id, order.i360_disc_amount), pct=order.i360_disc_pct,
+                         list=money(order.currency_id, order.i360_list_total),
+                         level=selection_label(order, 'i360_disc_level_required', required))
             order.message_post(body=_('Discount approval requested by %(user)s: %(amount)s (%(pct)s%%).',
                                       user=self.env.user.name, amount=order.currency_id.format(order.i360_disc_amount),
                                       pct=order.i360_disc_pct))
@@ -468,6 +479,12 @@ class SaleOrder(models.Model):
             error = order._i360_disc_confirm_error()
             if error:
                 raise UserError(error)
+            # v0.8.1: a used car without a sale price cannot be sold until a Vehicle Manager sets one.
+            unpriced = order.order_line.product_id.filtered(
+                lambda p: p.product_tmpl_id.i360_is_used and not p.sudo().lst_price)
+            if unpriced:
+                raise UserError(_('Used car %s has no sale price yet. A Vehicle Manager must set it on the vehicle '
+                                  'before the deal can be confirmed.', unpriced[0].display_name))
         res = super().action_confirm()
         self._i360_checklist_generate()
         return res

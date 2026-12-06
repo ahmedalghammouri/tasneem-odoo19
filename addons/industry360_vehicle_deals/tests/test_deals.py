@@ -42,8 +42,6 @@ class TestDeals(Industry360DealCase):
             'name': 'Synthetic Window Tint', 'type': 'consu', 'list_price': 2000.0,
             'categ_id': cls.env.ref('industry360_vehicle_deals.product_category_accessories').id})
         cls.n = 0
-        # The Phase 0 base class switches the deal checklists off; they are tested here.
-        cls.env['industry360.deal.checklist.template'].with_context(active_test=False).search([]).active = True
 
     # -- helpers -----------------------------------------------------------------
     def _lot(self):
@@ -466,3 +464,103 @@ class TestDeals(Industry360DealCase):
         hidden = self.env['industry360.deal.checklist.line'].with_user(self.seller).search(
             [('order_id', '=', other_order.id)])
         self.assertFalse(hidden)
+
+    # -- v0.8.1 review fixes -----------------------------------------------------------------------
+    def test_deal_14_v081_language_and_formats(self):
+        """DEAL-14 (v0.8.1): plain years; the approval To-Do is in the approver's language with formatted amounts
+        and the translated role; seeded condition items have their Arabic; Confirm hidden while pending."""
+        for xmlid in ('industry360_vehicle_deals.view_vehicle_tradein_list',
+                      'industry360_vehicle_deals.view_vehicle_tradein_form'):
+            arch = self.env.ref(xmlid).arch
+            self.assertRegex(arch, r'name="year"[^>]*enable_formatting', xmlid)
+        self.env['res.lang']._activate_lang('ar_001')
+        (self.manager | self.gm | self.env.ref('base.user_admin')).write({'lang': 'ar_001'})
+        order, _lot = self._quote(price=98500.0)
+        order.with_user(self.seller).action_i360_request_discount_approval()
+        activity = order.activity_ids[:1]
+        self.assertIn('اعتماد الخصم', activity.summary)
+        self.assertIn('1,500.00', activity.note)
+        self.assertIn('مدير السيارات', activity.note)
+        self.assertNotIn('Vehicle Manager', activity.note)
+        arch = self.env.ref('industry360_vehicle_deals.view_vm_deal_form').arch
+        self.assertIn("i360_disc_state == 'requested'", arch)
+        TestDeals.n += 1
+        tradein = self._tradein()
+        first = tradein.condition_line_ids.sorted('sequence')[:1]
+        self.assertEqual(first.with_context(lang='en_US').name, 'Exterior body and paint')
+        self.assertNotEqual(first.with_context(lang='ar_001').name, 'Exterior body and paint')
+
+    def test_deal_15_v081_checklists_and_handover(self):
+        """DEAL-15 (v0.8.1): only items for the deal's payment type show; handovers get a branch number; the v0.4
+        check boxes become done checklist items; the old fields are hidden from the form."""
+        order, lot = self._quote()
+        self.assertFalse(order.i360_doc_line_ids.filtered(lambda l: l.applies_to == 'finance'))
+        self.assertTrue(order.i360_checklist_line_ids.filtered(lambda l: l.applies_to == 'finance'),
+                        'finance items exist but are hidden from a cash deal')
+        self._to_ready(order, lot)
+        self._complete(order.i360_handover_line_ids)
+        handover = self._handover(lot)
+        handover.action_validate()
+        self.assertTrue(handover.name.startswith('HND/'), handover.name)
+        # Migration of the v0.4 check boxes into the checklist.
+        order2, lot2 = self._quote()
+        self._to_ready(order2, lot2)
+        order2.with_user(self.manager).action_i360_override_handover_checklist('Synthetic: old record')
+        old = self._handover(lot2)
+        old.with_context(i360_handover_engine=True).write({'doc_plates': True})
+        old.action_validate()
+        self.env['industry360.vehicle.handover']._i360_migrate_handover_documents()
+        plates = order2.i360_handover_line_ids.filtered(lambda l: l.code == 'doc_plates')
+        self.assertTrue(plates.done)
+        arch = self.env['industry360.vehicle.handover'].get_view(
+            self.env.ref('industry360_automotive.view_vehicle_handover_form').id)['arch']
+        self.assertRegex(arch, r'<group[^>]*invisible="[^"]*"[^>]*>\s*<field name="doc_registration"')
+
+    def test_deal_16_v081_card_proforma_used_price(self):
+        """DEAL-16 (v0.8.1): photo fallback ends with a car silhouette; a financed pro forma shows one block;
+        a used car has no price after intake and its deal cannot be confirmed until a manager sets one."""
+        bare = self.env['product.product'].create({'name': 'Synthetic bare car', 'type': 'consu', 'is_storable': True,
+                                                   'tracking': 'serial', 'is_vehicle': True, 'list_price': 1.0})
+        order = self.env['sale.order'].create({'partner_id': self.customer.id, 'order_line': [
+            Command.create({'product_id': bare.id, 'product_uom_qty': 1, 'price_unit': 1.0})]})
+        self.assertEqual(order.i360_deal_image, self.env['sale.order']._i360_silhouette())
+        financed, _lot = self._quote()
+        self._deposit(financed, 5000.0)
+        self.env['industry360.vehicle.financing'].create({
+            'sale_order_id': financed.id, 'provider_id': self.finance_bank.id, 'application_number': 'APP-V081',
+            'approved_amount': 75000.0, 'customer_down_payment': 20000.0})
+        html = self.env['ir.actions.report']._render_qweb_html(
+            'industry360_automotive_reports.report_vehicle_proforma', financed.ids)[0].decode()
+        self.assertIn('i360_proforma_financing', html)
+        self.assertNotIn('i360_proforma_deposits', html)
+        cash, _lot = self._quote()
+        self._deposit(cash, 5000.0)
+        html = self.env['ir.actions.report']._render_qweb_html(
+            'industry360_automotive_reports.report_vehicle_proforma', cash.ids)[0].decode()
+        self.assertIn('i360_proforma_deposits', html)
+        # Used car price.
+        deal, _lot = self._quote()
+        TestDeals.n += 1
+        tradein = self._tradein(order=deal, value=30000.0)
+        tradein.with_user(self.evaluator).action_evaluate()
+        tradein.with_user(self.manager).action_approve()
+        tradein.with_user(self.seller).action_accept()
+        tradein.with_user(self.manager).action_receive()
+        used = tradein.lot_id
+        self.assertEqual(used.product_id.lst_price, 0.0)
+        self.assertTrue(used.i360_price_not_set)
+        sale = self.env['sale.order'].create({'partner_id': self.customer.id, 'warehouse_id': self.warehouse.id,
+                                              'order_line': [Command.create({'product_id': used.product_id.id,
+                                                                             'product_uom_qty': 1, 'price_unit': 0.0,
+                                                                             'tax_ids': [Command.clear()]})]})
+        self.env['industry360.reserve.vin.wizard'].create(
+            {'sale_line_id': sale.order_line.id, 'lot_id': used.id}).action_confirm()
+        with self.assertRaises(UserError):
+            sale.with_user(self.manager).action_confirm()
+        with self.assertRaises(AccessError):
+            used.with_user(self.seller).write({'i360_used_price': 35000.0})
+        used.with_user(self.manager).write({'i360_used_price': 35000.0})
+        self.assertFalse(used.i360_price_not_set)
+        sale.order_line.price_unit = 35000.0
+        sale.with_user(self.manager).action_confirm()
+        self.assertEqual(sale.state, 'sale')
