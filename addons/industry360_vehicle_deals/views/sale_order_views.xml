@@ -21,17 +21,18 @@
                         </aside>
                         <main class="p-2 small" style="min-width: 0;">
                             <div class="d-flex align-items-start gap-1">
-                                <field name="i360_deal_spec" class="fw-bold text-truncate"/>
+                                <field name="i360_deal_spec" class="fw-bold text-truncate" dir="auto"/>
                                 <span t-if="record.i360_deal_blocked.raw_value" class="ms-auto text-danger"
                                       t-att-title="record.i360_deal_blockers.value">
                                     <i class="fa fa-exclamation-circle" role="img" aria-label="Blocked"/>
                                 </span>
                             </div>
                             <div class="text-muted"><field name="i360_deal_lot_id" dir="ltr"/></div>
-                            <div class="text-truncate"><i class="fa fa-user-o me-1" title="Customer"/><field name="partner_id"/></div>
-                            <div class="text-truncate">
-                                <i class="fa fa-id-badge me-1" title="Salesperson and branch"/>
-                                <field name="user_id"/><span class="mx-1">·</span><field name="company_id"/>
+                            <!-- v0.8.1: the customer on its own line, names keep their own direction -->
+                            <div class="text-truncate" dir="auto"><field name="partner_id" dir="auto"/></div>
+                            <div class="d-flex align-items-center gap-1 text-truncate">
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                                <field name="company_id" groups="base.group_multi_company" class="text-muted text-truncate"/>
                             </div>
                             <div class="d-flex align-items-center gap-1 mt-1">
                                 <field name="amount_total" widget="monetary" class="fw-bold"/>
@@ -98,7 +99,7 @@
                     <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
                             invisible="state not in ('draft', 'sent') or i360_dms_locked or not i360_disc_ok"/>
                     <button name="action_confirm" type="object" string="Confirm"
-                            invisible="state not in ('draft', 'sent') or i360_dms_locked or i360_disc_ok"/>
+                            invisible="state not in ('draft', 'sent') or i360_dms_locked or i360_disc_ok or i360_disc_state == 'requested'"/>
                     <button name="action_i360_register_deposit" type="object" string="Register Deposit"
                             invisible="state == 'cancel'"/>
                     <button name="action_i360_print_proforma" type="object" string="Print Pro Forma"/>
@@ -115,6 +116,9 @@
                 </header>
                 <div class="alert alert-warning mb-0" role="alert" invisible="not i360_fr07_pending">
                     Used car tax treatment pending the accountant (FR-07).
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not i360_acc_compl_amount">
+                    VAT on complimentary accessories pending the accountant (FR-08).
                 </div>
                 <div class="alert alert-info mb-0" role="alert" invisible="not i360_dms_locked">
                     Vehicle sales of this branch are handled in the DMS: confirming, invoicing and delivering are done there.
@@ -153,7 +157,7 @@
                     <field name="i360_deal_image" widget="image" class="oe_avatar" readonly="1"
                            options="{'preview_image': 'i360_deal_image', 'size': [180, 120]}"/>
                     <div class="oe_title">
-                        <h1><field name="name" readonly="1" width="220px"/></h1>
+                        <h1><field name="name" readonly="1"/></h1>
                         <h3><field name="i360_deal_spec" readonly="1"/></h3>
                     </div>
                     <group>
@@ -196,7 +200,7 @@
                                     <field name="company_id" column_invisible="1"/>
                                     <field name="is_vehicle" column_invisible="1"/>
                                     <field name="i360_is_accessory" column_invisible="1"/>
-                                    <field name="product_id" required="not display_type"/>
+                                    <field name="product_id" required="not display_type" width="260px"/>
                                     <field name="name" optional="hide"/>
                                     <field name="product_uom_qty"/>
                                     <field name="product_uom_id" column_invisible="1"/>
@@ -206,7 +210,7 @@
                                     <field name="i360_acc_fitting" invisible="not i360_is_accessory"/>
                                     <field name="i360_acc_charge" invisible="not i360_is_accessory"/>
                                     <field name="tax_ids" widget="many2many_tags" optional="show"/>
-                                    <field name="i360_reserved_vins" dir="ltr"/>
+                                    <field name="i360_reserved_vins" dir="ltr" invisible="not is_vehicle" optional="show"/>
                                     <button name="action_i360_reserve_vin" type="object" string="Reserve VIN" icon="fa-lock"
                                             invisible="not is_vehicle or parent.state not in ('draft', 'sent')"/>
                                     <field name="price_subtotal"/>
@@ -255,42 +259,39 @@
                             <button name="action_i360_load_checklists" type="object" string="Load Checklists"
                                     class="btn-secondary mb-2" invisible="i360_doc_line_ids"/>
                             <field name="i360_doc_line_ids">
-                                <list editable="bottom" create="0" delete="0"
-                                      decoration-muted="not applicable" decoration-success="done">
-                                    <field name="name" readonly="1" width="220px"/>
-                                    <field name="applies_to" readonly="1" optional="hide"/>
-                                    <field name="required" readonly="1"/>
-                                    <field name="attachment_required" readonly="1" optional="hide"/>
-                                    <field name="applicable" column_invisible="1"/>
-                                    <field name="attachment_ids" widget="many2many_binary"/>
-                                    <field name="note"/>
-                                    <field name="done" readonly="1"/>
-                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
-                                    <field name="done_on" readonly="1"/>
-                                    <button name="action_mark_done" type="object" string="Done" icon="fa-check"
-                                            invisible="done or not applicable"/>
-                                    <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo"
+                                <list editable="bottom" create="0" delete="0" decoration-success="done">
+                                    <field name="name" readonly="1"/>
+                                    <field name="required" readonly="1" widget="boolean_icon"
+                                           options="{'icon': 'fa-asterisk'}" nolabel="1" width="30px"/>
+                                    <field name="attachment_count" string="Files" width="50px"/>
+                                    <button name="action_open_attachments" type="object" icon="fa-paperclip"
+                                            title="Attachments and photos"/>
+                                    <field name="note" optional="hide"/>
+                                    <field name="done" column_invisible="1"/>
+                                    <field name="done_summary" width="190px"/>
+                                    <button name="action_mark_done" type="object" title="Done" icon="fa-check"
+                                            invisible="done"/>
+                                    <button name="action_mark_undone" type="object" title="Undo" icon="fa-undo"
                                             invisible="not done"/>
                                 </list>
                             </field>
                         </page>
                         <page string="Handover" name="handover">
                             <field name="i360_handover_line_ids">
-                                <list editable="bottom" create="0" delete="0"
-                                      decoration-muted="not applicable" decoration-success="done">
-                                    <field name="name" readonly="1" width="220px"/>
-                                    <field name="info" readonly="1"/>
-                                    <field name="required" readonly="1"/>
-                                    <field name="attachment_required" readonly="1" optional="hide"/>
-                                    <field name="applicable" column_invisible="1"/>
-                                    <field name="attachment_ids" widget="many2many_binary"/>
-                                    <field name="note"/>
-                                    <field name="done" readonly="1"/>
-                                    <field name="done_by_id" readonly="1" widget="many2one_avatar_user" width="170px"/>
-                                    <field name="done_on" readonly="1"/>
-                                    <button name="action_mark_done" type="object" string="Done" icon="fa-check"
-                                            invisible="done or not applicable"/>
-                                    <button name="action_mark_undone" type="object" string="Undo" icon="fa-undo"
+                                <list editable="bottom" create="0" delete="0" decoration-success="done">
+                                    <field name="name" readonly="1"/>
+                                    <field name="info" readonly="1" optional="show"/>
+                                    <field name="required" readonly="1" widget="boolean_icon"
+                                           options="{'icon': 'fa-asterisk'}" nolabel="1" width="30px"/>
+                                    <field name="attachment_count" string="Files" width="50px"/>
+                                    <button name="action_open_attachments" type="object" icon="fa-paperclip"
+                                            title="Attachments and photos"/>
+                                    <field name="note" optional="hide"/>
+                                    <field name="done" column_invisible="1"/>
+                                    <field name="done_summary" width="190px"/>
+                                    <button name="action_mark_done" type="object" title="Done" icon="fa-check"
+                                            invisible="done"/>
+                                    <button name="action_mark_undone" type="object" title="Undo" icon="fa-undo"
                                             invisible="not done"/>
                                 </list>
                             </field>
@@ -326,7 +327,7 @@
                                     <field name="name"/>
                                     <field name="make"/>
                                     <field name="model"/>
-                                    <field name="year"/>
+                                    <field name="year" options="{'enable_formatting': false}"/>
                                     <field name="vin"/>
                                     <field name="approved_value"/>
                                     <field name="state" widget="badge"/>

@@ -1,3 +1,7 @@
+from datetime import datetime, time
+
+import pytz
+
 from odoo import _, api, fields, models
 
 from odoo.addons.industry360_vehicle_deals.models.res_company import MANAGER_GROUP
@@ -6,6 +10,12 @@ from odoo.addons.industry360_vehicle_deals.models.res_company import MANAGER_GRO
 class VehicleOverview(models.AbstractModel):
     _name = 'industry360.vehicle.overview'
     _description = 'Vehicle Management Overview'
+
+    @api.model
+    def _i360_utc(self, day):
+        tz = pytz.timezone(self.env.context.get('tz') or self.env.user.tz or 'UTC')
+        local = tz.localize(datetime.combine(day, time.min))
+        return local.astimezone(pytz.utc).replace(tzinfo=None)
 
     @api.model
     def get_overview(self):
@@ -18,8 +28,9 @@ class VehicleOverview(models.AbstractModel):
         branch = [('i360_vm_company_id', 'in', companies.ids)]
         new_cars = [('is_vehicle', '=', True), ('i360_is_used', '=', False)] + branch
         today = fields.Date.context_today(self)
-        month_start = fields.Datetime.to_datetime(today.replace(day=1))
-        day_start = fields.Datetime.to_datetime(today)
+        # Month and day boundaries in the user's time zone, as UTC for the search (v0.8.1).
+        month_start = self._i360_utc(today.replace(day=1))
+        day_start = self._i360_utc(today)
         tiles = []
 
         def tile(key, label, model, domain, count=None, group=None, value=None, icon='fa-car'):
@@ -36,7 +47,7 @@ class VehicleOverview(models.AbstractModel):
         tile('reserved', _('Reserved'), 'stock.lot', new_cars + [('i360_vm_stage', '=', 'reserved')], icon='fa-lock')
         tile('ready', _('Ready for handover'), 'stock.lot', new_cars + [('i360_vm_stage', '=', 'ready')], icon='fa-flag')
         delivered = [('state', '=', 'done'), ('handover_datetime', '>=', month_start),
-                     ('company_id', 'in', companies.ids)]
+                     ('sale_order_id.company_id', 'in', companies.ids)]
         tile('delivered_month', _('Deliveries this month'), 'industry360.vehicle.handover', delivered, icon='fa-key')
         deposits = [('company_id', 'in', companies.ids)]
         tile('open_deposits', _('Open deposits'), 'industry360.vehicle.deposit',

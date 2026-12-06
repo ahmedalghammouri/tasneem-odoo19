@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 18:23+0000\n"
-"PO-Revision-Date: 2026-11-30 18:23+0000\n"
+"POT-Creation-Date: 2026-11-30 23:17+0000\n"
+"PO-Revision-Date: 2026-11-30 23:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -24,7 +24,7 @@ msgstr "«%s» يحتاج إلى مرفق أو صورة قبل إتمامه."
 
 #. module: industry360_vehicle_deals
 #. odoo-python
-#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+#: code:addons/industry360_vehicle_deals/models/i18n.py:0
 msgid "%(make)s %(model)s, offered %(value)s."
 msgstr "%(make)s %(model)s، القيمة المعروضة %(value)s."
 
@@ -55,21 +55,6 @@ msgstr "<br/><strong>الإكسسوارات المركّبة:</strong>"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
 msgid "<i class=\"fa fa-exclamation-circle\" role=\"img\" aria-label=\"Blocked\"/>"
 msgstr "<i class=\"fa fa-exclamation-circle\" role=\"img\" aria-label=\"متوقفة\"/>"
-
-#. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
-msgid "<i class=\"fa fa-id-badge me-1\" title=\"Salesperson and branch\"/>"
-msgstr "<i class=\"fa fa-id-badge me-1\" title=\"مندوب المبيعات والفرع\"/>"
-
-#. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
-msgid "<i class=\"fa fa-user-o me-1\" title=\"Customer\"/>"
-msgstr "<i class=\"fa fa-user-o me-1\" title=\"العميل\"/>"
-
-#. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_kanban
-msgid "<span class=\"mx-1\">·</span>"
-msgstr "<span class=\"mx-1\">·</span>"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
@@ -269,15 +254,15 @@ msgstr "اعتماد الخصم"
 
 #. module: industry360_vehicle_deals
 #. odoo-python
-#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
-msgid "Approve discount on %s"
-msgstr "اعتماد الخصم على %s"
+#: code:addons/industry360_vehicle_deals/models/i18n.py:0
+msgid "Approve discount on %(order)s"
+msgstr "اعتماد الخصم على %(order)s"
 
 #. module: industry360_vehicle_deals
 #. odoo-python
-#: code:addons/industry360_vehicle_deals/models/tradein.py:0
-msgid "Approve trade-in %s"
-msgstr "اعتماد سيارة الاستبدال %s"
+#: code:addons/industry360_vehicle_deals/models/i18n.py:0
+msgid "Approve trade-in %(name)s"
+msgstr "اعتماد سيارة الاستبدال %(name)s"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__approved
@@ -379,6 +364,13 @@ msgstr "مرفق أو صورة مطلوبة"
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__attachment_ids
 msgid "Attachments and Photos"
+msgstr "المرفقات والصور"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Attachments and photos"
 msgstr "المرفقات والصور"
 
 #. module: industry360_vehicle_deals
@@ -691,6 +683,11 @@ msgid "Disc. %"
 msgstr "خصم %"
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_attachments
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 msgid "Discount %(amount)s (%(pct)s%%) approved by %(user)s: %(reason)s"
@@ -706,7 +703,7 @@ msgstr "خصم %(amount)s (%(pct)s%%) من سعر القائمة %(list)s. ال�
 
 #. module: industry360_vehicle_deals
 #. odoo-python
-#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: code:addons/industry360_vehicle_deals/models/i18n.py:0
 msgid ""
 "Discount %(amount)s (%(pct)s%%) of list price %(list)s; %(level)s approval "
 "needed."
@@ -831,6 +828,7 @@ msgstr "تم"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__done_by_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__done_summary
 msgid "Done by"
 msgstr "أتمّه"
 
@@ -853,6 +851,18 @@ msgstr "مسودة"
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_licence
 msgid "Driving licence"
 msgstr "رخصة القيادة"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Electrical and air conditioning"
+msgstr "الكهرباء والتكييف"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Engine and gearbox"
+msgstr "المحرك وناقل الحركة"
 
 #. module: industry360_vehicle_deals
 #. odoo-python
@@ -897,9 +907,23 @@ msgid "Expired"
 msgstr "منتهية"
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Exterior body and paint"
+msgstr "الهيكل الخارجي والطلاء"
+
+#. module: industry360_vehicle_deals
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_exterior
 msgid "Exterior walkaround with photos"
 msgstr "جولة فحص خارجية مع صور"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__attachment_count
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "Files"
+msgstr "الملفات"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__applies_to__finance
@@ -917,6 +941,16 @@ msgstr "جهة التمويل"
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_finance_approval
 msgid "Finance approval letter or payment notice"
 msgstr "خطاب موافقة التمويل أو إشعار السداد"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__doc_finance_documents
+msgid "Finance documents"
+msgstr "مستندات التمويل"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_finance_documents
+msgid "Finance documents handed over"
+msgstr "تسليم مستندات التمويل"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
@@ -1061,6 +1095,11 @@ msgid "Handover Checklist Overridden by"
 msgstr "تجاوز قائمة التسليم بواسطة"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__i360_number
+msgid "Handover Number"
+msgstr "رقم التسليم"
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
 msgid "Handover checklist"
 msgstr "قائمة التسليم"
@@ -1203,6 +1242,12 @@ msgstr "الاستلام"
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__picking_id
 msgid "Intake Receipt"
 msgstr "إيصال الاستلام"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Interior and seats"
+msgstr "المقصورة والمقاعد"
 
 #. module: industry360_vehicle_deals
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_interior
@@ -1608,6 +1653,11 @@ msgid "Override Reason"
 msgstr "سبب التجاوز"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__doc_owner_manual
+msgid "Owner's manual"
+msgstr "دليل المالك"
+
+#. module: industry360_vehicle_deals
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_manual
 msgid "Owner's manual and service booklet"
 msgstr "دليل المالك وكتيب الصيانة"
@@ -1655,6 +1705,16 @@ msgid "Plate number"
 msgstr "رقم اللوحة"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__doc_plates
+msgid "Plates"
+msgstr "اللوحات"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_plates
+msgid "Plates fitted"
+msgstr "تركيب اللوحات"
+
+#. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
@@ -1686,6 +1746,17 @@ msgstr "السعر"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Price Breakdown"
 msgstr "تفصيل السعر"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_price_not_set
+msgid "Price not Set"
+msgstr "السعر غير محدد"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_vehicle_form_inherit_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_vehicle_kanban_inherit_deals
+msgid "Price not set"
+msgstr "سعر البيع غير محدد"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
@@ -1760,6 +1831,16 @@ msgstr "المرجع"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Register Deposit"
 msgstr "تسجيل عربون"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__doc_registration
+msgid "Registration (Istimara)"
+msgstr "الاستمارة"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_registration
+msgid "Registration (Istimara) handed over"
+msgstr "تسليم الاستمارة"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
@@ -1940,6 +2021,11 @@ msgid "Salesperson Discount Limit (SR)"
 msgstr "حد خصم مندوب المبيعات (ريال)"
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_attachments
+msgid "Save"
+msgstr "حفظ"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_has_used_vehicle
 msgid "Sells a Used Car"
 msgstr "تبيع سيارة مستعملة"
@@ -1951,6 +2037,12 @@ msgstr "تبيع سيارة مستعملة"
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__sequence
 msgid "Sequence"
 msgstr "التسلسل"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Service history and documents"
+msgstr "سجل الصيانة والمستندات"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_fr07_confirmed
@@ -2027,6 +2119,16 @@ msgid "Summary"
 msgstr "الملخص"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__doc_tax_invoice
+msgid "Tax invoice"
+msgstr "الفاتورة الضريبية"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_tax_invoice
+msgid "Tax invoice handed over"
+msgstr "تسليم الفاتورة الضريبية"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__template_id
 msgid "Template"
 msgstr "النموذج"
@@ -2081,6 +2183,13 @@ msgstr "القيمة المعروضة أعلى من حد الفرع: يجب أن
 #: code:addons/industry360_vehicle_deals/wizard/deal_wizards.py:0
 msgid "The record no longer exists."
 msgstr "السجل لم يعد موجودًا."
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_lot__i360_used_price
+msgid ""
+"The sale price is managed from the product template. Click on the 'Configure"
+" Variants' button to set the extra attribute prices."
+msgstr "يُدار سعر البيع من قالب المنتج. اضغط زر «تهيئة المتغيرات» لتحديد أسعار الخصائص الإضافية."
 
 #. module: industry360_vehicle_deals
 #. odoo-python
@@ -2240,6 +2349,12 @@ msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/tradein.py:0
+msgid "Tyres and brakes"
+msgstr "الإطارات والفرامل"
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_list
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Undo"
@@ -2280,6 +2395,11 @@ msgid "Used Car Evaluator"
 msgstr "مقيّم السيارات المستعملة"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_used_price
+msgid "Used Car Sale Price"
+msgstr "سعر بيع السيارة المستعملة"
+
+#. module: industry360_vehicle_deals
 #: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vm_used_cars
 #: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_used_cars
 msgid "Used Cars"
@@ -2302,6 +2422,14 @@ msgid "Used Vehicle (VIN)"
 msgstr "السيارة المستعملة (رقم الهيكل)"
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+msgid ""
+"Used car %s has no sale price yet. A Vehicle Manager must set it on the "
+"vehicle before the deal can be confirmed."
+msgstr "السيارة المستعملة %s ليس لها سعر بيع بعد. يجب أن يحدده مدير السيارات على السيارة قبل تأكيد الصفقة."
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Used car tax treatment pending the accountant (FR-07)."
 msgstr "المعالجة الضريبية للسيارة المستعملة بانتظار المحاسب (FR-07)."
@@ -2316,6 +2444,11 @@ msgstr "تأكيد المعالجة الضريبية للسيارات المست
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "VAT"
 msgstr "ضريبة القيمة المضافة"
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid "VAT on complimentary accessories pending the accountant (FR-08)."
+msgstr "ضريبة القيمة المضافة على الإكسسوارات المجانية بانتظار المحاسب (FR-08)."
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__vin
@@ -2431,6 +2564,16 @@ msgstr "بداية الضمان"
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_warranty
 msgid "Warranty and first service explained"
 msgstr "شرح الضمان والصيانة الأولى"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_checklist_template_item__code__doc_warranty_booklet
+msgid "Warranty booklet"
+msgstr "كتيب الضمان"
+
+#. module: industry360_vehicle_deals
+#: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_warranty_booklet
+msgid "Warranty booklet handed over"
+msgstr "تسليم كتيب الضمان"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals

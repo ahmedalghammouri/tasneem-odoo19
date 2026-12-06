@@ -13,11 +13,41 @@
         </field>
     </record>
 
+    <record id="view_vm_vehicle_kanban_inherit_deals" model="ir.ui.view">
+        <field name="name">stock.lot.vm.kanban.inherit.deals</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="industry360_vehicle_management.view_vm_vehicle_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='i360_vm_list_price']" position="attributes">
+                <attribute name="invisible">i360_price_not_set</attribute>
+            </xpath>
+            <xpath expr="//field[@name='i360_vm_list_price']" position="after">
+                <field name="i360_price_not_set" invisible="1"/>
+                <span t-if="record.i360_price_not_set.raw_value" class="text-danger fw-bold">Price not set</span>
+            </xpath>
+        </field>
+    </record>
+
     <record id="view_vm_vehicle_form_inherit_deals" model="ir.ui.view">
         <field name="name">stock.lot.vm.form.inherit.deals</field>
         <field name="model">stock.lot</field>
         <field name="inherit_id" ref="industry360_vehicle_management.view_vm_vehicle_form"/>
         <field name="arch" type="xml">
+            <!-- v0.8.1: the fitted-accessory lines are the source; the Phase 1 tags stay in the database only. -->
+            <xpath expr="//field[@name='i360_vm_accessory_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- v0.8.1: a used car has no price until a Vehicle Manager sets it. -->
+            <xpath expr="//field[@name='i360_vm_list_price']" position="attributes">
+                <attribute name="invisible">i360_price_not_set</attribute>
+            </xpath>
+            <xpath expr="//field[@name='i360_vm_list_price']" position="after">
+                <field name="i360_price_not_set" invisible="1"/>
+                <field name="i360_is_used" invisible="1"/>
+                <div class="text-danger fw-bold" colspan="2" invisible="not i360_price_not_set">Price not set</div>
+                <field name="i360_used_price" invisible="not i360_is_used"
+                       groups="industry360_automotive.group_vehicle_manager"/>
+            </xpath>
             <xpath expr="//page[@name='history']" position="before">
                 <page string="Fitted Accessories" name="fitted_accessories">
                     <field name="i360_fitted_accessory_ids" readonly="1">

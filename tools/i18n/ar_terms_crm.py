@@ -1,6 +1,10 @@
 """Arabic terms of industry360_vehicle_crm (Vehicle Management Phase 3)."""
 
 CRM = {
+    'Attach a copy of the driving licence before the car goes out.': 'أرفق صورة رخصة القيادة قبل خروج السيارة.',
+    'Call %(customer)s about the test drive.': 'اتصل بـ %(customer)s بخصوص تجربة القيادة.',
+    'Follow up test drive %(ref)s': 'متابعة تجربة القيادة %(ref)s',
+    'Over %s': 'أكثر من %s',
     "'Test drive %s' % object.name": "'تجربة قيادة %s' % object.name",
     "1/2": "1/2", "1/4": "1/4", "3/4": "3/4",
     "<strong>Damage note:</strong>": "<strong>ملاحظة الأضرار:</strong>",

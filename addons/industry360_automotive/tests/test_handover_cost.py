@@ -39,10 +39,6 @@ class Industry360DealCase(Industry360VehicleCase):
         })
         cls.finance_bank = cls.env['res.partner'].create({'name': 'Synthetic Finance Bank'})
         cls.pdi_template = cls.env.ref('industry360_automotive.pdi_template_standard')
-        # These tests cover the Phase 0 gates. When the Deals module is installed its document and
-        # handover checklists (tested there) are switched off here.
-        if 'industry360.deal.checklist.template' in cls.env:
-            cls.env['industry360.deal.checklist.template'].search([]).active = False
 
     # -- purchasing ------------------------------------------------------
     def _receive(self, vin_prices, one_line=False):
@@ -98,6 +94,7 @@ class Industry360DealCase(Industry360VehicleCase):
         inv = self.env['account.move']
         if confirm:
             order.action_confirm()
+            self._complete_checklists(order)
             if invoice:
                 inv = order._create_invoices()
                 inv.action_post()
@@ -106,6 +103,17 @@ class Industry360DealCase(Industry360VehicleCase):
         if pdi:
             self._passed_pdi(lot)
         return order, inv
+
+    def _complete_checklists(self, order):
+        """With the Deals module installed, the deal's required documents and handover items are completed
+        (v0.8.1: the Phase 0 gates are tested with the checklists on)."""
+        if 'i360_checklist_line_ids' not in order._fields:
+            return
+        attachment = self.env['ir.attachment'].create({'name': 'synthetic.pdf', 'datas': SIGNATURE})
+        for line in order.i360_checklist_line_ids.filtered(lambda l: l.applicable):
+            if line.attachment_required:
+                line.attachment_ids = [Command.link(attachment.id)]
+            line.action_mark_done()
 
     def _pay(self, invoice):
         self.env['account.payment.register'].with_context(
@@ -228,6 +236,8 @@ class TestPdiHandover(Industry360DealCase):
         financing = self.env['industry360.vehicle.financing'].create({
             'sale_order_id': order4.id, 'provider_id': self.finance_bank.id,
             'application_number': 'APP-HND', 'approved_amount': 100000.0})
+        # The deal is now financed: its finance documents apply too (Deals module installed).
+        self._complete_checklists(order4)
         financing.action_submit()
         financing.action_approve()
         self.assertEqual(len(lot(4)._i360_handover_gate_errors()), 1)

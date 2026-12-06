@@ -3,7 +3,11 @@ from odoo.exceptions import UserError
 
 CHECKLIST_TYPES = [('documents', 'Documents'), ('handover', 'Handover')]
 APPLIES_TO = [('both', 'Cash and Finance'), ('cash', 'Cash'), ('finance', 'Finance')]
-ITEM_CODES = [('fitted_accessories', 'Fitted accessories'), ('keys', 'Keys handed over')]
+ITEM_CODES = [('fitted_accessories', 'Fitted accessories'), ('keys', 'Keys handed over'),
+              # v0.8.1: the v0.4 handover check boxes are checklist items now.
+              ('doc_registration', 'Registration (Istimara)'), ('doc_plates', 'Plates'),
+              ('doc_warranty_booklet', 'Warranty booklet'), ('doc_owner_manual', "Owner's manual"),
+              ('doc_tax_invoice', 'Tax invoice'), ('doc_finance_documents', 'Finance documents')]
 
 
 class DealChecklistTemplate(models.Model):
@@ -55,7 +59,10 @@ class DealChecklistLine(models.Model):
     attachment_required = fields.Boolean(related='item_id.attachment_required')
     applies_to = fields.Selection(related='item_id.applies_to')
     code = fields.Selection(related='item_id.code')
-    applicable = fields.Boolean(compute='_compute_applicable', string='Applies to this Deal')
+    # Stored (v0.8.1): the deal shows only the items that apply to its payment type.
+    applicable = fields.Boolean(compute='_compute_applicable', string='Applies to this Deal', store=True, index=True)
+    attachment_count = fields.Integer(compute='_compute_attachment_count', string='Files')
+    done_summary = fields.Char(compute='_compute_done_summary', string='Done by')
     done = fields.Boolean(string='Done', readonly=True, copy=False)
     done_by_id = fields.Many2one('res.users', string='Done by', readonly=True, copy=False)
     done_on = fields.Datetime(string='Done on', readonly=True, copy=False)
@@ -70,6 +77,17 @@ class DealChecklistLine(models.Model):
     def _compute_applicable(self):
         for line in self:
             line.applicable = line.applies_to in ('both', line.order_id.i360_payment_type)
+
+    @api.depends('attachment_ids')
+    def _compute_attachment_count(self):
+        for line in self:
+            line.attachment_count = len(line.attachment_ids)
+
+    @api.depends('done', 'done_by_id', 'done_on')
+    def _compute_done_summary(self):
+        for line in self:
+            when = fields.Datetime.context_timestamp(line, line.done_on).strftime('%d/%m/%Y %H:%M') if line.done_on else ''
+            line.done_summary = ' · '.join(p for p in (line.done_by_id.name, when) if p) if line.done else ''
 
     @api.depends('code', 'order_id.order_line')
     def _compute_info(self):
@@ -87,6 +105,13 @@ class DealChecklistLine(models.Model):
         if {'done', 'done_by_id', 'done_on'} & set(vals) and not self.env.context.get('i360_checklist_mark'):
             raise UserError(_('Use the Done button to complete a checklist item.'))
         return super().write(vals)
+
+    def action_open_attachments(self):
+        """Attachments and photos of one item, in a small window (keeps the checklist narrow, v0.8.1)."""
+        self.ensure_one()
+        return {'type': 'ir.actions.act_window', 'name': self.name, 'res_model': self._name, 'res_id': self.id,
+                'view_mode': 'form', 'target': 'new',
+                'views': [(self.env.ref('industry360_vehicle_deals.view_deal_checklist_line_attachments').id, 'form')]}
 
     def action_mark_done(self):
         for line in self:

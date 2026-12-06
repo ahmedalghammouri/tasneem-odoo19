@@ -22,4 +22,6 @@
             <field name="interval_type">days</field>
         </record>
     </data>
+    <!-- v0.8.1: the age bucket is a selection now; refresh the stored values on every update. -->
+    <function model="stock.lot" name="_cron_i360_ageing"/>
 </odoo>
