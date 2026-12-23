@@ -1,0 +1,112 @@
+# ============================================================
+# Tasneem Co. - Odoo 19 Enterprise TRIAL on the Hostinger VPS (Docker + Traefik)
+# ------------------------------------------------------------
+# Separate from docker-compose.yml (laptop development).
+#   * No host ports: Hostinger's Traefik owns 80/443 and routes by the labels below.
+#       https://APP_DOMAIN/            -> odoo 8069
+#       https://APP_DOMAIN/websocket   -> odoo 8072 (live chat, notifications)
+#   * Project, containers, volumes and routers are all named tasneem-trial, so they
+#     cannot collide with swg360 or the other stacks on the server.
+#   * Odoo Enterprise is licensed and is NOT in Git: copy it to ./enterprise first.
+#
+# Full steps: deploy/hostinger/README.md
+# ============================================================
+
+name: tasneem-trial
+
+x-odoo: &odoo
+  image: odoo:19.0-20251208   # matches the Enterprise checkout of 2025-12-08; change both together
+  depends_on:
+    db:
+      condition: service_healthy
+  networks:
+    - tasneem-trial
+
+x-odoo-env: &odoo-env
+  HOST: db
+  USER: odoo
+  PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.hostinger}
+
+x-odoo-volumes: &odoo-volumes
+  - odoo-data:/var/lib/odoo
+  - ./deploy/hostinger/config:/etc/odoo:ro
+  - ./enterprise:/mnt/enterprise:ro
+  - ./addons:/mnt/extra-addons:ro
+  - ./deploy/hostinger/init-db.sh:/opt/tasneem/init-db.sh:ro
+
+services:
+  db:
+    image: postgres:16
+    container_name: tasneem-trial-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.hostinger}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - tasneem-trial
+    labels:
+      - traefik.enable=false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      retries: 20
+
+  odoo:
+    <<: *odoo
+    container_name: tasneem-trial-odoo
+    restart: unless-stopped
+    environment: *odoo-env
+    volumes: *odoo-volumes
+    command: ["odoo"]
+    mem_limit: ${ODOO_MEM_LIMIT:-3g}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.tasneem-trial-ws.rule=Host(`${APP_DOMAIN:?set APP_DOMAIN in .env.hostinger}`) && PathPrefix(`/websocket`)
+      - traefik.http.routers.tasneem-trial-ws.entrypoints=websecure
+      - traefik.http.routers.tasneem-trial-ws.tls.certresolver=letsencrypt
+      - traefik.http.routers.tasneem-trial-ws.priority=100
+      - traefik.http.routers.tasneem-trial-ws.service=tasneem-trial-ws
+      - traefik.http.services.tasneem-trial-ws.loadbalancer.server.port=8072
+      # /web/database/* (Odoo's database manager) is not routed at all; list_db = False also disables it
+      - traefik.http.routers.tasneem-trial-web.rule=Host(`${APP_DOMAIN}`) && !PathPrefix(`/web/database`)
+      - traefik.http.routers.tasneem-trial-web.entrypoints=websecure
+      - traefik.http.routers.tasneem-trial-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.tasneem-trial-web.priority=1
+      - traefik.http.routers.tasneem-trial-web.service=tasneem-trial-web
+      - traefik.http.routers.tasneem-trial-web.middlewares=tasneem-trial-gzip,tasneem-trial-headers
+      - traefik.http.services.tasneem-trial-web.loadbalancer.server.port=8069
+      - traefik.http.middlewares.tasneem-trial-gzip.compress=true
+      # trial with synthetic data: keep it out of search engines
+      - traefik.http.middlewares.tasneem-trial-headers.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8069/web/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  # One-off: creates the new database with fresh demo data. Never reachable from outside.
+  #   docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger run --rm init
+  init:
+    <<: *odoo
+    profiles: ["init"]
+    environment:
+      <<: *odoo-env
+      APP_DOMAIN: ${APP_DOMAIN}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env.hostinger}
+    volumes: *odoo-volumes
+    command: ["bash", "/opt/tasneem/init-db.sh"]
+    labels:
+      - traefik.enable=false
+
+volumes:
+  db-data:
+  odoo-data:
+
+networks:
+  # Same pattern as swg360: Hostinger's Traefik reaches the container through its Docker provider.
+  tasneem-trial:
+    driver: bridge

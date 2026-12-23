@@ -1,6 +1,11 @@
 # Changelog
 
-Local tags only (nothing pushed). Synthetic data only. Test counts are the full suite on `tasneem_test`.
+Pushed to the private GitHub repository since 2026-12-23. Synthetic data only. Test counts are the full suite on `tasneem_test`.
+
+## VPS trial deployment (2026-12-23)
+- `docker-compose.hostinger.yml`, `deploy/hostinger/` and `.env.hostinger.example`: a separate trial stack for the
+  Hostinger VPS behind Traefik, with its own new database and fresh synthetic demo data. No addon code changed.
+- Checked on the laptop behind a local Traefik: creation from zero, login, PDF, websocket, addon update.
 
 ## v0.9.0-local (2026-12-06)
 Phase 4, new addon `industry360_finance_hr` (finance and HR gaps). No screenshots (on GEMY's instruction,

@@ -1,0 +1,4 @@
+*.sh text eol=lf
+deploy/** text eol=lf
+docker-compose.hostinger.yml text eol=lf
+.env.hostinger.example text eol=lf

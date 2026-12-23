@@ -3,3 +3,6 @@ enterprise/
 __pycache__/
 .env
 .local/
+.env.hostinger
+*.tgz
+*.dump
