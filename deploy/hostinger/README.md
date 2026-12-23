@@ -1,0 +1,66 @@
+# نشر نسخة تسنيم التجريبية على سيرفر هوستنجر
+
+Odoo 19 Enterprise + PostgreSQL 16 في Docker، خلف Traefik الموجود على السيرفر. بيانات تجريبية فقط:
+لا يوجد ربط حقيقي مع ZATCA ولا مع Chery DMS.
+
+## 1. الدومين
+سجل DNS من نوع **A**، الاسم `tasneem`، والقيمة عنوان IP السيرفر. للتأكد: `dig +short tasneem.DOMAIN`
+
+## 2. إنزال المشروع (على السيرفر)
+```bash
+mkdir -p /opt && cd /opt
+git clone https://github.com/ahmedalghammouri/tasneem-odoo19.git
+cd tasneem-odoo19
+```
+المستودع خاص: اسم المستخدم هو حساب جيت هاب، وكلمة المرور هي Fine-grained token لهذا المستودع بصلاحية
+Contents: Read-only.
+
+## 3. ملفات Odoo Enterprise (من اللابتوب)
+مرخصة، فلا تُرفع على جيت هاب. من PowerShell على اللابتوب:
+```powershell
+scp D:\tasneem-enterprise-20251208.tgz root@VPS_IP:/opt/
+```
+ثم على السيرفر:
+```bash
+mkdir -p /opt/tasneem-odoo19/enterprise
+tar -xzf /opt/tasneem-enterprise-20251208.tgz -C /opt/tasneem-odoo19/enterprise
+ls /opt/tasneem-odoo19/enterprise/web_enterprise/__manifest__.py
+```
+
+## 4. الإعدادات
+```bash
+cd /opt/tasneem-odoo19
+cp .env.hostinger.example .env.hostinger
+sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env.hostinger
+nano .env.hostinger      # APP_DOMAIN و ADMIN_PASSWORD
+chmod 600 .env.hostinger
+```
+
+## 5. قاعدة بيانات جديدة ببيانات ديمو جديدة ثم التشغيل
+```bash
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger run --rm init
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger up -d
+```
+لا تُشغّل الأمر الثاني إلا بعد ظهور `Done. Database tasneem_trial is ready`.
+الدخول: `https://APP_DOMAIN`، المستخدم `admin`، وكلمة المرور هي `ADMIN_PASSWORD`.
+
+## المتابعة
+```bash
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger ps
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger logs -f --tail=100 odoo
+```
+
+## تحديث الكود بعد تعديل جديد
+```bash
+cd /opt/tasneem-odoo19 && git pull
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger stop odoo
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger run --rm init odoo -u industry360_automotive --workers=0 --no-http --stop-after-init
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger up -d
+```
+
+## البدء من الصفر (Start again from zero)
+**يمسح قاعدة تسنيم وملفاتها على السيرفر نهائيا**، ولا يلمس المشاريع الأخرى:
+```bash
+docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger down -v
+```
+ثم كرر الخطوة 5.
