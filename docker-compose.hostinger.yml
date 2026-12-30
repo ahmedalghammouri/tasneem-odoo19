@@ -33,6 +33,7 @@ x-odoo-volumes: &odoo-volumes
   - ./enterprise:/mnt/enterprise:ro
   - ./addons:/mnt/extra-addons:ro
   - ./deploy/hostinger/init-db.sh:/opt/tasneem/init-db.sh:ro
+  - ./deploy/hostinger/start.sh:/opt/tasneem/start.sh:ro
 
 services:
   db:
@@ -60,7 +61,7 @@ services:
     restart: unless-stopped
     environment: *odoo-env
     volumes: *odoo-volumes
-    command: ["odoo"]
+    command: ["bash", "/opt/tasneem/start.sh", "tasneem_trial"]
     mem_limit: ${ODOO_MEM_LIMIT:-3g}
     labels:
       - traefik.enable=true
@@ -88,14 +89,53 @@ services:
       start_period: 60s
       retries: 3
 
-  # One-off: creates the new database with fresh demo data. Never reachable from outside.
-  #   docker compose -f docker-compose.hostinger.yml --env-file .env.hostinger run --rm init
+  # Second Odoo on its own subdomain: the same addons and settings, no demo records (database tasneem_clean).
+  # Runs only when COMPOSE_PROFILES=clean is in .env.hostinger.
+  odoo-clean:
+    <<: *odoo
+    container_name: tasneem-trial-odoo-clean
+    profiles: ["clean"]
+    restart: unless-stopped
+    environment: *odoo-env
+    volumes: *odoo-volumes
+    command: ["bash", "/opt/tasneem/start.sh", "tasneem_clean"]
+    mem_limit: ${ODOO_MEM_LIMIT:-3g}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.tasneem-clean-ws.rule=Host(`${CLEAN_DOMAIN:-}`) && PathPrefix(`/websocket`)
+      - traefik.http.routers.tasneem-clean-ws.entrypoints=websecure
+      - traefik.http.routers.tasneem-clean-ws.tls.certresolver=letsencrypt
+      - traefik.http.routers.tasneem-clean-ws.priority=100
+      - traefik.http.routers.tasneem-clean-ws.service=tasneem-clean-ws
+      - traefik.http.services.tasneem-clean-ws.loadbalancer.server.port=8072
+      # /web/database/* (Odoo's database manager) is not routed at all; list_db = False also disables it
+      - traefik.http.routers.tasneem-clean-web.rule=Host(`${CLEAN_DOMAIN:-}`) && !PathPrefix(`/web/database`)
+      - traefik.http.routers.tasneem-clean-web.entrypoints=websecure
+      - traefik.http.routers.tasneem-clean-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.tasneem-clean-web.priority=1
+      - traefik.http.routers.tasneem-clean-web.service=tasneem-clean-web
+      - traefik.http.routers.tasneem-clean-web.middlewares=tasneem-clean-gzip,tasneem-clean-headers
+      - traefik.http.services.tasneem-clean-web.loadbalancer.server.port=8069
+      - traefik.http.middlewares.tasneem-clean-gzip.compress=true
+      # trial with synthetic data: keep it out of search engines
+      - traefik.http.middlewares.tasneem-clean-headers.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8069/web/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  # One-off: creates a new database. Never reachable from outside.
+  #   ... run --rm init                                       -> tasneem_trial, fresh demo data
+  #   ... run --rm init bash /opt/tasneem/init-db.sh clean    -> tasneem_clean, no records
   init:
     <<: *odoo
     profiles: ["init"]
     environment:
       <<: *odoo-env
       APP_DOMAIN: ${APP_DOMAIN}
+      CLEAN_DOMAIN: ${CLEAN_DOMAIN:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env.hostinger}
     volumes: *odoo-volumes
     command: ["bash", "/opt/tasneem/init-db.sh"]
