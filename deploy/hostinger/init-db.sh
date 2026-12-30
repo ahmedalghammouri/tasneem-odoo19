@@ -1,11 +1,32 @@
 #!/bin/bash
-# Creates the database tasneem_trial from zero: all Tasneem addons and fresh synthetic demo data.
+# Creates one database from zero, with all Tasneem addons and their settings:
+#   init-db.sh          tasneem_trial, with fresh synthetic demo data
+#   init-db.sh clean    tasneem_clean, without vehicles, customers, invoices or any other transaction
 # It refuses to touch an existing database. If anything fails, it removes the half-made database,
 # so a copy with Odoo's default admin password is never left behind.
 set -euo pipefail
 
-DB=tasneem_trial
-MODULES=industry360_tasneem_demo,industry360_tasneem_migration,industry360_chery_dms
+MODULES=industry360_vehicle_crm,industry360_finance_hr,industry360_tasneem_migration,industry360_chery_dms
+case "${1:-demo}" in
+    demo)
+        DB=tasneem_trial
+        DOMAIN="$APP_DOMAIN"
+        MODULES="industry360_tasneem_demo,$MODULES"
+        ;;
+    clean)
+        DB=tasneem_clean
+        DOMAIN="${CLEAN_DOMAIN:-}"
+        if [ -z "$DOMAIN" ] || [ "$DOMAIN" = "$APP_DOMAIN" ]; then
+            echo "CLEAN_DOMAIN in .env.hostinger must be a second subdomain, different from APP_DOMAIN." >&2
+            exit 1
+        fi
+        ;;
+    *)
+        echo "Use: init-db.sh [demo|clean]" >&2
+        exit 1
+        ;;
+esac
+export DB DOMAIN
 export PGHOST="$HOST" PGUSER="$USER" PGPASSWORD="$PASSWORD"
 
 if [ "${#ADMIN_PASSWORD}" -lt 12 ] || [[ "$ADMIN_PASSWORD" == *CHANGE_ME* ]]; then
@@ -17,7 +38,12 @@ if [ ! -f /mnt/enterprise/web_enterprise/__manifest__.py ]; then
     exit 1
 fi
 if [ "$(psql -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = '$DB'")" = 1 ]; then
-    echo "Database $DB already exists. Nothing was changed. See 'Start again from zero' in the README." >&2
+    if [ "$(psql -d "$DB" -Atc "SELECT to_regclass('public.sale_order') IS NOT NULL")" = t ]; then
+        echo "Database $DB already exists. Nothing was changed. See 'Start again from zero' in the README." >&2
+    else
+        echo "Database $DB exists but has no Tasneem data (Odoo was started before this step)." >&2
+        echo "Nothing was changed. See 'Empty database' in the README." >&2
+    fi
     exit 1
 fi
 
@@ -28,23 +54,27 @@ cleanup() {
 }
 trap cleanup ERR INT TERM
 
-echo "Creating $DB with fresh demo data. This takes several minutes."
+echo "Creating $DB. This takes several minutes."
 /entrypoint.sh odoo -d "$DB" -i "$MODULES" --workers=0 --max-cron-threads=0 --no-http --stop-after-init
 
 /entrypoint.sh odoo shell -d "$DB" --workers=0 --no-http --log-level=warn <<'PY'
 import os
+want_demo = os.environ['DB'] == 'tasneem_trial'
 demo = env['ir.module.module'].search([('name', '=', 'industry360_tasneem_demo')])
-assert demo.state == 'installed', 'the demo addon was not installed'
+assert (demo.state == 'installed') == want_demo, 'demo addon state: %s' % demo.state
+records = {m: env[m].with_context(active_test=False).search_count([])
+           for m in ('stock.lot', 'sale.order', 'purchase.order', 'account.move', 'account.payment', 'stock.picking')}
+assert want_demo or not any(records.values()), 'the clean database has records: %s' % records
 env.ref('base.user_admin').password = os.environ['ADMIN_PASSWORD']
 params = env['ir.config_parameter'].sudo()
-params.set_param('web.base.url', 'https://' + os.environ['APP_DOMAIN'])
+params.set_param('web.base.url', 'https://' + os.environ['DOMAIN'])
 params.set_param('web.base.url.freeze', 'True')
 params.set_param('report.url', 'http://localhost:8069')
 env.cr.commit()
-print('TASNEEM_INIT_OK vehicles:', env['stock.lot'].search_count([]), 'sales orders:', env['sale.order'].search_count([]))
+print('TASNEEM_INIT_OK', os.environ['DB'], records)
 PY
 
 # odoo shell can end with status 0 after an error, so check that the default password is really gone
-[ "$(psql -d "$DB" -Atc "SELECT value FROM ir_config_parameter WHERE key = 'web.base.url'")" = "https://$APP_DOMAIN" ]
+[ "$(psql -d "$DB" -Atc "SELECT value FROM ir_config_parameter WHERE key = 'web.base.url'")" = "https://$DOMAIN" ]
 trap - ERR INT TERM
 echo "Done. Database $DB is ready. Sign in as: admin"

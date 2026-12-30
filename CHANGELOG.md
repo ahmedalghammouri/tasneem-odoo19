@@ -2,6 +2,11 @@
 
 Pushed to the private GitHub repository since 2026-12-23. Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## VPS trial: second database without records (2026-12-30)
+- Optional second Odoo on its own subdomain (`CLEAN_DOMAIN`, database `tasneem_clean`): the same addons and settings
+  as the demo, without vehicles, customers, invoices or other transactions. The demo database is not touched.
+- Odoo starts only for a database that init-db.sh finished, so it can no longer create an empty one by itself.
+
 ## VPS trial deployment (2026-12-23)
 - `docker-compose.hostinger.yml`, `deploy/hostinger/` and `.env.hostinger.example`: a separate trial stack for the
   Hostinger VPS behind Traefik, with its own new database and fresh synthetic demo data. No addon code changed.
