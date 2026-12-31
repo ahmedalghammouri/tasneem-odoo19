@@ -224,13 +224,13 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
-msgid "Available stock"
+msgid "Available for sale"
 msgstr ""
 
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
-msgid "Available stock by model"
+msgid "Available for sale by model"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -2169,4 +2169,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "manager"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Demo car"
 msgstr ""

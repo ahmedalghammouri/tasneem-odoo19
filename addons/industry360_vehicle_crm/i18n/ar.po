@@ -225,14 +225,14 @@ msgstr "أرقام الهياكل المتاحة لهذه المواصفات ف�
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
-msgid "Available stock"
-msgstr "المخزون المتاح"
+msgid "Available for sale"
+msgstr "متاح للبيع"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
-msgid "Available stock by model"
-msgstr "المخزون المتاح حسب الموديل"
+msgid "Available for sale by model"
+msgstr "المتاح للبيع حسب الموديل"
 
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
@@ -2171,3 +2171,9 @@ msgstr "lot_id"
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "manager"
 msgstr "مدير"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Demo car"
+msgstr "سيارة تجربة"

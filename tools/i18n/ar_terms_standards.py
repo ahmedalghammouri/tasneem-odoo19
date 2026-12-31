@@ -253,4 +253,12 @@ STANDARDS = {
         "موقع المركبات المرتجعة",
     "A vehicle returned by its customer is received here and stays on hold until a new inspection passes. Empty = the main stock location.":
         "تُستلم هنا المركبة التي يرجعها العميل وتبقى موقوفة حتى ينجح فحص جديد. فارغ = موقع المخزون الرئيسي.",
+    "Available for sale":
+        "متاح للبيع",
+    "Available for sale by model":
+        "المتاح للبيع حسب الموديل",
+    "Demo car":
+        "سيارة تجربة",
+    "Open payments not included":
+        "لا يشمل المدفوعات غير المطابقة",
 }

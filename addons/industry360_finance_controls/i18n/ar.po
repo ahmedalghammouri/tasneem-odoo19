@@ -1035,3 +1035,9 @@ msgstr "ليست لديك صلاحية اعتماد هذا المستند."
 #: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
 msgid "on"
 msgstr "في"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Open payments not included"
+msgstr "لا يشمل المدفوعات غير المطابقة"

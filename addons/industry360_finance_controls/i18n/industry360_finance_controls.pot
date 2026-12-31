@@ -1034,3 +1034,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
 msgid "on"
 msgstr ""
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Open payments not included"
+msgstr ""

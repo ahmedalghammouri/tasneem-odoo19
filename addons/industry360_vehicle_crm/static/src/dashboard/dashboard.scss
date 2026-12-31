@@ -502,6 +502,15 @@
             padding-inline: 12px;
         }
 
+        .i360-filters {
+            width: 100%;
+
+            .form-select {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+        }
+
         .i360-grid > article {
             flex-basis: 100%;
         }

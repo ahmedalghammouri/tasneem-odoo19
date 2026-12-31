@@ -26,7 +26,8 @@ class VehicleOverview(models.AbstractModel):
         Lot, SO = self.env['stock.lot'], self.env['sale.order']
         # Vehicles in stock always have a branch (the company of their location).
         branch = [('i360_vm_company_id', 'in', companies.ids)]
-        new_cars = [('is_vehicle', '=', True), ('i360_is_used', '=', False)] + branch
+        # Used cars count too, as on the other dashboards, so that a figure is the same wherever it is shown.
+        new_cars = [('is_vehicle', '=', True)] + branch
         today = fields.Date.context_today(self)
         # Month and day boundaries in the user's time zone, as UTC for the search (v0.8.1).
         month_start = self._i360_utc(today.replace(day=1))
@@ -42,7 +43,7 @@ class VehicleOverview(models.AbstractModel):
 
         available = new_cars + [('i360_vm_stage', '=', 'available'), ('i360_is_demo_car', '=', False)]
         by_model = Lot._read_group(available, ['i360_spec_tmpl_id'], ['__count'])
-        tile('available', _('Available stock'), 'stock.lot', available,
+        tile('available', _('Available for sale'), 'stock.lot', available,
              group=[{'label': tmpl.display_name or _('Other'), 'count': count,
                      'domain': available + [('i360_spec_tmpl_id', '=', tmpl.id)]} for tmpl, count in by_model],
              icon='fa-check-circle')

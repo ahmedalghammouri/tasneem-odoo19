@@ -96,7 +96,7 @@ class VehicleDashboard(models.AbstractModel):
             self._i360_tile('overdue', _('Overdue from customers'), self._i360_money(overdue_amount), Line._name,
                             overdue, _('All periods'), 'fa-exclamation-triangle', overdue_amount > 0),
             self._i360_tile('bank', _('Bank and cash balances'), self._i360_money(sum(b for _j, b in banks)),
-                            Line._name, bank_accounts, _('Today'), 'fa-bank', kind='kpi'),
+                            Line._name, bank_accounts, _('Open payments not included'), 'fa-bank', kind='kpi'),
             self._i360_tile('paid', _('Paid to suppliers and customers'),
                             self._i360_money(paid_now), Payment._name, paid, icon='fa-sign-out', kind='kpi',
                             now=paid_now, before=abs(total(Payment, paid_old, 'amount_company_currency_signed')),

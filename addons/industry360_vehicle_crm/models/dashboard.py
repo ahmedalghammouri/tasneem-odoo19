@@ -244,7 +244,7 @@ class VehicleDashboard(models.AbstractModel):
                 deals['model'], 'steps'))
         tables += [table for table in stock['tables'] if table['key'] == 'stage']
         if 'available' in now:
-            tables.append(self._i360_table('available', _('Available stock by model'), [_('Vehicles')], [
+            tables.append(self._i360_table('available', _('Available for sale by model'), [_('Vehicles')], [
                 (row['label'], [row['count']], row['count'], row['domain'])
                 for row in sorted(now['available']['group'], key=lambda row: -row['count'])], now['available']['model']))
         tables += [table for table in sales['tables'] if table['key'] in ('branch', 'user')]
@@ -548,19 +548,28 @@ class VehicleDashboard(models.AbstractModel):
         matrix = defaultdict(dict)
         for company, stage, count in Lot._read_group(in_stock, ['i360_vm_company_id', 'i360_vm_stage'], ['__count']):
             matrix[company][stage] = count
+        # A demo car is in stock but not offered for sale: it has its own status here.
+        demo = in_stock + [('i360_vm_stage', '=', 'available'), ('i360_is_demo_car', '=', True)]
+        stage_labels['demo'] = _('Demo car')
+        for company, count in Lot._read_group(demo, ['i360_vm_company_id'], ['__count']):
+            matrix[company]['demo'] = count
+            matrix[company]['available'] -= count
+        if any(row.get('demo') for row in matrix.values()):
+            stages.insert(stages.index('available') + 1, 'demo')
+        for_sale = in_stock + [('i360_vm_stage', '=', 'available'), ('i360_is_demo_car', '=', False)]
+        stage_domains = {'demo': demo, 'available': for_sale}
         tables = [self._i360_table('branch', _('By branch and status'), [stage_labels[s] for s in stages] + [_('Total')], [
             (company.display_name, [row.get(s, 0) for s in stages] + [sum(row.values())], sum(row.values()),
              in_stock + [('i360_vm_company_id', '=', company.id)]) for company, row in matrix.items()], 'stock.lot', main=-1)]
         by_stage = {stage: sum(row.get(stage, 0) for row in matrix.values()) for stage in stages}
         tables.append(self._i360_table('stage', _('Stock by status'), [_('Vehicles')], [
-            (stage_labels[stage], [number], number, in_stock + [('i360_vm_stage', '=', stage)])
+            (stage_labels[stage], [number], number, stage_domains.get(stage) or in_stock + [('i360_vm_stage', '=', stage)])
             for stage, number in by_stage.items() if number], 'stock.lot', 'share'))
         tables.append(self._i360_table('location', _('By location'), [_('Vehicles')], [
             (location.display_name, [count], count, in_stock + [('i360_vm_location_id', '=', location.id)])
             for location, count in sorted(Lot._read_group(in_stock, ['i360_vm_location_id'], ['__count']),
                                           key=lambda i: -i[1])], 'stock.lot'))
-        available = in_stock + [('i360_vm_stage', '=', 'available')]
-        free = dict(Lot._read_group(available, ['i360_spec_tmpl_id'], ['__count']))
+        free = dict(Lot._read_group(for_sale, ['i360_spec_tmpl_id'], ['__count']))
         tables.append(self._i360_table('model', _('By model'), [_('In stock'), _('Available')], [
             (tmpl.display_name, [count, free.get(tmpl, 0)], count, in_stock + [('i360_spec_tmpl_id', '=', tmpl.id)])
             for tmpl, count in sorted(Lot._read_group(in_stock, ['i360_spec_tmpl_id'], ['__count']),
