@@ -89,6 +89,7 @@ class ResCompanyCrm(models.Model):
             'lot_id': car_khb.id, 'name': 'Windscreen chip (synthetic)', 'image_1920': image,
             'photo_type_id': env.ref('industry360_vehicle_crm.photo_type_test_drive').id,
             'i360_test_drive_id': done.id, 'company_id': demo.khb.id})
+        done.outcome = 'interested'
         done.action_return()
         out = drive(car_khb, demo.khb, customers[4], seller_khb, 8, lead=leads.get('Sample SUV A enquiry (synthetic)'))
         out.action_out()

@@ -28,6 +28,7 @@
                 <field name="user_id" widget="many2one_avatar_user"/>
                 <field name="lead_id" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company"/>
+                <field name="outcome" optional="show"/>
                 <field name="state" widget="badge" decoration-info="state == 'booked'" decoration-warning="state == 'out'"
                        decoration-success="state == 'returned'"/>
             </list>
@@ -104,6 +105,10 @@
                             <field name="returned_on" invisible="not returned_on"/>
                         </group>
                     </group>
+                    <group string="Outcome" invisible="state not in ('out', 'returned')">
+                        <field name="outcome" widget="radio" readonly="state == 'returned'"/>
+                        <field name="outcome_note" placeholder="What the customer said about the car"/>
+                    </group>
                     <notebook>
                         <page string="Return" name="return" invisible="state not in ('out', 'returned')">
                             <field name="damage_note" placeholder="Damage or remarks on return"/>
@@ -160,10 +165,29 @@
                 <group>
                     <filter string="Demo Car" name="group_car" context="{'group_by': 'lot_id'}"/>
                     <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Outcome" name="group_outcome" context="{'group_by': 'outcome'}"/>
                     <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
                 </group>
             </search>
         </field>
+    </record>
+
+    <record id="view_test_drive_pivot" model="ir.ui.view">
+        <field name="name">industry360.test.drive.pivot</field>
+        <field name="model">industry360.test.drive</field>
+        <field name="arch" type="xml">
+            <pivot string="Test Drive Outcomes">
+                <field name="user_id" type="row"/>
+                <field name="outcome" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_test_drive_outcomes" model="ir.actions.act_window">
+        <field name="name">Test Drive Outcomes</field>
+        <field name="res_model">industry360.test.drive</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="domain">[('state', '=', 'returned')]</field>
+        <field name="search_view_id" ref="view_test_drive_search"/>
     </record>
 
     <record id="action_test_drives" model="ir.actions.act_window">

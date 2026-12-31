@@ -20,6 +20,8 @@ class TestService(TransactionCase):
         cls.ahsa = cls.env.ref(f'{S}.company_branch_ahsa')
         cls.main = cls.env.ref('base.main_company')
         cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=(cls.main | cls.khobar | cls.ahsa).ids))
+        cls.repairs_group = cls.env.ref('industry360_automotive_service.group_vehicle_repairs')
+        cls.env.ref('base.group_user').implied_ids += cls.repairs_group  # the setting is off by default
         cls.wh_khb = cls.env.ref(f'{S}.warehouse_khb')
         cls.wh_ahs = cls.env.ref(f'{S}.warehouse_ahs')
         cls.variant = cls.env.ref(f'{S}.product_sample_sedan_b').product_variant_ids[0]
@@ -104,6 +106,15 @@ class TestService(TransactionCase):
         repairs = uenv['repair.order'].search([('id', 'in', (r_khb | r_ahs).ids)])
         self.assertEqual(tickets.ids, t_khb.ids)
         self.assertEqual(repairs.ids, r_khb.ids)
+
+    def test_srv_06_repairs_run_in_the_dms(self):
+        """T-250: with the setting off, a vehicle repair order cannot be created in Odoo."""
+        lot = self._vehicle_at(self.wh_khb, 7)
+        self.env.ref('base.group_user').implied_ids -= self.repairs_group
+        self.env['res.groups'].flush_model()
+        self.env.registry.clear_cache('groups')
+        with self.assertRaisesRegex(UserError, 'DMS'):
+            self._repair(lot, self.khobar)
 
     def test_srv_05_arabic_labels(self):
         """SRV-05: the Arabic labels of this module load."""

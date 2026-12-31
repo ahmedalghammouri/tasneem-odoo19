@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <list string="Vehicle Brands" editable="bottom">
                 <field name="name"/>
-                <field name="dms_owns_sales"/>
+                <field name="dms_owns_sales" column_invisible="True"/>
                 <field name="active" column_invisible="True"/>
             </list>
         </field>

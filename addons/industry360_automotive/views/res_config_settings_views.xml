@@ -13,13 +13,26 @@
                      logo="/industry360_vehicle_management/static/description/icon.png"
                      groups="industry360_automotive.group_vehicle_manager">
                     <block title="Vehicles" name="i360_vehicles_setting_container">
-                        <setting id="i360_dms_owns_vehicle_sales" company_dependent="1"
-                                 help="Vehicle sales are confirmed in the DMS; Odoo only confirms orders flagged as a standalone channel.">
-                            <field name="dms_owns_vehicle_sales"/>
+                        <!-- "Vehicle Sales Owned by DMS" is no longer offered: vehicle sales always run in Odoo. -->
+                        <setting id="i360_quote_reserve" company_dependent="1"
+                                 help="Issuing a vehicle quotation reserves its VIN until the reservation expires.">
+                            <field name="i360_quote_reserve"/>
                         </setting>
                         <setting id="i360_reservation_days" company_dependent="1"
                                  help="Default validity of a vehicle reservation.">
                             <field name="reservation_days"/>
+                        </setting>
+                        <setting id="i360_receipt_inspection" company_dependent="1"
+                                 help="A vehicle received from a supplier stays on hold until its receipt inspection is recorded.">
+                            <field name="i360_receipt_inspection"/>
+                        </setting>
+                        <setting id="i360_bank_po_required" company_dependent="1"
+                                 help="A financed sale is invoiced only after its Bank PO number is entered.">
+                            <field name="i360_bank_po_required"/>
+                        </setting>
+                        <setting id="i360_bill_variance_check" company_dependent="1"
+                                 help="A vendor bill that differs from its purchase order is posted only after a purchase manager approves the differences.">
+                            <field name="i360_bill_variance_check"/>
                         </setting>
                     </block>
                 </app>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- T-203: identity numbers of a customer; no duplicate records. -->
+    <record id="view_partner_form_inherit_i360_identity" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.i360.identity</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="before">
+                <field name="i360_national_id" invisible="is_company"/>
+                <field name="i360_duplicate_reason" invisible="parent_id"
+                       groups="industry360_automotive.group_vehicle_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- T-221: shipment details and vehicles on the way. -->
+    <record id="purchase_order_form_inherit_i360_shipment" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.i360.shipment</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='purchase_delivery_invoice']" position="after">
+                <page string="Shipment" name="i360_shipment" invisible="not i360_has_vehicle">
+                    <field name="i360_has_vehicle" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="i360_bill_of_lading"/>
+                            <field name="i360_vessel"/>
+                            <field name="i360_container"/>
+                        </group>
+                        <group>
+                            <field name="i360_shipped_on"/>
+                            <field name="i360_eta"/>
+                            <field name="i360_port"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_vehicles_on_the_way_list" model="ir.ui.view">
+        <field name="name">purchase.order.line.i360.on.the.way.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Vehicles on the Way" create="0" edit="0" delete="0">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="i360_qty_on_the_way" sum="Total"/>
+                <field name="product_qty" string="Ordered" optional="show" sum="Total"/>
+                <field name="qty_received" string="Received" optional="show" sum="Total"/>
+                <field name="i360_bill_of_lading"/>
+                <field name="i360_vessel"/>
+                <field name="i360_container" optional="show"/>
+                <field name="i360_eta"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_vehicles_on_the_way_pivot" model="ir.ui.view">
+        <field name="name">purchase.order.line.i360.on.the.way.pivot</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Vehicles on the Way">
+                <field name="partner_id" type="row"/>
+                <field name="i360_bill_of_lading" type="row"/>
+                <field name="product_id" type="col"/>
+                <field name="i360_qty_on_the_way" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_vehicles_on_the_way_search" model="ir.ui.view">
+        <field name="name">purchase.order.line.i360.on.the.way.search</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Vehicles on the Way">
+                <field name="partner_id"/>
+                <field name="i360_bill_of_lading"/>
+                <field name="i360_vessel"/>
+                <field name="product_id"/>
+                <field name="order_id"/>
+                <filter string="Late" name="late" domain="[('i360_eta', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter string="Supplier" name="group_supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Shipment" name="group_shipment" context="{'group_by': 'i360_bill_of_lading'}"/>
+                    <filter string="Vessel" name="group_vessel" context="{'group_by': 'i360_vessel'}"/>
+                    <filter string="Specification" name="group_product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_vehicles_on_the_way" model="ir.actions.act_window">
+        <field name="name">Vehicles on the Way</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">[('i360_qty_on_the_way', '&gt;', 0)]</field>
+        <field name="context">{'search_default_group_supplier': 1, 'search_default_group_shipment': 1}</field>
+        <field name="search_view_id" ref="view_vehicles_on_the_way_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_vehicles_on_the_way_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_vehicles_on_the_way_pivot')})]"/>
+        <field name="help" type="html">
+            <p>Vehicles of confirmed purchase orders that are not received yet, by supplier and shipment.</p>
+        </field>
+    </record>
+
+    <!-- T-223: differences between the vendor bill and the purchase order. -->
+    <record id="view_move_form_inherit_i360_variance" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.i360.variance</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='alerts']" position="before">
+                <field name="i360_variance_open" invisible="1"/>
+                <div class="alert alert-warning m-0" role="alert"
+                     invisible="move_type != 'in_invoice' or state != 'draft' or not i360_variance_note">
+                    <strong invisible="not i360_variance_open">Differences from the purchase order, waiting for a purchase manager's approval:</strong>
+                    <strong invisible="i360_variance_open">Differences from the purchase order, approved:</strong>
+                    <field name="i360_variance_note" readonly="1"/>
+                    <button name="action_i360_approve_variance" type="object" string="Approve Differences"
+                            class="btn-secondary" groups="purchase.group_purchase_manager"
+                            invisible="not i360_variance_open"/>
+                </div>
+            </xpath>
+            <group id="header_right_group" position="inside">
+                <field name="i360_variance_approver_id" invisible="not i360_variance_approver_id"/>
+            </group>
+        </field>
+    </record>
+
+    <!-- T-212: handover appointments. -->
+    <record id="view_vehicle_handover_calendar" model="ir.ui.view">
+        <field name="name">industry360.vehicle.handover.calendar</field>
+        <field name="model">industry360.vehicle.handover</field>
+        <field name="arch" type="xml">
+            <calendar string="Handovers" date_start="i360_calendar_date" color="warehouse_id" mode="week"
+                      event_open_popup="0" quick_create="0">
+                <field name="lot_id"/>
+                <field name="partner_id"/>
+                <field name="user_id" filters="1" avatar_field="avatar_128"/>
+                <field name="warehouse_id" filters="1"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+</odoo>

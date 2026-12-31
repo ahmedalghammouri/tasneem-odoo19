@@ -12,6 +12,9 @@ class Industry360VehicleCase(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
+        # The Final Blueprint controls have their own tests; the older ones start without them.
+        cls.company.write({'i360_quote_reserve': False, 'i360_receipt_inspection': False,
+                           'i360_bank_po_required': False, 'i360_bill_variance_check': False})
         cls.warehouse = cls.env['stock.warehouse'].search([('company_id', '=', cls.company.id)], limit=1)
         cls.stock_location = cls.warehouse.lot_stock_id
         cls.supplier = cls.env['res.partner'].create({'name': 'Synthetic Motors Supplier'})

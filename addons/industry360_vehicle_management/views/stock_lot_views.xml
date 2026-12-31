@@ -123,6 +123,7 @@
                 <filter string="Ready for Handover" name="stage_ready" domain="[('i360_vm_stage', '=', 'ready')]"/>
                 <filter string="Delivered" name="stage_delivered" domain="[('i360_vm_stage', '=', 'delivered')]"/>
                 <filter string="On Hold" name="on_hold" domain="[('i360_vm_stage', '=', 'on_hold')]"/>
+                <filter string="Waiting for Receipt Inspection" name="to_inspect" domain="[('i360_inspection_pending', '=', True)]"/>
                 <separator/>
                 <filter string="In Stock" name="in_stock" domain="[('i360_vm_stage', '!=', 'delivered')]"/>
                 <filter string="More than 90 days in stock" name="over_90_days"
@@ -159,8 +160,11 @@
                             groups="industry360_automotive.group_vehicle_manager"/>
                     <button name="action_i360_vm_hold" type="object" string="Put on Hold"
                             invisible="commercial_state not in ('incoming', 'available')"/>
+                    <button name="action_i360_vm_inspect" type="object" string="Record Receipt Inspection"
+                            class="btn-primary" invisible="not i360_inspection_pending"/>
+                    <field name="i360_inspection_pending" invisible="1"/>
                     <button name="action_i360_vm_release" type="object" string="Release"
-                            invisible="commercial_state != 'on_hold'"
+                            invisible="commercial_state != 'on_hold' or i360_inspection_pending"
                             groups="industry360_automotive.group_vehicle_manager"/>
                     <button name="action_i360_ready_for_handover" type="object" string="Ready for Handover"
                             invisible="commercial_state != 'reserved'"/>
@@ -175,7 +179,8 @@
                                 invisible="not i360_vm_sale_order_count">
                             <field name="i360_vm_sale_order_count" widget="statinfo" string="Sales Orders"/>
                         </button>
-                        <button name="action_i360_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench">
+                        <button name="action_i360_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench"
+                                groups="industry360_automotive_service.group_vehicle_repairs">
                             <field name="i360_repair_count" widget="statinfo" string="Repairs"/>
                         </button>
                         <button name="action_i360_view_tickets" type="object" class="oe_stat_button" icon="fa-life-ring">
@@ -221,6 +226,16 @@
                         </group>
                         <group>
                             <field name="i360_vm_hold_reason"/>
+                        </group>
+                    </group>
+                    <group string="Receipt Inspection" invisible="not i360_inspection_result">
+                        <group>
+                            <field name="i360_inspection_result"/>
+                            <field name="i360_inspection_user_id"/>
+                            <field name="i360_inspection_date"/>
+                        </group>
+                        <group>
+                            <field name="i360_inspection_note"/>
                         </group>
                     </group>
                     <notebook>

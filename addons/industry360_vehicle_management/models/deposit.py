@@ -399,7 +399,7 @@ class VehicleDeposit(models.Model):
 
     def _i360_branch_manager(self):
         self.ensure_one()
-        return self.env['industry360.receipt.defect.wizard']._i360_branch_manager(self.company_id)
+        return self.env['stock.lot']._i360_branch_manager(self.company_id)
 
     def _i360_activity(self, summary, note, **params):
         """One activity per assignee (salesperson and branch manager), in the assignee's language."""

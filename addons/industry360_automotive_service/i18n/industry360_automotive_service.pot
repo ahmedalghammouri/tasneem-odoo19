@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:18+0000\n"
-"PO-Revision-Date: 2026-11-29 19:18+0000\n"
+"POT-Creation-Date: 2026-12-31 00:28+0000\n"
+"PO-Revision-Date: 2026-12-31 00:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -32,11 +32,7 @@ msgid "Consume Parts on Vehicle Repairs"
 msgstr ""
 
 #. module: industry360_automotive_service
-#: model:helpdesk.team,name:industry360_automotive_service.team_customer_care
-msgid "Customer Care"
-msgstr ""
-
-#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_team__display_name
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__display_name
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__display_name
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_res_company__display_name
@@ -52,11 +48,7 @@ msgid "Each unit is a physical vehicle tracked by its VIN (serial number)."
 msgstr ""
 
 #. module: industry360_automotive_service
-#: model:ir.model,name:industry360_automotive_service.model_helpdesk_ticket
-msgid "Helpdesk Ticket"
-msgstr ""
-
-#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_team__id
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_helpdesk_ticket__id
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__id
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_res_company__id
@@ -95,6 +87,13 @@ msgid "Off until the DMS decision: the DMS owns spare-parts quantities."
 msgstr ""
 
 #. module: industry360_automotive_service
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_service.res_config_settings_view_form_inherit_i360_service
+msgid ""
+"Off: repairs and spare parts run in the DMS. On: the Repairs app and the "
+"vehicle's repair orders return."
+msgstr ""
+
+#. module: industry360_automotive_service
 #: model:ir.model,name:industry360_automotive_service.model_repair_order
 msgid "Repair Order"
 msgstr ""
@@ -127,6 +126,11 @@ msgid "Stock Move"
 msgstr ""
 
 #. module: industry360_automotive_service
+#: model:res.groups,comment:industry360_automotive_service.group_vehicle_repairs
+msgid "Switched on and off by the Vehicle Management settings."
+msgstr ""
+
+#. module: industry360_automotive_service
 #. odoo-python
 #: code:addons/industry360_automotive_service/models/service.py:0
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_stock_lot__i360_ticket_count
@@ -142,6 +146,18 @@ msgstr ""
 #. module: industry360_automotive_service
 #: model:ir.model.fields,field_description:industry360_automotive_service.field_repair_order__i360_is_vehicle
 msgid "Vehicle Repair"
+msgstr ""
+
+#. module: industry360_automotive_service
+#: model:ir.model.fields,field_description:industry360_automotive_service.field_res_config_settings__group_i360_vehicle_repairs
+#: model:res.groups,name:industry360_automotive_service.group_vehicle_repairs
+msgid "Vehicle Repairs in Odoo"
+msgstr ""
+
+#. module: industry360_automotive_service
+#. odoo-python
+#: code:addons/industry360_automotive_service/models/service.py:0
+msgid "Vehicle repairs are created and managed in the DMS, not in Odoo."
 msgstr ""
 
 #. module: industry360_automotive_service

@@ -1,6 +1,6 @@
 {
     'name': 'Industry360 Automotive: VIN Core',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Track each vehicle by VIN from receipt through reservation and handover',
     'category': 'Inventory/Inventory',
     'author': 'Industry360',
@@ -32,6 +32,7 @@
         'views/res_config_settings_views.xml',
         'views/vehicle_pdi_views.xml',
         'views/vehicle_handover_views.xml',
+        'views/blueprint_control_views.xml',
         'views/industry360_automotive_menus.xml',
     ],
     'installable': True,

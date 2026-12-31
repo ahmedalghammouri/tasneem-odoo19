@@ -2,6 +2,35 @@
 
 Pushed to the private GitHub repository since 2026-12-23. Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.10.0 (2026-12-31)
+Final Blueprint controls, first batch of the gap closure plan (T-2xx). Scope rule set by GEMY on 2026-12-31: everything
+about vehicles runs in Odoo; repairs and spare parts run in the DMS.
+- T-201 Issuing a vehicle quotation (sent, or marked as issued) reserves its VIN for two days; a quotation without a VIN is
+  not issued; choosing another VIN moves the reservation. The default validity went from 3 to 2 days.
+- T-202 One open quotation per customer and vehicle, across branches (a Vehicle Manager can allow a second one with a
+  reason). Every change after issuing is kept as a numbered version; the version is on the printed quotation.
+- T-203 No duplicate customers: phone (any format), national ID or Iqama, commercial registration and VAT number are
+  checked, and the message opens the existing record. A Vehicle Manager can keep a duplicate with a reason. Also on leads.
+- T-204 Price lists, coupons and promotions are enabled. A discount is measured against the price list of the deal, and
+  Odoo's whole-order discount line now counts (it escaped the approval before).
+- T-205 A confirmed deal is locked; only a Vehicle Manager unlocks it.
+- T-207 A financed sale is invoiced only with its Bank PO number, which is on the quotation and invoice. Bank Deals shows
+  the invoice and what is still to collect.
+- T-209 Cancelling an issued deal needs a reason and the approval of a Vehicle Manager.
+- T-210 Return requests (refund or exchange): a delivered vehicle is received back only with an approved request, which is
+  closed after the receipt and the credit note (and the new deal of an exchange).
+- T-211 The outcome of a test drive is required; report Test Drive Outcomes.
+- T-212 Handover appointment and calendar.
+- T-220 A vehicle received from a supplier is on hold until its receipt inspection passes; defects need a note, notify
+  the branch's Vehicle Manager and keep it on hold. Vehicles already in stock are not affected.
+- T-221 Shipment details on purchase orders (vessel, bill of lading, containers, port dates) and Vehicles on the Way.
+- T-223 A vendor bill that differs from its order in price or quantity needs the approval of a purchase manager.
+- T-250 Hidden for the first go-live: trade-ins and used cars, repair orders in Odoo, and the "vehicle sales in the DMS" switch. The first two
+  return from Settings > Vehicle Management.
+- Fixed: a Vehicle Manager without accounting rights could not cancel a deal.
+- The controls of T-201, T-207, T-220 and T-223 can each be switched off per company in Settings.
+- Upgrade: `-u industry360_automotive`. New Odoo dependency: `sale_loyalty` (standard).
+
 ## VPS trial: second database without records (2026-12-30)
 - Optional second Odoo on its own subdomain (`CLEAN_DOMAIN`, database `tasneem_clean`): the same addons and settings
   as the demo, without vehicles, customers, invoices or other transactions. The demo database is not touched.

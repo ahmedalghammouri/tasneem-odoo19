@@ -1,6 +1,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.industry360_automotive.models.customer_identity import phone_key
+
 
 class CrmLead(models.Model):
     _inherit = 'crm.lead'
@@ -40,8 +42,17 @@ class CrmLead(models.Model):
             lead.i360_test_drive_count = len(lead.i360_test_drive_ids)
             lead.i360_tradein_count = Tradein.search_count([('i360_lead_id', '=', lead.id)]) if lead.id else 0
 
+    def _find_matching_partner(self):
+        """T-203: a registered phone number is the same customer, also when the email differs or is missing."""
+        partner = super()._find_matching_partner()
+        if not partner and self.phone:
+            partner = self.env['res.partner']._i360_find_by_identity(i360_phone_key=phone_key(self.phone))[0]
+        return partner
+
     def _i360_customer(self):
         self.ensure_one()
+        if not self.partner_id:
+            self.partner_id = self._find_matching_partner()
         if not self.partner_id:
             self._handle_partner_assignment(create_missing=True)
         if not self.partner_id:

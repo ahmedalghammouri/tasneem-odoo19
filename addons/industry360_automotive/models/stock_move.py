@@ -71,7 +71,8 @@ class StockMove(models.Model):
         """Follow physical moves of vehicles in their commercial status.
 
         Only these transitions are driven by stock moves:
-        - first receipt into stock: incoming -> available
+        - first receipt from a supplier: incoming -> on_hold until the receipt inspection is recorded
+          (company setting; without it, and from another branch: incoming -> available)
         - delivery to a customer: any -> delivered
         - return from a customer: delivered -> on_hold (inspection before resale)
         - sent from stock to a transit location (another branch/company): -> incoming,
@@ -79,7 +80,7 @@ class StockMove(models.Model):
         Internal moves never change the commercial status.
         """
         lot_model = self.env['stock.lot']
-        received = delivered = returned = in_transit = lot_model
+        received = to_inspect = delivered = returned = in_transit = lot_model
         for line in self.move_line_ids:
             lot = line.lot_id
             if line.state != 'done' or not lot.is_vehicle:
@@ -92,9 +93,14 @@ class StockMove(models.Model):
             elif dest == 'internal' and src == 'customer' and lot.commercial_state == 'delivered':
                 returned |= lot
             elif dest == 'internal' and src != 'internal' and lot.commercial_state == 'incoming':
-                received |= lot
+                if src == 'supplier' and line.move_id.company_id.i360_receipt_inspection \
+                        and not line.move_id._i360_is_inter_branch_receipt():
+                    to_inspect |= lot
+                else:
+                    received |= lot
         in_transit._i360_set_commercial_state('incoming')
         received._i360_set_commercial_state('available')
+        to_inspect._i360_require_receipt_inspection()
         returned._i360_set_commercial_state('on_hold')
         returned._i360_on_customer_return()
         if delivered:
@@ -102,3 +108,9 @@ class StockMove(models.Model):
             reservations = self.env['industry360.vehicle.reservation'].sudo().search([
                 ('lot_id', 'in', delivered.ids), ('state', '=', 'active')])
             reservations._i360_set_state('converted')
+
+    def _i360_is_inter_branch_receipt(self):
+        """A vehicle sent by another branch was inspected when the group first received it."""
+        self.ensure_one()
+        supplier = self.picking_id.partner_id or self.purchase_line_id.order_id.partner_id
+        return bool(supplier.commercial_partner_id.sudo().ref_company_ids or supplier.sudo().ref_company_ids)

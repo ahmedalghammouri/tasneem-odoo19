@@ -14,6 +14,8 @@ T_FOLLOW_NOTE = _lt('Call %(customer)s about the test drive.')
 STATES = [('booked', 'Booked'), ('out', 'Out'), ('returned', 'Returned'), ('cancelled', 'Cancelled'),
           ('no_show', 'No-show')]
 FUEL = [('empty', 'Empty'), ('quarter', '1/4'), ('half', '1/2'), ('three_quarters', '3/4'), ('full', 'Full')]
+OUTCOMES = [('quotation', 'Wants a Quotation'), ('interested', 'Interested, Call Back'),
+            ('other_model', 'Prefers Another Model'), ('not_interested', 'Not Interested')]
 ACTIVE_STATES = ('booked', 'out')
 STATE_CTX = 'i360_test_drive_engine'
 
@@ -46,6 +48,9 @@ class TestDrive(models.Model):
     odometer_in = fields.Integer(string='Odometer In (km)')
     fuel_out = fields.Selection(FUEL, string='Fuel Out')
     fuel_in = fields.Selection(FUEL, string='Fuel In')
+    outcome = fields.Selection(OUTCOMES, string='Outcome', tracking=True, copy=False, index=True,
+                               help='What the customer decided after the drive; required to close it.')
+    outcome_note = fields.Text(string='Customer Feedback', copy=False)
     damage_note = fields.Text(string='Damage Note')
     photo_ids = fields.One2many('industry360.vehicle.photo', 'i360_test_drive_id', string='Return Photos')
     customer_signature = fields.Binary(string='Customer Signature', copy=False)
@@ -175,6 +180,8 @@ class TestDrive(models.Model):
     def action_return(self):
         self._i360_require(('out',))
         for drive in self:
+            if not drive.outcome:
+                raise UserError(_('Record the outcome of test drive %s before closing it.', drive.name))
             if drive.odometer_in and drive.odometer_out and drive.odometer_in < drive.odometer_out:
                 raise UserError(_('The odometer on return cannot be lower than when the car went out.'))
             drive._i360_set({'state': 'returned', 'returned_on': fields.Datetime.now()})
@@ -183,8 +190,10 @@ class TestDrive(models.Model):
                          customer=drive.partner_id.name)
             if drive.lead_id:
                 drive.lead_id.message_post(body=_(
-                    'Test drive %(ref)s returned: %(car)s, %(km)s km. %(note)s', ref=drive.name, car=drive.lot_id.name,
-                    km=max(drive.odometer_in - drive.odometer_out, 0), note=drive.damage_note or ''))
+                    'Test drive %(ref)s returned: %(car)s, %(km)s km. Outcome: %(outcome)s. %(note)s', ref=drive.name,
+                    car=drive.lot_id.name,
+                    outcome=dict(self._fields['outcome']._description_selection(self.env))[drive.outcome],
+                    km=max(drive.odometer_in - drive.odometer_out, 0), note=' '.join(filter(None, [drive.outcome_note, drive.damage_note]))))
                 activity_for(drive.lead_id, drive.user_id, T_FOLLOW_SUMMARY, T_FOLLOW_NOTE, ref=drive.name,
                              customer=drive.partner_id.name)
         return True

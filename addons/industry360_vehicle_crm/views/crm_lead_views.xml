@@ -11,7 +11,8 @@
                 <button name="action_i360_new_deal" type="object" string="New Deal"
                         invisible="type != 'opportunity' or not active"/>
                 <button name="action_i360_tradein_evaluation" type="object" string="Trade-in Evaluation"
-                        invisible="type != 'opportunity' or not active or not i360_has_tradein"/>
+                        invisible="type != 'opportunity' or not active or not i360_has_tradein"
+                        groups="industry360_vehicle_deals.group_used_cars"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_i360_view_test_drives" type="object" class="oe_stat_button" icon="fa-road"
@@ -19,7 +20,7 @@
                     <field name="i360_test_drive_count" widget="statinfo" string="Test Drives"/>
                 </button>
                 <button name="action_i360_view_tradeins" type="object" class="oe_stat_button" icon="fa-exchange"
-                        invisible="not i360_tradein_count">
+                        invisible="not i360_tradein_count" groups="industry360_vehicle_deals.group_used_cars">
                     <field name="i360_tradein_count" widget="statinfo" string="Trade-ins"/>
                 </button>
             </xpath>
@@ -35,7 +36,7 @@
                         <group>
                             <field name="i360_payment_pref" widget="radio" options="{'horizontal': true}"/>
                             <field name="i360_budget"/>
-                            <field name="i360_has_tradein"/>
+                            <field name="i360_has_tradein" groups="industry360_vehicle_deals.group_used_cars"/>
                             <field name="i360_converted" readonly="1"/>
                         </group>
                     </group>

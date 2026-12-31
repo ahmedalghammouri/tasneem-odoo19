@@ -57,6 +57,12 @@
                 <field name="currency_id" column_invisible="True"/>
                 <field name="approved_amount" sum="Total"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="i360_invoice_names" optional="show"/>
+                <field name="i360_invoiced_amount" optional="hide"/>
+                <field name="i360_residual_amount" optional="show"/>
+                <field name="i360_collection_state" widget="badge" optional="show"
+                       decoration-success="i360_collection_state == 'paid'"
+                       decoration-warning="i360_collection_state in ('open', 'partial')"/>
                 <field name="state" widget="badge" decoration-success="state == 'released'"
                        decoration-info="state in ('submitted', 'approved')" decoration-danger="state == 'rejected'"/>
             </list>

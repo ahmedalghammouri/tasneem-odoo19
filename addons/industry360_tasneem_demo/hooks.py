@@ -74,6 +74,7 @@ class Demo:
         picking.move_ids.picked = True
         picking.with_company(company).button_validate()
         lots = self.env['stock.lot'].search([('name', 'in', [n for _v, n, _p in lines])])
+        lots.filtered('i360_inspection_pending')._i360_record_receipt_inspection('passed', 'Synthetic: no defects')
         return po, picking, lots
 
     def landed_cost(self, company, picking, amount):

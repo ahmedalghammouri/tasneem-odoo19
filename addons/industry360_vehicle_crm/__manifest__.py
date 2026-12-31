@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Test Drives and Overview',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Test drives without overlap, vehicle interest on leads, app overview, interactive stock ageing',
     'description': """
 Vehicle Management Phase 3 (Arabic: إدارة السيارات)

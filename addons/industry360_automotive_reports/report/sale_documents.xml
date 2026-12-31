@@ -13,6 +13,7 @@
                     <strong>Valid until:</strong> <span t-field="order.validity_date" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/><br/>
                     <t t-set="expiry" t-value="order._i360_reservation_expiry()"/>
                     <t t-if="expiry"><strong>Vehicle reserved until:</strong> <span t-out="expiry" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/><br/></t>
+                    <t t-if="order.bank_po_number"><strong>Bank PO:</strong> <span dir="ltr" t-field="order.bank_po_number"/><br/></t>
                     <strong>Salesperson:</strong> <span dir="auto" t-field="order.user_id.name"/>
                 </div>
                 <t t-call="industry360_automotive_reports.i360_vehicle_table">
@@ -127,5 +128,14 @@
                 <t t-call="industry360_automotive_reports.report_vehicle_proforma_document" t-lang="doc.partner_id.lang"/>
             </t>
         </t>
+    </template>
+
+    <!-- T-207: the Bank PO number on the customer invoice. -->
+    <template id="report_invoice_document_bank_po" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']" position="after">
+            <p t-if="o.bank_po_number and o.move_type in ('out_invoice', 'out_refund')" class="i360_bank_po">
+                <strong>Bank PO:</strong> <span dir="ltr" t-field="o.bank_po_number"/>
+            </p>
+        </xpath>
     </template>
 </odoo>

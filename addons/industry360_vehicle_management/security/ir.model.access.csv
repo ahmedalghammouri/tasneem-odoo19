@@ -8,6 +8,7 @@ access_vehicle_photo_type_manager,vehicle.photo.type.manager,model_industry360_v
 access_vehicle_accessory_user,vehicle.accessory.user,model_industry360_vehicle_accessory,base.group_user,1,0,0,0
 access_vehicle_accessory_manager,vehicle.accessory.manager,model_industry360_vehicle_accessory,industry360_automotive.group_vehicle_manager,1,1,1,1
 access_vehicle_hold_wizard,vehicle.hold.wizard,model_industry360_vehicle_hold_wizard,base.group_user,1,1,1,1
+access_receipt_inspection_wizard,receipt.inspection.wizard,model_industry360_receipt_inspection_wizard,base.group_user,1,1,1,1
 access_receipt_defect_wizard,receipt.defect.wizard,model_industry360_receipt_defect_wizard,stock.group_stock_user,1,1,1,1
 access_receipt_defect_wizard_vehicle,receipt.defect.wizard.vehicle,model_industry360_receipt_defect_wizard,industry360_automotive.group_vehicle_user,1,1,1,1
 access_vm_pdi_stock_user,vm.pdi.stock.user,industry360_automotive.model_industry360_vehicle_pdi,stock.group_stock_user,1,1,1,0

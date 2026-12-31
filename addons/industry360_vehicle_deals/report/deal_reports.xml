@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- T-202: the version of the quotation. -->
+    <template id="report_vehicle_quotation_document_version"
+              inherit_id="industry360_automotive_reports.report_vehicle_quotation_document" priority="30">
+        <xpath expr="//div[hasclass('page')]/h2" position="after">
+            <p t-if="order.i360_version" class="i360_quotation_version"><strong>Version:</strong> <span t-out="order.i360_version"/></p>
+        </xpath>
+    </template>
+
     <!-- FNC-03: the bank pro forma shows the financed amount. -->
     <template id="report_vehicle_proforma_document_financing"
               inherit_id="industry360_automotive_reports.report_vehicle_proforma_document" priority="30">

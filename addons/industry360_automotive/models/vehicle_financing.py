@@ -39,6 +39,34 @@ class VehicleFinancing(models.Model):
         'purchase.order', string='Vehicle Purchase Order', index='btree_not_null',
         help='Purchase order of the vehicle for this deal; it receives the Bank PO number.')
 
+    # T-207: what happened to the invoice of each bank deal
+    i360_invoice_names = fields.Char(string='Invoice', compute='_compute_i360_collection')
+    i360_invoiced_amount = fields.Monetary(string='Invoiced', compute='_compute_i360_collection')
+    i360_residual_amount = fields.Monetary(string='Still to Collect', compute='_compute_i360_collection')
+    i360_collection_state = fields.Selection(
+        [('not_invoiced', 'Not Invoiced'), ('open', 'Not Collected'), ('partial', 'Partly Collected'),
+         ('paid', 'Collected'), ('reversed', 'Reversed')], string='Collection', compute='_compute_i360_collection')
+
+    @api.depends('sale_order_id.invoice_ids.payment_state', 'sale_order_id.invoice_ids.state',
+                 'sale_order_id.invoice_ids.amount_residual')
+    def _compute_i360_collection(self):
+        for financing in self:
+            posted = financing.sudo().sale_order_id.invoice_ids.filtered(
+                lambda m: m.move_type == 'out_invoice' and m.state == 'posted')
+            invoices = posted.filtered(lambda m: m.payment_state != 'reversed')
+            total, residual = sum(invoices.mapped('amount_total')), sum(invoices.mapped('amount_residual'))
+            currency = financing.currency_id or self.env.company.currency_id
+            if not invoices:
+                state = 'reversed' if posted else 'not_invoiced'
+            elif currency.is_zero(residual):
+                state = 'paid'
+            else:
+                state = 'partial' if currency.compare_amounts(residual, total) < 0 else 'open'
+            financing.i360_invoice_names = ', '.join((invoices or posted).mapped('name')) or False
+            financing.i360_invoiced_amount = total
+            financing.i360_residual_amount = residual
+            financing.i360_collection_state = state
+
     _bank_po_unique = models.UniqueIndex(
         '(company_id, bank_po_number) WHERE bank_po_number IS NOT NULL',
         'This Bank PO number is already used on another deal of this company.',

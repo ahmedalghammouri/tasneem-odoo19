@@ -13,6 +13,7 @@ LIFECYCLE_STAGES = [
 ]
 HOLD_TYPES = [
     ('manual', 'Manual Hold'),
+    ('receipt_inspection', 'Receipt Inspection'),
     ('receipt_defect', 'Received with Defects'),
     ('customer_return', 'Customer Return'),
     ('opening', 'Opening Stock'),
@@ -221,7 +222,7 @@ class StockLot(models.Model):
         for lot in self:
             if not lot.is_vehicle:
                 raise UserError(_('%s is not a vehicle.', lot.display_name))
-            if lot.commercial_state not in ('incoming', 'available'):
+            if lot.commercial_state not in ('incoming', 'available') and not lot.i360_inspection_pending:
                 raise UserError(_(
                     'Vehicle %(vin)s cannot be put on hold in status %(state)s.',
                     vin=lot.name, state=lot._i360_vm_state_label()))
@@ -286,6 +287,53 @@ class StockLot(models.Model):
                 'i360_vm_hold_date': False, 'i360_vm_hold_from_location_id': False,
             })
         return res
+
+    def _i360_require_receipt_inspection(self):
+        return super(StockLot, self.with_context(**{HOLD_CTX: {
+            'type': 'receipt_inspection',
+            'reason': _('Received from the supplier: waiting for the receipt inspection.')}}))._i360_require_receipt_inspection()
+
+    def _i360_report_receipt_defect(self, note, attachments, picking=None):
+        """INV-02: damage photos, On Hold in the hold location, and a To-Do for the branch's Vehicle Manager."""
+        self.ensure_one()
+        images = attachments.sudo().filtered(lambda a: (a.mimetype or '').startswith('image/'))
+        if not images:
+            raise UserError(_('Add at least one photo of the damage.'))
+        photo_type = self.env.ref('industry360_vehicle_management.photo_type_damage_receipt')
+        self.env['industry360.vehicle.photo'].create([{
+            'lot_id': self.id, 'photo_type_id': photo_type.id, 'name': attachment.name,
+            'image_1920': attachment.datas, 'note': note,
+        } for attachment in images])
+        self._i360_vm_put_on_hold(note, hold_type='receipt_defect', move_to_hold_location=True)
+        if self.i360_inspection_pending:
+            self._i360_record_receipt_inspection('failed', note)
+        picking = picking or self.env['stock.move.line'].sudo().search([
+            ('lot_id', '=', self.id), ('state', '=', 'done'), ('location_id.usage', '=', 'supplier')],
+            order='date desc, id desc', limit=1).picking_id
+        manager = self._i360_branch_manager(self.i360_vm_company_id or picking.company_id or self.env.company)
+        if manager:
+            self.sudo().activity_schedule(
+                'mail.mail_activity_data_todo', user_id=manager.id,
+                summary=_('Vehicle received with defects: %s', self.name),
+                note=_('Receipt %(receipt)s. Defects: %(note)s', receipt=picking.name or '', note=note))
+        attachments.sudo().unlink()
+        return True
+
+    @api.model
+    def _i360_branch_manager(self, company):
+        """The branch's Vehicle Manager: a manager whose main company is the branch, else any
+        manager allowed in the branch (internal users only, not the system bot)."""
+        group = self.env.ref(MANAGER_GROUP)
+        managers = group.sudo().all_user_ids.filtered(
+            lambda u: not u.share and u.active and u != self.env.ref('base.user_root') and company in u.company_ids)
+        return managers.filtered(lambda u: u.company_id == company)[:1] or managers.sorted('id')[:1]
+
+    def action_i360_vm_inspect(self):
+        return {
+            'type': 'ir.actions.act_window', 'name': _('Receipt Inspection'),
+            'res_model': 'industry360.receipt.inspection.wizard', 'view_mode': 'form', 'target': 'new',
+            'context': {'default_lot_ids': self.filtered('i360_inspection_pending').ids},
+        }
 
     def action_i360_put_on_hold(self):
         # The Inventory lot form's button (Vehicle Managers) asks for no reason.
@@ -397,10 +445,11 @@ class StockLot(models.Model):
 
     def action_i360_vm_new_quotation(self):
         """Opens a new quotation for this vehicle's specification in its branch and warehouse.
-        After saving, 'Reserve VIN' on the line reserves this VIN (Phase 2: deal screen)."""
+        Issuing the quotation reserves this VIN."""
         self.ensure_one()
         context = {
-            'default_order_line': [Command.create({'product_id': self.product_id.id, 'product_uom_qty': 1})],
+            'default_order_line': [Command.create({
+                'product_id': self.product_id.id, 'product_uom_qty': 1, 'i360_vin_id': self.id})],
             'i360_vm_lot_id': self.id,
         }
         if self.i360_vm_warehouse_id:

@@ -1,6 +1,6 @@
 {
     'name': 'Industry360: Chery DMS Integration (skeleton)',
-    'version': '19.0.0.1.0',
+    'version': '19.0.0.2.0',
     'summary': 'Placeholders for a future Chery DMS integration: settings, reference fields, '
                'field mapping, sync log and a disabled adapter. Makes no network calls.',
     'description': """

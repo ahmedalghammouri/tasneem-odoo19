@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- T-250: repairs and spare parts run in the DMS (GEMY, 2026-12-31). Nobody has this group unless the
+         setting "Vehicle Repairs in Odoo" is switched on; it then applies to every internal user. -->
+    <record id="group_vehicle_repairs" model="res.groups">
+        <field name="name">Vehicle Repairs in Odoo</field>
+        <field name="comment">Switched on and off by the Vehicle Management settings.</field>
+    </record>
+    <record id="repair.menu_repair_order" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('industry360_automotive_service.group_vehicle_repairs')])]"/>
+    </record>
+</odoo>

@@ -23,7 +23,10 @@
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
                 <field name="is_vehicle" column_invisible="True"/>
-                <field name="i360_reserved_vins" string="VIN" optional="show" readonly="1"/>
+                <field name="i360_vin_id" optional="show" options="{'no_create': True}"
+                       invisible="not is_vehicle" readonly="parent.state not in ('draft', 'sent')"
+                       domain="[('product_id', '=', product_id), ('is_vehicle', '=', True), ('commercial_state', '=', 'available'), ('quant_ids.location_id.warehouse_id', '=', parent.warehouse_id)]"/>
+                <field name="i360_reserved_vins" string="Reserved VINs" optional="hide" readonly="1"/>
                 <button name="action_i360_reserve_vin" type="object" icon="fa-car" title="Reserve VIN"
                         invisible="not is_vehicle or parent.state not in ('draft', 'sent')"/>
             </xpath>
@@ -32,7 +35,7 @@
                     <group>
                         <group string="Channel" name="i360_channel">
                             <field name="i360_has_vehicle" invisible="1"/>
-                            <field name="standalone_channel" groups="industry360_automotive.group_vehicle_manager"/>
+                            <!-- Vehicle sales always run in Odoo (GEMY, 2026-12-31): the standalone channel flag is not offered. -->
                             <field name="bank_po_number"/>
                         </group>
                         <group string="Cancellation" name="i360_cancellation">

@@ -66,8 +66,13 @@ class VehicleOverview(models.AbstractModel):
         drives = [('company_id', 'in', companies.ids), ('date_start', '>=', day_start),
                   ('date_start', '<', fields.Datetime.add(day_start, days=1)), ('state', '!=', 'cancelled')]
         tile('drives_today', _('Test drives today'), 'industry360.test.drive', drives, icon='fa-road')
-        tile('tradeins', _('Trade-ins in evaluation'), 'industry360.vehicle.tradein',
-             [('company_id', 'in', companies.ids), ('state', 'in', ('draft', 'evaluated'))], icon='fa-exchange')
+        if self.env.user.has_group('industry360_vehicle_deals.group_used_cars'):
+            tile('tradeins', _('Trade-ins in evaluation'), 'industry360.vehicle.tradein',
+                 [('company_id', 'in', companies.ids), ('state', 'in', ('draft', 'evaluated'))], icon='fa-exchange')
+        tile('cancel_pending', _('Cancellations waiting for approval'), 'sale.order',
+             deals + [('i360_cancel_state', '=', 'requested')], icon='fa-ban')
+        tile('to_inspect', _('Waiting for receipt inspection'), 'stock.lot',
+             new_cars + [('i360_inspection_pending', '=', True)], icon='fa-search')
         aged = new_cars + [('i360_age_days', '>', 90)]
         tile('aged', _('Over 90 days in stock'), 'stock.lot', aged, icon='fa-hourglass-half')
         if is_manager:

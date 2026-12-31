@@ -24,6 +24,10 @@ class VehicleHandover(models.Model):
     recipient_id_number = fields.Char(string='Recipient ID Number')
     capacity = fields.Selection(
         [('customer', 'Customer'), ('agent', 'Authorized Agent')], string='Capacity', default='customer')
+    i360_appointment = fields.Datetime(
+        string='Handover Appointment', copy=False, tracking=True,
+        help='Agreed with the customer once the vehicle is ready; shown in the handover calendar.')
+    i360_calendar_date = fields.Datetime(compute='_compute_i360_calendar_date', store=True, string='Calendar Date')
     handover_datetime = fields.Datetime(string='Handed Over On', readonly=True, copy=False)
     warehouse_id = fields.Many2one('stock.warehouse', string='Warehouse', compute='_compute_sale_order_id',
                                    store=True, readonly=False)
@@ -44,6 +48,11 @@ class VehicleHandover(models.Model):
     state = fields.Selection(
         [('draft', 'Draft'), ('done', 'Handed Over')], string='Status', default='draft',
         required=True, readonly=True, copy=False, tracking=True)
+
+    @api.depends('i360_appointment', 'handover_datetime')
+    def _compute_i360_calendar_date(self):
+        for handover in self:
+            handover.i360_calendar_date = handover.handover_datetime or handover.i360_appointment
 
     @api.depends('lot_id.name')
     def _compute_name(self):

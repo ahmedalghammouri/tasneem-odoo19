@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:19+0000\n"
-"PO-Revision-Date: 2026-11-30 23:19+0000\n"
+"POT-Creation-Date: 2026-12-31 00:28+0000\n"
+"PO-Revision-Date: 2026-12-31 00:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,24 @@ msgstr " - %(vin)s (مستخدم في الشركة %(company)s)"
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid " - %(vin)s (repeated in this operation)"
 msgstr " - %(vin)s (مكرر في هذه العملية)"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid "%(item)s: %(billed)s billed in total, %(allowed)s ordered."
+msgstr "%(item)s: إجمالي المفوتر %(billed)s والمطلوب %(allowed)s."
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid "%(item)s: %(billed)s billed in total, %(allowed)s received."
+msgstr "%(item)s: إجمالي المفوتر %(billed)s والمستلم %(allowed)s."
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid "%(item)s: billed at %(billed)s, ordered at %(ordered)s."
+msgstr "%(item)s: السعر في الفاتورة %(billed)s وفي أمر الشراء %(ordered)s."
 
 #. module: industry360_automotive
 #. odoo-python
@@ -70,6 +88,13 @@ msgid "<span class=\"o_stat_text\">Financing</span>"
 msgstr "<span class=\"o_stat_text\">التمويل</span>"
 
 #. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_move_form_inherit_i360_variance
+msgid ""
+"<strong invisible=\"not i360_variance_open\">Differences from the purchase order, waiting for a purchase manager's approval:</strong>\n"
+"                    <strong invisible=\"i360_variance_open\">Differences from the purchase order, approved:</strong>"
+msgstr "<strong invisible=\"not i360_variance_open\">فروق عن أمر الشراء بانتظار اعتماد مدير المشتريات:</strong>\n                    <strong invisible=\"i360_variance_open\">فروق عن أمر الشراء، معتمدة:</strong>"
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_financing.py:0
 msgid "A Bank PO number belongs to one deal only."
@@ -96,6 +121,18 @@ msgid "A completed handover cannot be changed."
 msgstr "لا يمكن تعديل محضر تسليم مكتمل."
 
 #. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_res_company__i360_bank_po_required
+#: model:ir.model.fields,help:industry360_automotive.field_res_config_settings__i360_bank_po_required
+msgid ""
+"A financed sale cannot be invoiced before its Bank PO number is entered."
+msgstr "لا تُفوتر المبيعات الممولة قبل إدخال رقم أمر شراء البنك."
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles
+msgid "A financed sale is invoiced only after its Bank PO number is entered."
+msgstr "لا تُفوتر المبيعات الممولة إلا بعد إدخال رقم أمر شراء البنك."
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_pdi.py:0
 msgid ""
@@ -107,6 +144,30 @@ msgstr "لا يمكن تعديل فحص منتهٍ. ابدأ فحصاً جديد
 #: code:addons/industry360_automotive/wizard/vin_correction_wizard.py:0
 msgid "A reason is required to correct a VIN."
 msgstr "يجب ذكر سبب لتصحيح رقم الهيكل."
+
+#. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_res_company__i360_receipt_inspection
+#: model:ir.model.fields,help:industry360_automotive.field_res_config_settings__i360_receipt_inspection
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles
+msgid ""
+"A vehicle received from a supplier stays on hold until its receipt "
+"inspection is recorded."
+msgstr "تبقى السيارة المستلمة من المورد موقوفة حتى تسجيل فحص الاستلام."
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles
+msgid ""
+"A vendor bill that differs from its purchase order is posted only after a "
+"purchase manager approves the differences."
+msgstr "لا تُرحَّل فاتورة المورد المختلفة عن أمر الشراء إلا بعد اعتماد مدير المشتريات للفروق."
+
+#. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_res_company__i360_bill_variance_check
+#: model:ir.model.fields,help:industry360_automotive.field_res_config_settings__i360_bill_variance_check
+msgid ""
+"A vendor bill whose price or quantity differs from the purchase order is "
+"posted only after a purchase manager approves the differences."
+msgstr "لا تُرحَّل فاتورة المورد التي يختلف سعرها أو كميتها عن أمر الشراء إلا بعد اعتماد مدير المشتريات للفروق."
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__accessories
@@ -167,9 +228,22 @@ msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_industry360_vehicle_handover__i360_appointment
+msgid ""
+"Agreed with the customer once the vehicle is ready; shown in the handover "
+"calendar."
+msgstr "يُتفق عليه مع العميل عند جاهزية السيارة، ويظهر في تقويم التسليم."
+
+#. module: industry360_automotive
 #: model:industry360.pdi.template.item,name:industry360_automotive.pdi_item_keys
 msgid "All keys present and working"
 msgstr "جميع المفاتيح موجودة وتعمل"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/quotation_reserve.py:0
+msgid "Another VIN was chosen on the quotation."
+msgstr "اختير رقم هيكل آخر في عرض السعر."
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__application_number
@@ -197,6 +271,17 @@ msgid "Approve Deposit Decision"
 msgstr "اعتماد قرار العربون"
 
 #. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_move_form_inherit_i360_variance
+msgid "Approve Differences"
+msgstr "اعتماد الفروق"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_company__i360_bill_variance_check
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_config_settings__i360_bill_variance_check
+msgid "Approve Vendor Bill Differences"
+msgstr "اعتماد فروق فواتير الموردين"
+
+#. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__state__approved
 msgid "Approved"
 msgstr "معتمد"
@@ -205,6 +290,11 @@ msgstr "معتمد"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__approved_amount
 msgid "Approved Amount"
 msgstr "المبلغ المعتمد"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_port
+msgid "Arrival Port"
+msgstr "ميناء الوصول"
 
 #. module: industry360_automotive
 #. odoo-python
@@ -260,6 +350,12 @@ msgid "Bank PO Number"
 msgstr "رقم أمر شراء البنك"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_company__i360_bank_po_required
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_config_settings__i360_bank_po_required
+msgid "Bank PO Required before Invoicing"
+msgstr "أمر شراء البنك إلزامي قبل الفوترة"
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_financing.py:0
 msgid ""
@@ -279,9 +375,28 @@ msgid "Battery charge and terminals"
 msgstr "شحن البطارية وأطرافها"
 
 #. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid ""
+"Bill %(bill)s differs from its purchase order. A purchase manager must approve the differences before it is posted:\n"
+"%(text)s"
+msgstr "الفاتورة %(bill)s تختلف عن أمر الشراء. يجب أن يعتمد مدير المشتريات الفروق قبل ترحيلها:\n%(text)s"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_bill_of_lading
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__i360_bill_of_lading
+msgid "Bill of Lading"
+msgstr "بوليصة الشحن"
+
+#. module: industry360_automotive
 #: model:industry360.pdi.template.item,name:industry360_automotive.pdi_item_body
 msgid "Body panels and paint free of damage"
 msgstr "الهيكل والطلاء خاليان من الأضرار"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__i360_calendar_date
+msgid "Calendar Date"
+msgstr "تاريخ التقويم"
 
 #. module: industry360_automotive
 #: model:res.groups,comment:industry360_automotive.group_vin_corrector
@@ -365,6 +480,21 @@ msgid "Choose a checklist with at least one check."
 msgstr "اختر قائمة فحص تحتوي على بند واحد على الأقل."
 
 #. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/quotation_reserve.py:0
+msgid ""
+"Choose the VIN on line \"%(product)s\" before issuing quotation %(order)s: "
+"issuing it reserves the vehicle for the customer. For more than one vehicle "
+"on a line, use \"Reserve VIN\" for each."
+msgstr "اختر رقم الهيكل في البند «%(product)s» قبل إصدار عرض السعر %(order)s: إصداره يحجز السيارة للعميل. ولأكثر من سيارة في البند الواحد استخدم «حجز رقم الهيكل» لكل سيارة."
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/quotation_reserve.py:0
+msgid "Choose the VIN on line \"%s\" before sending the quotation."
+msgstr "اختر رقم الهيكل في البند «%s» قبل إرسال عرض السعر."
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__clearance_state
 msgid "Clearance Status"
 msgstr "حالة التخليص"
@@ -374,6 +504,16 @@ msgstr "حالة التخليص"
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_production_lot_form_inherit_i360_vehicle
 msgid "Cleared"
 msgstr "مخلّصة"
+
+#. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_collection_state__paid
+msgid "Collected"
+msgstr "محصّل"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_collection_state
+msgid "Collection"
+msgstr "التحصيل"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__commercial_state
@@ -412,6 +552,17 @@ msgstr "الحالة الفنية"
 #: model:ir.model,name:industry360_automotive.model_res_config_settings
 msgid "Config Settings"
 msgstr "إعدادات التهيئة"
+
+#. module: industry360_automotive
+#: model:ir.model,name:industry360_automotive.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_container
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__i360_container
+msgid "Container Numbers"
+msgstr "أرقام الحاويات"
 
 #. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_reservation_form
@@ -527,6 +678,11 @@ msgid "Default validity of a vehicle reservation."
 msgstr "الصلاحية الافتراضية لحجز السيارة."
 
 #. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__stock_lot__i360_inspection_result__failed
+msgid "Defects Found"
+msgstr "العيوب المكتشفة"
+
+#. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vin_margin_report__commercial_state__delivered
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__stock_lot__commercial_state__delivered
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.search_product_lot_filter_inherit_i360_vehicle
@@ -597,6 +753,30 @@ msgid "Deposits Received"
 msgstr "العرابين المستلمة"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_bank_statement_line__i360_variance_approver_id
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_move__i360_variance_approver_id
+msgid "Differences Approved by"
+msgstr "اعتمد الفروق"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_bank_statement_line__i360_variance_approved_on
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_move__i360_variance_approved_on
+msgid "Differences Approved on"
+msgstr "تاريخ اعتماد الفروق"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid "Differences approved by %(user)s: %(text)s"
+msgstr "اعتمد %(user)s الفروق: %(text)s"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_bank_statement_line__i360_variance_note
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_move__i360_variance_note
+msgid "Differences from the Purchase Order"
+msgstr "الفروق عن أمر الشراء"
+
+#. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_handover_override_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_reservation_cancel_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_reserve_vin_wizard_form
@@ -622,8 +802,10 @@ msgstr "تجاهل"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_product_template__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_res_company__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order_line__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_landed_cost__display_name
@@ -680,6 +862,18 @@ msgid "Exception"
 msgstr "استثناء"
 
 #. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "Existing Customer"
+msgstr "العميل المسجل"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_eta
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__i360_eta
+msgid "Expected at Port"
+msgstr "الوصول المتوقع للميناء"
+
+#. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_reservation__state__expired
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_reservation_search
 msgid "Expired"
@@ -707,6 +901,14 @@ msgstr "رسوب"
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_pdi__state__failed
 msgid "Failed"
 msgstr "راسب"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_res_partner__i360_duplicate_reason
+#: model:ir.model.fields,help:industry360_automotive.field_res_users__i360_duplicate_reason
+msgid ""
+"Filled in by a Vehicle Manager to allow a second record with the same phone "
+"or number."
+msgstr "يملؤه مدير السيارات للسماح بسجل ثانٍ بنفس الهاتف أو الرقم."
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__doc_finance_documents
@@ -795,6 +997,11 @@ msgid "Handover %s"
 msgstr "تسليم %s"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__i360_appointment
+msgid "Handover Appointment"
+msgstr "موعد التسليم"
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid ""
@@ -811,6 +1018,7 @@ msgstr "التجهيز للتسليم"
 #. module: industry360_automotive
 #: model:ir.actions.act_window,name:industry360_automotive.action_vehicle_handover
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__handover_ids
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_handover_calendar
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_handover_list
 msgid "Handovers"
 msgstr "محاضر التسليم"
@@ -827,6 +1035,42 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order__i360_has_vehicle
 msgid "Has Vehicles"
 msgstr "يحتوي على سيارات"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__i360_cr_key
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_users__i360_cr_key
+msgid "I360 Cr Key"
+msgstr "مفتاح السجل التجاري"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__i360_id_key
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_users__i360_id_key
+msgid "I360 Id Key"
+msgstr "مفتاح الهوية"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__i360_phone_key
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_users__i360_phone_key
+msgid "I360 Phone Key"
+msgstr "مفتاح الهاتف"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_bank_statement_line__i360_variance_key
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_move__i360_variance_key
+msgid "I360 Variance Key"
+msgstr "مفتاح الفروق"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_bank_statement_line__i360_variance_open
+#: model:ir.model.fields,field_description:industry360_automotive.field_account_move__i360_variance_open
+msgid "I360 Variance Open"
+msgstr "فروق غير معتمدة"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__i360_vat_key
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_users__i360_vat_key
+msgid "I360 Vat Key"
+msgstr "مفتاح الرقم الضريبي"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_account_move__id
@@ -846,8 +1090,10 @@ msgstr "يحتوي على سيارات"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_product_template__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__id
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_res_company__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order_line__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_landed_cost__id
@@ -915,9 +1161,24 @@ msgid "Infotainment, A/C, windows and central locking work"
 msgstr "نظام الترفيه والمكيف والنوافذ والقفل المركزي تعمل"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__i360_inspection_user_id
+msgid "Inspected by"
+msgstr "فحصها"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__i360_inspection_date
+msgid "Inspected on"
+msgstr "تاريخ الفحص"
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_pdi__date
 msgid "Inspection Date"
 msgstr "تاريخ الفحص"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__i360_inspection_note
+msgid "Inspection Note"
+msgstr "ملاحظة الفحص"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__pdi_ids
@@ -959,10 +1220,20 @@ msgid ""
 msgstr "رقم هيكل غير صحيح \"%(vin)s\": رقم الهيكل 17 خانة من أرقام وحروف إنجليزية كبيرة عدا I و O و Q."
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_invoice_names
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid "Invoice %s is not yet cleared/reported by ZATCA."
 msgstr "الفاتورة %s لم تُعتمد/يُبلّغ عنها في هيئة الزكاة والضريبة والجمارك بعد."
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_invoiced_amount
+msgid "Invoiced"
+msgstr "مفوترة"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__message_is_follower
@@ -984,6 +1255,12 @@ msgstr "سيارة"
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_pdi_line__result__issue
 msgid "Issue"
 msgstr "ملاحظة"
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles
+msgid ""
+"Issuing a vehicle quotation reserves its VIN until the reservation expires."
+msgstr "إصدار عرض سعر السيارة يحجز رقم الهيكل حتى انتهاء مدة الحجز."
 
 #. module: industry360_automotive
 #: model:ir.model,name:industry360_automotive.model_account_move
@@ -1031,6 +1308,11 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_correction_wizard__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_search
+msgid "Late"
+msgstr "متأخر"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,help:industry360_automotive.field_stock_landed_cost__i360_lot_ids
@@ -1131,6 +1413,12 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__i360_national_id
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_users__i360_national_id
+msgid "National ID / Iqama"
+msgstr "الهوية الوطنية / الإقامة"
+
+#. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__stock_lot__condition__new
 msgid "New"
 msgstr "جديد"
@@ -1229,6 +1517,16 @@ msgid "Not Cleared"
 msgstr "غير مخلّصة"
 
 #. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_collection_state__open
+msgid "Not Collected"
+msgstr "غير محصّل"
+
+#. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_collection_state__not_invoiced
+msgid "Not Invoiced"
+msgstr "غير مفوتر"
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_pdi_line__note
 msgid "Note"
 msgstr "ملاحظة"
@@ -1295,6 +1593,11 @@ msgid "On Hold"
 msgstr "موقوفة"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__i360_qty_on_the_way
+msgid "On the Way"
+msgstr "في الطريق"
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/wizard/vin_correction_wizard.py:0
 msgid "Only VIN Correctors can correct a VIN."
@@ -1305,6 +1608,12 @@ msgstr "تصحيح رقم الهيكل مسموح لمصححي أرقام اله
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid "Only Vehicle Managers can change this status."
 msgstr "تغيير هذه الحالة لمديري السيارات فقط."
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "Only a Vehicle Manager can allow a duplicate customer."
+msgstr "مدير السيارات فقط يمكنه السماح بعميل مكرر."
 
 #. module: industry360_automotive
 #. odoo-python
@@ -1324,6 +1633,12 @@ msgstr "تحديد الطلب كقناة بيع مستقلة لمدير السي
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid "Only a Vehicle Manager can override the handover checks."
 msgstr "تجاوز شروط التسليم لمدير السيارات فقط."
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid "Only a purchase manager can approve the differences of a vendor bill."
+msgstr "مدير المشتريات فقط يمكنه اعتماد فروق فاتورة المورد."
 
 #. module: industry360_automotive
 #. odoo-python
@@ -1379,6 +1694,20 @@ msgstr "الملاحظات المفتوحة"
 
 #. module: industry360_automotive
 #. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "Open the Existing Record"
+msgstr "فتح السجل الموجود"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid ""
+"Order %(order)s is financed by %(bank)s: enter the Bank PO number on the "
+"financing record before invoicing."
+msgstr "الطلب %(order)s ممول من %(bank)s: أدخل رقم أمر شراء البنك في سجل التمويل قبل الفوترة."
+
+#. module: industry360_automotive
+#. odoo-python
 #: code:addons/industry360_automotive/models/sale_order.py:0
 msgid ""
 "Order %s has a posted invoice. Issue a credit note that fully reverses it "
@@ -1397,6 +1726,11 @@ msgstr "الطلب %s عليه عرابين: اختر الاسترداد أو ا
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_reserve_vin_wizard__sale_order_id
 msgid "Order Reference"
 msgstr "مرجع الطلب"
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_list
+msgid "Ordered"
+msgstr "المطلوب"
 
 #. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_production_lot_form_inherit_i360_vehicle
@@ -1463,12 +1797,18 @@ msgid "Partially Cleared"
 msgstr "مخلّصة جزئياً"
 
 #. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_collection_state__partial
+msgid "Partly Collected"
+msgstr "محصّل جزئيًا"
+
+#. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_pdi_form
 msgid "Pass"
 msgstr "نجاح"
 
 #. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_pdi__state__passed
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__stock_lot__i360_inspection_result__passed
 msgid "Passed"
 msgstr "ناجح"
 
@@ -1539,6 +1879,11 @@ msgid "Purchase Order"
 msgstr "أمر الشراء"
 
 #. module: industry360_automotive
+#: model:ir.model,name:industry360_automotive.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
+
+#. module: industry360_automotive
 #: model:ir.model.fields,help:industry360_automotive.field_industry360_vehicle_financing__purchase_order_id
 msgid ""
 "Purchase order of the vehicle for this deal; it receives the Bank PO number."
@@ -1548,14 +1893,6 @@ msgstr "أمر شراء السيارة لهذه الصفقة؛ يُنقل إلي
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_production_lot_form_inherit_i360_vehicle
 msgid "Put on Hold"
 msgstr "إيقاف"
-
-#. module: industry360_automotive
-#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__rating_ids
-#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__rating_ids
-#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_pdi__rating_ids
-#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_reservation__rating_ids
-msgid "Ratings"
-msgstr "التقييمات"
 
 #. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vin_margin_report__commercial_state__ready
@@ -1574,8 +1911,41 @@ msgid "Reason"
 msgstr "السبب"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_partner__i360_duplicate_reason
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_users__i360_duplicate_reason
+msgid "Reason to Keep a Duplicate"
+msgstr "سبب الإبقاء على سجل مكرر"
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__receipt_date
 msgid "Receipt Date"
+msgstr "تاريخ الاستلام"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__i360_inspection_result
+msgid "Receipt Inspection"
+msgstr "فحص الاستلام"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__i360_inspection_pending
+msgid "Receipt Inspection Pending"
+msgstr "بانتظار فحص الاستلام"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_company__i360_receipt_inspection
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_config_settings__i360_receipt_inspection
+msgid "Receipt Inspection before Sale"
+msgstr "فحص الاستلام قبل البيع"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/stock_lot.py:0
+msgid "Receipt inspection by %(user)s: %(result)s. %(note)s"
+msgstr "فحص الاستلام بواسطة %(user)s: %(result)s. %(note)s"
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_list
+msgid "Received"
 msgstr "تاريخ الاستلام"
 
 #. module: industry360_automotive
@@ -1592,6 +1962,12 @@ msgstr "المستلم"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__recipient_id_number
 msgid "Recipient ID Number"
 msgstr "رقم هوية المستلم"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/stock_lot.py:0
+msgid "Record the receipt inspection of vehicle %s first."
+msgstr "سجّل فحص استلام السيارة %s أولًا."
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__name
@@ -1681,6 +2057,12 @@ msgid "Reserve a VIN for a Sales Order Line"
 msgstr "حجز رقم هيكل لبند أمر بيع"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_company__i360_quote_reserve
+#: model:ir.model.fields,field_description:industry360_automotive.field_res_config_settings__i360_quote_reserve
+msgid "Reserve the VIN when a Quotation is Issued"
+msgstr "حجز رقم الهيكل عند إصدار عرض السعر"
+
+#. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vin_margin_report__commercial_state__reserved
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__stock_lot__commercial_state__reserved
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.search_product_lot_filter_inherit_i360_vehicle
@@ -1689,6 +2071,7 @@ msgstr "محجوزة"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order_line__i360_reserved_vins
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_order_form_inherit_i360_vehicle
 msgid "Reserved VINs"
 msgstr "أرقام الهيكل المحجوزة"
 
@@ -1724,6 +2107,11 @@ msgstr "احتفاظ"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__revenue
 msgid "Revenue"
 msgstr "الإيراد"
+
+#. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_collection_state__reversed
+msgid "Reversed"
+msgstr "معكوسة"
 
 #. module: industry360_automotive
 #: model:industry360.pdi.template.item,section:industry360_automotive.pdi_item_road_test
@@ -1799,6 +2187,14 @@ msgid "Section"
 msgstr "القسم"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_res_company__i360_quote_reserve
+#: model:ir.model.fields,help:industry360_automotive.field_res_config_settings__i360_quote_reserve
+msgid ""
+"Sending a vehicle quotation, or marking it as sent, reserves its VIN for the"
+" reservation validity."
+msgstr "إرسال عرض سعر السيارة أو تحديده كمرسل يحجز رقم الهيكل لمدة صلاحية الحجز."
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__sequence
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__sequence
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_pdi_line__sequence
@@ -1826,9 +2222,25 @@ msgid "Several vehicles cannot share the same VIN."
 msgstr "لا يمكن أن تشترك عدة سيارات في رقم هيكل واحد."
 
 #. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.purchase_order_form_inherit_i360_shipment
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_search
+msgid "Shipment"
+msgstr "الشحنة"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_shipped_on
+msgid "Shipped On"
+msgstr "تاريخ الشحن"
+
+#. module: industry360_automotive
 #: model:industry360.pdi.template.item,name:industry360_automotive.pdi_item_road_test
 msgid "Short road test: brakes, steering, noises"
 msgstr "تجربة قيادة قصيرة: الفرامل والتوجيه والأصوات"
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_search
+msgid "Specification"
+msgstr "المواصفات"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_sale_order__standalone_channel
@@ -1869,6 +2281,11 @@ msgid ""
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_residual_amount
+msgid "Still to Collect"
+msgstr "المتبقي للتحصيل"
+
+#. module: industry360_automotive
 #: model:ir.model,name:industry360_automotive.model_stock_landed_cost
 msgid "Stock Landed Cost"
 msgstr "التكاليف الإضافية للمخزون"
@@ -1890,6 +2307,7 @@ msgstr "مُرسل"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__supplier_id
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_search
 msgid "Supplier"
 msgstr "المورد"
 
@@ -1902,6 +2320,12 @@ msgstr "الفاتورة الضريبية"
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__template_id
 msgid "Template"
 msgstr "النموذج"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/quotation_reserve.py:0
+msgid "The VIN of a confirmed order cannot be changed."
+msgstr "لا يمكن تغيير رقم الهيكل في طلب مؤكد."
 
 #. module: industry360_automotive
 #. odoo-python
@@ -2023,12 +2447,27 @@ msgid "The vehicle of a reservation cannot be changed once it is active."
 msgstr "لا يمكن تغيير سيارة الحجز بعد تفعيله."
 
 #. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_sale_order_line__i360_vin_id
+msgid ""
+"The vehicle offered. Issuing the quotation reserves it for the validity set "
+"in the settings."
+msgstr "السيارة المعروضة. إصدار عرض السعر يحجزها للمدة المحددة في الإعدادات."
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid ""
 "These products cannot become vehicles because some serial numbers would give the same VIN:\n"
 "%(lines)s"
 msgstr "لا يمكن تحويل هذه المنتجات إلى سيارات لأن بعض الأرقام التسلسلية ستعطي رقم الهيكل نفسه:\n%(lines)s"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid ""
+"This %(key)s is already registered for %(name)s. Use the existing record "
+"instead of a new one. A Vehicle Manager can keep both by entering a reason."
+msgstr "%(key)s مسجل بالفعل للعميل %(name)s. استخدم السجل الموجود بدلًا من إنشاء جديد. ويمكن لمدير السيارات الإبقاء على الاثنين بإدخال سبب."
 
 #. module: industry360_automotive
 #: model:ir.model.constraint,message:industry360_automotive.constraint_industry360_vehicle_financing_bank_po_unique
@@ -2067,6 +2506,7 @@ msgstr "هذه السيارة عليها حجز نشط."
 
 #. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_financing_list
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_list
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_list
 msgid "Total"
 msgstr "الإجمالي"
@@ -2109,6 +2549,12 @@ msgstr "استخدم \"اعتماد قرار العربون\" لتسجيل ال�
 
 #. module: industry360_automotive
 #. odoo-python
+#: code:addons/industry360_automotive/models/purchase_control.py:0
+msgid "Use \"Approve Differences\" to record the approval."
+msgstr "استخدم «اعتماد الفروق» لتسجيل الاعتماد."
+
+#. module: industry360_automotive
+#. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_handover.py:0
 msgid "Use \"Validate Handover\"."
 msgstr "استخدم \"تصديق التسليم\"."
@@ -2119,10 +2565,16 @@ msgid "Used"
 msgstr "مستعملة"
 
 #. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "VAT number"
+msgstr "الرقم الضريبي"
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_reserve_vin_wizard__lot_id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__lot_id
+#: model:ir.model.fields,field_description:industry360_automotive.field_sale_order_line__i360_vin_id
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__vin
-#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_order_form_inherit_i360_vehicle
 msgid "VIN"
 msgstr "رقم الهيكل"
 
@@ -2249,6 +2701,12 @@ msgstr "السيارة %(vin)s من طراز %(lot_product)s، لكن بند ا�
 
 #. module: industry360_automotive
 #. odoo-python
+#: code:addons/industry360_automotive/models/quotation_reserve.py:0
+msgid "Vehicle %(vin)s is not a %(product)s."
+msgstr "السيارة %(vin)s ليست من %(product)s."
+
+#. module: industry360_automotive
+#. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_reservation.py:0
 msgid ""
 "Vehicle %(vin)s is not in stock in warehouse %(warehouse)s of order "
@@ -2282,6 +2740,12 @@ msgstr "أُرجعت السيارة %s من عميل: يجب نجاح فحص ج�
 #: code:addons/industry360_automotive/models/vehicle_reservation.py:0
 msgid "Vehicle %s has already been delivered."
 msgstr "سُلّمت السيارة %s مسبقاً."
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/stock_lot.py:0
+msgid "Vehicle %s has no receipt inspection pending."
+msgstr "لا يوجد فحص استلام معلق للسيارة %s."
 
 #. module: industry360_automotive
 #. odoo-python
@@ -2373,6 +2837,11 @@ msgid "Vehicle Pre-Delivery Inspection"
 msgstr "فحص السيارة قبل التسليم"
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_has_vehicle
+msgid "Vehicle Purchase"
+msgstr "شراء سيارات"
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__purchase_order_id
 msgid "Vehicle Purchase Order"
 msgstr "أمر شراء السيارة"
@@ -2427,13 +2896,6 @@ msgid ""
 msgstr "يجب تتبع منتج السيارة \"%(product)s\" برقم تسلسلي فريد (رقم الهيكل)."
 
 #. module: industry360_automotive
-#: model_terms:ir.ui.view,arch_db:industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles
-msgid ""
-"Vehicle sales are confirmed in the DMS; Odoo only confirms orders flagged as"
-" a standalone channel."
-msgstr "تُؤكد مبيعات السيارات في DMS؛ ولا يؤكد Odoo إلا الطلبات المحددة كقناة مستقلة."
-
-#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/sale_order.py:0
 msgid ""
@@ -2457,9 +2919,40 @@ msgid "Vehicles appear here when a vehicle product is received with its VIN."
 msgstr "تظهر السيارات هنا عند استلام منتج سيارة برقم هيكله."
 
 #. module: industry360_automotive
+#: model_terms:ir.actions.act_window,help:industry360_automotive.action_vehicles_on_the_way
+msgid ""
+"Vehicles of confirmed purchase orders that are not received yet, by supplier"
+" and shipment."
+msgstr "سيارات أوامر الشراء المؤكدة التي لم تُستلم بعد، حسب المورد والشحنة."
+
+#. module: industry360_automotive
+#: model:ir.actions.act_window,name:industry360_automotive.action_vehicles_on_the_way
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_list
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_pivot
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_search
+msgid "Vehicles on the Way"
+msgstr "سيارات في الطريق"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_purchase_order_line__i360_qty_on_the_way
+msgid "Vehicles ordered on a confirmed purchase order and not received yet."
+msgstr "سيارات مطلوبة بأمر شراء مؤكد ولم تُستلم بعد."
+
+#. module: industry360_automotive
 #: model:ir.actions.server,name:industry360_automotive.ir_cron_expire_vehicle_reservations_ir_actions_server
 msgid "Vehicles: expire reservations"
 msgstr "السيارات: إنهاء الحجوزات المنتهية"
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicles_on_the_way_search
+msgid "Vessel"
+msgstr "السفينة"
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_vessel
+#: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order_line__i360_vessel
+msgid "Vessel / Voyage"
+msgstr "السفينة / الرحلة"
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_reserve_vin_wizard__warehouse_id
@@ -2515,6 +3008,12 @@ msgstr "لماذا أُلغي الحجز؟"
 
 #. module: industry360_automotive
 #. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "commercial registration"
+msgstr "السجل التجاري"
+
+#. module: industry360_automotive
+#. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_handover.py:0
 msgid "customer signature"
 msgstr "توقيع العميل"
@@ -2533,9 +3032,21 @@ msgstr "i360_sale_order_id"
 
 #. module: industry360_automotive
 #. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "national ID or Iqama"
+msgstr "رقم الهوية أو الإقامة"
+
+#. module: industry360_automotive
+#. odoo-python
 #: code:addons/industry360_automotive/models/stock_move.py:0
 msgid "none"
 msgstr "none"
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/customer_identity.py:0
+msgid "phone number"
+msgstr "رقم الهاتف"
 
 #. module: industry360_automotive
 #. odoo-python

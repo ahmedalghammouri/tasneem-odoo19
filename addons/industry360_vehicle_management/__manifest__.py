@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Dealer app over VIN-tracked vehicles: kanban with photos, vehicle form, photo gallery, receipt defects',
     'description': """
 Vehicle Management (Arabic: إدارة السيارات)
@@ -35,6 +35,7 @@ vehicles with defects (INV-02) and manager-only reservation extension (RES-02).
         'views/deposit_views.xml',
         'views/res_config_settings_views.xml',
         'wizard/vehicle_hold_wizard_views.xml',
+        'wizard/receipt_inspection_wizard_views.xml',
         'wizard/receipt_defect_wizard_views.xml',
         'report/sale_report_templates.xml',
         'report/deposit_reports.xml',

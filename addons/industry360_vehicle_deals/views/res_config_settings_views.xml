@@ -26,7 +26,12 @@
                             <field name="i360_disc_manager_amount" class="col-lg-3"/>
                         </div>
                     </setting>
+                    <setting id="i360_used_cars"
+                             help="Off for the first go-live. On: trade-ins, used cars and their settings appear for everyone.">
+                        <field name="group_i360_used_cars"/>
+                    </setting>
                     <setting id="i360_tradein_settings" company_dependent="1" string="Trade-ins"
+                             invisible="not group_i360_used_cars"
                              help="Above the threshold a General Manager also approves the value (0 = no second level).">
                         <div class="row mt8">
                             <label for="i360_tradein_gm_threshold" class="col-lg-6 o_light_label"/>
@@ -37,7 +42,7 @@
                             <field name="i360_tradein_validity_days" class="col-lg-3"/>
                         </div>
                     </setting>
-                    <setting id="i360_fr07" company_dependent="1"
+                    <setting id="i360_fr07" company_dependent="1" invisible="not group_i360_used_cars"
                              help="Pending the accountant (FR-07): trade-in accounting and used-car VAT. Until it is set, deals selling a used car show a warning.">
                         <field name="i360_fr07_confirmed"/>
                     </setting>

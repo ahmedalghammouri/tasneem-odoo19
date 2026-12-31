@@ -31,6 +31,17 @@ class ResCompany(models.Model):
                             'name', {code: term._translate(code)})
         return True
 
+    @api.model
+    def _i360_enable_pricelists(self):
+        """T-204: price lists on for everyone (as the Sales setting does), with a default list per company."""
+        group = self.env.ref('product.group_product_pricelist')
+        employees = self.env.ref('base.group_user').sudo()
+        if group not in employees.all_implied_ids:
+            employees.implied_ids = [(4, group.id)]
+            self.env.registry.clear_cache('groups')
+        self.sudo().search([])._activate_or_create_pricelists()
+        return True
+
     # SAL-01. Pending Tasneem: until values are given, every discount needs a Vehicle Manager.
     i360_disc_sales_pct = fields.Float(
         string='Salesperson Discount Limit (%)', default=0.0,
@@ -68,6 +79,9 @@ class ResCompany(models.Model):
 
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
+
+    group_i360_used_cars = fields.Boolean(
+        string='Trade-ins and Used Cars', implied_group='industry360_vehicle_deals.group_used_cars')
 
     i360_disc_sales_pct = fields.Float(related='company_id.i360_disc_sales_pct', readonly=False)
     i360_disc_sales_amount = fields.Monetary(related='company_id.i360_disc_sales_amount', readonly=False)

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:17+0000\n"
-"PO-Revision-Date: 2026-11-30 23:17+0000\n"
+"POT-Creation-Date: 2026-12-31 00:28+0000\n"
+"PO-Revision-Date: 2026-12-31 00:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,8 +23,23 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid ""
+"%(customer)s already has the open quotation %(other)s (%(branch)s) for this "
+"vehicle. Change that quotation (a new version is kept), or ask a Vehicle "
+"Manager to allow a second one."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
 #: code:addons/industry360_vehicle_deals/models/i18n.py:0
 msgid "%(make)s %(model)s, offered %(value)s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "%s is already cancelled."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -43,11 +58,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 msgid "%s required handover item(s) open."
-msgstr ""
-
-#. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
-msgid "<br/><strong>Fitted accessories:</strong>"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -81,10 +91,27 @@ msgid "<strong>Financed amount</strong>"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_handover_record_document_deals
+msgid "<strong>Fitted accessories:</strong>"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_quotation_document_version
+msgid "<strong>Version:</strong>"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_deals
 msgid ""
 "A deal is a quotation or sales order with a vehicle. Create a quotation and "
 "reserve a VIN."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vehicle_returns
+msgid ""
+"A delivered vehicle comes back only through an approved return request. "
+"Start it from the deal."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -100,11 +127,23 @@ msgid "A discount limit in percent cannot exceed 100."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "A return request starts as a draft."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_disc_sales_pct
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_sales_pct
 msgid ""
 "A salesperson can confirm a deal without approval only within both "
 "salesperson limits. 0 = no discount without approval (pending Tasneem)."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "A submitted return request cannot be changed."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -172,6 +211,7 @@ msgid "Accessory (catalogue)"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_needaction
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction
 msgid "Action Needed"
 msgstr ""
@@ -183,23 +223,35 @@ msgid "Active"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_ids
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_ids
 msgid "Activities"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_exception_decoration
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_state
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_type_icon
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__dup_allow
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Allow a Second Quotation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -239,8 +291,15 @@ msgid "Approval Reason"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
 msgid "Approve"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_order_form_inherit_i360_controls
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Approve Cancellation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -259,12 +318,28 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Approve return %(ref)s"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Approve the cancellation of %(order)s"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
 #: code:addons/industry360_vehicle_deals/models/i18n.py:0
 msgid "Approve trade-in %(name)s"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__state__approved
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__approved
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_cancel_state__approved
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__approved
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
 msgid "Approved"
@@ -350,6 +425,7 @@ msgid "Archived"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_attachment_count
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -373,6 +449,11 @@ msgid "Attachments and photos"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__available_lot_ids
+msgid "Available Lot"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_discount_list
 msgid "Average"
 msgstr ""
@@ -389,6 +470,7 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__company_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__company_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__company_id
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
@@ -406,9 +488,68 @@ msgid "Cancel"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__deal_cancel
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_order_form_inherit_i360_controls
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Cancel Deal"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_cancel_state
+msgid "Cancellation Approval"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_cancel_approver_id
+msgid "Cancellation Decided by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_cancel_decided_on
+msgid "Cancellation Decided on"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search_controls
+msgid "Cancellation Requested"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_cancel_requested_by_id
+msgid "Cancellation Requested by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Cancellation rejected by %(user)s: %(reason)s"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Cancellation requested by %(user)s: %(reason)s"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Cancellation waiting for a Vehicle Manager. Requested by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__cancel
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "Cancelled"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid ""
+"Cancelling %s needs the approval of a Vehicle Manager: use \"Cancel Deal\" "
+"to request it."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -443,6 +584,16 @@ msgid "Checklists"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Close"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__state__done
+msgid "Closed"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__colour
 msgid "Colour"
 msgstr ""
@@ -454,6 +605,7 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__company_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__company_id
 msgid "Company"
 msgstr ""
 
@@ -491,8 +643,18 @@ msgid "Confirm"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Coupon Code"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_fnc_parts_total
 msgid "Covered by Financing, Deposits and Trade-in"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Create Credit Note"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -505,7 +667,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__create_uid
 msgid "Created by"
@@ -516,18 +681,30 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__create_date
 msgid "Created on"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__credit_note_ids
+msgid "Credit Notes"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__currency_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__currency_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__currency_id
 msgid "Currency"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__partner_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__partner_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__partner_id
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Customer"
@@ -549,6 +726,11 @@ msgid "Customer and Deal"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_list
+msgid "Date"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_days
 msgid "Days in Stage"
 msgstr ""
@@ -557,6 +739,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__order_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__order_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__sale_order_id
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Deal"
 msgstr ""
@@ -637,8 +820,19 @@ msgid "Deals Pipeline"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__approver_id
+msgid "Decided by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__decided_on
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_decided_on
 msgid "Decided on"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__decision_note
+msgid "Decision Note"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -662,6 +856,7 @@ msgid "Deposits"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__name
 msgid "Description"
 msgstr ""
@@ -677,6 +872,7 @@ msgid "Difference"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__discount
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Disc. %"
 msgstr ""
@@ -720,6 +916,7 @@ msgid "Discount (%)"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__disc_amount
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_amount
 msgid "Discount (SR)"
 msgstr ""
@@ -782,8 +979,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_category__display_name
@@ -842,6 +1042,7 @@ msgid "Down-payment proof"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__state__draft
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__draft
 msgid "Draft"
 msgstr ""
@@ -898,6 +1099,16 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__evaluator_id
 msgid "Evaluator"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__return_type__exchange
+msgid "Exchange for Another Vehicle"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_return_id
+msgid "Exchange from Return"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1040,16 +1251,24 @@ msgid "Fitting"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Follow-up"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_follower_ids
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_follower_ids
 msgid "Followers"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_partner_ids
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__activity_type_icon
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
@@ -1118,8 +1337,14 @@ msgid "Handovers"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__has_message
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_cancel_activity_id
+msgid "I360 Cancel Activity"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1158,12 +1383,20 @@ msgid "I360 Tradein Count"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_vehicle_return_count
+msgid "I360 Vehicle Return Count"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_handover__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_category__id
@@ -1184,21 +1417,26 @@ msgid "ID or Iqama copy"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_exception_icon
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__activity_exception_icon
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__message_needaction
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__message_has_error
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__message_has_sms_error
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
@@ -1272,11 +1510,13 @@ msgid "Invoiced"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__invoice_ids
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Invoices"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_is_follower
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -1289,6 +1529,26 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein_condition__result__issue
 msgid "Issue"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_quotation_version
+msgid "Issued Quotation Version"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_quotation_version_line
+msgid "Issued Quotation Version Line"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__user_id
+msgid "Issued by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__date
+msgid "Issued on"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1332,6 +1592,11 @@ msgid "Items"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__key
+msgid "Key"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_keys_delivered
 msgid "Keys Handed Over"
 msgstr ""
@@ -1351,7 +1616,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__write_uid
 msgid "Last Updated by"
@@ -1362,7 +1630,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__write_date
 msgid "Last Updated on"
@@ -1386,6 +1657,11 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
 msgid "Less: trade-in allowance"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__line_ids
+msgid "Lines"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1430,11 +1706,18 @@ msgid "Manual"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Mark as Issued"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_has_error
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_ids
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_ids
 msgid "Messages"
 msgstr ""
@@ -1450,6 +1733,7 @@ msgid "Model and Spec"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__my_activity_date_deadline
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
@@ -1471,26 +1755,36 @@ msgid "New"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__exchange_order_ids
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "New Deal"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
 msgid "New Evaluation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_calendar_event_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_date_deadline
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_summary
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_type_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
@@ -1502,8 +1796,26 @@ msgid "No %(level)s is set up for %(branch)s to approve this discount."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "No Vehicle Manager is set up for %s to approve the cancellation."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "No cancellation is waiting for approval on %s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_deals
 msgid "No deals yet"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "No delivery of vehicle %s was found."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1519,6 +1831,11 @@ msgid "No fitted accessories"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vehicle_returns
+msgid "No return requests"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vehicle_tradeins
 msgid "No trade-ins yet"
 msgstr ""
@@ -1529,6 +1846,13 @@ msgid "No used cars in stock"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "No vehicle of this deal is with the customer."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_cancel_state__none
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__none
 msgid "Not Requested"
 msgstr ""
@@ -1554,21 +1878,25 @@ msgid "Nothing is open."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_needaction_counter
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_has_error_counter
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__message_needaction_counter
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__message_has_error_counter
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
@@ -1589,6 +1917,13 @@ msgid "Odometer at Delivery (km)"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"Off for the first go-live. On: trade-ins, used cars and their settings "
+"appear for everyone."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__validity_date
 msgid "Offer Valid until"
 msgstr ""
@@ -1606,8 +1941,26 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Only a Vehicle Manager can allow a second quotation."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
 msgid "Only a Vehicle Manager can approve a trade-in."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Only a Vehicle Manager can decide a cancellation."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Only a Vehicle Manager can decide a return request."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1618,19 +1971,66 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/stock_lot.py:0
+msgid "Only a Vehicle Manager can set the sale price of a used car."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Only a Vehicle Manager can unlock a confirmed vehicle deal."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
 msgid "Only a Vehicle Manager or a stock user can receive a trade-in."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Only a draft return request can be deleted."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/stock_lot.py:0
+msgid "Only a used car takes its sale price here."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Only an exchange opens a new deal."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_search
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "Open"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_same_quotation_id
+msgid "Open Quotation for the Same Vehicle"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Open Return Receipt"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__operation
 msgid "Operation"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Order %s is delivered and cannot be cancelled. Use a return request."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1715,8 +2115,16 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Please enter a cancellation reason on order %s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
 msgid "Please give a reason."
 msgstr ""
 
@@ -1758,6 +2166,13 @@ msgid "Price not set"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_sale_order_line__i360_list_price_unit
+msgid ""
+"Price of the product in the price list of the deal; discounts are measured "
+"against it."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Print Pro Forma"
 msgstr ""
@@ -1774,13 +2189,37 @@ msgid "Product Category"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Promotions"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__order_id
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_deal_stage__quotation
 msgid "Quotation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
-#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__rating_ids
-msgid "Ratings"
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_version
+msgid "Quotation Version"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_version_ids
+msgid "Quotation Versions"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid ""
+"Quotation changed: version %(new)s, total %(total)s (version %(old)s: "
+"%(previous)s)."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1792,7 +2231,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__reason
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__reason
 msgid "Reason"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_dup_reason
+msgid "Reason for a Second Quotation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1822,6 +2267,7 @@ msgid ""
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__name
 msgid "Reference"
 msgstr ""
@@ -1847,8 +2293,17 @@ msgid "Registration and Insurance"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
 msgid "Reject"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__cancel_reject
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Reject Cancellation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1861,13 +2316,22 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__return_reject
+msgid "Reject Return"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_deal_reason_wizard__operation__tradein_reject
 msgid "Reject Trade-in"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__state__rejected
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__rejected
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_cancel_state__rejected
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__rejected
 msgid "Rejected"
 msgstr ""
@@ -1884,18 +2348,41 @@ msgid "Rejection Reason"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Request"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Request Approval"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Request Discount Approval"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Request Return"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_cancel_state__requested
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__sale_order__i360_disc_state__requested
 msgid "Requested"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__user_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_disc_requested_by_id
 msgid "Requested by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Requested by %(who)s. Reason: %(reason)s"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1969,6 +2456,7 @@ msgid "Reserved"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__activity_user_id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_user_id
 msgid "Responsible User"
 msgstr ""
@@ -1979,25 +2467,60 @@ msgid "Result"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Return %(ref)s cannot be closed: %(missing)s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__picking_id
+msgid "Return Receipt"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_form
+msgid "Return Request"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__return_type__refund
+msgid "Return and Refund"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Return approved by %(user)s. Receipt to validate: %(picking)s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+#: model:ir.actions.act_window,name:industry360_vehicle_deals.action_vehicle_returns
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_vehicle_return_ids
+#: model:ir.ui.menu,name:industry360_vehicle_deals.menu_vm_returns
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Returns"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__message_has_sms_error
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr ""
 
 #. module: industry360_vehicle_deals
 #: model:ir.model,name:industry360_vehicle_deals.model_sale_order
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__sale_order_id
 msgid "Sales Order"
 msgstr ""
 
 #. module: industry360_vehicle_deals
 #: model:ir.model,name:industry360_vehicle_deals.model_sale_order_line
 msgid "Sales Order Line"
-msgstr ""
-
-#. module: industry360_vehicle_deals
-#: model:ir.model.fields,help:industry360_vehicle_deals.field_sale_order_line__i360_list_price_unit
-msgid ""
-"Sales price of the product when it was put on the deal; discounts are "
-"measured against it."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2025,8 +2548,23 @@ msgid "Save"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_dup_approver_id
+msgid "Second Quotation Allowed by"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_has_used_vehicle
 msgid "Sells a Used Car"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Send Again"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Send Quotation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2050,6 +2588,11 @@ msgid ""
 "Set by the accountant once the trade-in accounting and used-car VAT "
 "treatment (FR-07) is decided. Until then deals selling a used car show a "
 "warning."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Set to Quotation"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2093,12 +2636,15 @@ msgid "Stage"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__state
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__state
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_search
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_search
 msgid "Status"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__activity_state
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_state
 msgid ""
 "Status based on activities\n"
@@ -2113,8 +2659,18 @@ msgid "Stock Move"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__price_subtotal
+msgid "Subtotal"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_reason_wizard__summary
 msgid "Summary"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:res.groups,comment:industry360_vehicle_deals.group_used_cars
+msgid "Switched on and off by the Vehicle Management settings."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2143,6 +2699,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 msgid "The deal changed after the request; request the approval again."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "The deal will be cancelled and its vehicle released."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2175,6 +2736,12 @@ msgstr ""
 msgid ""
 "The offered value is above the branch threshold: a General Manager must also"
 " approve."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "The order has no open invoice to reverse."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2214,6 +2781,17 @@ msgid ""
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "This action is not possible in the current status."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "This customer already has an open quotation for the same vehicle:"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.constraint,message:industry360_vehicle_deals.constraint_industry360_vehicle_fitted_accessory_deal_line_unique
 msgid "This deal line is already on the vehicle."
 msgstr ""
@@ -2225,6 +2803,7 @@ msgid "This discount needs a %s."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__amount_total
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_list
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_list
@@ -2322,6 +2901,12 @@ msgid "Trade-ins"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__group_i360_used_cars
+#: model:res.groups,name:industry360_vehicle_deals.group_used_cars
+msgid "Trade-ins and Used Cars"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_tradein_gm_threshold
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_tradein_gm_threshold
 msgid ""
@@ -2338,11 +2923,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__checklist_type
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__checklist_type
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__checklist_type
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__return_type
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_deal_checklist_line_search
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_search
 msgid "Type"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__activity_exception_decoration
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
@@ -2360,6 +2948,21 @@ msgid "Undo"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__price_unit
+msgid "Unit Price"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Unlock"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__amount_untaxed
+msgid "Untaxed Amount"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/checklist.py:0
 msgid "Use the Done button to complete a checklist item."
@@ -2369,6 +2972,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 msgid "Use the approval buttons to record a discount or override decision."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/deal_control.py:0
+msgid "Use the approval buttons to record this decision."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Use the buttons of the return request to change its status."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2450,9 +3065,15 @@ msgid "VAT on complimentary accessories pending the accountant (FR-08)."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__vin
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__vin
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "VIN"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__validity_date
+msgid "Valid until"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2461,7 +3082,34 @@ msgid "Vehicle"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Vehicle %(vin)s already has the open return request %(ref)s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Vehicle %(vin)s was not delivered on order %(order)s."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "Vehicle %(vin)s, order %(order)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid ""
+"Vehicle %s cannot be received from the customer without an approved return "
+"request."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_fitted_accessory__lot_id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__lot_id
 msgid "Vehicle (VIN)"
 msgstr ""
 
@@ -2497,6 +3145,16 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_image
 msgid "Vehicle Photo"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__received
+msgid "Vehicle Received"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_vehicle_return
+msgid "Vehicle Return Request"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2543,6 +3201,23 @@ msgid "Vendor Bill (draft)"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__number
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__version_id
+msgid "Version"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
+msgid "Versions"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_return__state__requested
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_return_search
+msgid "Waiting for Approval"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model,name:industry360_vehicle_deals.model_stock_warehouse
 msgid "Warehouse"
 msgstr ""
@@ -2580,11 +3255,13 @@ msgid "Warranty start"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__website_message_ids
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_return__website_message_ids
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vehicle_tradein__website_message_ids
 msgid "Website communication history"
 msgstr ""
@@ -2611,6 +3288,12 @@ msgstr ""
 
 #. module: industry360_vehicle_deals
 #. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "no credit note is posted"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
 msgid "order_id"
 msgstr ""
@@ -2618,5 +3301,18 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/sale_order.py:0
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
 msgid "sale_order_id"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "the new deal is not created"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
+msgid "the vehicle is not received yet"
 msgstr ""

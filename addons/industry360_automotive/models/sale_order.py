@@ -120,7 +120,8 @@ class SaleOrder(models.Model):
     # Cancellation
     # ------------------------------------------------------------------
     def _i360_posted_deposits(self):
-        return self.i360_deposit_ids.filtered(lambda p: p.state in DEPOSIT_STATES)
+        # sudo: the person cancelling the deal may have no access to payments.
+        return self.sudo().i360_deposit_ids.filtered(lambda p: p.state in DEPOSIT_STATES)
 
     def _action_cancel(self):
         to_release = {}

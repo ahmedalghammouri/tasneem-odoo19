@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:18+0000\n"
-"PO-Revision-Date: 2026-11-30 23:18+0000\n"
+"POT-Creation-Date: 2026-12-31 00:28+0000\n"
+"PO-Revision-Date: 2026-12-31 00:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -191,6 +191,12 @@ msgid "Cancel"
 msgstr "إلغاء"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Cancellations waiting for approval"
+msgstr "إلغاءات بانتظار الاعتماد"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__state__cancelled
 msgid "Cancelled"
 msgstr "ملغاة"
@@ -261,6 +267,11 @@ msgstr "أنشئ في"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
 msgid "Customer"
 msgstr "العميل"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__outcome_note
+msgid "Customer Feedback"
+msgstr "ملاحظات العميل"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__customer_signature
@@ -559,6 +570,11 @@ msgid "In the Company Since"
 msgstr "في الفرع منذ"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__outcome__interested
+msgid "Interested, Call Back"
+msgstr "مهتم، يُعاد الاتصال به"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
@@ -718,6 +734,11 @@ msgid "Not Demo Cars"
 msgstr "ليست سيارات تجربة"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__outcome__not_interested
+msgid "Not Interested"
+msgstr "غير مهتم"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
@@ -813,6 +834,13 @@ msgid "Out at"
 msgstr "وقت الخروج"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__outcome
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/res_company.py:0
 msgid "Over %s"
@@ -844,20 +872,26 @@ msgid "Preferred Branch"
 msgstr "الفرع المفضل"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__outcome__other_model
+msgid "Prefers Another Model"
+msgstr "يفضّل طرازًا آخر"
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
 msgid "Print Form"
 msgstr "طباعة النموذج"
-
-#. module: industry360_vehicle_crm
-#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__rating_ids
-msgid "Ratings"
-msgstr "التقييمات"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Ready for handover"
 msgstr "جاهزة للتسليم"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+msgid "Record the outcome of test drive %s before closing it."
+msgstr "سجّل نتيجة تجربة القيادة %s قبل إغلاقها."
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__name
@@ -1005,6 +1039,13 @@ msgid "Test Drive Form"
 msgstr "نموذج تجربة القيادة"
 
 #. module: industry360_vehicle_crm
+#: model:ir.actions.act_window,name:industry360_vehicle_crm.action_test_drive_outcomes
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_test_drive_outcomes
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_pivot
+msgid "Test Drive Outcomes"
+msgstr "نتائج تجارب القيادة"
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
 #: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
@@ -1039,8 +1080,10 @@ msgstr "تجربة القيادة %(ref)s حالتها %(state)s؛ هذا الإ
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/test_drive.py:0
-msgid "Test drive %(ref)s returned: %(car)s, %(km)s km. %(note)s"
-msgstr "عادت تجربة القيادة %(ref)s: %(car)s، %(km)s كم. %(note)s"
+msgid ""
+"Test drive %(ref)s returned: %(car)s, %(km)s km. Outcome: %(outcome)s. "
+"%(note)s"
+msgstr "عادت تجربة القيادة %(ref)s: %(car)s، %(km)s كم. النتيجة: %(outcome)s. %(note)s"
 
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
@@ -1230,6 +1273,17 @@ msgid "Vehicles: refresh stock ageing"
 msgstr "السيارات: تحديث أعمار المخزون"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/overview.py:0
+msgid "Waiting for receipt inspection"
+msgstr "بانتظار فحص الاستلام"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__outcome__quotation
+msgid "Wants a Quotation"
+msgstr "يريد عرض سعر"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model,name:industry360_vehicle_crm.model_stock_warehouse
 msgid "Warehouse"
 msgstr "المستودع"
@@ -1249,6 +1303,16 @@ msgstr "رسائل الموقع"
 #: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__website_message_ids
 msgid "Website communication history"
 msgstr "سجل التواصل عبر الموقع"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__outcome
+msgid "What the customer decided after the drive; required to close it."
+msgstr "قرار العميل بعد التجربة، وهو مطلوب لإغلاقها."
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
+msgid "What the customer said about the car"
+msgstr "ما قاله العميل عن السيارة"
 
 #. module: industry360_vehicle_crm
 #. odoo-python

@@ -21,11 +21,18 @@ class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
     i360_vm_has_vehicles = fields.Boolean(compute='_compute_i360_vm_has_vehicles')
+    i360_vm_to_inspect = fields.Integer(string='Vehicles to Inspect', compute='_compute_i360_vm_has_vehicles')
 
-    @api.depends('move_line_ids.lot_id')
+    @api.depends('move_line_ids.lot_id.i360_inspection_pending')
     def _compute_i360_vm_has_vehicles(self):
         for picking in self:
-            picking.i360_vm_has_vehicles = any(picking.move_line_ids.lot_id.mapped('is_vehicle'))
+            lots = picking.move_line_ids.lot_id
+            picking.i360_vm_has_vehicles = any(lots.mapped('is_vehicle'))
+            picking.i360_vm_to_inspect = len(lots.filtered('i360_inspection_pending'))
+
+    def action_i360_vm_inspect(self):
+        self.ensure_one()
+        return self.move_line_ids.lot_id.action_i360_vm_inspect()
 
     def action_i360_vm_report_defect(self):
         self.ensure_one()

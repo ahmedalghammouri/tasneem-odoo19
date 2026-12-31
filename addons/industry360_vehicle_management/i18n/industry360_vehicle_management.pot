@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20251208\n"
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 14:44+0000\n"
-"PO-Revision-Date: 2026-11-30 14:44+0000\n"
+"POT-Creation-Date: 2026-12-31 00:28+0000\n"
+"PO-Revision-Date: 2026-12-31 00:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -154,6 +154,14 @@ msgid "A specification has only one main photo."
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_inspection_wizard_form
+msgid ""
+"A vehicle becomes available for sale only after its receipt inspection "
+"passes. A vehicle with defects stays on hold until a Vehicle Manager "
+"releases it."
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.constraint,message:industry360_vehicle_management.constraint_industry360_vehicle_photo_one_main_per_vehicle
 msgid "A vehicle has only one main photo."
 msgstr ""
@@ -208,7 +216,7 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #. odoo-python
-#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Add at least one photo of the damage."
 msgstr ""
 
@@ -346,6 +354,12 @@ msgid "Choose another order that is not cancelled."
 msgstr ""
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Choose at least one vehicle waiting for its receipt inspection."
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_colour_id
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
 msgid "Colour"
@@ -395,6 +409,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__create_uid
@@ -407,6 +422,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__create_date
@@ -522,6 +538,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_management/wizard/wizards.py:0
 msgid "Defects are reported on a validated vehicle receipt."
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_receipt_inspection_wizard__result__failed
+msgid "Defects found"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -700,6 +721,12 @@ msgid ""
 msgstr ""
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Describe the defects found."
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__name
 msgid "Description"
 msgstr ""
@@ -708,6 +735,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_decision_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_transfer_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_defect_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_inspection_wizard_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_hold_wizard_form
 msgid "Discard"
 msgstr ""
@@ -718,6 +746,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__display_name
@@ -920,6 +949,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__id
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__id
@@ -1070,6 +1100,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__write_uid
@@ -1082,6 +1113,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_transfer_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_defect_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_accessory__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_hold_wizard__write_date
@@ -1271,6 +1303,7 @@ msgid "No vehicles yet"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__note
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_photo__note
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_photo_form
 msgid "Note"
@@ -1390,6 +1423,12 @@ msgid "Only draft or cancelled deposits can be deleted."
 msgstr ""
 
 #. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid "Only warehouse and vehicle staff can record a receipt inspection."
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_deposit_decision_wizard__amount_open
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__amount_open
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vehicle_deposit_search
@@ -1457,6 +1496,11 @@ msgid "Partially Applied"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__industry360_receipt_inspection_wizard__result__passed
+msgid "Passed: no defects"
+msgstr ""
+
+#. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__payment_id
 msgid "Payment"
 msgstr ""
@@ -1519,6 +1563,7 @@ msgid "Photo type"
 msgstr ""
 
 #. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__attachment_ids
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_photo_ids
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_spec_list
@@ -1608,11 +1653,6 @@ msgid "Put on hold without a stated reason."
 msgstr ""
 
 #. module: industry360_vehicle_management
-#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__rating_ids
-msgid "Ratings"
-msgstr ""
-
-#. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__ready
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
@@ -1634,8 +1674,16 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #. odoo-python
-#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Receipt %(receipt)s. Defects: %(note)s"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+#: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__receipt_inspection
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Receipt Inspection"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -1652,10 +1700,39 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #. odoo-python
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
+msgid "Received from the supplier: waiting for the receipt inspection."
+msgstr ""
+
+#. module: industry360_vehicle_management
+#. odoo-python
 #: code:addons/industry360_vehicle_management/models/misc.py:0
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_hold_type__receipt_defect
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_picking_form_inherit_vm_defect
 msgid "Received with Defects"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_picking_form_inherit_vm_defect
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_form
+msgid "Record Receipt Inspection"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_inspection_wizard_form
+msgid "Record Result"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.model,name:industry360_vehicle_management.model_industry360_receipt_inspection_wizard
+msgid "Record a Receipt Inspection"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#. odoo-python
+#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+msgid ""
+"Record vehicles with defects one by one, each with its own note and photos."
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -1809,6 +1886,11 @@ msgstr ""
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_vehicle_deposit__activity_user_id
 msgid "Responsible User"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__result
+msgid "Result"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -2259,7 +2341,7 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #. odoo-python
-#: code:addons/industry360_vehicle_management/wizard/wizards.py:0
+#: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Vehicle received with defects: %s"
 msgstr ""
 
@@ -2270,6 +2352,7 @@ msgstr ""
 
 #. module: industry360_vehicle_management
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_vehicles
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_industry360_receipt_inspection_wizard__lot_ids
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles_root
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_graph
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_pivot
@@ -2290,13 +2373,29 @@ msgstr ""
 #. module: industry360_vehicle_management
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_management.action_vm_stock_ageing
 msgid ""
-"Vehicles in stock with the days since they arrived. Select vehicles and use "
-"Print, Stock Aging by VIN for the printed report."
+"Vehicles in stock by branch, model, spec and age bucket, counted from the "
+"first receipt into the branch. Click a cell to open its vehicles. The "
+"buckets are set in Settings."
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_on_the_way
+msgid "Vehicles on the Way"
 msgstr ""
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,help:industry360_vehicle_management.field_stock_warehouse__i360_vm_hold_location_id
 msgid "Vehicles received with defects are moved here while they are on hold."
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_picking__i360_vm_to_inspect
+msgid "Vehicles to Inspect"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_vm_vehicle_search
+msgid "Waiting for Receipt Inspection"
 msgstr ""
 
 #. module: industry360_vehicle_management
@@ -2313,6 +2412,11 @@ msgstr ""
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,help:industry360_vehicle_management.field_industry360_vehicle_deposit__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_receipt_inspection_wizard_form
+msgid "What was checked, or the defects found"
 msgstr ""
 
 #. module: industry360_vehicle_management

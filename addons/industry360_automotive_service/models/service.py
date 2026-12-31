@@ -14,6 +14,8 @@ class ResCompany(models.Model):
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
+    group_i360_vehicle_repairs = fields.Boolean(
+        string='Vehicle Repairs in Odoo', implied_group='industry360_automotive_service.group_vehicle_repairs')
     i360_repair_parts_enabled = fields.Boolean(
         related='company_id.i360_repair_parts_enabled', readonly=False)
 
@@ -32,8 +34,11 @@ class RepairOrder(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         # A vehicle's repair uses the repair operation type of the warehouse (branch) where it is.
+        enabled = self.env['res.groups']._is_feature_enabled('industry360_automotive_service.group_vehicle_repairs')
         for vals in vals_list:
             lot = self.env['stock.lot'].browse(vals.get('lot_id'))
+            if lot.is_vehicle and not enabled:
+                raise UserError(_('Vehicle repairs are created and managed in the DMS, not in Odoo.'))
             if lot and lot.is_vehicle and not vals.get('picking_type_id'):
                 warehouse = self._i360_vehicle_warehouse(lot)
                 if warehouse.repair_type_id:

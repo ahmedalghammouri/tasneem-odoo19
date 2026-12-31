@@ -10,4 +10,7 @@ from . import vehicle_pdi
 from . import vehicle_handover
 from . import sale_order
 from . import account
+from . import quotation_reserve
+from . import customer_identity
+from . import purchase_control
 from . import vin_margin_report

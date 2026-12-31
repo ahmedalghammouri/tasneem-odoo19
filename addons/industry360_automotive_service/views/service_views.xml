@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
                 <button name="action_i360_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench"
-                        invisible="not is_vehicle">
+                        invisible="not is_vehicle" groups="industry360_automotive_service.group_vehicle_repairs">
                     <field name="i360_repair_count" widget="statinfo" string="Repairs"/>
                 </button>
                 <button name="action_i360_view_tickets" type="object" class="oe_stat_button" icon="fa-life-ring"
@@ -36,7 +36,11 @@
         <field name="inherit_id" ref="industry360_automotive.res_config_settings_view_form_inherit_i360_vehicles"/>
         <field name="arch" type="xml">
             <block name="i360_vehicles_setting_container" position="inside">
-                <setting id="i360_repair_parts" company_dependent="1"
+                <setting id="i360_vehicle_repairs"
+                         help="Off: repairs and spare parts run in the DMS. On: the Repairs app and the vehicle's repair orders return.">
+                    <field name="group_i360_vehicle_repairs"/>
+                </setting>
+                <setting id="i360_repair_parts" company_dependent="1" invisible="not group_i360_vehicle_repairs"
                          help="Off until the DMS decision: the DMS owns spare-parts quantities.">
                     <field name="i360_repair_parts_enabled"/>
                 </setting>

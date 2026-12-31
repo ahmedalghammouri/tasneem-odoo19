@@ -11,9 +11,8 @@ from odoo.addons.industry360_automotive.tests.test_handover_cost import Industry
 SIGNATURE = base64.b64encode(b'synthetic-signature')
 
 
-@tagged('post_install', '-at_install', 'industry360')
-class TestDeals(Industry360DealCase):
-    """Vehicle Management Phase 2. Synthetic data only."""
+class DealCase(Industry360DealCase):
+    """Users, accessories and helpers of the deal tests."""
 
     @classmethod
     def setUpClass(cls):
@@ -41,12 +40,12 @@ class TestDeals(Industry360DealCase):
         cls.tint = cls.env['product.product'].create({
             'name': 'Synthetic Window Tint', 'type': 'consu', 'list_price': 2000.0,
             'categ_id': cls.env.ref('industry360_vehicle_deals.product_category_accessories').id})
-        cls.n = 0
+        DealCase.n = 0
 
     # -- helpers -----------------------------------------------------------------
     def _lot(self):
-        TestDeals.n += 1
-        lot = self._make_lot(make_vin(880 + TestDeals.n, 'TSTDL'), company=False)
+        DealCase.n += 1
+        lot = self._make_lot(make_vin(880 + DealCase.n, 'TSTDL'), company=False)
         self.env['stock.quant']._update_available_quantity(self.vehicle, self.stock_location, 1, lot_id=lot)
         return lot
 
@@ -95,6 +94,11 @@ class TestDeals(Industry360DealCase):
         self._complete(order.i360_doc_line_ids)
         lot.with_user(self.manager).action_i360_ready_for_handover()
         return invoice
+
+
+@tagged('post_install', '-at_install', 'industry360')
+class TestDeals(DealCase):
+    """Vehicle Management Phase 2. Synthetic data only."""
 
     # -- 1. stages ----------------------------------------------------------------
     def test_deal_01_stages(self):
@@ -318,11 +322,11 @@ class TestDeals(Industry360DealCase):
         return self.env['industry360.vehicle.tradein'].with_user(self.seller).create(dict({
             'partner_id': self.customer.id, 'sale_order_id': order.id if order else False,
             'company_id': self.company.id, 'make': 'Synthetic Make', 'model': 'Synthetic Model', 'year': 2020,
-            'vin': make_vin(TestDeals.n + 500, 'TSTTR'), 'odometer': 85000, 'offered_value': value}, **vals))
+            'vin': make_vin(DealCase.n + 500, 'TSTTR'), 'odometer': 85000, 'offered_value': value}, **vals))
 
     def test_deal_09_tradein_states_and_rights(self):
         """DEAL-09: evaluator evaluates, manager approves, GM above the threshold; value fixed after approval."""
-        TestDeals.n += 1
+        DealCase.n += 1
         tradein = self._tradein()
         self.assertTrue(tradein.condition_line_ids, 'default condition checklist')
         with self.assertRaises(AccessError):
@@ -339,7 +343,7 @@ class TestDeals(Industry360DealCase):
             tradein.with_user(self.seller).write({'offered_value': 45000.0})
         # Second level above the threshold.
         self.company.i360_tradein_gm_threshold = 30000.0
-        TestDeals.n += 1
+        DealCase.n += 1
         big = self._tradein(value=50000.0)
         big.with_user(self.evaluator).action_evaluate()
         self.assertTrue(big.needs_gm)
@@ -349,7 +353,7 @@ class TestDeals(Industry360DealCase):
         self.assertEqual(big.state, 'approved')
         self.assertEqual(big.gm_approved_by_id, self.gm)
         # Expiry.
-        TestDeals.n += 1
+        DealCase.n += 1
         old = self._tradein(value=10000.0)
         old.with_user(self.evaluator).action_evaluate()
         old._i360_set({'validity_date': fields.Date.today() - timedelta(days=1)})
@@ -360,7 +364,7 @@ class TestDeals(Industry360DealCase):
         """DEAL-10: received trade-in: used variant, lot in Used Cars at the approved value, draft bill without tax;
         used cars stay out of the new-vehicle kanban and the allowance reduces the balance."""
         order, _lot = self._quote()
-        TestDeals.n += 1
+        DealCase.n += 1
         tradein = self._tradein(order=order, value=40000.0)
         tradein.with_user(self.evaluator).action_evaluate()
         tradein.with_user(self.manager).action_approve()
@@ -446,7 +450,7 @@ class TestDeals(Industry360DealCase):
     def test_deal_13_multi_company(self):
         """DEAL-13: trade-ins and checklist lines of another branch are not visible."""
         other = self.env['res.company'].create({'name': 'Synthetic Branch Deals'})
-        TestDeals.n += 1
+        DealCase.n += 1
         mine = self._tradein()
         theirs = self.env['industry360.vehicle.tradein'].create({
             'partner_id': self.customer.id, 'company_id': other.id, 'make': 'X', 'model': 'Y', 'offered_value': 1.0})
@@ -484,7 +488,7 @@ class TestDeals(Industry360DealCase):
         self.assertNotIn('Vehicle Manager', activity.note)
         arch = self.env.ref('industry360_vehicle_deals.view_vm_deal_form').arch
         self.assertIn("i360_disc_state == 'requested'", arch)
-        TestDeals.n += 1
+        DealCase.n += 1
         tradein = self._tradein()
         first = tradein.condition_line_ids.sorted('sequence')[:1]
         self.assertEqual(first.with_context(lang='en_US').name, 'Exterior body and paint')
@@ -540,7 +544,7 @@ class TestDeals(Industry360DealCase):
         self.assertIn('i360_proforma_deposits', html)
         # Used car price.
         deal, _lot = self._quote()
-        TestDeals.n += 1
+        DealCase.n += 1
         tradein = self._tradein(order=deal, value=30000.0)
         tradein.with_user(self.evaluator).action_evaluate()
         tradein.with_user(self.manager).action_approve()

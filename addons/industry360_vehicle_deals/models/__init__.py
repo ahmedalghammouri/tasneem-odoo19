@@ -3,5 +3,7 @@ from . import checklist
 from . import accessory
 from . import tradein
 from . import sale_order
+from . import deal_control
+from . import vehicle_return
 from . import stock_lot
 from . import handover

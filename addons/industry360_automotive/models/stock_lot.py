@@ -71,6 +71,14 @@ class StockLot(models.Model):
     i360_needs_pdi = fields.Boolean(
         string='New Inspection Required', readonly=True, copy=False, tracking=True,
         help='Set when the vehicle comes back from a customer; cleared when a new inspection passes.')
+    i360_inspection_pending = fields.Boolean(
+        string='Receipt Inspection Pending', readonly=True, copy=False, tracking=True, index='btree_not_null')
+    i360_inspection_result = fields.Selection(
+        [('passed', 'Passed'), ('failed', 'Defects Found')], string='Receipt Inspection', readonly=True, copy=False,
+        tracking=True)
+    i360_inspection_user_id = fields.Many2one('res.users', string='Inspected by', readonly=True, copy=False)
+    i360_inspection_date = fields.Datetime(string='Inspected on', readonly=True, copy=False)
+    i360_inspection_note = fields.Text(string='Inspection Note', readonly=True, copy=False)
     i360_last_return_date = fields.Datetime(string='Last Return', readonly=True, copy=False)
 
     _vin_unique = models.UniqueIndex(
@@ -269,11 +277,37 @@ class StockLot(models.Model):
 
     def action_i360_release_hold(self):
         for lot in self:
+            if lot.i360_inspection_pending:
+                raise UserError(_('Record the receipt inspection of vehicle %s first.', lot.name))
             if lot.i360_needs_pdi:
                 raise UserError(_(
                     'Vehicle %s came back from a customer: a new inspection must pass before it '
                     'can be released.', lot.name))
         return self._i360_transition(('on_hold',), 'available')
+
+    def _i360_require_receipt_inspection(self):
+        """T-220: a vehicle received from a supplier is on hold until its inspection is recorded."""
+        if self:
+            self.sudo().write({'i360_inspection_pending': True})
+            self._i360_set_commercial_state('on_hold')
+
+    def _i360_record_receipt_inspection(self, result, note=None):
+        """Passed: the vehicle becomes available. Defects found: it stays on hold for a Vehicle Manager."""
+        for lot in self:
+            if not lot.i360_inspection_pending:
+                raise UserError(_('Vehicle %s has no receipt inspection pending.', lot.name))
+        self.sudo().write({
+            'i360_inspection_pending': False, 'i360_inspection_result': result,
+            'i360_inspection_user_id': self.env.uid, 'i360_inspection_date': fields.Datetime.now(),
+            'i360_inspection_note': (note or '').strip() or False})
+        if result == 'passed':
+            self._i360_set_commercial_state('available')
+        for lot in self:
+            lot.sudo().message_post(body=_(
+                'Receipt inspection by %(user)s: %(result)s. %(note)s', user=self.env.user.name,
+                result=dict(lot._fields['i360_inspection_result']._description_selection(self.env))[result],
+                note=note or ''))
+        return True
 
     def _i360_on_pdi_passed(self):
         self.filtered('i360_needs_pdi').sudo().write({'i360_needs_pdi': False})

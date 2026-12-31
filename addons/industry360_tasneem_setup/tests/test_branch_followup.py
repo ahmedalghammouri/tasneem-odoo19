@@ -47,7 +47,10 @@ class TasneemBranchCase(TransactionCase):
         move.picked = True
         picking.with_company(company).button_validate()
         self.assertEqual(picking.state, 'done')
-        return picking, self.env['stock.lot'].search([('name', '=', vin)])
+        lot = self.env['stock.lot'].search([('name', '=', vin)])
+        self.assertEqual(lot.commercial_state, 'on_hold', 'T-220: on hold until the receipt inspection')
+        lot._i360_record_receipt_inspection('passed')
+        return picking, lot
 
     def _sell_at(self, company, warehouse, lot, price, user=None):
         order = self.env['sale.order'].with_company(company).create({

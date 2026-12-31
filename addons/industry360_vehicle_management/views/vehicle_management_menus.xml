@@ -39,6 +39,9 @@
     <menuitem id="menu_vm_pdi" name="Inspections (PDI)" parent="menu_vm_vehicles_root"
               action="industry360_automotive.action_vehicle_pdi" sequence="30"
               groups="industry360_automotive.group_vehicle_user,stock.group_stock_user"/>
+    <menuitem id="menu_vm_on_the_way" name="Vehicles on the Way" parent="menu_vm_vehicles_root"
+              action="industry360_automotive.action_vehicles_on_the_way" sequence="12"
+              groups="purchase.group_purchase_user"/>
     <menuitem id="menu_vm_handovers" name="Handovers" parent="menu_vm_vehicles_root"
               action="industry360_automotive.action_vehicle_handover" sequence="40"
               groups="industry360_automotive.group_vehicle_user"/>

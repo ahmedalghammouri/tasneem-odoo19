@@ -1,13 +1,15 @@
 {
     'name': 'Industry360 Automotive: Repair and Helpdesk',
-    'version': '19.0.0.1.0',
+    'version': '19.0.0.2.0',
     'summary': 'Vehicle repair orders by VIN and branch, logistics and customer care tickets',
     'description': """
 Repair orders for vehicles carry the VIN (the native lot field) and use the repair operation
 type of the warehouse where the vehicle is. Repairs and Tickets smart buttons on the vehicle.
 
-Spare parts: Odoo originates repair/work orders for the service agencies while the DMS executes
-them and owns spare-parts quantities. Parts consumption on vehicle repair orders is therefore
+Since 2026-12-31 repairs and spare parts run in the DMS: vehicle repair orders in Odoo and the
+Repairs app are off, behind the setting "Vehicle Repairs in Odoo".
+
+Spare parts: the DMS owns spare-parts quantities. Parts consumption on vehicle repair orders is therefore
 OFF by default (company setting) until the DMS decision; no DMS calls are made.
 
 Helpdesk: teams Logistics - Al Khobar and Logistics - Al Ahsa (in their branch companies, when
@@ -19,6 +21,7 @@ Tickets have an optional VIN and sales order.
     'license': 'Other proprietary',
     'depends': ['industry360_automotive', 'repair', 'helpdesk'],
     'data': [
+        'security/service_security.xml',
         'data/helpdesk_data.xml',
         'views/service_views.xml',
     ],

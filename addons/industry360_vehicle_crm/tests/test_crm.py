@@ -107,6 +107,9 @@ class TestVehicleCrm(Industry360DealCase):
                             odometer_out=100, user_id=self.seller.id)
         drive.action_out()
         drive.write({'odometer_in': 112, 'damage_note': 'No damage (synthetic)'})
+        with self.assertRaises(UserError):
+            drive.action_return()  # T-211: the outcome comes first
+        drive.outcome = 'interested'
         drive.action_return()
         self.assertEqual(drive.state, 'returned')
         self.assertTrue(drive.activity_ids.filtered(lambda a: a.user_id == self.seller))
@@ -161,7 +164,7 @@ class TestVehicleCrm(Industry360DealCase):
         data = self.env['industry360.vehicle.overview'].with_user(self.manager).get_overview()
         tiles = {t['key']: t for t in data['tiles']}
         for key in ('available', 'reserved', 'ready', 'delivered_month', 'open_deposits', 'decision_deposits',
-                    'deals', 'disc_pending', 'drives_today', 'tradeins', 'aged', 'cost'):
+                    'deals', 'disc_pending', 'drives_today', 'aged', 'cost'):
             self.assertIn(key, tiles)
         self.assertGreaterEqual(tiles['available']['count'], 1)
         seller = self.env['industry360.vehicle.overview'].with_user(self.seller).get_overview()
@@ -230,6 +233,7 @@ class TestVehicleCrm(Industry360DealCase):
         self.seller.lang = 'ar_001'
         drive.licence_attachment = base64.b64encode(b'%PDF synthetic licence')
         drive.action_out()
+        drive.outcome = 'interested'
         drive.action_return()
         activity = drive.activity_ids.filtered(lambda a: a.user_id == self.seller)
         self.assertTrue(activity)

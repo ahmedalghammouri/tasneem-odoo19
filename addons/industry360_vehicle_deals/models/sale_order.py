@@ -221,7 +221,8 @@ class SaleOrder(models.Model):
             lambda l: not l.display_type and not l.is_downpayment and l.product_id and l.i360_list_price_unit)
 
     @api.depends('order_line.i360_list_price_unit', 'order_line.product_uom_qty', 'order_line.price_subtotal',
-                 'order_line.i360_acc_charge', 'order_line.display_type', 'order_line.is_downpayment')
+                 'order_line.i360_acc_charge', 'order_line.display_type', 'order_line.is_downpayment',
+                 'order_line.is_reward_line')
     def _compute_i360_discount(self):
         for order in self:
             list_total = disc = 0.0
@@ -229,6 +230,12 @@ class SaleOrder(models.Model):
                 line_list = line.i360_list_price_unit * line.product_uom_qty
                 list_total += line_list
                 disc += max(line_list - line.price_subtotal, 0.0)
+            # A manual discount on the whole order is a negative line without a list price: it counts too.
+            # Promotions and coupons do not: their programs are approved when they are set up.
+            manual = order.order_line.browse() if order.i360_internal_transfer else order.order_line.filtered(
+                lambda l: not l.display_type and not l.is_downpayment and not l.is_reward_line
+                and not l.i360_list_price_unit and l.price_subtotal < 0)
+            disc -= sum(manual.mapped('price_subtotal'))
             currency = order.currency_id or order.company_id.currency_id
             order.i360_list_total = list_total
             order.i360_disc_amount = currency.round(disc) if currency else disc
@@ -459,7 +466,8 @@ class SaleOrder(models.Model):
         self.ensure_one()
         operation = self.env.context.get('i360_operation')
         names = {'disc_approve': _('Approve Discount'), 'disc_reject': _('Reject Discount'),
-                 'handover_override': _('Override Handover Checklist')}
+                 'handover_override': _('Override Handover Checklist'), 'deal_cancel': _('Cancel Deal'),
+                 'cancel_reject': _('Reject Cancellation'), 'dup_allow': _('Allow a Second Quotation')}
         return {'type': 'ir.actions.act_window', 'name': names.get(operation, _('Reason')),
                 'res_model': 'industry360.deal.reason.wizard', 'view_mode': 'form', 'target': 'new',
                 'context': {'default_res_model': self._name, 'default_res_id': self.id,

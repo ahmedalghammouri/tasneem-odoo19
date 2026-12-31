@@ -59,13 +59,23 @@ class SaleOrderLine(models.Model):
     i360_acc_charge = fields.Selection(CHARGE, string='Charge')
     i360_list_price_unit = fields.Monetary(
         string='List Price', compute='_compute_i360_list_price_unit', store=True, currency_field='currency_id',
-        help='Sales price of the product when it was put on the deal; discounts are measured against it.')
+        help='Price of the product in the price list of the deal; discounts are measured against it.')
 
-    @api.depends('product_id')
+    @api.depends('product_id', 'product_uom_qty', 'order_id.pricelist_id')
     def _compute_i360_list_price_unit(self):
         for line in self:
+            if line.order_id.state in ('sale', 'cancel') and line.i360_list_price_unit:
+                line.i360_list_price_unit = line.i360_list_price_unit  # the deal keeps the price it was made at
+                continue
+            if line.is_reward_line:
+                line.i360_list_price_unit = 0.0
+                continue
             if not line.product_id or line.display_type:
                 line.i360_list_price_unit = 0.0
+                continue
+            if line.order_id.pricelist_id and not line.product_id.product_tmpl_id.i360_is_used:
+                # T-204: an approved price list is the price, not a discount.
+                line.i360_list_price_unit = line._get_pricelist_price()
                 continue
             price = line.product_id.lst_price
             company = line.order_id.company_id or self.env.company

@@ -200,3 +200,7 @@ OVERRIDES['industry360_vehicle_crm'] = CRM_OVERRIDES
 from ar_terms_fin import FIN, FIN_OVERRIDES  # noqa: E402
 AR.update({k: v for k, v in FIN.items() if k not in AR})
 OVERRIDES['industry360_finance_hr'] = FIN_OVERRIDES
+
+# Blueprint controls (v0.10.0).
+from ar_terms_controls import CONTROLS  # noqa: E402
+AR.update({k: v for k, v in CONTROLS.items() if k not in AR})

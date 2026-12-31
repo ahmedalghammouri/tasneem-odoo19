@@ -6,6 +6,10 @@ OPERATIONS = [
     ('disc_reject', 'Reject Discount'),
     ('handover_override', 'Override Handover Checklist'),
     ('tradein_reject', 'Reject Trade-in'),
+    ('deal_cancel', 'Cancel Deal'),
+    ('cancel_reject', 'Reject Cancellation'),
+    ('dup_allow', 'Allow a Second Quotation'),
+    ('return_reject', 'Reject Return'),
 ]
 
 
@@ -54,6 +58,12 @@ class DealReasonWizard(models.TransientModel):
             record.action_i360_reject_discount(self.reason)
         elif operation == 'handover_override':
             record.action_i360_override_handover_checklist(self.reason)
-        elif operation == 'tradein_reject':
+        elif operation in ('tradein_reject', 'return_reject'):
             record.action_reject(self.reason)
+        elif operation == 'deal_cancel':
+            record.action_i360_cancel_deal(self.reason)
+        elif operation == 'cancel_reject':
+            record.action_i360_reject_cancel(self.reason)
+        elif operation == 'dup_allow':
+            record.action_i360_allow_second_quotation(self.reason)
         return {'type': 'ir.actions.act_window_close'}

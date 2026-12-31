@@ -27,6 +27,7 @@
                             <field name="recipient_id_number"/>
                             <field name="capacity"/>
                             <field name="user_id"/>
+                            <field name="i360_appointment" readonly="state != 'draft'"/>
                             <field name="handover_datetime"/>
                             <field name="picking_id"/>
                         </group>
@@ -67,6 +68,7 @@
                 <field name="lot_id"/>
                 <field name="partner_id"/>
                 <field name="recipient_name"/>
+                <field name="i360_appointment"/>
                 <field name="handover_datetime"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'"/>
             </list>
@@ -76,7 +78,7 @@
     <record id="action_vehicle_handover" model="ir.actions.act_window">
         <field name="name">Handovers</field>
         <field name="res_model">industry360.vehicle.handover</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,calendar,form</field>
     </record>
 
     <record id="view_handover_override_wizard_form" model="ir.ui.view">
