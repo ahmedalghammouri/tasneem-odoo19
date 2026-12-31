@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:40+0000\n"
-"PO-Revision-Date: 2026-12-31 00:40+0000\n"
+"POT-Creation-Date: 2026-12-31 00:58+0000\n"
+"PO-Revision-Date: 2026-12-31 00:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -41,6 +41,12 @@ msgstr "%(name)s مرتبط بالفعل بعميل DMS رقم %(old)s، وال�
 #: code:addons/industry360_chery_dms/models/dms_handlers.py:0
 msgid "%(what)s: Odoo %(odoo)s, DMS %(dms)s"
 msgstr "%(what)s: أودو %(odoo)s، ونظام DMS %(dms)s"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "%s documents, credit notes deducted"
+msgstr "%s مستند، بعد خصم الإشعارات الدائنة"
 
 #. module: industry360_chery_dms
 #. odoo-python
@@ -111,6 +117,12 @@ msgstr "كل الرسائل"
 
 #. module: industry360_chery_dms
 #. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "All periods"
+msgstr "كل الفترات"
+
+#. module: industry360_chery_dms
+#. odoo-python
 #: code:addons/industry360_chery_dms/models/account_move.py:0
 msgid "An invoice received from the DMS cannot be deleted."
 msgstr "لا يمكن حذف فاتورة مستلمة من نظام DMS."
@@ -134,6 +146,12 @@ msgstr "المحاولات"
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__date
 msgid "Balance Date"
 msgstr "تاريخ الرصيد"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Before VAT"
+msgstr "قبل الضريبة"
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__both
@@ -229,14 +247,32 @@ msgid ""
 msgstr "مقفل وعلى حساب العميل، ولم تصل فاتورته من نظام DMS."
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Closed in the period"
+msgstr "أُقفلت في الفترة"
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__date_close
 msgid "Closed on"
 msgstr "تاريخ الإقفال"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Closed orders without an invoice"
+msgstr "أوامر مقفلة بدون فاتورة"
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__warranty
 msgid "Closed warranty order"
 msgstr "أمر ضمان مقفل"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Collected from them"
+msgstr "المحصّل منها"
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__color
@@ -721,6 +757,7 @@ msgstr "الاتجاه"
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_dashboard__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__display_name
@@ -735,6 +772,12 @@ msgstr "الاتجاه"
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_quant__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Documents"
+msgstr "المستندات"
 
 #. module: industry360_chery_dms
 #: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_sync_log
@@ -818,6 +861,7 @@ msgstr "عدد أوامر الصيانة"
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_dashboard__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__id
@@ -936,6 +980,12 @@ msgid "Invoices"
 msgstr "الفواتير"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Invoices by branch"
+msgstr "الفواتير حسب الفرع"
+
+#. module: industry360_chery_dms
 #: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_exception
 msgid ""
 "Invoices, quantities and orders that Odoo could not accept wait here until "
@@ -1033,9 +1083,21 @@ msgid "Maintenance Orders"
 msgstr "أوامر الصيانة"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Maintenance and Parts"
+msgstr "الصيانة وقطع الغيار"
+
+#. module: industry360_chery_dms
 #: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms
 msgid "Maintenance and Parts (DMS)"
 msgstr "الصيانة وقطع الغيار (DMS)"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Maintenance and parts sales before VAT"
+msgstr "مبيعات الصيانة والقطع قبل الضريبة"
 
 #. module: industry360_chery_dms
 #: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_invoice
@@ -1082,6 +1144,18 @@ msgid "Messages"
 msgstr "الرسائل"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Messages of the period"
+msgstr "رسائل الفترة"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Messages that need attention"
+msgstr "رسائل تحتاج متابعة"
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_mileage
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_mileage
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__mileage
@@ -1125,6 +1199,12 @@ msgstr "موعد نشاطي النهائي"
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__name
 msgid "Name"
 msgstr "الاسم"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Need attention"
+msgstr "تحتاج متابعة"
 
 #. module: industry360_chery_dms
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_part_stock_search
@@ -1348,6 +1428,12 @@ msgstr "تاريخ الفتح"
 
 #. module: industry360_chery_dms
 #. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Opened in the period"
+msgstr "فُتحت في الفترة"
+
+#. module: industry360_chery_dms
+#. odoo-python
 #: code:addons/industry360_chery_dms/models/dms_handlers.py:0
 msgid "Order %(order)s is not paid by the customer in Odoo."
 msgstr "الأمر %(order)s ليس على حساب العميل في أودو."
@@ -1365,9 +1451,27 @@ msgid ""
 msgstr "تُفتح الأوامر وتُعدَّل وتُقفل في DMS. أودو يحتفظ بهذا المرجع فقط."
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Orders in the workshop"
+msgstr "أوامر في الورشة"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Orders of the period by status and payer"
+msgstr "أوامر الفترة حسب الحالة وجهة الدفع"
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__original
 msgid "Original invoice not found"
 msgstr "الفاتورة الأصلية غير موجودة"
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Out of stock"
+msgstr "نفدت الكمية"
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__product_id
@@ -1406,6 +1510,8 @@ msgid "Part Reviewed"
 msgstr "تمت مراجعة القطعة"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
 msgid "Parts"
 msgstr "قطع الغيار"
@@ -1426,6 +1532,12 @@ msgid ""
 "Parts are bought, sold and issued in the DMS. Odoo shows the same "
 "quantities."
 msgstr "تُشترى القطع وتُباع وتُصرف في DMS. أودو يعرض نفس الكميات."
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Parts balance from the DMS"
+msgstr "أرصدة القطع من DMS"
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__parts_sale
@@ -1472,6 +1584,8 @@ msgid "Process Now"
 msgstr "معالجة الآن"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__done
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
 msgid "Processed"
@@ -1513,6 +1627,12 @@ msgid ""
 "Receive maintenance and spare parts invoices, parts quantities and "
 "maintenance orders from the DMS."
 msgstr "استلام فواتير الصيانة وقطع الغيار وكميات القطع وأوامر الصيانة من DMS."
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Received"
+msgstr "مستلمة"
 
 #. module: industry360_chery_dms
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
@@ -1760,6 +1880,12 @@ msgid ""
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
+msgid "Still to collect"
+msgstr "المتبقي للتحصيل"
+
+#. module: industry360_chery_dms
 #: model:ir.model,name:industry360_chery_dms.model_stock_move
 msgid "Stock Move"
 msgstr "حركة المخزون"
@@ -1949,6 +2075,7 @@ msgstr "للمراجعة"
 
 #. module: industry360_chery_dms
 #. odoo-python
+#: code:addons/industry360_chery_dms/models/dashboard.py:0
 #: code:addons/industry360_chery_dms/models/dms_handlers.py:0
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_invoice_list
 msgid "Total"
@@ -2078,6 +2205,11 @@ msgstr "العلامة التجارية"
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_vehicle_brand_list
 msgid "Vehicle Brands"
 msgstr "العلامات التجارية"
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_vehicle_dashboard
+msgid "Vehicle Management Dashboards"
+msgstr "لوحات إدارة السيارات"
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__model

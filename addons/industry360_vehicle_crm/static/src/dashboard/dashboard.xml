@@ -5,7 +5,7 @@
             <div class="container-fluid py-3">
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                     <div class="btn-group" role="group">
-                        <button t-foreach="sections" t-as="section" t-key="section.key" type="button"
+                        <button t-foreach="state.data.sections" t-as="section" t-key="section.key" type="button"
                                 t-attf-class="btn {{state.section === section.key ? 'btn-primary' : 'btn-secondary'}}"
                                 t-att-aria-pressed="state.section === section.key ? 'true' : 'false'"
                                 t-att-data-section="section.key"

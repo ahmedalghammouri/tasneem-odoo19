@@ -379,3 +379,29 @@ class TestDmsLink(Industry360DealCase):
             Model.search_read([], ['display_name'], limit=5)
         Form(self._invoice_move().with_user(self.finance))
         Form(self.env['industry360.dms.order'].with_user(self.finance).search([('name', '=', 'T-RO1')]))
+
+    def test_link_22_dashboard(self):
+        """T-316: the dashboard counts what the DMS sent; the queue is shown only to who may read it."""
+        def board(user):
+            data = self.env['industry360.vehicle.dashboard'].with_user(user).with_company(self.company).get_dashboard(
+                'dms', company_id=self.company.id)
+            return data, {t['key']: t['value'] for t in data['tiles']}, {t['key']: t['rows'] for t in data['tables']}
+        vin = make_vin(45401)
+        self._send('customer', self._customer())
+        self._send('vehicle', self._vehicle(vin))
+        self._send('order', self._order(vin, 'T-90', date_close=self._at()))
+        self._send('invoice', self._invoice())
+        self._send('invoice', self._invoice(invoice_no='T-INV9', amount_total=999.0))
+        self._send('stock', self._stock(0))
+        self.env.flush_all()
+        data, tiles, tables = board(self.finance)
+        self.assertIn('dms', [s['key'] for s in data['sections']])
+        self.assertEqual((tiles['closed'], tiles['missing'], tiles['messages']), (1, 1, 1))
+        self.assertIn('380', tiles['invoiced'])
+        self.assertTrue(tiles['collected'].startswith('0 '))
+        self.assertEqual(tables['parts'][0]['values'], ['1', '1'])
+        for tile in data['tiles']:
+            self.env[tile['model']].with_user(self.finance).search_count(tile['domain'])
+        seller = new_test_user(self.env, login='i360_dms_seller', company_id=self.company.id,
+                               groups='industry360_automotive.group_vehicle_user')
+        self.assertNotIn('messages', board(seller)[1])

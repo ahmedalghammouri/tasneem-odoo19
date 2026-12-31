@@ -8,7 +8,6 @@ from odoo.exceptions import UserError
 
 from odoo.addons.industry360_vehicle_deals.models.res_company import MANAGER_GROUP
 
-SECTIONS = ('sales', 'crm', 'stock')
 PIPELINE_AGES = ((0, 7), (8, 30), (31, 60), (61, None))
 
 
@@ -42,8 +41,18 @@ class VehicleDashboard(models.AbstractModel):
         return month, month + relativedelta(months=1, days=-1)
 
     @api.model
+    def _i360_sections(self):
+        """[(key, label)]; each key has its ``_i360_section_<key>`` method."""
+        labels = {}
+        labels['sales'] = _('Sales')
+        labels['crm'] = _('Leads')
+        labels['stock'] = _('Stock')
+        return list(labels.items())
+
+    @api.model
     def get_dashboard(self, section='sales', period='month', company_id=False, date_from=None, date_to=None):
-        if section not in SECTIONS:
+        sections = self._i360_sections()
+        if section not in dict(sections):
             raise UserError(_('Unknown dashboard.'))
         companies = self.env.companies
         chosen = companies.filtered(lambda c: c.id == company_id) or companies
@@ -55,6 +64,7 @@ class VehicleDashboard(models.AbstractModel):
                'manager': self.env.user.has_group(MANAGER_GROUP)}
         data = getattr(self, '_i360_section_%s' % section)(ctx)
         data.update({
+            'sections': [{'key': key, 'label': label} for key, label in sections],
             'branches': [{'id': c.id, 'name': c.name} for c in companies],
             'date_from': fields.Date.to_string(start), 'date_to': fields.Date.to_string(end),
             'is_manager': ctx['manager'],
@@ -143,6 +153,17 @@ class VehicleDashboard(models.AbstractModel):
         tiles.append(self._i360_tile('expiring', _('Reservations ending within 24 hours'), expiring_count,
                                      'industry360.vehicle.reservation', expiring, icon='fa-clock-o',
                                      alert=expiring_count))
+
+        approvals = base + [('state', 'in', ('draft', 'sent')), ('i360_disc_state', '=', 'requested')]
+        approval_count = Order.search_count(approvals)
+        tiles.append(self._i360_tile('approvals', _('Discounts waiting for approval'), approval_count, 'sale.order',
+                                     approvals, icon='fa-gavel', alert=approval_count))
+        Financing = self.env['industry360.vehicle.financing']
+        if Financing.has_access('read'):
+            waiting = [('sale_order_id.company_id', 'in', companies.ids), ('state', '=', 'submitted'),
+                       ('sale_order_id.state', '!=', 'cancel')]
+            tiles.append(self._i360_tile('financing', _('Financing waiting for the bank'),
+                                         Financing.search_count(waiting), Financing._name, waiting, icon='fa-bank'))
 
         def by(order_field, line_field, goals):
             quantities = dict(Line._read_group(cars, [line_field], ['product_uom_qty:sum']))

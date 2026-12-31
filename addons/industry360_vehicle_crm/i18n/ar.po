@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:56+0000\n"
-"PO-Revision-Date: 2026-12-31 00:56+0000\n"
+"POT-Creation-Date: 2026-12-31 00:58+0000\n"
+"PO-Revision-Date: 2026-12-31 00:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -620,6 +620,12 @@ msgid "Discounts given"
 msgstr "الخصومات الممنوحة"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Discounts waiting for approval"
+msgstr "خصومات بانتظار الاعتماد"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__display_name
@@ -725,6 +731,12 @@ msgstr "القيمة المتوقعة %s"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
 msgid "Finance"
 msgstr "تمويل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Financing waiting for the bank"
+msgstr "تمويل بانتظار البنك"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_first_response
@@ -937,10 +949,8 @@ msgid "Lead"
 msgstr "العميل المحتمل"
 
 #. module: industry360_vehicle_crm
-#. odoo-javascript
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
-#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
 #: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_leads
 msgid "Leads"
 msgstr "العملاء المحتملون"
@@ -1450,10 +1460,8 @@ msgid "Sale"
 msgstr "بيع"
 
 #. module: industry360_vehicle_crm
-#. odoo-javascript
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
-#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
 msgid "Sales"
 msgstr "المبيعات"
 
@@ -1557,8 +1565,8 @@ msgid "Still to collect"
 msgstr "المتبقي للتحصيل"
 
 #. module: industry360_vehicle_crm
-#. odoo-javascript
-#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Stock"
 msgstr "المخزون"
 

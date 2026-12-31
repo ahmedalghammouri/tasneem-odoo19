@@ -5,3 +5,4 @@ from . import dms_message
 from . import dms_handlers
 from . import account_move
 from . import dms_adapter
+from . import dashboard

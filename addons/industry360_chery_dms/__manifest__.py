@@ -20,7 +20,7 @@ have not been received. See docs/DMS_MESSAGES.md and docs/DMS_INTEGRATION_PENDIN
     'category': 'Industries',
     'author': 'Industry360',
     'license': 'Other proprietary',
-    'depends': ['industry360_automotive', 'industry360_vehicle_management'],
+    'depends': ['industry360_automotive', 'industry360_vehicle_management', 'industry360_vehicle_crm'],
     'data': [
         'security/dms_rules.xml',
         'security/ir.model.access.csv',

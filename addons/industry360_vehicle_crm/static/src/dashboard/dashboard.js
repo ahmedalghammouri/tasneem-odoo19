@@ -11,11 +11,6 @@ export class VehicleDashboard extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
-        this.sections = [
-            { key: "sales", label: _t("Sales") },
-            { key: "crm", label: _t("Leads") },
-            { key: "stock", label: _t("Stock") },
-        ];
         this.periods = [
             { key: "month", label: _t("This month") },
             { key: "last_month", label: _t("Last month") },
@@ -29,7 +24,7 @@ export class VehicleDashboard extends Component {
             companyId: 0,
             dateFrom: "",
             dateTo: "",
-            data: { tiles: [], tables: [], branches: [] },
+            data: { sections: [], tiles: [], tables: [], branches: [] },
         });
         this.request = 0;
         onWillStart(() => this.load());
