@@ -1040,3 +1040,18 @@ msgstr ""
 #: code:addons/industry360_finance_controls/models/dashboard.py:0
 msgid "Open payments not included"
 msgstr ""
+
+#. module: industry360_finance_controls
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_landed_costs
+msgid "Landed Costs"
+msgstr ""
+
+#. module: industry360_finance_controls
+#: model:res.groups,name:industry360_finance_controls.group_vehicle_finance
+msgid "Vehicle Costs"
+msgstr ""
+
+#. module: industry360_finance_controls
+#: model:res.groups,comment:industry360_finance_controls.group_vehicle_finance
+msgid "Opens vehicles and deals, and records landed costs. Moves no stock."
+msgstr ""

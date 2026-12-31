@@ -65,8 +65,24 @@ class StockLandedCost(models.Model):
         return len(invoices.filtered(lambda m: m.move_type == 'out_invoice')) > len(
             invoices.filtered(lambda m: m.move_type == 'out_refund'))
 
+    def compute_landed_cost(self):
+        if self._i360_finance_only():
+            self.check_access('write')
+            return self.sudo().compute_landed_cost()
+        return super().compute_landed_cost()
+
+    def _i360_finance_only(self):
+        return not self.env.su and self.env.user.has_group('industry360_finance_controls.group_vehicle_finance')
+
     def button_validate(self):
-        res = super().button_validate()
+        if self._i360_finance_only():
+            # Finance may share a cost over vehicles without any right on stock itself.
+            self.check_access('write')
+            return self.sudo().button_validate()
+        for cost in self:
+            # The entry belongs to the branch of the cost, also when its journal is the parent company's.
+            super(StockLandedCost, cost.with_context(default_company_id=cost.company_id.id)).button_validate()
+        res = True
         for cost in self.filtered(lambda c: c.state == 'done' and not c.i360_late_move_id):
             cost._i360_post_late_cost()
         return res
@@ -90,7 +106,7 @@ class StockLandedCost(models.Model):
         vals = {'i360_late_vins': ', '.join(dict.fromkeys(lot.name for _l, lot, *_rest in late))}
         if commands:
             move = self.env['account.move'].sudo().with_company(self.company_id).create({
-                'move_type': 'entry', 'journal_id': self.account_journal_id.id, 'date': self.date,
+                'move_type': 'entry', 'company_id': self.company_id.id, 'journal_id': self.account_journal_id.id, 'date': self.date,
                 'ref': _('Late cost %s to cost of sales', self.name), 'line_ids': commands})
             move._post()
             vals['i360_late_move_id'] = move.id

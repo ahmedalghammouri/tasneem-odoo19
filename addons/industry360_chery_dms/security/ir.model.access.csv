@@ -21,3 +21,4 @@ access_dms_part_stock_user,dms.part.stock.user,model_industry360_dms_part_stock,
 access_dms_stock_check_user,dms.stock.check.user,model_industry360_dms_stock_check,base.group_user,1,0,0,0
 access_dms_stock_check_line_user,dms.stock.check.line.user,model_industry360_dms_stock_check_line,base.group_user,1,0,0,0
 access_dms_simulator_system,dms.simulator.system,model_industry360_dms_simulator,base.group_system,1,1,1,1
+access_dms_message_accountant,dms.message.accountant,model_industry360_dms_message,account.group_account_user,1,0,0,0

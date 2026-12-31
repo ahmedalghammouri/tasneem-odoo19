@@ -1,6 +1,6 @@
 {
     'name': 'Industry360: Tasneem Co. Standard Values',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'The adopted standard for approvals, limits, deposits, bank rules, lead sources, working hours and leave',
     'description': """
 Standard values of Tasneem Co.

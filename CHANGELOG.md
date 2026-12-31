@@ -2,6 +2,16 @@
 
 Pushed to the private GitHub repository since 2026-12-23. Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.11.1 (2026-12-31)
+Found while the user manual was photographed on Enterprise.
+- The Accountant and Finance Manager roles can post the bill and the invoice of a vehicle, open vehicles and deals, and
+  record landed costs (Accounting > Accounting > Landed Costs). They move no stock and change no vehicle. The Finance
+  Manager also has the accountant's menus, so the approvals, the period lock and the month close are within reach.
+- "Stock at cost" and the stock ages are current as soon as a vehicle moves.
+- Month close: the VIN valuation task shows only the unexplained difference, and lists what timing explains.
+- The entry of a landed cost is posted in the branch of the cost.
+- The bill of a traded-in car goes to the stock account, not to the cost of sales.
+
 ## v0.11.0 (2026-12-31)
 Gap closure, second batch: the partial items are completed with the standard (Blueprint proposal, Odoo standard or the
 published Saudi rules). Every value stays editable.

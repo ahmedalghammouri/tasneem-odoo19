@@ -60,7 +60,7 @@
         <field name="sequence">70</field>
         <field name="privilege_id" ref="privilege_job_role"/>
         <field name="comment">Prepares invoices, bills, payments and entries. Does not approve payments.</field>
-        <field name="implied_ids" eval="[(4, ref('account.group_account_user'))]"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_user')), (4, ref('industry360_finance_controls.group_vehicle_finance'))]"/>
     </record>
 
     <record id="role_finance_manager" model="res.groups">
@@ -68,7 +68,7 @@
         <field name="sequence">80</field>
         <field name="privilege_id" ref="privilege_job_role"/>
         <field name="comment">Approves payments, credit notes and entries; locks, closes and reopens periods.</field>
-        <field name="implied_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_manager')), (4, ref('account.group_account_user')), (4, ref('industry360_finance_controls.group_vehicle_finance'))]"/>
     </record>
 
     <record id="role_hr_officer" model="res.groups">

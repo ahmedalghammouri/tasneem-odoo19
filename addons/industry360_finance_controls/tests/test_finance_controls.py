@@ -170,6 +170,39 @@ class TestFinanceControls(Industry360DealCase):
         rows = self.env['industry360.landed.cost.report'].search([('cost_id', '=', cost.id)])
         self.assertEqual({r.lot_id.name: (r.amount, r.late) for r in rows}, {vin1: (500, True), vin2: (500, False)})
 
+    def test_fc_13_finance_roles_on_vehicles(self):
+        """The accountant and the finance manager post the bill and the invoice of a vehicle and land its freight,
+        with their own rights; they cannot change the vehicle itself."""
+        accounting = 'account.group_account_user,industry360_finance_controls.group_vehicle_finance'
+        roles = {'accountant': accounting, 'manager': accounting + ',account.group_account_manager'}
+        for number, (login, groups) in enumerate(roles.items()):
+            user = new_test_user(self.env, login='i360_fc_role_%s' % login, company_id=self.company.id, groups=groups)
+            vin = make_vin(910 + number, 'TSTFC')
+            picking, lots = self._receive([(vin, 50000)])
+            lot, order = lots[vin], picking.move_ids.purchase_line_id.order_id
+            order.with_user(user).action_create_invoice()
+            bill = order.invoice_ids
+            bill.write({'invoice_date': fields.Date.today(), 'ref': 'SYN-FC13-%s' % login})
+            bill.with_user(user).action_post()
+            self.assertEqual(bill.state, 'posted')
+            self.assertEqual(lot.with_company(self.company).total_value, 50000)
+            Cost = self.env['stock.landed.cost'].with_user(user)
+            cost = Cost.create({
+                'company_id': self.company.id, 'picking_ids': [Command.set(picking.ids)],
+                'cost_lines': [Command.create({'name': 'Freight', 'product_id': self.lc_product.id, 'price_unit': 900,
+                                               'split_method': 'equal', 'account_id': self.expense_account.id})]})
+            cost.compute_landed_cost()
+            cost.button_validate()
+            self.assertEqual((cost.state, cost.account_move_id.company_id), ('done', self.company))
+            lot.invalidate_recordset()
+            self.assertEqual(lot.with_company(self.company).total_value, 50900)
+            sale, _none = self._sale(lot, invoice=False)
+            invoice = sale.with_user(user)._create_invoices()
+            invoice.action_post()
+            self.assertEqual(invoice.state, 'posted')
+            with self.assertRaises(AccessError):
+                lot.with_user(user).write({'ref': 'CHANGED'})
+
     def test_fc_10_cost_after_invoice_before_delivery(self):
         vin = make_vin(903, 'TSTFC')
         picking, lots = self._receive([(vin, 50000)])

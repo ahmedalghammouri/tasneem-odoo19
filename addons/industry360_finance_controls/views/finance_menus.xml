@@ -7,6 +7,11 @@
     <menuitem id="menu_vm_landed_cost" name="Landed Cost by Vehicle" parent="industry360_vehicle_management.menu_vm_reporting"
               action="action_landed_cost_report" sequence="12"
               groups="industry360_automotive.group_vehicle_manager,account.group_account_invoice"/>
+    <menuitem id="menu_landed_costs" name="Landed Costs" parent="account.menu_finance_entries"
+              action="stock_landed_costs.action_stock_landed_cost" sequence="59" groups="group_vehicle_finance"/>
+    <record id="industry360_vehicle_management.menu_vm_margin" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+    </record>
     <menuitem id="menu_landed_cost_reconciliation" name="Landed Cost Reconciliation" parent="account.menu_finance_entries"
               action="action_landed_cost_reconciliation" sequence="60" groups="account.group_account_invoice"/>
     <menuitem id="menu_payments_to_approve" name="Payments to Approve" parent="account.menu_finance_entries"

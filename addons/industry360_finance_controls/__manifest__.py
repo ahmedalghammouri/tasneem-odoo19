@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Finance Controls',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'Payment, credit note and journal entry approval, period lock with a reason, late landed costs, '
                'landed cost report and finance dashboards',
     'description': """

@@ -1041,3 +1041,18 @@ msgstr "في"
 #: code:addons/industry360_finance_controls/models/dashboard.py:0
 msgid "Open payments not included"
 msgstr "لا يشمل المدفوعات غير المطابقة"
+
+#. module: industry360_finance_controls
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_landed_costs
+msgid "Landed Costs"
+msgstr "التكاليف الإضافية"
+
+#. module: industry360_finance_controls
+#: model:res.groups,name:industry360_finance_controls.group_vehicle_finance
+msgid "Vehicle Costs"
+msgstr "تكاليف السيارات"
+
+#. module: industry360_finance_controls
+#: model:res.groups,comment:industry360_finance_controls.group_vehicle_finance
+msgid "Opens vehicles and deals, and records landed costs. Moves no stock."
+msgstr "يفتح السيارات والصفقات ويسجل التكاليف الإضافية، ولا يحرّك المخزون."

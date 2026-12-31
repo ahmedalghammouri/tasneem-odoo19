@@ -827,4 +827,7 @@ HR_FINANCE = {
         "اكتب توضيحًا لكل استثناء قبل الإغلاق:\n%s",
     "Draft documents are prepared for the accountant: a refund payment (and a credit note\n                    for a down-payment invoice), or a retention entry to the retained deposits account. Keeping a\n                    deposit received with a down-payment tax invoice leaves that invoice and its VAT as they are.":
         "تُجهّز مستندات مسودة للمحاسب: دفعة استرداد (مع إشعار دائن لفاتورة الدفعة المقدمة)، أو قيد احتفاظ على حساب العرابين المحتفظ بها. والاحتفاظ بعربون صدرت له فاتورة ضريبية للدفعة المقدمة يُبقي الفاتورة وضريبتها كما هي.",
+    "Landed Costs": "التكاليف الإضافية",
+    "Vehicle Costs": "تكاليف السيارات",
+    "Opens vehicles and deals, and records landed costs. Moves no stock.": "يفتح السيارات والصفقات ويسجل التكاليف الإضافية، ولا يحرّك المخزون.",
 }

@@ -11,8 +11,8 @@ small team that shares work, never for two sides of one approval.
 | Cashier | Confirms the deposits received. | `industry360_vehicle_management.group_vehicle_cashier` |
 | Storekeeper | Receives, inspects, transfers and delivers vehicles. | `stock.group_stock_user`, `industry360_automotive.group_vehicle_user` |
 | Purchasing Officer | Requests for quotation, orders and shipments; orders above the limit wait for approval. | `purchase.group_purchase_user`, `industry360_automotive.group_vehicle_user` |
-| Accountant | Prepares invoices, bills, payments and entries. Does not approve payments. | `account.group_account_user` |
-| Finance Manager | Approves payments, credit notes and entries; locks, closes and reopens periods. | `account.group_account_manager` |
+| Accountant | Prepares invoices, bills, payments and entries. Does not approve payments. | `account.group_account_user`, `industry360_finance_controls.group_vehicle_finance` |
+| Finance Manager | Approves payments, credit notes and entries; locks, closes and reopens periods. | `account.group_account_manager`, `account.group_account_user`, `industry360_finance_controls.group_vehicle_finance` |
 | HR Officer | Employee files, attendance, leave, recruitment and payroll inputs. | `hr.group_hr_user`, `hr_holidays.group_hr_holidays_user`, `hr_attendance.group_hr_attendance_user`, `hr_recruitment.group_hr_recruitment_user` |
 | HR Manager | Approves vacancies, closes the payroll inputs and approves settlements. | `hr.group_hr_manager`, `hr_holidays.group_hr_holidays_manager`, `hr_attendance.group_hr_attendance_manager`, `hr_recruitment.group_hr_recruitment_manager`, `hr_expense.group_hr_expense_manager` |
 | Auditor | Reads the accounting, changes nothing. | `account.group_account_readonly` |

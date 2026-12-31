@@ -274,6 +274,8 @@ class VehicleTradein(models.Model):
             # approved value through Odoo's own manual move value (product.value).
             move.sudo().value_manual = tradein.approved_value
             lot._i360_set_commercial_state('available')
+            stock_account = product.with_company(company).valuation == 'real_time' and \
+                product.product_tmpl_id.with_company(company).get_product_accounts().get('stock_valuation')
             bill = self.env['account.move'].sudo().with_company(company).create({
                 'move_type': 'in_invoice', 'partner_id': tradein.partner_id.id, 'company_id': company.id,
                 'ref': tradein.name, 'invoice_origin': tradein.sale_order_id.name or tradein.name,
@@ -282,6 +284,8 @@ class VehicleTradein(models.Model):
                     'name': _('Trade-in %(name)s: %(make)s %(model)s, VIN %(vin)s', name=tradein.name,
                               make=tradein.make, model=tradein.model, vin=tradein.vin),
                     'quantity': 1, 'price_unit': tradein.approved_value, 'tax_ids': [(5, 0, 0)],
+                    # The car is stock until it is sold: its cost reaches the cost of sales with that invoice.
+                    **({'account_id': stock_account.id} if stock_account else {}),
                 })],
             })
             tradein._i360_set({'state': 'received', 'lot_id': lot.id, 'picking_id': picking.id, 'bill_id': bill.id})

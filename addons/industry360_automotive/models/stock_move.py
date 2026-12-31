@@ -17,6 +17,13 @@ class StockMove(models.Model):
         moves._i360_update_vehicle_states()
         return moves
 
+    def _set_value(self, correction_quantity=None):
+        # Posting a vehicle bill updates the cost of its VIN. The accountant who posts it has no write access to
+        # vehicles, and needs none: the value comes from the posted document.
+        if not self.env.su and any(self.sudo().mapped('product_id.is_vehicle')):
+            self = self.sudo()
+        return super()._set_value(correction_quantity=correction_quantity)
+
     def _i360_split_vehicle_receipts(self):
         """Give each received vehicle its own stock move.
 

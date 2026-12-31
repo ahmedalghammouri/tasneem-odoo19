@@ -251,7 +251,12 @@ class MonthCloseTask(models.Model):
             return len(payments), _('open supplier prepayments'), 'account.payment', [('id', 'in', payments.ids)]
         if self.code == 'vin_valuation':
             value, balance = self._i360_vin_valuation(companies)
-            return value - balance, _('difference between VIN valuation and the stock account'), 'stock.lot', \
+            billed_later, invoiced, transit = self._i360_vin_timing(companies)
+            difference = value - billed_later - invoiced + transit - balance
+            label = _('unexplained difference between VIN valuation and the stock account. Explained by timing: '
+                      'received without a bill %(bills)s, invoiced and not delivered %(sold)s, between branches '
+                      '%(transit)s', bills=f'{billed_later:,.2f}', sold=f'{invoiced:,.2f}', transit=f'{transit:,.2f}')
+            return self.company_id.currency_id.round(difference), label, 'stock.lot', \
                 [('is_vehicle', '=', True), ('i360_vm_company_id', 'in', companies.ids)]
         if self.code == 'payroll':
             domain = [('company_id', 'in', companies.ids), ('state', '=', 'draft'), ('date_to', '>=', close.date_from),
@@ -314,6 +319,37 @@ class MonthCloseTask(models.Model):
             [('account_id', 'in', accounts.ids), ('company_id', 'in', companies.ids), ('parent_state', '=', 'posted'),
              ('date', '<=', self.close_id.date_to)], [], ['balance:sum'])
         return value, lines[0][0] or 0.0
+
+    def _i360_vin_timing(self, companies):
+        """What may differ between the vehicles in stock and the stock account without any mistake:
+        vehicles received and not billed (the account waits for the bill), vehicles invoiced and not delivered
+        (the account is credited by the invoice) and vehicles between two branches (in the account, in no branch)."""
+        billed_later = invoiced = transit = 0.0
+        lines = self.env['purchase.order.line'].sudo().search([
+            ('company_id', 'in', companies.ids), ('product_id.is_vehicle', '=', True), ('qty_received', '>', 0)])
+        for line in lines:
+            billed = sum((-1 if inv.move_id.move_type == 'in_refund' else 1) * inv.quantity
+                         for inv in line.invoice_lines if inv.parent_state == 'posted')
+            missing = line.qty_received - billed
+            if missing > 0:
+                billed_later += line.currency_id._convert(
+                    line.price_subtotal / (line.product_qty or 1.0) * missing, line.company_id.currency_id,
+                    line.company_id, fields.Date.context_today(self))
+        Lot = self.env['stock.lot'].sudo()
+        for company in companies:
+            for lot in Lot.search([('is_vehicle', '=', True), ('i360_vm_company_id', '=', company.id)]):
+                moves = lot.reservation_ids.filtered(
+                    lambda r: r.state in ('active', 'converted')).sale_line_id.invoice_lines.move_id.filtered(
+                        lambda m: m.state == 'posted' and m.company_id in companies)
+                if len(moves.filtered(lambda m: m.move_type == 'out_invoice')) > len(
+                        moves.filtered(lambda m: m.move_type == 'out_refund')):
+                    invoiced += lot.with_company(company).total_value
+        for lot in Lot.search([('is_vehicle', '=', True), ('i360_vm_location_id.usage', '=', 'transit')]):
+            move = self.env['stock.move.line'].sudo().search([
+                ('lot_id', '=', lot.id), ('state', '=', 'done')], order='date desc, id desc', limit=1).move_id
+            if move.company_id in companies:
+                transit += abs(move.value) or lot.with_company(move.company_id).standard_price
+        return billed_later, invoiced, transit
 
     def _compute_live(self):
         for task in self:

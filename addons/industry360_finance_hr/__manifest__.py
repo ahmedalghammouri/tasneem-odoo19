@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Finance and HR Gaps',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.2.1',
     'summary': 'Supplier prepayments, company-use vehicles, month-end close, recruitment and appraisals, '
                'sales commission input',
     'description': """

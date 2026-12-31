@@ -416,7 +416,7 @@
     <menuitem id="menu_vm_dms_parts" name="Parts Quantities" parent="menu_vm_dms" action="action_dms_part_stock" sequence="30"/>
     <menuitem id="menu_vm_dms_vehicles" name="Serviced Vehicles" parent="menu_vm_dms" action="action_dms_vehicle" sequence="40"/>
     <menuitem id="menu_vm_dms_exceptions" name="Exceptions" parent="menu_vm_dms" action="action_dms_exception" sequence="50"
-              groups="industry360_automotive.group_vehicle_manager,account.group_account_manager,base.group_system"/>
+              groups="industry360_automotive.group_vehicle_manager,account.group_account_user,account.group_account_manager,base.group_system"/>
     <menuitem id="menu_vm_dms_missing" name="Closed Orders without Invoice" parent="menu_vm_dms"
               action="action_dms_order_invoice_missing" sequence="60"/>
     <menuitem id="menu_vm_dms_check" name="Daily Parts Reconciliation" parent="menu_vm_dms" action="action_dms_stock_check" sequence="70"/>

@@ -1,6 +1,6 @@
 {
     'name': 'Industry360: Chery DMS Integration ',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'Receives maintenance and spare parts invoices, parts quantities, maintenance order references, customers '
                'and vehicles from the DMS, with a queue, exceptions, reconciliation and a simulator. No network calls yet.',
     'description': """
