@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_data_form" model="ir.ui.view">
+        <field name="name">industry360.import.data.form</field>
+        <field name="model">industry360.import.data</field>
+        <field name="arch" type="xml">
+            <form string="Import Opening Data">
+                <field name="state" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="state != 'draft'">
+                    Order of the files: vendors, customers, employees, vehicles (Import Opening VINs), then the opening
+                    balances. The check tries every row and keeps nothing.
+                </div>
+                <group>
+                    <field name="kind" readonly="state == 'done'"/>
+                    <field name="date" invisible="kind != 'balances'" required="kind == 'balances'" readonly="state == 'done'"/>
+                    <field name="file" filename="filename" readonly="state == 'done'"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="error_count" invisible="1"/>
+                    <field name="result_message" invisible="not result_message" nolabel="1" colspan="2"/>
+                </group>
+                <field name="line_ids" invisible="state == 'draft'">
+                    <list decoration-danger="error" decoration-success="res_id">
+                        <field name="row_number"/>
+                        <field name="label"/>
+                        <field name="error"/>
+                        <field name="res_id" column_invisible="1"/>
+                        <button name="action_open" type="object" string="Open" icon="fa-external-link" invisible="not res_id"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_check" type="object" string="Check" class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_import" type="object" string="Import" invisible="state != 'checked' or error_count"
+                            confirm="Create all these records?"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_import_data" model="ir.actions.act_window">
+        <field name="name">Import Opening Data</field>
+        <field name="res_model">industry360.import.data</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_i360_import_data" name="Import Opening Data"
+              parent="industry360_vehicle_management.menu_vm_config" action="action_import_data"
+              sequence="94" groups="base.group_system"/>
+</odoo>

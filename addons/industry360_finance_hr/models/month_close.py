@@ -35,6 +35,7 @@ LIVE_LABELS = {
     'landed_costs': _lt('received VINs without landed cost'),
     'prepayments': _lt('open supplier prepayments'),
     'vin_valuation': _lt('difference between VIN valuation and the stock account'),
+    'payroll': _lt('payslips not validated'),
     'unbilled_costs': _lt('landed costs without a vendor bill'),
     'depreciation': _lt('depreciation entries not posted'),
     'ageing': _lt('overdue customer invoices'),
@@ -46,7 +47,7 @@ LIVE_LABELS = {
 
 # A live figure that is not zero is explained in the note before the task is done.
 EXPLAINED = ('bank_reconciliation', 'landed_costs', 'vin_valuation', 'unbilled_costs', 'depreciation', 'margin',
-             'einvoices', 'draft_entries')
+             'einvoices', 'draft_entries', 'payroll')
 
 
 class MonthClose(models.Model):
@@ -252,6 +253,10 @@ class MonthCloseTask(models.Model):
             value, balance = self._i360_vin_valuation(companies)
             return value - balance, _('difference between VIN valuation and the stock account'), 'stock.lot', \
                 [('is_vehicle', '=', True), ('i360_vm_company_id', 'in', companies.ids)]
+        if self.code == 'payroll':
+            domain = [('company_id', 'in', companies.ids), ('state', '=', 'draft'), ('date_to', '>=', close.date_from),
+                      ('date_to', '<=', close.date_to)]
+            return self.env['hr.payslip'].search_count(domain), _('payslips not validated'), 'hr.payslip', domain
         if self.code == 'unbilled_costs':
             domain = [('company_id', 'in', companies.ids), ('state', '=', 'done'), ('vendor_bill_id', '=', False),
                       ('date', '<=', close.date_to)]

@@ -1,21 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <!-- Saudi labour law: articles 113 (marriage, bereavement, paternity), 114 (hajj), 151 (maternity). The sick leave
-         of article 117 and the annual leave of article 109 are Odoo's own types. -->
-    <record id="leave_type_marriage" model="hr.leave.type">
-        <field name="name">Marriage Leave</field>
-        <field name="requires_allocation" eval="False"/>
-        <field name="leave_validation_type">both</field>
-        <field name="support_document" eval="True"/>
-        <field name="include_public_holidays_in_duration" eval="True"/>
-        <field name="i360_max_days">5</field>
-    </record>
+    <!-- Article 113 of the labour law. The other Saudi leave types are Odoo's own: _i360_std_leave_types. -->
     <record id="leave_type_bereavement" model="hr.leave.type">
         <field name="name">Bereavement Leave (spouse, parents, children)</field>
         <field name="requires_allocation" eval="False"/>
         <field name="leave_validation_type">both</field>
         <field name="support_document" eval="True"/>
         <field name="include_public_holidays_in_duration" eval="True"/>
+        <field name="country_id" ref="base.sa"/>
         <field name="i360_max_days">5</field>
     </record>
     <record id="leave_type_bereavement_sibling" model="hr.leave.type">
@@ -24,31 +16,8 @@
         <field name="leave_validation_type">both</field>
         <field name="support_document" eval="True"/>
         <field name="include_public_holidays_in_duration" eval="True"/>
+        <field name="country_id" ref="base.sa"/>
         <field name="i360_max_days">3</field>
-    </record>
-    <record id="leave_type_paternity" model="hr.leave.type">
-        <field name="name">Paternity Leave</field>
-        <field name="requires_allocation" eval="False"/>
-        <field name="leave_validation_type">both</field>
-        <field name="support_document" eval="True"/>
-        <field name="include_public_holidays_in_duration" eval="True"/>
-        <field name="i360_max_days">3</field>
-    </record>
-    <record id="leave_type_maternity" model="hr.leave.type">
-        <field name="name">Maternity Leave (12 weeks)</field>
-        <field name="requires_allocation" eval="False"/>
-        <field name="leave_validation_type">both</field>
-        <field name="support_document" eval="True"/>
-        <field name="include_public_holidays_in_duration" eval="True"/>
-        <field name="i360_max_days">84</field>
-    </record>
-    <record id="leave_type_hajj" model="hr.leave.type">
-        <field name="name">Hajj Leave (once, after two years of service)</field>
-        <field name="requires_allocation" eval="False"/>
-        <field name="leave_validation_type">both</field>
-        <field name="support_document" eval="True"/>
-        <field name="include_public_holidays_in_duration" eval="True"/>
-        <field name="i360_max_days">15</field>
     </record>
 
     <record id="ir_cron_public_holidays" model="ir.cron">

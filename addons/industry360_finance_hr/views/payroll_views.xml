@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payroll_variance_list" model="ir.ui.view">
+        <field name="name">industry360.payroll.variance.list</field>
+        <field name="model">industry360.payroll.variance</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-info="kind == 'new'" decoration-warning="kind in ('up', 'down')">
+                <field name="date_to"/>
+                <field name="employee_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="previous_gross" optional="show"/>
+                <field name="gross" optional="show"/>
+                <field name="previous_net"/>
+                <field name="net" sum="Total"/>
+                <field name="difference" sum="Total"/>
+                <field name="kind" widget="badge"/>
+                <field name="payslip_id" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payroll_variance_search" model="ir.ui.view">
+        <field name="name">industry360.payroll.variance.search</field>
+        <field name="model">industry360.payroll.variance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="changed" string="Changed" domain="[('kind', '!=', 'same')]"/>
+                <filter name="new" string="First Payslip" domain="[('kind', '=', 'new')]"/>
+                <separator/>
+                <filter name="period" string="Period End" date="date_to"/>
+                <group>
+                    <filter name="group_period" string="Period End" context="{'group_by': 'date_to:month'}"/>
+                    <filter name="group_branch" string="Branch" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payroll_variance" model="ir.actions.act_window">
+        <field name="name">Payroll Variance between Months</field>
+        <field name="res_model">industry360.payroll.variance</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_changed': 1, 'search_default_group_period': 1}</field>
+    </record>
+
+    <record id="view_employee_form_gosi" model="ir.ui.view">
+        <field name="name">hr.employee.form.industry360.gosi</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='identification_id']" position="after">
+                <field name="i360_gosi_new_system" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

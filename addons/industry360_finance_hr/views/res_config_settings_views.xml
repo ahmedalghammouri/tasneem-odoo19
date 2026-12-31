@@ -10,6 +10,14 @@
                          help="The asset model for vehicles moved to company use: straight line over five years by default.">
                     <field name="i360_company_use_asset_model_id" options="{'no_create': True}"/>
                 </setting>
+                <setting id="i360_payroll_inputs_required" company_dependent="1"
+                         help="A payslip is computed only after the payroll inputs of its month are closed.">
+                    <field name="i360_payroll_inputs_required"/>
+                </setting>
+                <setting id="i360_payroll_second_person" company_dependent="1"
+                         help="Whoever computed a payslip does not validate it.">
+                    <field name="i360_payroll_second_person"/>
+                </setting>
             </block>
         </field>
     </record>

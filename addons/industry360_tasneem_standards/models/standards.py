@@ -12,7 +12,7 @@ SETUP = 'industry360_tasneem_setup.'
 # In the order they are applied. A step that returns False (for example before the chart of accounts is loaded) is
 # tried again at the next update.
 STEPS = ('finance_approvals', 'discount_limits', 'purchase_limit', 'deposits', 'bank_rules', 'online_signature',
-         'lead_sources', 'expense_accounts', 'overtime', 'working_hours', 'labels', 'leave_country')
+         'lead_sources', 'expense_accounts', 'overtime', 'working_hours', 'labels', 'leave_types')
 # (first weekday, hours) of the working day; Friday is the weekly rest (Saudi labour law, articles 98 and 104).
 SHIFTS = ((9.0, 13.0, 'morning'), (14.0, 18.0, 'afternoon'))
 SHOWROOM_DAYS = ('5', '6', '0', '1', '2', '3')  # Saturday to Thursday: 48 hours a week
@@ -26,6 +26,9 @@ BANK_RULES = (
     ('Bank fees', '400051', r'(?i)(bank|transfer|service)\s*(fee|charge)|sarie|رسوم|عمولة تحويل'),
     ('Card machine commission', '400058', r'(?i)(mada|visa|master\s*card|pos).*(fee|commission|mdr)|عمولة (مدى|نقاط البيع)'),
 )
+# Articles 113, 114, 117 and 151 of the labour law, in calendar days.
+LEAVE_DAYS = {'marriage': 5, 'paternity': 3, 'maternity': 84, 'hajj': 15, 'sick_leave_100': 30, 'sick_leave_75': 60,
+              'sick_leave_0': 30}
 HOLIDAYS = (('Founding Day', 2, 22), ('Saudi National Day', 9, 23))
 
 
@@ -151,10 +154,17 @@ class ResCompany(models.Model):
                             'hour_to': stop, 'day_period': period})
             for day in days for start, stop, period in SHIFTS]
 
-    def _i360_std_leave_country(self):
-        """The Saudi leave types are offered to the Saudi companies only."""
-        types = self.env['hr.leave.type'].search([('i360_max_days', '>', 0), ('country_id', '=', False)])
-        types.filtered(lambda t: not t.company_id).write({'country_id': self.env.ref('base.sa').id})
+    def _i360_std_leave_types(self):
+        """Odoo's Saudi leave types: no allocation, the manager then HR, a document, and the longest leave by law."""
+        for name, days in LEAVE_DAYS.items():
+            kind = self.env.ref('hr_holidays.l10n_sa_leave_type_%s' % name, raise_if_not_found=False)
+            if not kind:
+                continue
+            vals = {'leave_validation_type': 'both', 'support_document': True, 'i360_max_days': days,
+                    'include_public_holidays_in_duration': True}
+            if not self.env['hr.leave'].search_count([('holiday_status_id', '=', kind.id)], limit=1):
+                vals['requires_allocation'] = False
+            kind.write(vals)
 
     @api.model
     def _cron_i360_public_holidays(self):

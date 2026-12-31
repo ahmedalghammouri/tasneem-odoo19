@@ -7,3 +7,4 @@ access_commission_report_manager,commission report vehicle manager,model_industr
 access_commission_report_payroll,commission report payroll,model_industry360_commission_report,hr_payroll.group_hr_payroll_user,1,0,0,0
 access_finance_reason_wizard,finance reason wizard,model_industry360_finance_reason_wizard,industry360_automotive.group_vehicle_manager,1,1,1,0
 access_month_reopen_wizard,month reopen wizard,model_industry360_month_reopen_wizard,account.group_account_manager,1,1,1,0
+access_payroll_variance,payroll variance,model_industry360_payroll_variance,hr_payroll.group_hr_payroll_user,1,0,0,0

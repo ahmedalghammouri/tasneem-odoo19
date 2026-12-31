@@ -4,7 +4,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import new_test_user, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 from odoo.addons.industry360_automotive.tests.common import make_vin
 from odoo.addons.industry360_automotive.tests.test_handover_cost import Industry360DealCase
@@ -255,3 +255,165 @@ class TestFinanceHr(Industry360DealCase):
         self.assertAlmostEqual(rows.discount, 2000.0)
         self.assertEqual(rows.month, fields.Date.context_today(handover).replace(day=1)
                          if handover.handover_datetime.day == fields.Datetime.now().day else rows.month)
+
+
+@tagged('post_install', '-at_install', 'industry360')
+class TestPayroll(TransactionCase):
+    """T-244 to T-247 on the Saudi structure. Synthetic employees and salaries only."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.ref('industry360_tasneem_setup.company_branch_khobar')
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=cls.company.ids, tracking_disable=True))
+        cls.structure = cls.env.ref('l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure')
+        cls.company.write({'i360_payroll_inputs_required': True, 'i360_payroll_second_person': True})
+        cls.hr = new_test_user(cls.env, login='i360_pay_hr', company_id=cls.company.id,
+                               groups='industry360_tasneem_standards.role_hr_officer')
+        cls.hr_manager = new_test_user(cls.env, login='i360_pay_hr_manager', company_id=cls.company.id,
+                                       groups='industry360_tasneem_standards.role_hr_manager')
+
+    def _employee(self, start='2020-01-01', wage=9000.0, country='base.sa', **vals):
+        employee = self.env['hr.employee'].create(dict({
+            'name': 'Synthetic Payroll', 'company_id': self.company.id, 'country_id': self.env.ref(country).id,
+            'resource_calendar_id': self.company.resource_calendar_id.id}, **vals))
+        employee.version_id.write({
+            'contract_date_start': start, 'wage': wage, 'l10n_sa_housing_allowance': 2000.0,
+            'l10n_sa_transportation_allowance': 1000.0, 'structure_type_id': self.structure.type_id.id})
+        return employee
+
+    def _inputs(self, employee, close=True, **vals):
+        sheet = self.env['industry360.payroll.input'].search(
+            [('company_id', '=', self.company.id), ('month', '=', '2026-10-01')])
+        if not sheet:
+            sheet = sheet.create({'company_id': self.company.id, 'month': '2026-10-01'})
+            sheet.action_load()
+        line = sheet.line_ids.filtered(lambda l: l.employee_id == employee) or \
+            self.env['industry360.payroll.input.line'].create({'sheet_id': sheet.id, 'employee_id': employee.id})
+        line.write(vals)
+        if close:
+            sheet._set(state='closed')
+        return line
+
+    def _slip(self, employee, date_from='2026-10-01', date_to='2026-10-31'):
+        return self.env['hr.payslip'].create({
+            'name': 'Synthetic', 'employee_id': employee.id, 'version_id': employee.version_id.id,
+            'struct_id': self.structure.id, 'company_id': self.company.id, 'date_from': date_from, 'date_to': date_to})
+
+    def _lines(self, slip):
+        return {line.code: line.total for line in slip.line_ids}
+
+    def test_pay_01_closed_inputs(self):
+        """PAY-01: no payslip before the inputs are closed; overtime, absence and adjustment reach the net."""
+        employee = self._employee()
+        slip = self._slip(employee)
+        with self.assertRaises(UserError):
+            slip.compute_sheet()
+        line = self._inputs(employee, overtime_hours=10.0, absent_days=1.0, adjustment=250.0,
+                            adjustment_reason='Synthetic: September overtime')
+        slip.compute_sheet()
+        lines = self._lines(slip)
+        hour = 1.0 / 30 / (employee.resource_calendar_id.hours_per_day or 8.0)
+        self.assertAlmostEqual(lines['I360OT'], 10 * (12000 + 4500) * hour, places=1)
+        self.assertAlmostEqual(lines['I360ABS'], -line._deduction(), places=2)
+        self.assertAlmostEqual(lines['I360ADJ'], 250.0)
+        self.assertAlmostEqual(lines['NET'], lines['BASIC'] + lines['HOUALLOW'] + lines['TRAALLOW'] + lines['I360OT']
+                               + lines['I360ABS'] + lines['I360ADJ'] + lines['GOSI_EMP'], places=1)
+
+    def test_pay_02_commission(self):
+        employee = self._employee()
+        self._inputs(employee)
+        slip = self._slip(employee)
+        slip.compute_sheet()
+        before = self._lines(slip)['NET']
+        self.env['hr.payslip.input'].create({
+            'payslip_id': slip.id, 'amount': 500.0,
+            'input_type_id': self.env.ref('industry360_finance_hr.input_type_sales_commission').id})
+        slip.compute_sheet()
+        self.assertAlmostEqual(self._lines(slip)['NET'], before + 500.0)
+
+    def test_pay_03_gosi(self):
+        """9.75% and 11.75% up to 45,000 SAR; 10.75% and 12.75% for the new system from July 2026; 2% for others."""
+        old = self._employee()
+        new = self._employee(name='Synthetic New', i360_gosi_new_system=True)
+        high = self._employee(name='Synthetic High', wage=60000.0)
+        foreign = self._employee(name='Synthetic Foreign', country='base.eg')
+        for employee in (old, new, high, foreign):
+            self._inputs(employee, close=False)
+        self._inputs(old)
+        figures = {}
+        for employee in (old, new, high, foreign):
+            slip = self._slip(employee)
+            slip.compute_sheet()
+            figures[employee] = self._lines(slip)
+        self.assertAlmostEqual(figures[old]['GOSI_EMP'], -1072.5, places=2)
+        self.assertAlmostEqual(figures[new]['GOSI_EMP'], -11000 * 0.1075, places=2)
+        self.assertAlmostEqual(abs(figures[new]['GOSI_COMP']), 11000 * 0.1275, places=2)
+        self.assertAlmostEqual(figures[high]['GOSI_EMP'], -45000 * 0.0975, places=1)
+        self.assertNotIn('GOSI_EMP', figures[foreign])
+        self.assertAlmostEqual(abs(figures[foreign]['GOSI_COMP']), 220.0, places=2)
+
+    def test_pay_04_settlement(self):
+        """PAY-04: the last payslip pays the approved award and leave, and is refused before the approval."""
+        employee = self._employee(start='2020-11-01')
+        self._inputs(employee)
+        settlement = self.env['industry360.hr.offboarding'].with_user(self.hr).create({
+            'employee_id': employee.id, 'reason': 'resignation', 'notice_date': '2026-09-15', 'last_day': '2026-10-31'})
+        settlement.action_start()
+        settlement.leave_days = 6.0
+        settlement.task_ids.action_done()
+        settlement.action_review()
+        settlement.with_user(self.hr_manager).action_approve()
+        self.assertAlmostEqual(settlement.award, 12000 * (5 * 0.5 + 1) * 2 / 3, places=0)
+        slip = self._slip(employee)
+        slip.compute_sheet()
+        lines = self._lines(slip)
+        self.assertAlmostEqual(lines['EOSB'], settlement.award, places=2)
+        self.assertAlmostEqual(lines['I360LEAVE'], 2400.0, places=2)
+        self.assertGreater(lines['NET'], settlement.award)
+        settlement.with_context(i360_offboarding_engine=True).write({'state': 'review'})
+        with self.assertRaises(UserError):
+            slip.compute_sheet()
+
+    def test_pay_05_second_person_and_reopen(self):
+        """T-247: the person who computed does not validate; inputs used by a validated payslip stay closed."""
+        employee = self._employee()
+        line = self._inputs(employee)
+        slip = self._slip(employee)
+        slip.with_user(self.hr_manager).compute_sheet()
+        with self.assertRaises(UserError):
+            slip.with_user(self.hr_manager).action_payslip_done()
+        slip.with_user(self.hr).compute_sheet()
+        slip.with_user(self.hr_manager).action_payslip_done()
+        self.assertEqual(slip.state, 'validated')
+        with self.assertRaises(UserError):
+            line.sheet_id.with_user(self.hr_manager).action_reopen('Synthetic')
+
+    def test_pay_06_entry(self):
+        """The company share of GOSI is an expense and a liability, and nothing falls on the adjustment line."""
+        employee = self._employee()
+        self._inputs(employee, overtime_hours=5.0, adjustment=100.0, adjustment_reason='Synthetic')
+        self.assertTrue(self.company._i360_std_payroll_accounts())
+        slip = self._slip(employee)
+        slip.with_user(self.hr).compute_sheet()
+        slip.with_user(self.hr_manager).action_payslip_done()
+        move = slip.sudo().move_id
+        self.assertTrue(move)
+        self.assertAlmostEqual(sum(move.line_ids.mapped('debit')), sum(move.line_ids.mapped('credit')))
+        self.assertFalse(move.line_ids.filtered(lambda l: 'Adjustment Entry' in (l.name or '')))
+        gosi = move.line_ids.filtered(lambda l: l.account_id.with_company(self.company).code == '201022')
+        self.assertLess(sum(gosi.mapped('balance')), 0.0, 'GOSI is owed')
+
+    def test_pay_07_variance(self):
+        employee = self._employee()
+        self._inputs(employee)
+        self.company.i360_payroll_inputs_required = False
+        first = self._slip(employee, '2026-09-01', '2026-09-30')
+        first.compute_sheet()
+        employee.version_id.wage = 10000.0
+        second = self._slip(employee)
+        second.compute_sheet()
+        self.env.flush_all()
+        rows = self.env['industry360.payroll.variance'].search([('employee_id', '=', employee.id)], order='date_to')
+        self.assertEqual(rows.mapped('kind'), ['new', 'up'])
+        self.assertAlmostEqual(rows[1].difference, second.net_wage - first.net_wage, places=2)

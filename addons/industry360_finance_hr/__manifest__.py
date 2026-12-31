@@ -11,7 +11,8 @@ Vehicle Management Phase 4
 - FIN-10: month-end close checklist with live figures; prepared by one person, closed by another, reopened with a
   reason; Close Month sets the lock date.
 - HR-02 Recruitment and HR-06 Appraisals installed.
-- PAY-05: "Sales Commission" payslip input type on the Saudi structure, and a report of delivered deals.
+- PAY-01 to PAY-05: payslips read the closed monthly inputs, award and unused leave of the approved settlement, GOSI
+  ceiling and new-system rates, sales commission, variance between months, validation by a second person.
 Standard values are applied by industry360_tasneem_standards and stay editable.
 """,
     'category': 'Accounting',
@@ -29,6 +30,7 @@ Standard values are applied by industry360_tasneem_standards and stay editable.
         'views/company_use_views.xml',
         'views/month_close_views.xml',
         'views/commission_views.xml',
+        'views/payroll_views.xml',
         'views/res_config_settings_views.xml',
         'wizard/finance_wizard_views.xml',
         'views/finance_hr_menus.xml',

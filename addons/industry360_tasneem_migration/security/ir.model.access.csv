@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_import_opening_vins_manager,import.opening.vins.manager,model_industry360_import_opening_vins,industry360_automotive.group_vehicle_manager,1,1,1,1
 access_import_opening_vins_line_manager,import.opening.vins.line.manager,model_industry360_import_opening_vins_line,industry360_automotive.group_vehicle_manager,1,1,1,1
+access_import_data_admin,import.data.admin,model_industry360_import_data,base.group_system,1,1,1,1
+access_import_data_line_admin,import.data.line.admin,model_industry360_import_data_line,base.group_system,1,1,1,1

@@ -9,4 +9,6 @@
               action="action_supplier_prepayments" sequence="30"/>
     <menuitem id="menu_month_close" name="Month-end Close" parent="account.menu_finance_entries"
               action="action_month_close" sequence="90" groups="account.group_account_invoice"/>
+    <menuitem id="menu_payroll_variance" name="Payroll Variance" parent="industry360_vehicle_management.menu_vm_reporting"
+              action="action_payroll_variance" sequence="90" groups="hr_payroll.group_hr_payroll_user"/>
 </odoo>

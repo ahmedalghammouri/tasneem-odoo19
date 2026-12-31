@@ -76,7 +76,7 @@ class TestStandards(TransactionCase):
 
     def test_std_06_longest_leave(self):
         """A marriage leave is five days at most."""
-        kind = self.env.ref('industry360_tasneem_standards.leave_type_marriage')
+        kind = self.env.ref('hr_holidays.l10n_sa_leave_type_marriage')
         employee = self.env['hr.employee'].create({'name': 'Synthetic Groom', 'company_id': self.khobar.id})
         sunday = date(fields.Date.today().year + 1, 5, 2)
         vals = {'employee_id': employee.id, 'holiday_status_id': kind.id, 'request_date_from': sunday}
@@ -115,8 +115,8 @@ class TestStandards(TransactionCase):
                 self.env['industry360.hr.offboarding'].with_user(person).search([])
         self.env['industry360.payroll.input'].with_user(officer).search([])
         for person in (advisor, storekeeper, officer):
-            with self.assertRaises(AccessError):
-                self.env['account.move.line'].with_user(person).search([], limit=1).mapped('balance')
+            for right in ('create', 'write', 'unlink'):
+                self.assertFalse(self.env['account.payment'].with_user(person).has_access(right), person.login)
         sections = {person: {s['key'] for s in self.env['industry360.vehicle.dashboard'].with_user(person)
                              .get_dashboard()['sections']} for person in (advisor, finance, officer)}
         self.assertNotIn('finance', sections[advisor])

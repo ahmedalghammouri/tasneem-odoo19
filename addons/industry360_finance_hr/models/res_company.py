@@ -7,6 +7,11 @@ FINANCE_MANAGER_GROUP = 'account.group_account_manager'
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
+    i360_payroll_inputs_required = fields.Boolean(
+        string='Payslips Need Closed Inputs',
+        help='A payslip is computed only after the payroll inputs of its month are closed.')
+    i360_payroll_second_person = fields.Boolean(
+        string='Payslips Need a Second Person', help='Whoever computed a payslip does not validate it.')
     i360_company_use_asset_model_id = fields.Many2one(
         'account.asset', string='Company-use Vehicle Asset Model',
         domain="[('state', '=', 'model'), ('company_id', '=', id)]",
@@ -14,7 +19,33 @@ class ResCompany(models.Model):
 
     @api.model
     def _i360_standard_steps(self):
-        return [*super()._i360_standard_steps(), 'company_use_asset']
+        return [*super()._i360_standard_steps(), 'company_use_asset', 'payroll_controls', 'payroll_accounts']
+
+    def _i360_std_payroll_controls(self):
+        """T-247: payslips need the closed inputs of the month and a second person."""
+        self.write({'i360_payroll_inputs_required': True, 'i360_payroll_second_person': True})
+        annual = self.env.ref('hr_holidays.leave_type_paid_time_off', raise_if_not_found=False)
+        if annual and 'l10n_sa_annual_leave_type_id' in self._fields:
+            self.filtered(lambda c: not c.l10n_sa_annual_leave_type_id).write({'l10n_sa_annual_leave_type_id': annual.id})
+
+    def _i360_std_payroll_accounts(self):
+        """Our salary rules post to the salary account, unused leave to its provision. The company share of GOSI is a
+        negative amount in Odoo's rule, so its two accounts are exchanged: expense debited, liability credited."""
+        structure = self.env.ref('l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure')
+        rules = {rule.code: rule for rule in structure.rule_ids}
+        for company in self:
+            basic = rules['BASIC'].with_company(company).account_debit
+            if not basic:
+                return False
+            for code in ('I360OT', 'I360ABS', 'I360ADJ', 'I360COMM', 'I360LEAVE', 'I360SET'):
+                rule = rules[code].with_company(company)
+                if not rule.account_debit:
+                    provision = rules['ANNUALP'].with_company(company).account_credit
+                    rule.account_debit = provision if code == 'I360LEAVE' and provision else basic
+            share = rules['GOSI_COMP'].with_company(company)
+            if share.account_debit.internal_group == 'expense' and share.account_credit.internal_group == 'liability':
+                share.write({'account_debit': share.account_credit.id, 'account_credit': share.account_debit.id})
+        return True
 
     def _i360_std_company_use_asset(self):
         """FIN-08: motor vehicles, straight line over five years (accounts of the Saudi chart)."""
@@ -35,6 +66,8 @@ class ResCompany(models.Model):
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
+    i360_payroll_inputs_required = fields.Boolean(related='company_id.i360_payroll_inputs_required', readonly=False)
+    i360_payroll_second_person = fields.Boolean(related='company_id.i360_payroll_second_person', readonly=False)
     i360_company_use_asset_model_id = fields.Many2one(
         related='company_id.i360_company_use_asset_model_id', readonly=False,
         domain="[('state', '=', 'model'), ('company_id', '=', company_id)]")

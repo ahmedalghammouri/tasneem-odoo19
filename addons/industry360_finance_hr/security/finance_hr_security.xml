@@ -15,4 +15,16 @@
         <field name="model_id" ref="model_industry360_commission_report"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_payroll_variance_company" model="ir.rule">
+        <field name="name">Payroll variance: multi-company</field>
+        <field name="model_id" ref="model_industry360_payroll_variance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- The job roles of the standard get payroll here, because payroll is an Enterprise app. -->
+    <record id="industry360_tasneem_standards.role_hr_officer" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('hr_payroll.group_hr_payroll_user'))]"/>
+    </record>
+    <record id="industry360_tasneem_standards.role_hr_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('hr_payroll.group_hr_payroll_manager'))]"/>
+    </record>
 </odoo>

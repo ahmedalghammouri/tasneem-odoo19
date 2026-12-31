@@ -1,11 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
-        <!-- PAY-05: structure only; no rate and no formula (pending Tasneem and the accountant). -->
+        <!-- PAY-05: the approved commission of the month is entered on the payslip and paid with the salary. -->
         <record id="input_type_sales_commission" model="hr.payslip.input.type">
             <field name="name">Sales Commission</field>
             <field name="code">I360COMM</field>
             <field name="struct_ids" eval="[(4, ref('l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure'))]"/>
+        </record>
+        <!-- Rules of this module on the Saudi structure. Their accounts: _i360_std_payroll_accounts. -->
+        <record id="rule_i360ot" model="hr.salary.rule">
+            <field name="name">Approved Overtime</field>
+            <field name="code">I360OT</field>
+            <field name="sequence">40</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id" ref="l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip._i360_amount('overtime') != 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip._i360_amount('overtime')</field>
+        </record>
+
+        <record id="rule_i360adj" model="hr.salary.rule">
+            <field name="name">Adjustment of an Earlier Month</field>
+            <field name="code">I360ADJ</field>
+            <field name="sequence">41</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id" ref="l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip._i360_amount('adjustment') != 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip._i360_amount('adjustment')</field>
+        </record>
+
+        <record id="rule_i360leave" model="hr.salary.rule">
+            <field name="name">Unused Annual Leave</field>
+            <field name="code">I360LEAVE</field>
+            <field name="sequence">61</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id" ref="l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip._i360_amount('leave') != 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip._i360_amount('leave')</field>
+        </record>
+
+        <record id="rule_i360set" model="hr.salary.rule">
+            <field name="name">Other Settlement Items</field>
+            <field name="code">I360SET</field>
+            <field name="sequence">62</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id" ref="l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip._i360_amount('settlement') != 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip._i360_amount('settlement')</field>
+        </record>
+
+        <record id="rule_i360abs" model="hr.salary.rule">
+            <field name="name">Absence and Lateness</field>
+            <field name="code">I360ABS</field>
+            <field name="sequence">31</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id" ref="l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip._i360_amount('absence') != 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip._i360_amount('absence')</field>
+        </record>
+
+        <record id="rule_i360comm" model="hr.salary.rule">
+            <field name="name">Sales Commission</field>
+            <field name="code">I360COMM</field>
+            <field name="sequence">42</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id" ref="l10n_sa_hr_payroll.ksa_saudi_employee_payroll_structure"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = 'I360COMM' in inputs</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs['I360COMM'].amount</field>
         </record>
     </data>
 </odoo>
