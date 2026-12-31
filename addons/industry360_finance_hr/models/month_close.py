@@ -331,6 +331,12 @@ class MonthCloseTask(models.Model):
             billed = sum((-1 if inv.move_id.move_type == 'in_refund' else 1) * inv.quantity
                          for inv in line.invoice_lines if inv.parent_state == 'posted')
             missing = line.qty_received - billed
+            supplier = line.order_id.partner_id.commercial_partner_id.ref_company_ids \
+                | line.order_id.partner_id.ref_company_ids
+            if supplier & companies:
+                # From another branch: the cost left the account only if that branch issued its invoice.
+                lots = line.move_ids.filtered(lambda m: m.state == 'done').move_line_ids.lot_id
+                missing = min(missing, len(lots.filtered(lambda l: self._i360_transfer_invoiced(l, supplier))) - billed)
             if missing > 0:
                 billed_later += line.currency_id._convert(
                     line.price_subtotal / (line.product_qty or 1.0) * missing, line.company_id.currency_id,
@@ -340,16 +346,22 @@ class MonthCloseTask(models.Model):
             for lot in Lot.search([('is_vehicle', '=', True), ('i360_vm_company_id', '=', company.id)]):
                 moves = lot.reservation_ids.filtered(
                     lambda r: r.state in ('active', 'converted')).sale_line_id.invoice_lines.move_id.filtered(
-                        lambda m: m.state == 'posted' and m.company_id in companies)
+                        lambda m: m.state == 'posted' and m.company_id == company)
                 if len(moves.filtered(lambda m: m.move_type == 'out_invoice')) > len(
                         moves.filtered(lambda m: m.move_type == 'out_refund')):
                     invoiced += lot.with_company(company).total_value
         for lot in Lot.search([('is_vehicle', '=', True), ('i360_vm_location_id.usage', '=', 'transit')]):
             move = self.env['stock.move.line'].sudo().search([
                 ('lot_id', '=', lot.id), ('state', '=', 'done')], order='date desc, id desc', limit=1).move_id
-            if move.company_id in companies:
+            if move.company_id in companies and not self._i360_transfer_invoiced(lot, move.company_id):
                 transit += abs(move.value) or lot.with_company(move.company_id).standard_price
         return billed_later, invoiced, transit
+
+    def _i360_transfer_invoiced(self, lot, sellers):
+        """Did the sending branch already issue its invoice for this vehicle?"""
+        orders = lot.reservation_ids.filtered(lambda r: r.state in ('active', 'converted')).sale_line_id.filtered(
+            lambda l: l.order_id.i360_internal_transfer and l.company_id in sellers)
+        return any(m.state == 'posted' and m.move_type == 'out_invoice' for m in orders.invoice_lines.move_id)
 
     def _compute_live(self):
         for task in self:

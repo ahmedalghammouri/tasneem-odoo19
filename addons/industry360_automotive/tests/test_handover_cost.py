@@ -390,9 +390,26 @@ class TestReturnsCost(Industry360DealCase):
         lot_a, lot_b = lots[make_vin(92001)], lots[make_vin(92002)]
         self.assertAlmostEqual(lot_a.standard_price, 70000.0)
         self.assertAlmostEqual(lot_b.standard_price, 76000.0)
-        order, _inv = self._sale(lot_b)
+        def cost_of_sales(move):
+            account = self.vehicle.with_company(self.company)._get_product_accounts()['expense']
+            return sum(move.line_ids.filtered(
+                lambda l: l.display_type == 'cogs' and l.account_id == account).mapped('balance'))
+
+        order, inv = self._sale(lot_b)
+        self.assertAlmostEqual(cost_of_sales(inv), 76000.0, msg='the invoice books the cost of the VIN, not the average')
         delivery = self._deliver(order, lot_b)
         self.assertAlmostEqual(delivery.move_ids.value, 76000.0)
+        # Invoiced after the delivery, and taken back by a credit note while other costs are in stock.
+        _picking, more = self._receive([(make_vin(92003), 81000.0)])
+        order_a, _none = self._sale(lot_a, invoice=False)
+        self._deliver(order_a, lot_a)
+        invoice_a = order_a._create_invoices()
+        invoice_a.action_post()
+        self.assertAlmostEqual(cost_of_sales(invoice_a), 70000.0)
+        refund = invoice_a._reverse_moves([{'invoice_date': invoice_a.invoice_date}])
+        refund.action_post()
+        self.assertAlmostEqual(cost_of_sales(refund), -70000.0)
+        self.assertAlmostEqual(more[make_vin(92003)].standard_price, 81000.0)
         self.assertAlmostEqual(lot_a.standard_price, 70000.0)
         row = self.env['industry360.vin.margin.report'].search([('lot_id', '=', lot_b.id)])
         self.assertAlmostEqual(row.cost, 76000.0)

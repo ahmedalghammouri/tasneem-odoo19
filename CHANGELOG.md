@@ -8,6 +8,8 @@ Found while the user manual was photographed on Enterprise.
   record landed costs (Accounting > Accounting > Landed Costs). They move no stock and change no vehicle. The Finance
   Manager also has the accountant's menus, so the approvals, the period lock and the month close are within reach.
 - "Stock at cost" and the stock ages are current as soon as a vehicle moves.
+- The customer invoice of a vehicle books the cost of its own VIN as cost of sales. Odoo books the average cost of the
+  variant, which is wrong when two cars of one variant were bought at different prices.
 - Month close: the VIN valuation task shows only the unexplained difference, and lists what timing explains.
 - The entry of a landed cost is posted in the branch of the cost.
 - The bill of a traded-in car goes to the stock account, not to the cost of sales.
