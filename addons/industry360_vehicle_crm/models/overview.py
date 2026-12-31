@@ -49,7 +49,7 @@ class VehicleOverview(models.AbstractModel):
         tile('reserved', _('Reserved'), 'stock.lot', new_cars + [('i360_vm_stage', '=', 'reserved')], icon='fa-lock')
         tile('ready', _('Ready for handover'), 'stock.lot', new_cars + [('i360_vm_stage', '=', 'ready')], icon='fa-flag')
         delivered = [('state', '=', 'done'), ('handover_datetime', '>=', month_start),
-                     ('sale_order_id.company_id', 'in', companies.ids)]
+                     ('company_id', 'in', companies.ids)]
         tile('delivered_month', _('Deliveries this month'), 'industry360.vehicle.handover', delivered, icon='fa-key')
         deposits = [('company_id', 'in', companies.ids)]
         tile('open_deposits', _('Open deposits'), 'industry360.vehicle.deposit',

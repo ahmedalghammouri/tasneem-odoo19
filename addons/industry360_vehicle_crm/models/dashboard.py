@@ -199,7 +199,7 @@ class VehicleDashboard(models.AbstractModel):
 
     @api.model
     def _i360_handed(self, ctx):
-        return [('state', '=', 'done'), ('sale_order_id.company_id', 'in', ctx['companies'].ids),
+        return [('state', '=', 'done'), ('company_id', 'in', ctx['companies'].ids),
                 ('handover_datetime', '>=', ctx['utc_from']), ('handover_datetime', '<', ctx['utc_to'])]
 
     @api.model
@@ -533,9 +533,10 @@ class VehicleDashboard(models.AbstractModel):
         tiles.append(self._i360_handed_tile(ctx))
         transfers = [('i360_internal_transfer', '=', True), ('state', '=', 'sale'), ('company_id', 'in', ids),
                      ('date_order', '>=', ctx['utc_from']), ('date_order', '<', ctx['utc_to'])]
-        tiles.append(self._i360_tile('transfers', _('Branch transfers in the period'),
-                                     self.env['sale.order'].search_count(transfers), 'sale.order', transfers,
-                                     icon='fa-exchange'))
+        if self.env['sale.order'].has_access('read'):
+            tiles.append(self._i360_tile('transfers', _('Branch transfers in the period'),
+                                         self.env['sale.order'].search_count(transfers), 'sale.order', transfers,
+                                         icon='fa-exchange'))
         Purchase = self.env['purchase.order.line']
         if Purchase.has_access('read'):
             coming = [('i360_qty_on_the_way', '>', 0), ('company_id', 'in', ids)]
@@ -574,7 +575,7 @@ class VehicleDashboard(models.AbstractModel):
                  in_stock + [('i360_age_bucket', '=', key)]) for key, label in buckets.items() if key in ages],
             'stock.lot'))
         axis = self._i360_axis(ctx)
-        given = [('state', '=', 'done'), ('sale_order_id.company_id', 'in', ids)]
+        given = [('state', '=', 'done'), ('company_id', 'in', ids)]
         series = [(_('Handed over'), self._i360_monthly(axis, 'industry360.vehicle.handover', given, 'handover_datetime'),
                    'main')]
         if MoveLine.has_access('read'):

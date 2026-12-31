@@ -123,3 +123,14 @@ class TestStandards(TransactionCase):
         self.assertNotIn('hr', sections[advisor])
         self.assertIn('finance', sections[finance])
         self.assertIn('hr', sections[officer])
+
+    def test_std_09_dashboards_by_role(self):
+        """Every job role opens each dashboard its rights allow, without an access error."""
+        for role in ('advisor', 'branch_manager', 'general_manager', 'cashier', 'storekeeper', 'buyer', 'accountant',
+                     'finance_manager', 'hr_officer', 'hr_manager', 'auditor'):
+            person = new_test_user(self.env, login='i360_dash_%s' % role, company_id=self.khobar.id,
+                                   groups='industry360_tasneem_standards.role_%s' % role)
+            board = self.env['industry360.vehicle.dashboard'].with_user(person).with_company(self.khobar)
+            for key, _label in board._i360_sections():
+                with self.subTest(role=role, section=key):
+                    board.get_dashboard(key)

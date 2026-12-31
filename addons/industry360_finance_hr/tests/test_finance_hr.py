@@ -361,7 +361,7 @@ class TestPayroll(TransactionCase):
             'employee_id': employee.id, 'reason': 'resignation', 'notice_date': '2026-09-15', 'last_day': '2026-10-31'})
         settlement.action_start()
         settlement.leave_days = 6.0
-        settlement.task_ids.action_done()
+        settlement.with_user(self.hr_manager).task_ids.action_done()
         settlement.action_review()
         settlement.with_user(self.hr_manager).action_approve()
         self.assertAlmostEqual(settlement.award, 12000 * (5 * 0.5 + 1) * 2 / 3, places=0)

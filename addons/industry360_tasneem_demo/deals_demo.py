@@ -98,7 +98,7 @@ class ResCompanyDeals(models.Model):
         vm_deposit(deal_a, 5000.0, 'demo.cashier.khb')
 
         # B. Discount approved by the General Manager (admin) with a reason; a trade-in received on it.
-        deal_b = quote(demo.ahs, demo.wh_ahs, customers[2], 'TSNDM000000002003', 83500.0, [
+        deal_b = quote(demo.ahs, demo.wh_ahs, customers[2], 'TSNDM000000002003', 74500.0, [
             {'product_id': acc['Paint protection film'].id, 'product_uom_qty': 1, 'i360_acc_fitting': 'fitted',
              'i360_acc_charge': 'paid'},
         ], ref='DEMO-DEAL-B', user=users.get('demo.sales.ahs'))

@@ -49,7 +49,7 @@ class AccountMove(models.Model):
     def _i360_is_manual_entry(self):
         self.ensure_one()
         return (self.move_type == 'entry' and self.journal_id.type == 'general' and self.env.uid != 1
-                and not any(name in self._fields and self[name] for name in SYSTEM_LINKS))
+                and not any(name in self._fields and self.sudo()[name] for name in SYSTEM_LINKS))
 
     def _i360_fin_needs_approval(self):
         self.ensure_one()

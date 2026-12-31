@@ -27,6 +27,6 @@ Payroll (Enterprise): the HR Officer role also prepares payslips and the HR Mana
 | Vendor payment, refund | Accountant | Finance Manager or General Manager, never the preparer |
 | Credit note, manual entry | Accountant | Finance Manager, never the preparer |
 | Month-end close | Accountant | Finance Manager, never the preparer |
-| Vacancy, payroll inputs | HR Officer | HR Manager |
+| Vacancy, payroll inputs, final settlement | HR Officer | HR Manager |
 | Payslips | HR Officer | HR Manager, never the preparer |
 | Final settlement | HR Officer | HR Manager, never the reviewer |
