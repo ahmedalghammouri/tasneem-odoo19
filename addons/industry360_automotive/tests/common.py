@@ -15,6 +15,9 @@ class Industry360VehicleCase(TransactionCase):
         # The Final Blueprint controls have their own tests; the older ones start without them.
         cls.company.write({'i360_quote_reserve': False, 'i360_receipt_inspection': False,
                            'i360_bank_po_required': False, 'i360_bill_variance_check': False})
+        # The same for the approvals of the adopted standard (industry360_tasneem_standards).
+        cls.company.write({name: False for name in (
+            'i360_payment_approval', 'i360_credit_note_approval', 'i360_entry_approval') if name in cls.company._fields})
         cls.warehouse = cls.env['stock.warehouse'].search([('company_id', '=', cls.company.id)], limit=1)
         cls.stock_location = cls.warehouse.lot_stock_id
         cls.supplier = cls.env['res.partner'].create({'name': 'Synthetic Motors Supplier'})

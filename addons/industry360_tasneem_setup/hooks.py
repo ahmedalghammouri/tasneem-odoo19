@@ -152,6 +152,8 @@ def _load_saudi_chart(env):
     env['res.company']._i360_setup_branch_accounting()
     env['product.template']._i360_assign_default_taxes()
     _setup_service_teams(env)
+    if hasattr(env['res.company'], '_i360_apply_standards'):
+        env['res.company']._i360_apply_standards()  # the steps that need the chart of accounts
 
 
 def _setup_service_teams(env):
@@ -177,4 +179,3 @@ def post_init_hook(env):
         _setup_inter_branch(env)
         env['res.company']._i360_setup_branch_accounting()
         _setup_service_teams(env)
-    

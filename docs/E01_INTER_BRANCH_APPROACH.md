@@ -28,7 +28,7 @@ An inter-branch transfer is an inter-company sale at cost:
 5. When the receiving branch validates its receipt, the vehicle is valued at the transfer price
    (its cost) and becomes `available` there.
 
-No VAT is applied (fiscal position "Inter-Branch (no VAT - PENDING ACCOUNTANT)").
+No VAT is applied (fiscal position "Inter-Branch (outside the scope of VAT)", one taxable person).
 Accounting assumptions are listed in `docs/FINANCE_REVIEW.md`, FR-05.
 
 Our code (`industry360_tasneem_setup/models/inter_branch.py`, `stock.lot.action_i360_transfer_to_branch`)

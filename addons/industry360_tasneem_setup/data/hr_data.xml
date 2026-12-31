@@ -59,14 +59,14 @@
         <field name="department_id" ref="dept_hr"/>
     </record>
 
-    <!-- PLACEHOLDER schedules: the client's real working hours are not confirmed. -->
+    <!-- The working days are set by industry360_tasneem_standards. -->
     <record id="calendar_khobar" model="resource.calendar">
-        <field name="name">Al Khobar Working Hours (PLACEHOLDER)</field>
+        <field name="name">Al Khobar Working Hours</field>
         <field name="company_id" ref="company_branch_khobar"/>
         <field name="tz">Asia/Riyadh</field>
     </record>
     <record id="calendar_ahsa" model="resource.calendar">
-        <field name="name">Al Ahsa Working Hours (PLACEHOLDER)</field>
+        <field name="name">Al Ahsa Working Hours</field>
         <field name="company_id" ref="company_branch_ahsa"/>
         <field name="tz">Asia/Riyadh</field>
     </record>

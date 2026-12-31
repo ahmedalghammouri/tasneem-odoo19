@@ -172,7 +172,8 @@ class TestTasneemSetup(TransactionCase):
         plans = self.env['account.analytic.plan'].search([]).mapped('name')
         self.assertIn('Branch', plans)
         self.assertIn('Department', plans)
-        calendars = self.env['resource.calendar'].search([('name', 'ilike', 'PLACEHOLDER')])
+        calendars = (self.env.ref('industry360_tasneem_setup.calendar_khobar')
+                     | self.env.ref('industry360_tasneem_setup.calendar_ahsa'))
         self.assertEqual(calendars.company_id, self.khobar | self.ahsa)
         self.assertEqual(len(self.env['hr.department'].search([('name', 'in', [
             'Sales', 'Warehouse', 'Finance', 'HR', 'Management', 'Service'])])), 6)

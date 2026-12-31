@@ -151,7 +151,7 @@ class TestBranchFollowup(TasneemBranchCase):
         _logger.info('TC-CST-05 OBSERVATIONS %s', json.dumps(obs, default=str, indent=1))
 
         self.assertAlmostEqual(obs['3_transfer_price'], 71500.0, msg='transfer priced at the VIN cost')
-        self.assertFalse(obs['3_transfer_taxes'], 'no VAT on the inter-branch sale (pending accountant)')
+        self.assertFalse(obs['3_transfer_taxes'], 'no VAT on the inter-branch sale (one taxable person)')
         self.assertTrue(transfer_invoice.journal_id.i360_inter_branch)
         self.assertEqual(bill.state, 'posted')
         self.assertTrue(bill.journal_id.i360_inter_branch)

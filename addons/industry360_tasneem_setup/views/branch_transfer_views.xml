@@ -5,8 +5,8 @@
         <field name="model">industry360.branch.transfer.wizard</field>
         <field name="arch" type="xml">
             <form string="Transfer to Branch">
-                <p>The vehicle is sold to the other branch at its current cost (no VAT, pending the
-                    accountant) and stays in transit until the receiving branch validates its receipt.</p>
+                <p>The vehicle is sold to the other branch at its current cost (outside the scope of VAT: one
+                    taxable person) and stays in transit until the receiving branch validates its receipt.</p>
                 <group>
                     <field name="lot_id"/>
                     <field name="source_company_id"/>
