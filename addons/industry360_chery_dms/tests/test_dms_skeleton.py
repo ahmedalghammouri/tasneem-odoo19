@@ -36,6 +36,8 @@ class TestDmsSkeleton(Industry360DealCase):
 
     def test_dms_01_installed_and_switch_off(self):
         """DMS-01: the module installs with the integration switch off and empty mapping and log."""
+        if self.env['ir.module.module'].search_count([('name', '=', 'industry360_tasneem_demo'), ('state', '=', 'installed')]):
+            self.skipTest('checks a clean database; the demo database has the simulator on')
         self.assertFalse(self.env.company.i360_dms_integration_enabled)
         self.assertFalse(self.env['res.config.settings'].create({}).i360_dms_integration_enabled)
         self.assertFalse(self.env['industry360.dms.field.mapping'].search_count([]))

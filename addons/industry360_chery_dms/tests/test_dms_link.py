@@ -352,6 +352,8 @@ class TestDmsLink(Industry360DealCase):
     # -- simulator -----------------------------------------------------------------------------
     def test_link_20_simulator(self):
         """T-302: every scenario goes through the same queue; off by default, administrators only."""
+        if self.env['ir.module.module'].search_count([('name', '=', 'industry360_tasneem_demo'), ('state', '=', 'installed')]):
+            self.skipTest('checks a clean database; the demo database has the simulator on')
         Simulator = self.env['industry360.dms.simulator']
         with self.assertRaises(UserError):
             Simulator.create({'scenario': 'visit'}).action_run()
