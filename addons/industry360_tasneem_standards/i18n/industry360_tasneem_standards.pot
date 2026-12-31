@@ -1,0 +1,205 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_tasneem_standards
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 02:01+0000\n"
+"PO-Revision-Date: 2026-12-31 02:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_tasneem_standards
+#. odoo-python
+#: code:addons/industry360_tasneem_standards/models/hr_leave.py:0
+msgid "%(type)s is %(days)s calendar days at most."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_accountant
+msgid "Accountant"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_branch_manager
+msgid ""
+"All deals of the branch; approves discounts within the manager limit, "
+"cancellations, returns and deposit decisions."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_general_manager
+msgid ""
+"Approves above every limit: discounts, purchase orders and payments. Reads "
+"the books."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_finance_manager
+msgid ""
+"Approves payments, credit notes and entries; locks, closes and reopens "
+"periods."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_hr_manager
+msgid ""
+"Approves vacancies, closes the payroll inputs and approves settlements."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_auditor
+msgid "Auditor"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:hr.leave.type,name:industry360_tasneem_standards.leave_type_bereavement_sibling
+msgid "Bereavement Leave (brother or sister)"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:hr.leave.type,name:industry360_tasneem_standards.leave_type_bereavement
+msgid "Bereavement Leave (spouse, parents, children)"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_branch_manager
+msgid "Branch Manager"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_cashier
+msgid "Cashier"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model,name:industry360_tasneem_standards.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_cashier
+msgid "Confirms the deposits received."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_hr_leave__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_hr_leave_type__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_hr_officer
+msgid "Employee files, attendance, leave, recruitment and payroll inputs."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_finance_manager
+msgid "Finance Manager"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_general_manager
+msgid "General Manager"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_hr_manager
+msgid "HR Manager"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_hr_officer
+msgid "HR Officer"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.actions.server,name:industry360_tasneem_standards.ir_cron_public_holidays_ir_actions_server
+msgid "HR: Saudi public holidays of the next year"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_hr_leave__id
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_hr_leave_type__id
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups.privilege,name:industry360_tasneem_standards.privilege_job_role
+msgid "Job Role"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model.fields,field_description:industry360_tasneem_standards.field_hr_leave_type__i360_max_days
+msgid "Longest Leave (calendar days)"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_advisor
+msgid ""
+"Own leads, quotations, deposits requests, test drives. No cost and no "
+"margin."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_accountant
+msgid ""
+"Prepares invoices, bills, payments and entries. Does not approve payments."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_buyer
+msgid "Purchasing Officer"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_auditor
+msgid "Reads the accounting, changes nothing."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_storekeeper
+msgid "Receives, inspects, transfers and delivers vehicles."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,comment:industry360_tasneem_standards.role_buyer
+msgid ""
+"Requests for quotation, orders and shipments; orders above the limit wait "
+"for approval."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_advisor
+msgid "Sales Advisor"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:res.groups,name:industry360_tasneem_standards.role_storekeeper
+msgid "Storekeeper"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model.fields,help:industry360_tasneem_standards.field_hr_leave_type__i360_max_days
+msgid ""
+"The days the Saudi labour law or the company allows for one leave. 0 = no "
+"limit."
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model,name:industry360_tasneem_standards.model_hr_leave
+msgid "Time Off"
+msgstr ""
+
+#. module: industry360_tasneem_standards
+#: model:ir.model,name:industry360_tasneem_standards.model_hr_leave_type
+msgid "Time Off Type"
+msgstr ""

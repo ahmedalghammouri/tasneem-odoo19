@@ -1,48 +1,246 @@
-# سيناريوهات اختبار القبول (UAT) / User Acceptance Test scripts
+# سيناريوهات اختبار القبول / User acceptance tests
 
-قاعدة البيانات: `tasneem_dev` على http://localhost:8069 (بيانات تجريبية فقط).
-مسارات القوائم وأسماء الأزرار مأخوذة من tasneem_dev بالواجهة العربية.
-**فواتير العملاء في tasneem_dev:** الربط مع ZATCA غير مُفعّل، فيرفض النظام ترحيل الفواتير في دفتري فواتير عملاء الخبر (KHB) والأحساء (AHS). قبل ترحيل أي فاتورة عميل اختر في حقل الدفتر: DEMO Sales - not sent to ZATCA (synthetic). في staging والإنتاج تُستخدم دفاتر الفروع بعد الربط مع ZATCA.
+The 11 areas of the Blueprint acceptance criteria, in its order. Each area is signed by its owner at Tasneem.
+Run them on the demo database, signed in with the job role written in the step (`docs/ROLE_MATRIX.md`). Synthetic data only.
+Areas 7 to 10 run with the DMS simulator until the connection to Chery is open; they are repeated on the real connection.
+E-invoice steps need the ZATCA test environment (one-time password entered by Tasneem).
 
-Database: `tasneem_dev` at http://localhost:8069 (synthetic data only).
-Menu paths were read from tasneem_dev (English interface; the Arabic section uses the Arabic interface labels).
-**Customer invoices on tasneem_dev:** ZATCA is not onboarded, so posting is refused in the branch customer invoice journals (KHB, AHS). Before posting any customer invoice, set its Journal to DEMO Sales - not sent to ZATCA (synthetic). In staging and production the branch journal is used after ZATCA onboarding.
+المجالات الـ 11 لمعايير القبول في الـ Blueprint بنفس ترتيبها، ويوقّع كل مجال مسؤوله في تسنيم. تُنفّذ على قاعدة العرض
+بحساب الدور الوظيفي المذكور في الخطوة، وببيانات تجريبية فقط. المجالات من 7 إلى 10 تُنفّذ بمحاكي الـ DMS حتى يُفتح الربط
+مع شيري، ثم تُعاد على الربط الفعلي. خطوات الفاتورة الإلكترونية تحتاج بيئة اختبار الهيئة.
 
 ---
 
 ## القسم العربي
 
-| # | السيناريو | الخطوات | النتيجة المتوقعة | ناجح / راسب | الاختبار الآلي |
-|---|---|---|---|---|---|
-| 1 | الشراء والاستلام | 1) الشراء > الطلبات > أوامر الشراء > جديد، مورد، منتج مركبة، الكمية 2. 2) تأكيد (فوق الحد يحتاج اعتماد المدير). 3) المخزون > العمليات > التحويلات > الإيصالات، إدخال رقمي هيكل. 4) تصديق. | تُنشأ مركبتان بحالة متاحة، وكل رقم هيكل في حركة مستقلة بتكلفته. | ☐ | TC-VIN-01، TC-PUR-01، TC-CST-01 |
-| 2 | التكاليف الإضافية | 1) المخزون > العمليات > التعديلات > إجمالي التكاليف > جديد. 2) اختيار الإيصال، وفي أرقام الهيكل هذه فقط اختيار رقم هيكل واحد. 3) إضافة بند شحن، احتساب، تصديق. | ترتفع تكلفة رقم الهيكل المختار فقط. | ☐ | TC-CST-01، TC-CST-03 |
-| 3 | الحجز وانتهاؤه | 1) المبيعات > الطلبات > عروض الأسعار > جديد، بند مركبة. 2) زر حجز رقم الهيكل في البند واختيار رقم هيكل. 3) تغيير تاريخ الانتهاء إلى الماضي وتشغيل مهمة "المركبات: إنهاء الحجوزات المنتهية". | الحجز نشط والمركبة محجوزة؛ بعد الانتهاء يصبح الحجز منتهي والمركبة متاحة. | ☐ | TC-SAL-01، TC-RES-03 |
-| 4 | بيع نقدي | 1) عرض سعر مع حجز. 2) تسجيل عربون. 3) تأكيد. 4) إنشاء الفاتورة، واختيار دفتر DEMO (في tasneem_dev)، وترحيلها ثم سداد الباقي. 5) فحص PDI ثم جاهزة للتسليم ثم التسليم. | العربون يُخصم من الفاتورة؛ المركبة مسلّمة. | ☐ | TC-FIN-05، TC-HND-01، TC-HND-03 |
-| 5 | بيع ممول مع أمر شراء البنك | 1) عرض سعر وحجز. 2) زر التمويل: جهة التمويل، رقم الطلب، Bank PO. 3) إرسال ثم اعتماد ثم إرفاق خطاب الموافقة ثم صرف. 4) تأكيد وفوترة (اختيار دفتر DEMO قبل الترحيل في tasneem_dev). | رقم Bank PO يظهر على الطلب والفاتورة؛ تكرار الرقم في نفس الشركة مرفوض. | ☐ | TC-FNC-01، TC-BPO-01، TC-BPO-02 |
-| 6 | الإلغاء وقرار العربون | 1) طلب عليه حجز وعربون. 2) تبويب بيع المركبة: سبب الإلغاء، قرار العربون (استرداد/احتفاظ). 3) اعتماد القرار من مدير المركبات. 4) إلغاء. | لا يُلغى بدون سبب وقرار معتمد؛ المركبة تعود متاحة ولا تُنشأ دفعة. | ☐ | TC-RES-05b، TC-RET-01 |
-| 7 | الفحص قبل التسليم والتسليم | 1) المخزون > المركبات > الفحص قبل التسليم (PDI) > جديد، بدء، تعبئة النتائج، نجاح. 2) من بطاقة المركبة: جاهزة للتسليم. 3) المخزون > المركبات > محاضر التسليم > جديد: مسح رقم الهيكل، المستلم، التوقيعات، تصديق التسليم. | لا يمر الفحص مع مشكلة مفتوحة؛ رقم هيكل خاطئ مرفوض؛ التسليم يصدّق أمر التسليم. | ☐ | TC-PDI-01، TC-HND-01، TC-HND-03 |
-| 8 | المرتجع | 1) أمر التسليم المنفذ > إرجاع. 2) تصديق المرتجع. 3) إشعار دائن من الفاتورة (عكس). | المركبة موقوفة ولا تُحجز حتى يجتاز فحص جديد ويفرج عنها المدير. | ☐ | TC-RET-02، TC-RET-03، TC-RET-04، TC-CST-04 |
-| 9 | التحويل بين الفروع ثم البيع | 1) المخزون > المركبات > المركبات، فتح مركبة في الخبر، زر تحويل إلى فرع واختيار الأحساء (بيع داخلي بالتكلفة). 2) استلام الأحساء: المخزون > العمليات > التحويلات > الإيصالات. 3) البيع من الأحساء. | أثناء النقل الحالة واردة ولا تُباع؛ تكلفة البيع في الأحساء = التكلفة الأصلية؛ لا هامش للخبر. | ☐ | TC-INV-03، TC-INV-04، TC-CST-05 |
-| 10 | طباعة المستندات | من الطلب/الدفعة/الفحص/التسليم: زر الطباعة واختيار المستند، بعميل لغته العربية ثم الإنجليزية. | المستند بلغة العميل، العربية من اليمين لليسار؛ الفاتورة المبدئية "ليست فاتورة ضريبية". | ☐ | RPT-01 … RPT-10 |
-| 11 | منع بيع علامة يملكها DMS | 1) المخزون > المركبات > Chery DMS > العلامات التجارية: تفعيل المبيعات عبر DMS لعلامة. 2) تأكيد طلب بيع لمركبة من هذه العلامة. | التأكيد مرفوض برسالة واضحة؛ الشراء والتحويل يعملان. | ☐ | DMS-03، DMS-04 |
-| 12 | استيراد الأرصدة الافتتاحية | المخزون > المركبات > استيراد أرصدة المركبات الافتتاحية: رفع الملف، فحص (تجريبي)، تصحيح الأخطاء، تأكيد الاستيراد. | لا شيء يُنشأ مع وجود أخطاء؛ بعد التأكيد تظهر المركبات بالموقع والتكلفة الصحيحة. | ☐ | MIG-01، MIG-02، MIG-03 |
+### 1. المشتريات والمخزون (اعتماد: المستودع والمالية)
+
+| # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|---|
+| 1.1 | مسؤول المشتريات | أمر شراء لمركبتين أعلى من 50,000 ريال، ثم تأكيد | ينتظر الأمر اعتماد المدير العام | ☐ |
+| 1.2 | أمين المستودع | استلام الأمر وإدخال رقمي هيكل ثم تصديق | مركبتان موقوفتان حتى ينجح فحص الاستلام | ☐ |
+| 1.3 | أمين المستودع | فحص الاستلام: نجاح لمركبة، وعيب مع ملاحظة للأخرى | الأولى متاحة، والثانية موقوفة ويصل إشعار لمدير الفرع | ☐ |
+| 1.4 | أمين المستودع | إدخال رقم هيكل مكرر أو من 16 خانة | يُرفض | ☐ |
+| 1.5 | محاسب | تكلفة إضافية على رقم هيكل واحد ثم تصديق | ترتفع تكلفة هذا الرقم فقط | ☐ |
+| 1.6 | مدير الفرع | تحويل المركبة إلى الفرع الآخر ثم استلامها هناك | قيد النقل لا تُباع، وتصل بنفس التكلفة وبلا ضريبة | ☐ |
+| 1.7 | محاسب | مطابقة تقييم أرقام الهيكل مع حساب المخزون في إقفال الشهر | لا فرق، أو فرق مشروح | ☐ |
+
+### 2. من العميل إلى التسليم (اعتماد: المبيعات والتسليم)
+
+| # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|---|
+| 2.1 | مستشار مبيعات | إنشاء عميل بجوال مسجل من قبل | يُرفض ويفتح العميل الموجود | ☐ |
+| 2.2 | مستشار مبيعات | عرض سعر برقم هيكل ثم إصداره | المركبة محجوزة يومين | ☐ |
+| 2.3 | مستشار مبيعات | عرض ثانٍ لنفس العميل والمركبة | يُرفض | ☐ |
+| 2.4 | مستخدمان معًا | حجز نفس رقم الهيكل في اللحظة نفسها | ينجح حجز واحد فقط | ☐ |
+| 2.5 | مدير النظام | جعل انتهاء الحجز في الماضي وتشغيل مهمة إنهاء الحجوزات | المركبة متاحة تلقائيًا | ☐ |
+| 2.6 | مستشار مبيعات | خصم أعلى من حده | ينتظر اعتماد مدير الفرع، ثم المدير العام فوق حد المدير | ☐ |
+| 2.7 | مستشار ثم أمين صندوق | طلب عربون ثم تأكيد استلامه | يُطبع السند ويُخصم من الفاتورة | ☐ |
+| 2.8 | مستشار ثم محاسب | تأكيد البيع ثم إصدار الفاتورة وسدادها | الصفقة مقفلة، والتكلفة مسجلة على رقم الهيكل | ☐ |
+| 2.9 | أمين المستودع | الفحص قبل التسليم، ثم التسليم برقم هيكل خاطئ، ثم بالصحيح مع التوقيعين | الخاطئ يُرفض، والصحيح يغلق التسليم | ☐ |
+| 2.10 | مستشار ثم محاسب | بيع ممول: اعتماد جهة التمويل ورقم أمر شراء البنك ثم الفوترة | لا فوترة بدون الرقم، والفاتورة باسم الجهة المحددة في الاعتماد | ☐ |
+
+### 3. التسعير وتجربة القيادة (اعتماد: المبيعات)
+
+| # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|---|
+| 3.1 | مستشار مبيعات | تطبيق قائمة أسعار ثم كوبون ثم عرض ترويجي على عروض أسعار منفصلة | السعر صحيح في كل حالة | ☐ |
+| 3.2 | مستشار مبيعات | عرضان ترويجيان على صفقة واحدة | الثاني يحتاج المدير العام | ☐ |
+| 3.3 | مستشار مبيعات | حجز تجربة قيادة، ثم حجز ثانٍ لنفس المركبة والوقت | الثاني يُرفض | ☐ |
+| 3.4 | مستشار مبيعات | إنهاء التجربة بدون نتيجة ثم بنتيجة | النتيجة إلزامية وتظهر في التقرير | ☐ |
+
+### 4. إلغاء ومرتجع السيارة (اعتماد: المبيعات والمالية)
+
+| # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|---|
+| 4.1 | مستشار ثم مدير الفرع | إلغاء صفقة عليها عربون: السبب وقرار العربون ثم الاعتماد | تُحرر المركبة، ويُجهّز الاسترداد أو الاحتفاظ كمسودة | ☐ |
+| 4.2 | محاسب ثم المدير المالي | طلب اعتماد الاسترداد ثم ترحيله | لا يعتمد من أعد المستند | ☐ |
+| 4.3 | مستشار ثم مدير الفرع | طلب إرجاع لمركبة مسلّمة ثم اعتماده واستلامها | لا استلام بدون طلب معتمد، والمركبة موقوفة حتى فحص جديد | ☐ |
+| 4.4 | محاسب | إشعار دائن مرتبط بالفاتورة الأصلية | يُغلق طلب الإرجاع بعد الاستلام والإشعار | ☐ |
+
+### 5. الإقفال المالي (اعتماد: المالية)
+
+| # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|---|
+| 5.1 | مدير النظام | استيراد الموردين والعملاء والموظفين والمركبات ثم الأرصدة الافتتاحية: فحص ثم استيراد | الفحص لا يحفظ شيئًا، والأرصدة قيد مسودة متوازن لكل فرع | ☐ |
+| 5.2 | محاسب | مطابقة القيد الافتتاحي مع ميزان المراجعة ثم طلب اعتماده | يعتمده شخص ثانٍ | ☐ |
+| 5.3 | محاسب | تكلفة تصل بعد بيع المركبة | تنتقل إلى تكلفة المبيعات لنفس رقم الهيكل | ☐ |
+| 5.4 | محاسب | مهام إقفال الشهر، مع ترك فرق بلا ملاحظة | لا تُرسل للمراجعة حتى يُصحح الفرق أو يُشرح | ☐ |
+| 5.5 | المدير المالي | إغلاق الشهر، ثم ترحيل قيد داخله، ثم إعادة فتحه بسبب | الترحيل يُرفض، والسبب محفوظ في السجل | ☐ |
+| 5.6 | محاسب | فاتورة شركة وفاتورة فرد وإشعار دائن في بيئة اختبار الهيئة | تُقبل ويظهر رمز QR | ☐ |
+
+### 6. الرواتب (اعتماد: الموارد البشرية والمالية)
+
+| # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|---|
+| 6.1 | مسؤول الموارد البشرية | احتساب القسائم قبل إغلاق المدخلات | يُرفض | ☐ |
+| 6.2 | مسؤول ثم مدير الموارد البشرية | تحميل المدخلات ومعالجة الاستثناءات ثم إغلاقها | لا يغلقها من أعدها | ☐ |
+| 6.3 | مسؤول الموارد البشرية | احتساب: راتب عادي، وعمل إضافي، وغياب، وإجازة، وملتحق في منتصف الشهر، وتسوية شهر سابق | كل بند ظاهر في القسيمة ومطابق للحساب اليدوي | ☐ |
+| 6.4 | مسؤول ثم مدير الموارد البشرية | إنهاء خدمة: إخلاء الطرف ثم اعتماد التسوية ثم آخر قسيمة | المكافأة ورصيد الإجازة المعتمدان ضمن الصافي | ☐ |
+| 6.5 | مدير الموارد البشرية | مراجعة فروق الرواتب ثم اعتماد القسائم | لا يعتمدها من احتسبها | ☐ |
+| 6.6 | محاسب | قيد الرواتب وملف حماية الأجور | القيد متوازن، وإجمالي الملف يساوي صافي القسائم | ☐ |
+| 6.7 | الموارد البشرية والمالية | تشغيل متوازٍ مع الرواتب الحالية لفترة واحدة | كل فرق مشروح ومعتمد | ☐ |
+
+### 7. العملاء والسيارات IF-01 وIF-05 (اعتماد: المبيعات وفريق DMS)
+
+| # | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|
+| 7.1 | رسالة عميل جديد من الـ DMS | عميل جديد بالمعرّفين | ☐ |
+| 7.2 | رسالة عميل جواله أو هويته موجودة في أودو | يُربط ولا يتكرر | ☐ |
+| 7.3 | رسالة مركبة برقم هيكل موجود | تُربط ولا تتكرر | ☐ |
+| 7.4 | عميل ومركبة من أودو يظهران في الـ DMS | بعد فتح الربط فقط | ☐ |
+
+### 8. كميات القطع IF-02 (اعتماد: المالية وفريق DMS)
+
+| # | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|
+| 8.1 | رسائل حركة وإرجاع وتسوية | كميات أودو تساوي الـ DMS | ☐ |
+| 8.2 | المطابقة اليومية | لا فرق غير مشروح | ☐ |
+| 8.3 | محاولة نقل قطعة أو تعديل كميتها من أودو | تُرفض | ☐ |
+
+### 9. مرجع أمر الصيانة IF-03 (اعتماد: المالية وفريق DMS)
+
+| # | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|
+| 9.1 | رسالة أمر صيانة ثم تغيير حالته ثم إغلاقه أو إلغاؤه | يظهر للقراءة فقط بعميله ورقم هيكله وحالته الأخيرة | ☐ |
+| 9.2 | محاولة إنشاء أمر أو تعديله من أودو | غير متاحة | ☐ |
+
+### 10. فواتير القطع والصيانة IF-04 وIF-06 (اعتماد: المالية وفريق DMS)
+
+| # | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|
+| 10.1 | فاتورة يدفعها العميل، مرسلة مرتين | تُرحّل مرة واحدة بنفس الإجمالي وبلا حركة مخزون | ☐ |
+| 10.2 | أمر ضمان أو داخلي | لا فاتورة عميل | ☐ |
+| 10.3 | فاتورة بإجمالي مختلف | تقف في الاستثناءات | ☐ |
+| 10.4 | إشعار دائن من الـ DMS | يرتبط بفاتورته الأصلية | ☐ |
+| 10.5 | إرسال الفاتورة للهيئة في بيئة الاختبار | تُقبل | ☐ |
+
+### 11. الصلاحيات والجاهزية (اعتماد: الإدارة وتقنية المعلومات)
+
+| # | الخطوات | النتيجة المتوقعة | ناجح / راسب |
+|---|---|---|---|
+| 11.1 | الدخول بكل دور من الأدوار الـ 11 | كل دور يرى ما في المصفوفة فقط | ☐ |
+| 11.2 | مستشار مبيعات يبحث عن التكلفة أو الهامش أو الرواتب أو عملاء زميله | غير متاحة | ☐ |
+| 11.3 | مراجع الحسابات يحاول تعديل قيد | يُرفض | ☐ |
+| 11.4 | مراجعة مطابقة الترحيل وسجل التدريب والعيوب المفتوحة | لا عيب حرج مفتوح | ☐ |
 
 ---
 
 ## English section
 
-| # | Flow | Steps | Expected result | Pass / Fail | Automated test |
-|---|---|---|---|---|---|
-| 1 | Purchase and receipt | 1) Purchase > Orders > Purchase Orders > New: vendor, vehicle product, qty 2. 2) Confirm (above the threshold it needs a manager's approval). 3) Inventory > Operations > Transfers > Receipts: enter two VINs. 4) Validate. | Two vehicles, Available; each VIN in its own move at its own cost. | ☐ | TC-VIN-01, TC-PUR-01, TC-CST-01 |
-| 2 | Landed cost | 1) Inventory > Operations > Adjustments > Landed Costs > New. 2) Pick the receipt; in "Only these VINs" pick one VIN. 3) Add a freight line, Compute, Validate. | Only that VIN's cost increases. | ☐ | TC-CST-01, TC-CST-03 |
-| 3 | Reservation and expiry | 1) Sales > Orders > Quotations > New with a vehicle line. 2) "Reserve VIN" on the line, pick a VIN. 3) Set the expiry in the past and run the scheduled action "Vehicles: expire reservations". | Reservation Active and vehicle Reserved; after expiry the reservation is Expired and the vehicle Available. | ☐ | TC-SAL-01, TC-RES-03 |
-| 4 | Cash sale | 1) Quotation with reservation. 2) Register Deposit. 3) Confirm. 4) Create the invoice, set the DEMO journal (on tasneem_dev), post it, pay the balance. 5) PDI, Ready for Handover, handover. | The deposit is applied to the invoice; the vehicle is Delivered. | ☐ | TC-FIN-05, TC-HND-01, TC-HND-03 |
-| 5 | Financed sale with Bank PO | 1) Quotation and reservation. 2) Financing button: provider, application number, Bank PO. 3) Submit, Approve, attach the approval letter, Release. 4) Confirm and invoice (set the DEMO journal before posting on tasneem_dev). | Bank PO shows on the order and the invoice; the same number twice in one company is refused. | ☐ | TC-FNC-01, TC-BPO-01, TC-BPO-02 |
-| 6 | Cancellation and deposit decision | 1) Order with reservation and deposit. 2) Vehicle Sale tab: cancellation reason, deposit decision (Refund/Retain). 3) Vehicle Manager approves the decision. 4) Cancel. | Refused without reason and approved decision; the vehicle returns to Available; no payment is created. | ☐ | TC-RES-05b, TC-RET-01 |
-| 7 | PDI and handover | 1) Inventory > Vehicles > Inspections (PDI) > New, Start, fill results, Pass. 2) On the vehicle: Ready for Handover. 3) Inventory > Vehicles > Handovers > New: scan the VIN, recipient, signatures, Validate Handover. | An open issue blocks passing; a wrong VIN is refused; the handover validates the delivery. | ☐ | TC-PDI-01, TC-HND-01, TC-HND-03 |
-| 8 | Return | 1) Done delivery > Return. 2) Validate the return. 3) Credit note from the invoice (Reverse). | The vehicle is On Hold and cannot be reserved until a new PDI passes and a manager releases it. | ☐ | TC-RET-02, TC-RET-03, TC-RET-04, TC-CST-04 |
-| 9 | Inter-branch transfer and sale | 1) Inventory > Vehicles > Vehicles, open a vehicle at Al Khobar, "Transfer to Branch", choose Al Ahsa (an internal sale at cost). 2) Al Ahsa receipt: Inventory > Operations > Transfers > Receipts. 3) Sell from Al Ahsa. | In transit the vehicle is Incoming and cannot be sold; Al Ahsa's cost of sale equals the original cost; no margin at Al Khobar. | ☐ | TC-INV-03, TC-INV-04, TC-CST-05 |
-| 10 | Document printing | From the order/payment/PDI/handover: Print, choose the document; customer in Arabic, then in English. | Printed in the customer's language, Arabic right-to-left; the pro forma says "This is not a tax invoice". | ☐ | RPT-01 … RPT-10 |
-| 11 | DMS-owned brand block | 1) Inventory > Vehicles > Chery DMS > Vehicle Brands: tick "Sales Owned by DMS". 2) Confirm a sale for that brand. | Confirmation refused with a clear message; purchase and transfer still work. | ☐ | DMS-03, DMS-04 |
-| 12 | Opening VIN import | Inventory > Vehicles > Import Opening VINs: upload, Check (dry run), fix errors, Confirm Import. | Nothing is created while errors exist; afterwards vehicles show at the right location and cost. | ☐ | MIG-01, MIG-02, MIG-03 |
+### 1. Purchase and stock (approved by Warehouse and Finance)
 
+| # | Role | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|---|
+| 1.1 | Purchasing Officer | Purchase order for two vehicles above 50,000 SAR, confirm | Waits for the General Manager | ☐ | TC-PUR-01 |
+| 1.2 | Storekeeper | Receive with two VINs, validate | Two vehicles on hold until the receipt inspection passes | ☐ | TC-VIN-01 |
+| 1.3 | Storekeeper | Inspection: pass one, a defect with a note on the other | The first is available; the second is held and the Branch Manager is notified | ☐ | TC-PDI-01 |
+| 1.4 | Storekeeper | Enter a VIN that exists, or one of 16 characters | Refused | ☐ | TC-VIN-01 |
+| 1.5 | Accountant | Landed cost on one VIN, validate | Only that VIN's cost rises | ☐ | TC-CST-01 |
+| 1.6 | Branch Manager | Transfer the vehicle to the other branch and receive it there | Not for sale in transit; arrives at the same cost, no VAT | ☐ | TC-INV-03, TC-INV-04 |
+| 1.7 | Accountant | Compare the VIN valuation with the stock account in the month close | No difference, or an explained one | ☐ | FH |
+
+### 2. Lead to delivery (approved by Sales and handover)
+
+| # | Role | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|---|
+| 2.1 | Sales Advisor | Create a customer with a phone that is registered | Refused; the existing customer opens | ☐ | BC |
+| 2.2 | Sales Advisor | Quotation with a VIN, then issue it | The vehicle is reserved for two days | ☐ | BC |
+| 2.3 | Sales Advisor | A second quotation for the same customer and vehicle | Refused | ☐ | BC |
+| 2.4 | Two users together | Reserve the same VIN at the same moment | One reservation succeeds | ☐ | TC-RES |
+| 2.5 | Administrator | Set the expiry in the past and run the expiry job | The vehicle is available again | ☐ | TC-RES-03 |
+| 2.6 | Sales Advisor | A discount above the limit | Waits for the Branch Manager, and above that limit the General Manager | ☐ | DEAL |
+| 2.7 | Sales Advisor, Cashier | Request a deposit, confirm the receipt | The receipt prints; the deposit is deducted from the invoice | ☐ | TC-FIN-05 |
+| 2.8 | Sales Advisor, Accountant | Confirm the sale, invoice and collect | The deal is locked; the cost is booked for the VIN | ☐ | BC |
+| 2.9 | Storekeeper | Inspection, handover with a wrong VIN, then the right one with both signatures | The wrong VIN is refused; the right one closes the delivery | ☐ | TC-HND-01, TC-HND-03 |
+| 2.10 | Sales Advisor, Accountant | Financed sale: approval and Bank PO, then invoice | No invoice without the number; the invoice names the party of the approval | ☐ | TC-BPO-01, BC |
+
+### 3. Pricing and test drives (approved by Sales)
+
+| # | Role | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|---|
+| 3.1 | Sales Advisor | Price list, coupon and promotion on separate quotations | The price is right each time | ☐ | BC |
+| 3.2 | Sales Advisor | Two offers on one deal | The second needs the General Manager | ☐ | BC |
+| 3.3 | Sales Advisor | Book a test drive, then another for the same vehicle and time | The second is refused | ☐ | CRM |
+| 3.4 | Sales Advisor | Close the test drive without an outcome, then with one | The outcome is required and is in the report | ☐ | CRM |
+
+### 4. Vehicle cancellation and return (approved by Sales and Finance)
+
+| # | Role | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|---|
+| 4.1 | Sales Advisor, Branch Manager | Cancel a deal with a deposit: reason, deposit decision, approval | The VIN is released; the refund or retention is prepared in draft | ☐ | TC-RES-05b |
+| 4.2 | Accountant, Finance Manager | Request the approval of the refund, then post | The preparer cannot approve | ☐ | FC |
+| 4.3 | Sales Advisor, Branch Manager | Return request for a delivered vehicle, approve, receive | No receipt without an approved request; on hold until a new inspection | ☐ | TC-RET |
+| 4.4 | Accountant | Credit note linked to the original invoice | The request closes after the receipt and the credit note | ☐ | TC-RET |
+
+### 5. Financial close (approved by Finance)
+
+| # | Role | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|---|
+| 5.1 | Administrator | Import vendors, customers, employees, vehicles, then opening balances: check, import | The check keeps nothing; one balanced draft entry per branch | ☐ | IMP, MIG |
+| 5.2 | Accountant | Agree the opening entry with the trial balance, request its approval | A second person approves it | ☐ | FC |
+| 5.3 | Accountant | A cost that arrives after the vehicle is sold | Moves to the cost of sales of the same VIN | ☐ | FC |
+| 5.4 | Accountant | Month-end tasks, one difference left without a note | Not sent to review until it is corrected or explained | ☐ | FH |
+| 5.5 | Finance Manager | Close the month, post an entry in it, reopen with a reason | The entry is refused; the reason is in the log | ☐ | FH, FC |
+| 5.6 | Accountant | Business invoice, consumer invoice and credit note in the ZATCA test environment | Accepted, with a QR code | ☐ | - |
+
+### 6. Payroll (approved by HR and Finance)
+
+| # | Role | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|---|
+| 6.1 | HR Officer | Compute payslips before the inputs are closed | Refused | ☐ | PAY-01 |
+| 6.2 | HR Officer, HR Manager | Load the inputs, resolve the exceptions, close | The preparer cannot close them | ☐ | HC |
+| 6.3 | HR Officer | Compute a normal salary, overtime, absence, leave, a mid-month joiner, an adjustment | Each item is on the payslip and matches the manual calculation | ☐ | PAY-01, PAY-02, PAY-03 |
+| 6.4 | HR Officer, HR Manager | Leaver: clearance, approved settlement, last payslip | The approved award and unused leave are in the net | ☐ | PAY-04 |
+| 6.5 | HR Manager | Review the payroll variance, validate the payslips | Whoever computed them cannot validate | ☐ | PAY-05, PAY-07 |
+| 6.6 | Accountant | Payroll entry and WPS file | The entry balances; the file total equals the net of the payslips | ☐ | PAY-06 |
+| 6.7 | HR and Finance | One period in parallel with the current payroll | Every difference is explained and approved | ☐ | - |
+
+### 7. Customers and vehicles, IF-01 and IF-05 (approved by Sales and the DMS team)
+
+| # | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|
+| 7.1 | A new customer from the DMS | A new customer with both IDs | ☐ | LINK |
+| 7.2 | A customer whose phone or ID exists in Odoo | Linked, not duplicated | ☐ | LINK |
+| 7.3 | A vehicle whose VIN exists | Linked, not duplicated | ☐ | LINK |
+| 7.4 | A customer and a vehicle of Odoo appear in the DMS | Only after the connection is open | ☐ | - |
+
+### 8. Parts quantities, IF-02 (approved by Finance and the DMS team)
+
+| # | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|
+| 8.1 | A movement, a return and an adjustment | Quantities in Odoo equal the DMS | ☐ | LINK |
+| 8.2 | Daily reconciliation | No unexplained difference | ☐ | LINK |
+| 8.3 | Move a part or change its quantity in Odoo | Refused | ☐ | LINK |
+
+### 9. Maintenance order reference, IF-03 (approved by Finance and the DMS team)
+
+| # | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|
+| 9.1 | An order, a status change, then its closure or cancellation | Read-only, with its customer, VIN and last status | ☐ | LINK |
+| 9.2 | Create or change an order in Odoo | Not available | ☐ | LINK |
+
+### 10. Parts and maintenance invoices, IF-04 and IF-06 (approved by Finance and the DMS team)
+
+| # | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|
+| 10.1 | A customer-paid invoice, sent twice | Posted once with equal totals and no stock move | ☐ | LINK |
+| 10.2 | A warranty or internal order | No customer invoice | ☐ | LINK |
+| 10.3 | An invoice whose total differs | Stops in the exceptions | ☐ | LINK |
+| 10.4 | A credit note of the DMS | Linked to its original invoice | ☐ | LINK |
+| 10.5 | Send the invoice to ZATCA in the test environment | Accepted | ☐ | - |
+
+### 11. Access and readiness (approved by Management and IT)
+
+| # | Steps | Expected result | Pass / Fail | Automated test |
+|---|---|---|---|---|
+| 11.1 | Sign in with each of the 11 job roles | Each sees what the matrix says and no more | ☐ | STD |
+| 11.2 | A Sales Advisor looks for cost, margin, payroll or a colleague's customers | Not available | ☐ | STD |
+| 11.3 | The Auditor changes an entry | Refused | ☐ | STD |
+| 11.4 | Review the migration reconciliation, the training record and the open defects | No critical defect is open | ☐ | - |
+
+---
+
+| Area | Owner at Tasneem | Date | Signature |
+|---|---|---|---|
+| 1 to 11, one line each | | | |

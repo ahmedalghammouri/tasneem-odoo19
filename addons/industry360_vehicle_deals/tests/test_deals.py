@@ -393,6 +393,8 @@ class TestDeals(DealCase):
         # A deal selling the used car shows the FR-07 warning.
         sale = self.env['sale.order'].create({'partner_id': self.customer.id, 'order_line': [
             Command.create({'product_id': lot.product_id.id, 'product_uom_qty': 1, 'price_unit': 45000.0})]})
+        self.company.i360_fr07_confirmed = False
+        sale.invalidate_recordset(['i360_fr07_pending'])
         self.assertTrue(sale.i360_fr07_pending)
         self.company.i360_fr07_confirmed = True
         sale.invalidate_recordset(['i360_fr07_pending'])

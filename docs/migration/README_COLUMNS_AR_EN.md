@@ -6,6 +6,11 @@ Files are UTF-8, comma-separated. Keep the header row exactly as is. The second 
 > لا تُحمَّل بيانات العميل الحقيقية في بيئة التطوير أو الاختبار. / Never load real client data into development or test databases.
 > القيم النظامية (الرقم الضريبي، السجل التجاري، الآيبان) تُدخل في الإنتاج فقط بعد اعتماد العميل. / Legal values (VAT, CR, IBAN) are entered in production only, after client approval.
 
+## التحميل / Loading
+
+من: إدارة السيارات > الإعدادات > استيراد البيانات الافتتاحية (مدير النظام فقط). اختر نوع البيانات وارفع الملف ثم **فحص**: يجرب كل صف ولا يحفظ شيئًا، ويعرض خطأ كل صف. بعد التصحيح **استيراد**. الترتيب: الموردون، العملاء، الموظفون، المركبات، ثم الأرصدة الافتتاحية.
+From Vehicle Management > Configuration > Import Opening Data (administrator only). Choose the data, upload the file, then **Check**: every row is tried, nothing is kept, and each error is listed. Correct, then **Import**. Order: vendors, customers, employees, vehicles, opening balances.
+
 ## customers.csv — العملاء / Customers
 
 | العمود / Column | الوصف بالعربية | Description | إلزامي / Required |
@@ -18,6 +23,7 @@ Files are UTF-8, comma-separated. Keep the header row exactly as is. The second 
 | country_code | رمز الدولة (SA) | ISO country code (SA) | ✔ |
 | vat | الرقم الضريبي للشركات | VAT number (companies) | |
 | company_registry | السجل التجاري | Commercial registration | |
+| national_id | الهوية أو الإقامة للأفراد | National ID or Iqama (individuals) | |
 | branch | الفرع (KHB أو AHS) | Branch (KHB or AHS) | |
 | lang | لغة المستندات (ar_001 أو en_US) | Document language (ar_001 or en_US) | ✔ |
 
@@ -75,6 +81,22 @@ Opening cost = unit_cost + landed_cost, posted through the standard inventory ad
 | department | القسم (Sales، Warehouse، Finance، HR، Management، Service) | Department | ✔ |
 | branch | الفرع (KHB أو AHS) | Branch | ✔ |
 | work_email, work_phone | بيانات العمل | Work contact | |
-| manager | اسم المدير المباشر | Direct manager's name | |
+| manager | اسم المدير المباشر، ويُكتب صفه قبل موظفيه | Direct manager's name; the manager's row comes first | |
+| contract_start | تاريخ بداية العقد YYYY-MM-DD | Contract start date YYYY-MM-DD | |
 
 **لا تُضاف الرواتب أو بيانات الرواتب في هذا الملف.** / **No salary or payroll values in this file.**
+
+## opening_balances.csv — الأرصدة الافتتاحية / Opening balances
+
+| العمود / Column | الوصف بالعربية | Description | إلزامي / Required |
+|---|---|---|---|
+| branch | الفرع (KHB أو AHS) | Branch (KHB or AHS) | ✔ |
+| account | رقم الحساب | Account code | ✔ |
+| partner | العميل أو المورد كما استُورد، لحسابات الذمم | Customer or vendor as imported, for receivables and payables |  |
+| debit | مدين | Debit | المدين أو الدائن |
+| credit | دائن | Credit | المدين أو الدائن |
+| due_date | تاريخ الاستحقاق | Due date |  |
+| reference | المرجع | Reference |  |
+
+لا تكتب مخزون المركبات في هذا الملف، فهو يأتي من ملف أرصدة المركبات. يجب أن يتساوى المدين والدائن لكل فرع. الناتج قيد **مسودة** لكل فرع يراجعه المحاسب ثم يعتمده شخص ثانٍ.
+The vehicle stock is not in this file: it comes from opening_vins.csv. Debit equals credit for each branch. The result is one **draft** entry per branch, checked by the accountant and approved by a second person.

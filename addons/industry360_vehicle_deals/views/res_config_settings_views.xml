@@ -47,7 +47,7 @@
                         </div>
                     </setting>
                     <setting id="i360_fr07" company_dependent="1" invisible="not group_i360_used_cars"
-                             help="Pending the accountant (FR-07): trade-in accounting and used-car VAT. Until it is set, deals selling a used car show a warning.">
+                             help="VAT on used cars: 15% of the full price, unless the company is registered with ZATCA for the profit margin method. Until this is confirmed, deals selling a used car show a reminder.">
                         <field name="i360_fr07_confirmed"/>
                     </setting>
                 </block>

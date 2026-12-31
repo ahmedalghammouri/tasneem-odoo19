@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 01:42+0000\n"
-"PO-Revision-Date: 2026-12-31 01:42+0000\n"
+"POT-Creation-Date: 2026-12-31 02:01+0000\n"
+"PO-Revision-Date: 2026-12-31 02:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,6 +15,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "%s imported."
+msgstr "تم استيراد %s."
 
 #. module: industry360_tasneem_migration
 #. odoo-python
@@ -28,9 +34,15 @@ msgid "Available"
 msgstr "متاحة"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__file
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__file
 msgid "CSV File"
 msgstr "ملف CSV"
+
+#. module: industry360_tasneem_migration
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
+msgid "Check"
+msgstr "البند"
 
 #. module: industry360_tasneem_migration
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
@@ -38,11 +50,19 @@ msgid "Check (dry run)"
 msgstr "فحص (تجريبي)"
 
 #. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "Check: %(ok)s right, %(bad)s to correct. Nothing was imported."
+msgstr "نتيجة الفحص: %(ok)s سليم و%(bad)s يحتاج تصحيحًا. لم يُستورد شيء."
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__state__checked
 #: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins__state__checked
 msgid "Checked"
 msgstr "تم الفحص"
 
 #. module: industry360_tasneem_migration
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
 msgid "Close"
 msgstr "إغلاق"
@@ -58,6 +78,11 @@ msgid "Confirm Import"
 msgstr "تأكيد الاستيراد"
 
 #. module: industry360_tasneem_migration
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
+msgid "Create all these records?"
+msgstr "هل تريد إنشاء كل هذه السجلات؟"
+
+#. module: industry360_tasneem_migration
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
 msgid "Create these vehicles and their opening stock?"
 msgstr "هل تريد إنشاء هذه السيارات وأرصدتها الافتتاحية؟"
@@ -68,18 +93,29 @@ msgid "Created VIN"
 msgstr "رقم الهيكل المنشأ"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__create_uid
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__create_uid
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__create_uid
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__create_date
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__create_date
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__create_date
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__kind__customers
+msgid "Customers"
+msgstr "العملاء"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__display_name
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__display_name
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_stock_lot__display_name
@@ -87,6 +123,7 @@ msgid "Display Name"
 msgstr "الاسم المعروض"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__state__draft
 #: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins__state__draft
 msgid "Draft"
 msgstr "مسودة"
@@ -100,11 +137,17 @@ msgid ""
 msgstr "فحص تجريبي: %(ok)s صف صحيح و%(bad)s صف به أخطاء. لم يتم استيراد أي شيء."
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__kind__employees
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__error
 msgid "Error"
 msgstr "خطأ"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__error_count
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__error_count
 msgid "Error Count"
 msgstr "عدد الأخطاء"
@@ -115,11 +158,36 @@ msgid "File Name"
 msgstr "اسم الملف"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__id
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__id
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__id
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__id
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_stock_lot__id
 msgid "ID"
 msgstr "المعرف"
+
+#. module: industry360_tasneem_migration
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
+msgid "Import"
+msgstr "استيراد"
+
+#. module: industry360_tasneem_migration
+#: model:ir.actions.act_window,name:industry360_tasneem_migration.action_import_data
+#: model:ir.model,name:industry360_tasneem_migration.model_industry360_import_data
+#: model:ir.ui.menu,name:industry360_tasneem_migration.menu_i360_import_data
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
+msgid "Import Opening Data"
+msgstr "استيراد البيانات الافتتاحية"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model,name:industry360_tasneem_migration.model_industry360_import_data_line
+msgid "Import Opening Data Row"
+msgstr "صف استيراد البيانات الافتتاحية"
 
 #. module: industry360_tasneem_migration
 #: model:ir.actions.act_window,name:industry360_tasneem_migration.action_import_opening_vins
@@ -135,6 +203,7 @@ msgid "Import Opening VINs Row"
 msgstr "صف استيراد الأرصدة الافتتاحية"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__state__done
 #: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_opening_vins__state__done
 msgid "Imported"
 msgstr "تم الاستيراد"
@@ -146,16 +215,25 @@ msgid "Imported On Hold with the opening stock (file %s)."
 msgstr "استُوردت موقوفة مع الرصيد الافتتاحي (الملف %s)."
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__write_uid
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__write_uid
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__write_uid
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__write_date
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__write_date
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__write_date
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__line_ids
+msgid "Line"
+msgstr "السطر"
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__location_id
@@ -169,6 +247,7 @@ msgstr "رقم الهيكل"
 
 #. module: industry360_tasneem_migration
 #. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "Missing columns: %s"
 msgstr "أعمدة ناقصة: %s"
@@ -185,14 +264,54 @@ msgid "Only Vehicle Managers can import opening vehicles."
 msgstr "استيراد السيارات الافتتاحية لمديري السيارات فقط."
 
 #. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "Only an administrator imports the opening data."
+msgstr "لا يستورد البيانات الافتتاحية إلا مدير النظام."
+
+#. module: industry360_tasneem_migration
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__kind__balances
+msgid "Opening Balances"
+msgstr "الأرصدة الافتتاحية"
+
+#. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__cost
 msgid "Opening Cost"
 msgstr "التكلفة الافتتاحية"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__date
+msgid "Opening Date"
+msgstr "تاريخ الافتتاح"
+
+#. module: industry360_tasneem_migration
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_stock_lot__i360_opening_receipt_date
 msgid "Opening Receipt Date"
 msgstr "تاريخ الاستلام الافتتاحي"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "Opening balance"
+msgstr "رصيد افتتاحي"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "Opening balances %s"
+msgstr "الأرصدة الافتتاحية %s"
+
+#. module: industry360_tasneem_migration
+#: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
+msgid ""
+"Order of the files: vendors, customers, employees, vehicles (Import Opening VINs), then the opening\n"
+"                    balances. The check tries every row and keeps nothing."
+msgstr "ترتيب الملفات: الموردون ثم العملاء ثم الموظفون ثم السيارات (استيراد أرصدة السيارات الافتتاحية) ثم الأرصدة الافتتاحية. الفحص يجرب كل صف ولا يحفظ شيئًا."
 
 #. module: industry360_tasneem_migration
 #: model:ir.model.fields,help:industry360_tasneem_migration.field_stock_lot__i360_opening_receipt_date
@@ -207,11 +326,28 @@ msgid "Received"
 msgstr "تاريخ الاستلام"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__label
+msgid "Record"
+msgstr "السجل"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__res_id
+msgid "Res"
+msgstr "السجل"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__res_model
+msgid "Res Model"
+msgstr "نموذج السجل"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__result_message
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__result_message
 msgid "Result Message"
 msgstr "رسالة النتيجة"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__row_number
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__row_number
 msgid "Row"
 msgstr "الصف"
@@ -222,12 +358,14 @@ msgid "Rows"
 msgstr "الصفوف"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__state
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins__state
 msgid "State"
 msgstr "الحالة"
 
 #. module: industry360_tasneem_migration
 #. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "The file must be a UTF-8 CSV file."
 msgstr "يجب أن يكون الملف CSV بترميز UTF-8."
@@ -237,6 +375,11 @@ msgstr "يجب أن يكون الملف CSV بترميز UTF-8."
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "The file still has errors. Run the check and fix the rows first."
 msgstr "الملف ما زال به أخطاء. شغّل الفحص وصحح الصفوف أولاً."
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__error
+msgid "To Correct"
+msgstr "تحتاج تصحيحًا"
 
 #. module: industry360_tasneem_migration
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
@@ -267,9 +410,32 @@ msgid "Variant"
 msgstr "الفئة"
 
 #. module: industry360_tasneem_migration
+#: model:ir.model.fields.selection,name:industry360_tasneem_migration.selection__industry360_import_data__kind__vendors
+msgid "Vendors and Finance Companies"
+msgstr "الموردون وجهات التمويل"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data__kind
+msgid "What to Import"
+msgstr "البيانات المطلوب استيرادها"
+
+#. module: industry360_tasneem_migration
+#: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_data_line__wizard_id
 #: model:ir.model.fields,field_description:industry360_tasneem_migration.field_industry360_import_opening_vins_line__wizard_id
 msgid "Wizard"
 msgstr "المعالج"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "a receivable or payable needs its partner"
+msgstr "حساب الذمم يحتاج اسم الشريك"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "an employee with this ID number exists"
+msgstr "يوجد موظف بنفس رقم الهوية"
 
 #. module: industry360_tasneem_migration
 #. odoo-python
@@ -291,9 +457,21 @@ msgstr "الحالة التجارية يجب أن تكون available أو on_hol
 
 #. module: industry360_tasneem_migration
 #. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "debit and credit differ by %s"
+msgstr "المدين والدائن مختلفان بمقدار %s"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "duplicate VIN in the file (row %s)"
 msgstr "رقم هيكل مكرر في الملف (الصف %s)"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "empty: %s"
+msgstr "حقل فارغ: %s"
 
 #. module: industry360_tasneem_migration
 #. odoo-python
@@ -303,9 +481,45 @@ msgstr "صيغة رقم الهيكل غير صحيحة"
 
 #. module: industry360_tasneem_migration
 #. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "partner_type is vendor or finance_bank"
+msgstr "قيمة partner_type هي vendor أو finance_bank"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "the vehicle stock comes from Import Opening VINs, not from this file"
+msgstr "مخزون السيارات يأتي من استيراد أرصدة السيارات الافتتاحية وليس من هذا الملف"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "unknown account \"%s\""
+msgstr "حساب غير معروف \"%s\""
+
+#. module: industry360_tasneem_migration
+#. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "unknown branch"
 msgstr "فرع غير معروف"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "unknown branch \"%s\""
+msgstr "فرع غير معروف \"%s\""
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "unknown department \"%s\""
+msgstr "قسم غير معروف \"%s\""
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "unknown language \"%s\""
+msgstr "لغة غير معروفة \"%s\""
 
 #. module: industry360_tasneem_migration
 #. odoo-python
@@ -315,6 +529,24 @@ msgstr "موقع غير معروف"
 
 #. module: industry360_tasneem_migration
 #. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "unknown manager \"%s\": write the manager first"
+msgstr "مدير غير معروف \"%s\": اكتب المدير أولًا"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "unknown partner \"%s\": import the partners first"
+msgstr "شريك غير معروف \"%s\": استورد الشركاء أولًا"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
 #: code:addons/industry360_tasneem_migration/wizard/import_opening_vins.py:0
 msgid "unknown variant"
 msgstr "فئة غير معروفة"
+
+#. module: industry360_tasneem_migration
+#. odoo-python
+#: code:addons/industry360_tasneem_migration/wizard/import_data.py:0
+msgid "write a debit or a credit"
+msgstr "اكتب مبلغًا مدينًا أو دائنًا"

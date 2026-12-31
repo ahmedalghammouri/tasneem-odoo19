@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 01:42+0000\n"
-"PO-Revision-Date: 2026-12-31 01:42+0000\n"
+"POT-Creation-Date: 2026-12-31 02:01+0000\n"
+"PO-Revision-Date: 2026-12-31 02:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -214,7 +214,7 @@ msgstr ""
 #. module: industry360_tasneem_setup
 #: model:account.fiscal.position,name:industry360_tasneem_setup.fiscal_position_inter_branch_ahs
 #: model:account.fiscal.position,name:industry360_tasneem_setup.fiscal_position_inter_branch_khb
-msgid "Inter-Branch (no VAT - PENDING ACCOUNTANT)"
+msgid "Inter-Branch (outside the scope of VAT)"
 msgstr ""
 
 #. module: industry360_tasneem_setup
@@ -240,14 +240,6 @@ msgstr ""
 #. module: industry360_tasneem_setup
 #: model:account.journal,name:industry360_tasneem_setup.journal_inter_branch_sales_khb
 msgid "Inter-Branch Sales (KHB)"
-msgstr ""
-
-#. module: industry360_tasneem_setup
-#: model_terms:account.fiscal.position,note:industry360_tasneem_setup.fiscal_position_inter_branch_ahs
-#: model_terms:account.fiscal.position,note:industry360_tasneem_setup.fiscal_position_inter_branch_khb
-msgid ""
-"Inter-branch transfer at cost. VAT treatment pending approval by the "
-"accountant."
 msgstr ""
 
 #. module: industry360_tasneem_setup
@@ -377,8 +369,8 @@ msgstr ""
 #. module: industry360_tasneem_setup
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_setup.view_branch_transfer_wizard_form
 msgid ""
-"The vehicle is sold to the other branch at its current cost (no VAT, pending the\n"
-"                    accountant) and stays in transit until the receiving branch validates its receipt."
+"The vehicle is sold to the other branch at its current cost (outside the scope of VAT: one\n"
+"                    taxable person) and stays in transit until the receiving branch validates its receipt."
 msgstr ""
 
 #. module: industry360_tasneem_setup
@@ -394,6 +386,14 @@ msgstr ""
 #. module: industry360_tasneem_setup
 #: model:ir.model,name:industry360_tasneem_setup.model_industry360_branch_transfer_wizard
 msgid "Transfer a Vehicle to Another Branch"
+msgstr ""
+
+#. module: industry360_tasneem_setup
+#: model_terms:account.fiscal.position,note:industry360_tasneem_setup.fiscal_position_inter_branch_ahs
+#: model_terms:account.fiscal.position,note:industry360_tasneem_setup.fiscal_position_inter_branch_khb
+msgid ""
+"Transfer at cost between branches of the same taxable person (one VAT "
+"registration): not a supply for VAT."
 msgstr ""
 
 #. module: industry360_tasneem_setup

@@ -14,6 +14,15 @@ published Saudi rules). Every value stays editable.
 - New `industry360_hr_controls`: employee documents with expiry alerts, approved vacancies before hiring, attendance
   corrections and CSV import, monthly payroll inputs with exceptions, annual leave accrual (21 then 30 days), offboarding
   with clearance and an end-of-service award by articles 80 to 88.
+- New `industry360_tasneem_standards`: the adopted standard values, applied once and never over a user's change
+  (docs/STANDARD_VALUES.md), and 11 job roles (docs/ROLE_MATRIX.md). Longest leave per type by the labour law.
+- Payroll: payslips need the closed monthly inputs and are validated by a second person. Overtime (article 107), absence,
+  adjustments, commission, the approved award and unused leave are lines of the payslip. GOSI ceiling of 45,000 SAR and
+  the rates of the new system; the company share now posts to the right side. Payroll variance between months.
+- Month close: 17 tasks with live figures, a note on every exception, review by a second person, reopening with a reason.
+- Import Opening Data: customers, vendors, employees and opening balances, with a check that keeps nothing.
+- Used cars: VAT on the full price is the default; the profit margin method needs a registration with ZATCA.
+- Acceptance scripts rewritten for the 11 areas of the Blueprint.
 - D-04 The final invoice of a financed deal goes to the customer or the finance provider, as the approval says.
 - D-19 One offer per deal; a second one needs the General Manager. A discount is settled before the quotation is sent.
 - T-206 A quotation signed online is filed as the signed sales agreement on the deal.

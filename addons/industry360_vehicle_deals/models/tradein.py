@@ -210,7 +210,7 @@ class VehicleTradein(models.Model):
         return True
 
     # ------------------------------------------------------------------
-    # Intake into used stock (FR-07 accounting pending the accountant)
+    # Intake into used stock (the bill is prepared in draft)
     # ------------------------------------------------------------------
     def _i360_used_product(self):
         """A serial-tracked used-vehicle variant in the Used Vehicles category, one per make,
@@ -277,7 +277,7 @@ class VehicleTradein(models.Model):
             bill = self.env['account.move'].sudo().with_company(company).create({
                 'move_type': 'in_invoice', 'partner_id': tradein.partner_id.id, 'company_id': company.id,
                 'ref': tradein.name, 'invoice_origin': tradein.sale_order_id.name or tradein.name,
-                'narration': _('Trade-in allowance. Accounting and used-car VAT pending the accountant (FR-07).'),
+                'narration': _('Trade-in allowance: no input VAT on a car bought from an individual.'),
                 'invoice_line_ids': [(0, 0, {
                     'name': _('Trade-in %(name)s: %(make)s %(model)s, VIN %(vin)s', name=tradein.name,
                               make=tradein.make, model=tradein.model, vin=tradein.vin),
@@ -286,7 +286,7 @@ class VehicleTradein(models.Model):
             })
             tradein._i360_set({'state': 'received', 'lot_id': lot.id, 'picking_id': picking.id, 'bill_id': bill.id})
             tradein.message_post(body=_(
-                'Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared (not posted, FR-07).',
+                'Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared (not posted).',
                 location=location.display_name, value=tradein.currency_id.format(tradein.approved_value),
                 bill=bill.display_name))
         return True

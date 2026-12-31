@@ -255,8 +255,8 @@ DEALS = {
     "Paid": "مدفوع",
     "Pending Tasneem: with 0 every discount needs a Vehicle Manager. Above the Vehicle Manager limit a General Manager approves (0 = no upper limit).":
         "بانتظار تسنيم: مع القيمة 0 يحتاج كل خصم إلى مدير السيارات. فوق حد مدير السيارات يعتمد المدير العام (0 = بلا حد أعلى).",
-    "Pending the accountant (FR-07): trade-in accounting and used-car VAT. Until it is set, deals selling a used car show a warning.":
-        "بانتظار المحاسب (FR-07): محاسبة الاستبدال وضريبة السيارات المستعملة. حتى يُحدَّد ذلك تظهر صفقات بيع السيارات المستعملة بتنبيه.",
+    "VAT on used cars: 15% of the full price, unless the company is registered with ZATCA for the profit margin method. Until this is confirmed, deals selling a used car show a reminder.":
+        "ضريبة السيارات المستعملة: 15% على كامل السعر، ما لم تكن الشركة مسجلة لدى الهيئة لطريقة هامش الربح. وحتى التأكيد يظهر تذكير في صفقات بيع المستعمل.",
     "Plate Number": "رقم اللوحة",
     "Plate number": "رقم اللوحة",
     "Please give a reason.": "يرجى ذكر السبب.",
@@ -269,8 +269,8 @@ DEALS = {
     "Product Category": "فئة المنتج",
     "Quotation": "عرض سعر",
     "Receive into Used Stock": "استلام في مخزون المستعمل",
-    "Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared (not posted, FR-07).":
-        "استُلمت في %(location)s بقيمة %(value)s؛ أُعدّت فاتورة مورد مسودة %(bill)s (غير مرحّلة، FR-07).",
+    "Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared (not posted).":
+        "استُلمت في %(location)s بقيمة %(value)s؛ أُعدّت فاتورة مورد مسودة %(bill)s (غير مرحّلة).",
     "Record the customer's car, evaluate it with the condition checklist and get the value approved.":
         "سجّل سيارة العميل وقيّمها بقائمة فحص الحالة واحصل على اعتماد القيمة.",
     "Registration and Insurance": "التسجيل والتأمين",
@@ -295,8 +295,8 @@ DEALS = {
     "Salesperson Discount Limit (%)": "حد خصم مندوب المبيعات (%)",
     "Salesperson Discount Limit (SR)": "حد خصم مندوب المبيعات (ريال)",
     "Sells a Used Car": "تبيع سيارة مستعملة",
-    "Set by the accountant once the trade-in accounting and used-car VAT treatment (FR-07) is decided. Until then deals selling a used car show a warning.":
-        "يحدده المحاسب بعد تقرير محاسبة الاستبدال وضريبة السيارات المستعملة (FR-07). حتى ذلك تظهر صفقات بيع السيارات المستعملة بتنبيه.",
+    "Confirms how VAT is charged on used cars. Until then deals selling a used car show a reminder.":
+        "يؤكد طريقة احتساب الضريبة على السيارات المستعملة. وحتى ذلك يظهر تذكير في صفقات بيع المستعمل.",
     "Settlement": "السداد",
     "Signed sales agreement": "اتفاقية البيع الموقعة",
     "Sold on vehicle deals as fitted or loose, paid or complimentary. Set automatically for products in the Accessories category.":
@@ -334,10 +334,10 @@ DEALS = {
     "Trade-in General Manager Threshold": "حد اعتماد المدير العام للاستبدال",
     "Trade-in Offer Validity (days)": "صلاحية عرض الاستبدال (أيام)",
     "Trade-in Vehicle": "سيارة الاستبدال",
-    "Trade-in accounting and used-car VAT are pending the accountant (FR-07): the vendor bill stays in draft.":
-        "محاسبة الاستبدال وضريبة السيارات المستعملة بانتظار المحاسب (FR-07): تبقى فاتورة المورد مسودة.",
-    "Trade-in allowance. Accounting and used-car VAT pending the accountant (FR-07).":
-        "قيمة الاستبدال. المحاسبة وضريبة السيارات المستعملة بانتظار المحاسب (FR-07).",
+    "The vendor bill of the trade-in stays in draft until an accountant posts it: no VAT is deducted on a car bought from an individual.":
+        "تبقى فاتورة مورد الاستبدال مسودة حتى يرحّلها محاسب: لا تُخصم ضريبة على سيارة مشتراة من فرد.",
+    "Trade-in allowance: no input VAT on a car bought from an individual.":
+        "قيمة الاستبدال: لا ضريبة مدخلات على سيارة مشتراة من فرد.",
     "Trade-in vehicles appear here once they are received.": "تظهر سيارات الاستبدال هنا بعد استلامها.",
     "Trade-in vehicles are received into this location.": "تُستلم سيارات الاستبدال في هذا الموقع.",
     "Trade-ins": "سيارات الاستبدال",
@@ -355,8 +355,10 @@ DEALS = {
     "Used Cars Location": "موقع السيارات المستعملة",
     "Used Vehicle": "سيارة مستعملة",
     "Used Vehicle (VIN)": "السيارة المستعملة (رقم الهيكل)",
-    "Used car tax treatment pending the accountant (FR-07).": "المعالجة الضريبية للسيارة المستعملة بانتظار المحاسب (FR-07).",
-    "Used-car Tax Treatment Confirmed (FR-07)": "تأكيد المعالجة الضريبية للسيارات المستعملة (FR-07)",
+    "VAT on a used car is 15% of the full price. The profit margin method needs the vehicle to qualify and the company to be registered for it with ZATCA.":
+        "الضريبة على السيارة المستعملة 15% من كامل السعر. طريقة هامش الربح تتطلب أن تكون السيارة مؤهلة والشركة مسجلة لها لدى الهيئة.",
+    "Used-car Tax Treatment Confirmed":
+        "تأكيد المعالجة الضريبية للسيارات المستعملة",
     "Vehicle Accessory": "إكسسوار سيارة",
     "Vehicle Manager Discount Limit (%)": "حد خصم مدير السيارات (%)",
     "Vehicle Manager Discount Limit (SR)": "حد خصم مدير السيارات (ريال)",

@@ -64,9 +64,8 @@ class ResCompany(models.Model):
         help='Trade-ins valued above this amount also need a General Manager. 0 = no second level.')
     i360_tradein_validity_days = fields.Integer(string='Trade-in Offer Validity (days)', default=7)
     i360_fr07_confirmed = fields.Boolean(
-        string='Used-car Tax Treatment Confirmed (FR-07)',
-        help='Set by the accountant once the trade-in accounting and used-car VAT treatment (FR-07) '
-             'is decided. Until then deals selling a used car show a warning.')
+        string='Used-car Tax Treatment Confirmed',
+        help='Confirms how VAT is charged on used cars. Until then deals selling a used car show a reminder.')
 
     @api.constrains('i360_disc_sales_pct', 'i360_disc_manager_pct', 'i360_disc_sales_amount',
                     'i360_disc_manager_amount', 'i360_tradein_gm_threshold', 'i360_tradein_validity_days')

@@ -937,3 +937,385 @@ msgstr "أرقام هياكل مستلمة دون تكاليف إضافية"
 #: code:addons/industry360_finance_hr/models/month_close.py:0
 msgid "unreconciled bank lines"
 msgstr "سطور بنك غير مسوّاة"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_industry360_month_reopen_wizard
+msgid "Reopen a Closed Month"
+msgstr "إعادة فتح شهر مغلق"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_hr_employee__i360_gosi_new_system
+msgid "A Saudi registered in GOSI for the first time on or after 3 July 2024: the pension contribution rises every July until 2028."
+msgstr "سعودي سُجل في التأمينات الاجتماعية لأول مرة في 3 يوليو 2024 أو بعده: يرتفع اشتراك المعاش كل يوليو حتى 2028."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_hr_employee__i360_gosi_new_system
+msgid "New GOSI System"
+msgstr "نظام التأمينات الجديد"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_hr_payslip__i360_computed_by_id
+msgid "Computed by"
+msgstr "احتسبها"
+
+#. module: industry360_finance_hr
+#: model:ir.model,name:industry360_finance_hr.model_industry360_payroll_variance
+msgid "Payroll Variance between Months"
+msgstr "فروق الرواتب بين الشهور"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__employee_id
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__payslip_id
+msgid "Payslip"
+msgstr "قسيمة الراتب"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__date_to
+msgid "Period End"
+msgstr "نهاية الفترة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__gross
+msgid "Gross"
+msgstr "الإجمالي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__previous_gross
+msgid "Gross, Previous Month"
+msgstr "الإجمالي للشهر السابق"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__net
+msgid "Net"
+msgstr "الصافي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__previous_net
+msgid "Net, Previous Month"
+msgstr "الصافي للشهر السابق"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__difference
+msgid "Net Difference"
+msgstr "فرق الصافي"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__kind
+msgid "Change"
+msgstr "التغيير"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_payroll_variance__kind__new
+msgid "First Payslip"
+msgstr "أول قسيمة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_payroll_variance__kind__up
+msgid "Higher"
+msgstr "أعلى"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_payroll_variance__kind__down
+msgid "Lower"
+msgstr "أقل"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_payroll_variance__kind__same
+msgid "Same"
+msgstr "بلا تغيير"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/payroll.py:0
+msgid "Validated payslips already use these inputs. Record the difference as an adjustment in the next month."
+msgstr "استخدمت قسائم معتمدة هذه المدخلات بالفعل. سجّل الفرق كتسوية في الشهر التالي."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/payroll.py:0
+msgid "%(employee)s is not on closed payroll inputs of %(month)s. Close the inputs first."
+msgstr "%(employee)s غير موجود في مدخلات رواتب مغلقة لشهر %(month)s. أغلق المدخلات أولًا."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/payroll.py:0
+msgid "%s leaves in this period: approve the final settlement first."
+msgstr "تنتهي خدمة %s في هذه الفترة: اعتمد التسوية النهائية أولًا."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/payroll.py:0
+msgid "The payslips are validated by a second person, not by the one who computed them."
+msgstr "يعتمد القسائم شخص ثانٍ غير الذي احتسبها."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/company_use.py:0
+msgid "The asset model for company-use vehicles is not set for %s. Ask the accountant to set it in Settings."
+msgstr "لم يُحدد نموذج أصل سيارات استخدام الشركة لفرع %s. يحدده المحاسب من الإعدادات."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_payroll_inputs_required
+msgid "A payslip is computed only after the payroll inputs of its month are closed."
+msgstr "لا تُحتسب القسيمة إلا بعد إغلاق مدخلات رواتب شهرها."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_payroll_inputs_required
+msgid "Payslips Need Closed Inputs"
+msgstr "القسائم تتطلب مدخلات مغلقة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_payroll_second_person
+msgid "Whoever computed a payslip does not validate it."
+msgstr "من احتسب القسيمة لا يعتمدها."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_payroll_second_person
+msgid "Payslips Need a Second Person"
+msgstr "القسائم تتطلب شخصًا ثانيًا"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_company_use_asset_model_id
+msgid "Asset model of the vehicles moved to company use. While empty, \"Move to Company Use\" is refused."
+msgstr "نموذج أصل السيارات المحولة لاستخدام الشركة. إذا كان فارغًا يُرفض «نقل لاستخدام الشركة»."
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_month_close__state__review
+msgid "In Review"
+msgstr "قيد المراجعة"
+
+#. module: industry360_finance_hr
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close__prepared_by_id
+msgid "Prepared by"
+msgstr "أعده"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "payslips not validated"
+msgstr "قسائم رواتب غير معتمدة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "landed costs without a vendor bill"
+msgstr "تكاليف إضافية بلا فاتورة مورد"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "depreciation entries not posted"
+msgstr "قيود إهلاك غير مرحّلة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "overdue customer invoices"
+msgstr "فواتير عملاء متأخرة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "vehicles sold without a cost or at a loss"
+msgstr "سيارات بيعت بلا تكلفة أو بخسارة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "e-invoices waiting or rejected"
+msgstr "فواتير إلكترونية بانتظار الإرسال أو مرفوضة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "draft entries"
+msgstr "قيود مسودة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Landed costs without a vendor bill accrued"
+msgstr "إثبات استحقاق التكاليف الإضافية التي لم تصل فواتيرها"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Accruals and prepaid expenses posted"
+msgstr "ترحيل المستحقات والمصروفات المدفوعة مقدمًا"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Depreciation posted, company-use vehicles included"
+msgstr "ترحيل الإهلاك شاملًا سيارات استخدام الشركة"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Customer and supplier ageing reviewed"
+msgstr "مراجعة أعمار ديون العملاء والموردين"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Cost of sales and gross margin by VIN reviewed"
+msgstr "مراجعة تكلفة المبيعات ومجمل الربح لكل رقم هيكل"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "E-invoices sent and rejected ones corrected"
+msgstr "إرسال الفواتير الإلكترونية وتصحيح المرفوض منها"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Draft entries of the month posted or cancelled"
+msgstr "ترحيل قيود الشهر المسودة أو إلغاؤها"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Trial balance, profit and loss and balance sheet reviewed"
+msgstr "مراجعة ميزان المراجعة وقائمة الدخل والمركز المالي"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Use the buttons."
+msgstr "استخدم الأزرار."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Only the finance manager can reopen a month."
+msgstr "لا يعيد فتح الشهر إلا المدير المالي."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "%s is not closed."
+msgstr "%s غير مغلق."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Reopen the Month"
+msgstr "إعادة فتح الشهر"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "A later month is closed: reopen that one first."
+msgstr "يوجد شهر لاحق مغلق: أعد فتحه أولًا."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Month reopened by %(user)s: %(reason)s"
+msgstr "أعاد %(user)s فتح الشهر: %(reason)s"
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "The checklist is in review or closed."
+msgstr "القائمة قيد المراجعة أو مغلقة."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "%s is not open."
+msgstr "%s ليس مفتوحًا."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Send the checklist to review first."
+msgstr "أرسل القائمة للمراجعة أولًا."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "The month is closed by a second person, not by the one who prepared it."
+msgstr "يغلق الشهر شخص ثانٍ غير الذي أعده."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "%(task)s: %(count)s %(label)s. Correct them, or explain them in the note."
+msgstr "%(task)s: %(count)s %(label)s. صححها أو اشرحها في الملاحظة."
+
+#. module: industry360_finance_hr
+#. odoo-python
+#: code:addons/industry360_finance_hr/models/month_close.py:0
+msgid "Month-end close"
+msgstr "إقفال نهاية الشهر"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
+msgid "The lock date goes back to the end of the month before. The reason is kept in the period lock log."
+msgstr "يعود تاريخ القفل إلى نهاية الشهر السابق، ويُحفظ السبب في سجل قفل الفترات."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
+msgid "Changed"
+msgstr "المتغيرة"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
+msgid "The asset model for vehicles moved to company use: straight line over five years by default."
+msgstr "نموذج أصل السيارات المحولة لاستخدام الشركة: قسط ثابت على خمس سنوات افتراضيًا."
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Send to Review"
+msgstr "إرسال للمراجعة"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "Back to Tasks"
+msgstr "العودة إلى المهام"
+
+#. module: industry360_finance_hr
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
+msgid "A second person reviews the checklist and closes the month."
+msgstr "يراجع شخص ثانٍ القائمة ثم يغلق الشهر."
+
+#. module: industry360_finance_hr
+#: model:ir.ui.menu,name:industry360_finance_hr.menu_payroll_variance
+msgid "Payroll Variance"
+msgstr "فروق الرواتب"
+
+#. module: industry360_finance_hr
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360ot
+msgid "Approved Overtime"
+msgstr "عمل إضافي معتمد"
+
+#. module: industry360_finance_hr
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360adj
+msgid "Adjustment of an Earlier Month"
+msgstr "تسوية شهر سابق"
+
+#. module: industry360_finance_hr
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360leave
+msgid "Unused Annual Leave"
+msgstr "رصيد الإجازة السنوية غير المستخدم"
+
+#. module: industry360_finance_hr
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360set
+msgid "Other Settlement Items"
+msgstr "بنود تسوية أخرى"
+
+#. module: industry360_finance_hr
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360abs
+msgid "Absence and Lateness"
+msgstr "الغياب والتأخير"

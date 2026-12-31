@@ -16,7 +16,7 @@ Native-first: a deal is a sale.order with a vehicle line, a vehicle is a stock.l
 - Document and handover checklists (HND-01, HND-02, FNC-02, PDI-01) and handover dealer fields.
 - Final Blueprint controls: quotation versions, one open quotation per customer and vehicle, locked price
   after confirmation, cancellation and return requests with approval, price lists, coupons and promotions.
-- Trade-ins and used cars (accounting FR-07 pending the accountant).
+- Trade-ins and used cars.
 - FNC-03: financing matched to the invoice; financed amount on the bank pro forma.
 """,
     'category': 'Inventory/Vehicles',

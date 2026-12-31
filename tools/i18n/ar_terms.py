@@ -212,3 +212,5 @@ from ar_terms_dashboards import DASHBOARDS  # noqa: E402
 AR.update({k: v for k, v in DASHBOARDS.items() if k not in AR})
 from ar_terms_hr_finance import HR_FINANCE  # noqa: E402
 AR.update({k: v for k, v in HR_FINANCE.items() if k not in AR})
+from ar_terms_standards import STANDARDS  # noqa: E402
+AR.update({k: v for k, v in STANDARDS.items() if k not in AR})

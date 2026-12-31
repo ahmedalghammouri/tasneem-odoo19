@@ -12,7 +12,7 @@ SETUP = 'industry360_tasneem_setup.'
 # In the order they are applied. A step that returns False (for example before the chart of accounts is loaded) is
 # tried again at the next update.
 STEPS = ('finance_approvals', 'discount_limits', 'purchase_limit', 'deposits', 'bank_rules', 'online_signature',
-         'lead_sources', 'expense_accounts', 'overtime', 'working_hours', 'labels', 'leave_types')
+         'lead_sources', 'expense_accounts', 'overtime', 'working_hours', 'labels', 'leave_types', 'used_cars')
 # (first weekday, hours) of the working day; Friday is the weekly rest (Saudi labour law, articles 98 and 104).
 SHIFTS = ((9.0, 13.0, 'morning'), (14.0, 18.0, 'afternoon'))
 SHOWROOM_DAYS = ('5', '6', '0', '1', '2', '3')  # Saturday to Thursday: 48 hours a week
@@ -153,6 +153,10 @@ class ResCompany(models.Model):
             Command.create({'name': '%s %s' % (names[day], period), 'dayofweek': day, 'hour_from': start,
                             'hour_to': stop, 'day_period': period})
             for day in days for start, stop, period in SHIFTS]
+
+    def _i360_std_used_cars(self):
+        """FR-07: 15% on the full price. The profit margin method needs a registration with ZATCA."""
+        self.write({'i360_fr07_confirmed': True})
 
     def _i360_std_leave_types(self):
         """Odoo's Saudi leave types: no allocation, the manager then HR, a document, and the longest leave by law."""

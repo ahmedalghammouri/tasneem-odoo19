@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 01:42+0000\n"
-"PO-Revision-Date: 2026-12-31 01:42+0000\n"
+"POT-Creation-Date: 2026-12-31 02:01+0000\n"
+"PO-Revision-Date: 2026-12-31 02:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -2136,10 +2136,8 @@ msgstr "الدفع"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
-msgid ""
-"Pending the accountant (FR-07): trade-in accounting and used-car VAT. Until "
-"it is set, deals selling a used car show a warning."
-msgstr "بانتظار المحاسب (FR-07): محاسبة الاستبدال وضريبة السيارات المستعملة. حتى يُحدَّد ذلك تظهر صفقات بيع السيارات المستعملة بتنبيه."
+msgid "VAT on used cars: 15% of the full price, unless the company is registered with ZATCA for the profit margin method. Until this is confirmed, deals selling a used car show a reminder."
+msgstr "ضريبة السيارات المستعملة: 15% على كامل السعر، ما لم تكن الشركة مسجلة لدى الهيئة لطريقة هامش الربح. وحتى التأكيد يظهر تذكير في صفقات بيع المستعمل."
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__attachment_ids
@@ -2308,10 +2306,8 @@ msgstr "مستلمة"
 #. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
-msgid ""
-"Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared"
-" (not posted, FR-07)."
-msgstr "استُلمت في %(location)s بقيمة %(value)s؛ أُعدّت فاتورة مورد مسودة %(bill)s (غير مرحّلة، FR-07)."
+msgid "Received into %(location)s at %(value)s; draft vendor bill %(bill)s prepared (not posted)."
+msgstr "استُلمت في %(location)s بقيمة %(value)s؛ أُعدّت فاتورة مورد مسودة %(bill)s (غير مرحّلة)."
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vehicle_tradeins
@@ -2644,11 +2640,8 @@ msgstr "سجل الصيانة والمستندات"
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_fr07_confirmed
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_fr07_confirmed
-msgid ""
-"Set by the accountant once the trade-in accounting and used-car VAT "
-"treatment (FR-07) is decided. Until then deals selling a used car show a "
-"warning."
-msgstr "يحدده المحاسب بعد تقرير محاسبة الاستبدال وضريبة السيارات المستعملة (FR-07). حتى ذلك تظهر صفقات بيع السيارات المستعملة بتنبيه."
+msgid "Confirms how VAT is charged on used cars. Until then deals selling a used car show a reminder."
+msgstr "يؤكد طريقة احتساب الضريبة على السيارات المستعملة. وحتى ذلك يظهر تذكير في صفقات بيع المستعمل."
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form_controls
@@ -2936,18 +2929,14 @@ msgstr "سيارة الاستبدال"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_form
-msgid ""
-"Trade-in accounting and used-car VAT are pending the accountant (FR-07): the"
-" vendor bill stays in draft."
-msgstr "محاسبة الاستبدال وضريبة السيارات المستعملة بانتظار المحاسب (FR-07): تبقى فاتورة المورد مسودة."
+msgid "The vendor bill of the trade-in stays in draft until an accountant posts it: no VAT is deducted on a car bought from an individual."
+msgstr "تبقى فاتورة مورد الاستبدال مسودة حتى يرحّلها محاسب: لا تُخصم ضريبة على سيارة مشتراة من فرد."
 
 #. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
-msgid ""
-"Trade-in allowance. Accounting and used-car VAT pending the accountant "
-"(FR-07)."
-msgstr "قيمة الاستبدال. المحاسبة وضريبة السيارات المستعملة بانتظار المحاسب (FR-07)."
+msgid "Trade-in allowance: no input VAT on a car bought from an individual."
+msgstr "قيمة الاستبدال: لا ضريبة مدخلات على سيارة مشتراة من فرد."
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_deals.action_vm_used_cars
@@ -3117,14 +3106,14 @@ msgstr "السيارة المستعملة %s ليس لها سعر بيع بعد.
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
-msgid "Used car tax treatment pending the accountant (FR-07)."
-msgstr "المعالجة الضريبية للسيارة المستعملة بانتظار المحاسب (FR-07)."
+msgid "VAT on a used car is 15% of the full price. The profit margin method needs the vehicle to qualify and the company to be registered for it with ZATCA."
+msgstr "الضريبة على السيارة المستعملة 15% من كامل السعر. طريقة هامش الربح تتطلب أن تكون السيارة مؤهلة والشركة مسجلة لها لدى الهيئة."
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_fr07_confirmed
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_fr07_confirmed
-msgid "Used-car Tax Treatment Confirmed (FR-07)"
-msgstr "تأكيد المعالجة الضريبية للسيارات المستعملة (FR-07)"
+msgid "Used-car Tax Treatment Confirmed"
+msgstr "تأكيد المعالجة الضريبية للسيارات المستعملة"
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form

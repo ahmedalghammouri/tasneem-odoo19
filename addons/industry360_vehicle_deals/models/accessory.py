@@ -35,7 +35,7 @@ class ProductCategory(models.Model):
     def _i360_deals_copy_vehicle_costing(self):
         """Used Vehicles follow the costing of the new-vehicle category already set up (no new
         accounting choice); without one, average cost so a trade-in is valued at its approved value.
-        The accounting of trade-ins and used-car VAT is FR-07, pending the accountant."""
+        Used-car VAT: docs/FINANCE_REVIEW.md, FR-07."""
         used = self.env.ref('industry360_vehicle_deals.product_category_used_vehicles', raise_if_not_found=False)
         if not used:
             return True
