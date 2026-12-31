@@ -214,3 +214,7 @@ from ar_terms_hr_finance import HR_FINANCE  # noqa: E402
 AR.update({k: v for k, v in HR_FINANCE.items() if k not in AR})
 from ar_terms_standards import STANDARDS  # noqa: E402
 AR.update({k: v for k, v in STANDARDS.items() if k not in AR})
+
+# The same English word has another meaning in these modules.
+OVERRIDES['industry360_hr_controls'] = {"Settlement": "التسوية"}
+OVERRIDES['industry360_tasneem_migration'] = {"Check": "فحص"}

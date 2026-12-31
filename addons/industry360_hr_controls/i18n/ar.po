@@ -1736,7 +1736,7 @@ msgstr "بداية الخدمة"
 #: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
 #: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
 msgid "Settlement"
-msgstr "السداد"
+msgstr "التسوية"
 
 #. module: industry360_hr_controls
 #: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__review

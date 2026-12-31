@@ -42,7 +42,7 @@ msgstr "ملف CSV"
 #. module: industry360_tasneem_migration
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_data_form
 msgid "Check"
-msgstr "البند"
+msgstr "فحص"
 
 #. module: industry360_tasneem_migration
 #: model_terms:ir.ui.view,arch_db:industry360_tasneem_migration.view_import_opening_vins_form
