@@ -62,8 +62,8 @@ class StockLot(models.Model):
             company = lot.i360_vm_company_id
             model = company.sudo().i360_company_use_asset_model_id
             if not model:
-                raise UserError(_('The asset model for company-use vehicles is not set for %s (pending the '
-                                  'accountant, FIN-08). Ask the accountant to set it in Settings.', company.name))
+                raise UserError(_('The asset model for company-use vehicles is not set for %s. '
+                                  'Ask the accountant to set it in Settings.', company.name))
             cost = lot.with_company(company).sudo().total_value
             picking, warehouse, company = lot._i360_fin_move(
                 lot.i360_vm_warehouse_id.i360_company_use_location_id, _('Company use %s', lot.name))

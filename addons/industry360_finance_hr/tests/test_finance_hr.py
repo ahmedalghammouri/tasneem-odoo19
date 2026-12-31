@@ -142,7 +142,7 @@ class TestFinanceHr(Industry360DealCase):
         self.env['industry360.month.close'].search([('company_id', '=', self.company.id)]).unlink()
         close = self.env['industry360.month.close'].with_user(self.accountant).create(
             {'company_id': self.company.id, 'date_from': fields.Date.today()})
-        self.assertEqual(len(close.task_ids), 9)
+        self.assertEqual(len(close.task_ids), 17)
         self.env['res.lang']._activate_lang('ar_001')
         close_ar = self.env['industry360.month.close'].create(
             {'company_id': self.company.id, 'date_from': fields.Date.today().replace(day=1) - relativedelta(months=2)})
@@ -160,12 +160,61 @@ class TestFinanceHr(Industry360DealCase):
             close.with_user(self.accountant).action_close_month()
         with self.assertRaises(UserError):
             close.with_user(self.finance_manager).action_close_month()
+        with self.assertRaises(UserError):
+            landed.with_user(self.accountant).action_done()  # a figure that is not zero is explained first
+        close.task_ids.filtered('required').with_user(self.accountant).write({'note': 'Synthetic: explained'})
         close.task_ids.filtered('required').with_user(self.accountant).action_done()
         with self.assertRaises(UserError):
             close.task_ids[:1].write({'done': False})
+        with self.assertRaises(UserError):
+            close.with_user(self.finance_manager).action_close_month()  # not before the review
+        close.with_user(self.finance_manager).action_send_to_review()
+        with self.assertRaises(UserError):
+            close.with_user(self.finance_manager).action_close_month()  # the preparer does not close
+        close.with_user(self.finance_manager).action_back_to_open()
+        close.with_user(self.accountant).action_send_to_review()
         close.with_user(self.finance_manager).action_close_month()
         self.assertEqual(close.state, 'closed')
         self.assertEqual(self.company.fiscalyear_lock_date, close.date_to)
+
+    def test_fh_07_reopen_month(self):
+        """FIN-04: only the finance manager reopens, with a reason; the lock date goes back and is logged."""
+        Close = self.env['industry360.month.close']
+        Close.search([('company_id', '=', self.company.id)]).unlink()
+        self.company.with_context(i360_lock_reason='Synthetic').fiscalyear_lock_date = False
+        close = Close.with_user(self.accountant).create({'company_id': self.company.id, 'date_from': '2020-02-01'})
+        required = close.task_ids.filtered('required')
+        required.write({'note': 'Synthetic: explained'})
+        required.action_done()
+        close.action_send_to_review()
+        close.with_user(self.finance_manager).action_close_month()
+        with self.assertRaises(AccessError):
+            close.action_reopen_month('Synthetic')
+        manager = close.with_user(self.finance_manager)
+        self.assertEqual(manager.action_reopen_month()['res_model'], 'industry360.month.reopen.wizard')
+        manager.action_reopen_month('Synthetic: late bill')
+        self.assertEqual(close.state, 'open')
+        self.assertEqual(self.company.fiscalyear_lock_date, fields.Date.to_date('2020-01-31'))
+        log = self.env['industry360.period.lock.log'].search([('company_id', '=', self.company.id)], limit=1, order='id desc')
+        self.assertEqual((log.action, log.reason), ('reopen', 'Synthetic: late bill'))
+
+    def test_fh_08_prepayment_needs_a_second_person(self):
+        """With the standard on, a supplier prepayment is posted only after the approval of another person."""
+        self.company.i360_payment_approval = True
+        po = self._po(qty=1)
+        payment = self.env['account.payment'].browse(
+            po.with_user(self.buyer).action_i360_register_prepayment()['res_id'])
+        payment.amount = 1000.0
+        with self.assertRaises(UserError):
+            payment.with_user(self.accountant).action_post()
+        self.assertEqual(payment.state, 'draft')
+
+    def test_fh_09_standard_asset_model(self):
+        self.company.i360_company_use_asset_model_id = False
+        if self.company.chart_template == 'sa':
+            self.company._i360_std_company_use_asset()
+            model = self.company.i360_company_use_asset_model_id
+            self.assertEqual((model.method, model.method_number, model.method_period), ('linear', 5, '12'))
 
     # -- HR-02 / HR-06 -------------------------------------------------------------------------
     def test_fh_05_recruitment_appraisal(self):

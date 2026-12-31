@@ -1,8 +1,8 @@
 from datetime import date
 
 from odoo import fields
-from odoo.exceptions import ValidationError
-from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import AccessError, ValidationError
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 from ..models.standards import LEAD_SOURCES, PARAM, STEPS
 
@@ -20,7 +20,7 @@ class TestStandards(TransactionCase):
 
     def test_std_01_all_steps(self):
         applied = self.env['ir.config_parameter'].sudo().get_param(PARAM).split(',')
-        self.assertEqual(set(applied), set(STEPS))
+        self.assertFalse(set(STEPS) - set(applied))
 
     def test_std_02_values_from_scratch(self):
         """Every step gives its value on companies where nothing is set."""
@@ -93,3 +93,33 @@ class TestStandards(TransactionCase):
         self.assertTrue(re.search(rules['400051'], 'SARIE transfer 12'))
         self.assertTrue(re.search(rules['400058'], 'MADA POS commission 05/12'))
         self.assertFalse(re.search(rules['400058'], 'Customer transfer Visa'))
+
+    def test_std_08_roles(self):
+        """T-252: each role has what its job needs, and no role prepares and approves the same document."""
+        def user(role):
+            return new_test_user(self.env, login='i360_role_%s' % role, company_id=self.khobar.id,
+                                 groups='industry360_tasneem_standards.role_%s' % role)
+
+        advisor, manager, gm, accountant, finance, storekeeper, officer = (user(role) for role in (
+            'advisor', 'branch_manager', 'general_manager', 'accountant', 'finance_manager', 'storekeeper', 'hr_officer'))
+        payment_approver = 'industry360_finance_controls.group_payment_approver'
+        self.assertFalse(accountant.has_group(payment_approver))
+        self.assertTrue(finance.has_group(payment_approver) and gm.has_group(payment_approver))
+        self.assertFalse(manager.has_group('industry360_vehicle_deals.group_vehicle_general_manager'))
+        self.assertFalse(advisor.has_group('industry360_automotive.group_vehicle_manager'))
+        self.assertFalse(gm.has_group('account.group_account_manager'), 'locks and closing stay with finance')
+        for person in (advisor, storekeeper, manager, accountant):
+            with self.assertRaises(AccessError):
+                self.env['industry360.payroll.input'].with_user(person).search([])
+            with self.assertRaises(AccessError):
+                self.env['industry360.hr.offboarding'].with_user(person).search([])
+        self.env['industry360.payroll.input'].with_user(officer).search([])
+        for person in (advisor, storekeeper, officer):
+            with self.assertRaises(AccessError):
+                self.env['account.move.line'].with_user(person).search([], limit=1).mapped('balance')
+        sections = {person: {s['key'] for s in self.env['industry360.vehicle.dashboard'].with_user(person)
+                             .get_dashboard()['sections']} for person in (advisor, finance, officer)}
+        self.assertNotIn('finance', sections[advisor])
+        self.assertNotIn('hr', sections[advisor])
+        self.assertIn('finance', sections[finance])
+        self.assertIn('hr', sections[officer])

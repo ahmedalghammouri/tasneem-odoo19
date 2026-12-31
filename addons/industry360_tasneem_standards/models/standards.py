@@ -33,12 +33,16 @@ class ResCompany(models.Model):
     _inherit = 'res.company'
 
     @api.model
+    def _i360_standard_steps(self):
+        return list(STEPS)
+
+    @api.model
     def _i360_apply_standards(self):
         """Apply every step once. What a user changes afterwards is never touched again."""
         params = self.env['ir.config_parameter'].sudo()
         done = set(filter(None, (params.get_param(PARAM) or '').split(',')))
         companies = self.sudo().search([])
-        for step in STEPS:
+        for step in self._i360_standard_steps():
             if step not in done and getattr(companies, '_i360_std_%s' % step)() is not False:
                 done.add(step)
                 _logger.info('Standard values applied: %s', step)

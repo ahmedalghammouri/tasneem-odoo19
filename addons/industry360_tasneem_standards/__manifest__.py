@@ -21,6 +21,7 @@ The social marketing apps are installed so that the company can connect its own 
         'social_crm', 'social_facebook', 'social_instagram', 'social_linkedin', 'social_twitter', 'social_youtube',
     ],
     'data': [
+        'security/roles.xml',
         'data/standards_data.xml',
         'views/hr_leave_type_views.xml',
         'data/apply.xml',

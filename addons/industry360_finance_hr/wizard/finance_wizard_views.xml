@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- The return wizard form lives in views/company_use_views.xml. -->
+    <record id="view_month_reopen_wizard_form" model="ir.ui.view">
+        <field name="name">industry360.month.reopen.wizard.form</field>
+        <field name="model">industry360.month.reopen.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reopen the Month">
+                <p>The lock date goes back to the end of the month before. The reason is kept in the period lock log.</p>
+                <group>
+                    <field name="close_id"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Reopen" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
 </odoo>

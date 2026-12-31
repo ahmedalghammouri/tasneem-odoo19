@@ -8,8 +8,7 @@ from odoo.tools.translate import LazyTranslate
 from .res_company import FINANCE_MANAGER_GROUP
 
 _lt = LazyTranslate('odoo.addons.industry360_finance_hr')
-# Seeded tasks, draft, to be confirmed by the accountant: (code, name, required). Names are written in every
-# installed language.
+# Seeded tasks: (code, name, required). Names are written in every installed language.
 SEED_TASKS = [
     ('bank_reconciliation', _lt('Bank reconciliation of every branch bank journal'), True),
     ('deposits', _lt('Open deposits and deposits needing a decision reviewed'), True),
@@ -18,7 +17,15 @@ SEED_TASKS = [
     ('vin_valuation', _lt('VIN valuation agreed with the stock account'), True),
     ('prepayments', _lt('Open supplier prepayments reviewed'), True),
     ('payroll', _lt('Payroll posted'), True),
+    ('unbilled_costs', _lt('Landed costs without a vendor bill accrued'), True),
+    ('accruals', _lt('Accruals and prepaid expenses posted'), True),
+    ('depreciation', _lt('Depreciation posted, company-use vehicles included'), True),
+    ('ageing', _lt('Customer and supplier ageing reviewed'), True),
+    ('margin', _lt('Cost of sales and gross margin by VIN reviewed'), True),
+    ('einvoices', _lt('E-invoices sent and rejected ones corrected'), True),
+    ('draft_entries', _lt('Draft entries of the month posted or cancelled'), True),
     ('vat', _lt('VAT return draft prepared'), True),
+    ('statements', _lt('Trial balance, profit and loss and balance sheet reviewed'), True),
     ('lock_date', _lt('Lock date set'), False),
 ]
 LIVE_LABELS = {
@@ -28,7 +35,18 @@ LIVE_LABELS = {
     'landed_costs': _lt('received VINs without landed cost'),
     'prepayments': _lt('open supplier prepayments'),
     'vin_valuation': _lt('difference between VIN valuation and the stock account'),
+    'unbilled_costs': _lt('landed costs without a vendor bill'),
+    'depreciation': _lt('depreciation entries not posted'),
+    'ageing': _lt('overdue customer invoices'),
+    'margin': _lt('vehicles sold without a cost or at a loss'),
+    'einvoices': _lt('e-invoices waiting or rejected'),
+    'draft_entries': _lt('draft entries'),
 }
+
+
+# A live figure that is not zero is explained in the note before the task is done.
+EXPLAINED = ('bank_reconciliation', 'landed_costs', 'vin_valuation', 'unbilled_costs', 'depreciation', 'margin',
+             'einvoices', 'draft_entries')
 
 
 class MonthClose(models.Model):
@@ -44,9 +62,10 @@ class MonthClose(models.Model):
     date_from = fields.Date(string='Month', required=True,
                             default=lambda self: fields.Date.context_today(self).replace(day=1) - relativedelta(months=1))
     date_to = fields.Date(string='Month End', compute='_compute_name', store=True)
-    state = fields.Selection([('open', 'Open'), ('closed', 'Closed')], default='open', required=True, readonly=True,
+    state = fields.Selection([('open', 'Open'), ('review', 'In Review'), ('closed', 'Closed')], default='open', required=True, readonly=True,
                              tracking=True)
     task_ids = fields.One2many('industry360.month.close.task', 'close_id', string='Tasks')
+    prepared_by_id = fields.Many2one('res.users', string='Prepared by', readonly=True, copy=False)
     closed_by_id = fields.Many2one('res.users', string='Closed by', readonly=True)
     closed_on = fields.Datetime(string='Closed on', readonly=True)
     open_required = fields.Integer(string='Required Tasks Open', compute='_compute_open_required')
@@ -80,22 +99,76 @@ class MonthClose(models.Model):
                 'name', {lang: seeds[task.code]._translate(lang) for lang in langs})
         return closes.with_env(self.env)
 
+    def write(self, vals):
+        if {'state', 'prepared_by_id', 'closed_by_id', 'closed_on'} & set(vals) and not self.env.context.get(
+                'i360_close_task'):
+            raise UserError(_('Use the buttons.'))
+        return super().write(vals)
+
+    def _i360_set(self, **vals):
+        return self.with_context(i360_close_task=True).write(vals)
+
+    def _i360_check_tasks(self):
+        self.ensure_one()
+        open_tasks = self.task_ids.filtered(lambda t: t.required and not t.done)
+        if open_tasks:
+            raise UserError(_('The month cannot be closed while required tasks are open:\n%s',
+                              '\n'.join('- %s' % t.name for t in open_tasks)))
+
+    def action_send_to_review(self):
+        """The accountant hands the finished checklist to a second person."""
+        for close in self:
+            if close.state != 'open':
+                raise UserError(_('%s is not open.', close.name))
+            close._i360_check_tasks()
+            close._i360_set(state='review', prepared_by_id=self.env.uid)
+        return True
+
+    def action_back_to_open(self):
+        self.filtered(lambda c: c.state == 'review')._i360_set(state='open', prepared_by_id=False)
+        return True
+
+    def action_reopen_month(self, reason=None):
+        """The latest closed month only, with a reason; the lock date goes back to the month before."""
+        self.ensure_one()
+        reason = (reason or '').strip()
+        if not self.env.user.has_group(FINANCE_MANAGER_GROUP):
+            raise AccessError(_('Only the finance manager can reopen a month.'))
+        if self.state != 'closed':
+            raise UserError(_('%s is not closed.', self.name))
+        if not reason:
+            return {'type': 'ir.actions.act_window', 'name': _('Reopen the Month'), 'view_mode': 'form', 'target': 'new',
+                    'res_model': 'industry360.month.reopen.wizard', 'context': {'default_close_id': self.id}}
+        if self.search_count([('company_id', '=', self.company_id.id), ('state', '=', 'closed'),
+                              ('date_from', '>', self.date_from)], limit=1):
+            raise UserError(_('A later month is closed: reopen that one first.'))
+        company = self.company_id
+        if company.fiscalyear_lock_date and company.fiscalyear_lock_date >= self.date_from:
+            company.sudo().with_context(i360_lock_reason=reason).write(
+                {'fiscalyear_lock_date': self.date_from + relativedelta(days=-1)})
+        self.task_ids.filtered(lambda t: t.code == 'lock_date').with_context(i360_close_task=True).write(
+            {'done': False, 'done_by_id': False, 'done_on': False})
+        self._i360_set(state='open', closed_by_id=False, closed_on=False, prepared_by_id=False)
+        self.message_post(body=_('Month reopened by %(user)s: %(reason)s', user=self.env.user.name, reason=reason))
+        return True
+
     def action_close_month(self):
         if not self.env.user.has_group(FINANCE_MANAGER_GROUP):
             raise AccessError(_('Only the finance manager can close a month.'))
         for close in self:
-            if close.state != 'open':
+            if close.state == 'closed':
                 raise UserError(_('%s is already closed.', close.name))
-            open_tasks = close.task_ids.filtered(lambda t: t.required and not t.done)
-            if open_tasks:
-                raise UserError(_('The month cannot be closed while required tasks are open:\n%s',
-                                  '\n'.join('- %s' % t.name for t in open_tasks)))
+            close._i360_check_tasks()
+            if close.state != 'review':
+                raise UserError(_('Send the checklist to review first.'))
+            if close.prepared_by_id == self.env.user:
+                raise UserError(_('The month is closed by a second person, not by the one who prepared it.'))
             company = close.company_id
             if not company.fiscalyear_lock_date or company.fiscalyear_lock_date < close.date_to:
-                company.sudo().write({'fiscalyear_lock_date': close.date_to})
+                company.sudo().with_context(i360_lock_reason=_('Month-end close')).write({'fiscalyear_lock_date': close.date_to})
             close.task_ids.filtered(lambda t: t.code == 'lock_date' and not t.done).with_context(
                 i360_close_task=True).write({'done': True, 'done_by_id': self.env.user.id, 'done_on': fields.Datetime.now()})
-            close.write({'state': 'closed', 'closed_by_id': self.env.user.id, 'closed_on': fields.Datetime.now()})
+            close._i360_set(state='closed', closed_by_id=self.env.user.id, closed_on=fields.Datetime.now())
             close.message_post(body=_('Month closed by %(user)s; lock date set to %(date)s.', user=self.env.user.name,
                                       date=close.date_to.strftime('%d/%m/%Y')))
         return True
@@ -125,16 +198,24 @@ class MonthCloseTask(models.Model):
     def write(self, vals):
         if {'done', 'done_by_id', 'done_on'} & set(vals) and not self.env.context.get('i360_close_task'):
             raise UserError(_('Use the Done button.'))
-        if self.close_id.filtered(lambda c: c.state == 'closed') and not self.env.context.get('i360_close_task'):
-            raise UserError(_('The month is closed.'))
+        if self.close_id.filtered(lambda c: c.state != 'open') and not self.env.context.get('i360_close_task'):
+            raise UserError(_('The checklist is in review or closed.'))
         return super().write(vals)
 
     def action_done(self):
+        if self.close_id.filtered(lambda c: c.state != 'open'):
+            raise UserError(_('The checklist is in review or closed.'))
+        for task in self.filtered(lambda t: t.code in EXPLAINED):
+            if task.live_count and not (task.note or '').strip():
+                raise UserError(_('%(task)s: %(count)s %(label)s. Correct them, or explain them in the note.',
+                                  task=task.name, count=round(task.live_count, 2), label=task.live_label))
         self.with_context(i360_close_task=True).write(
             {'done': True, 'done_by_id': self.env.user.id, 'done_on': fields.Datetime.now()})
         return True
 
     def action_undo(self):
+        if self.close_id.filtered(lambda c: c.state != 'open'):
+            raise UserError(_('The checklist is in review or closed.'))
         self.with_context(i360_close_task=True).write({'done': False, 'done_by_id': False, 'done_on': False})
         return True
 
@@ -171,6 +252,35 @@ class MonthCloseTask(models.Model):
             value, balance = self._i360_vin_valuation(companies)
             return value - balance, _('difference between VIN valuation and the stock account'), 'stock.lot', \
                 [('is_vehicle', '=', True), ('i360_vm_company_id', 'in', companies.ids)]
+        if self.code == 'unbilled_costs':
+            domain = [('company_id', 'in', companies.ids), ('state', '=', 'done'), ('vendor_bill_id', '=', False),
+                      ('date', '<=', close.date_to)]
+            return self.env['stock.landed.cost'].search_count(domain), _('landed costs without a vendor bill'), \
+                'stock.landed.cost', domain
+        if self.code == 'depreciation':
+            domain = [('company_id', 'in', companies.ids), ('state', '=', 'draft'), ('asset_id', '!=', False),
+                      ('asset_id.state', '!=', 'draft'), ('date', '<=', close.date_to)]
+            return self.env['account.move'].search_count(domain), _('depreciation entries not posted'), \
+                'account.move', domain
+        if self.code == 'ageing':
+            domain = [('company_id', 'in', companies.ids), ('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
+                      ('payment_state', 'in', ('not_paid', 'partial')), ('invoice_date_due', '<=', close.date_to)]
+            return self.env['account.move'].search_count(domain), _('overdue customer invoices'), 'account.move', domain
+        if self.code == 'margin':
+            domain = [('company_id', 'in', companies.ids), ('invoice_date', '>=', close.date_from),
+                      ('invoice_date', '<=', close.date_to), '|', ('cost', '=', 0), ('margin', '<', 0)]
+            return self.env['industry360.vin.margin.report'].search_count(domain), \
+                _('vehicles sold without a cost or at a loss'), 'industry360.vin.margin.report', domain
+        if self.code == 'einvoices' and 'edi_state' in self.env['account.move']._fields:
+            domain = [('company_id', 'in', companies.ids), ('state', '=', 'posted'), ('date', '<=', close.date_to),
+                      ('move_type', 'in', ('out_invoice', 'out_refund')), '|', ('edi_state', '=', 'to_send'),
+                      ('edi_document_ids.blocking_level', '=', 'error')]
+            return self.env['account.move'].search_count(domain), _('e-invoices waiting or rejected'), \
+                'account.move', domain
+        if self.code == 'draft_entries':
+            domain = [('company_id', 'in', companies.ids), ('state', '=', 'draft'), ('asset_id', '=', False),
+                      ('date', '>=', close.date_from), ('date', '<=', close.date_to)]
+            return self.env['account.move'].search_count(domain), _('draft entries'), 'account.move', domain
         return None
 
     def _i360_receipts_without_landed_cost(self):
