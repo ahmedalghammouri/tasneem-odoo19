@@ -69,7 +69,6 @@ msgstr "إلغاء"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__close_id
-#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_reopen_wizard__close_id
 msgid "Close"
 msgstr "إغلاق"
 
@@ -443,6 +442,7 @@ msgstr "أقفل %(user)s الشهر؛ تاريخ الإقفال %(date)s."
 #: model:ir.ui.menu,name:industry360_finance_hr.menu_month_close
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_list
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_reopen_wizard__close_id
 msgid "Month-end Close"
 msgstr "إقفال نهاية الشهر"
 

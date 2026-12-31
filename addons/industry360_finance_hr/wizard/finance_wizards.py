@@ -18,7 +18,7 @@ class MonthReopenWizard(models.TransientModel):
     _name = 'industry360.month.reopen.wizard'
     _description = 'Reopen a Closed Month'
 
-    close_id = fields.Many2one('industry360.month.close', required=True, readonly=True)
+    close_id = fields.Many2one('industry360.month.close', string='Month-end Close', required=True, readonly=True)
     reason = fields.Text(required=True)
 
     def action_confirm(self):
