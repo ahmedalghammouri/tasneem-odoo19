@@ -67,3 +67,24 @@ class SalesTarget(models.Model):
                 amount += sum(rows.mapped('target_amount'))
             branches[company] = (units, amount)
         return branches, people
+
+
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+
+    i360_sold_date = fields.Date(
+        string='Sold on', compute='_compute_i360_sold_date', store=True, index=True,
+        help='Date of the first posted invoice of the vehicle. Empty again when credit notes cancel it completely.')
+
+    @api.depends('i360_internal_transfer', 'order_line.product_id', 'order_line.invoice_lines.quantity',
+                 'order_line.invoice_lines.move_id.state', 'order_line.invoice_lines.move_id.invoice_date',
+                 'order_line.invoice_lines.move_id.move_type')
+    def _compute_i360_sold_date(self):
+        """Sales are reported at the posted invoice (proposal of decision D-13); a deposit invoice is not a sale."""
+        for order in self:
+            lines = order.order_line.filtered(lambda l: l.product_id.is_vehicle and not l.is_downpayment)
+            posted = lines.sudo().invoice_lines.filtered(lambda l: l.move_id.state == 'posted')
+            invoices = posted.filtered(lambda l: l.move_id.move_type == 'out_invoice')
+            net = sum(invoices.mapped('quantity')) - sum((posted - invoices).mapped('quantity'))
+            dates = [d for d in invoices.move_id.mapped('invoice_date') if d]
+            order.i360_sold_date = min(dates) if dates and net > 0 and not order.i360_internal_transfer else False

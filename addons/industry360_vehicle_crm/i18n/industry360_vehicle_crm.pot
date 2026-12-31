@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:55+0000\n"
-"PO-Revision-Date: 2026-12-31 00:55+0000\n"
+"POT-Creation-Date: 2026-12-31 00:56+0000\n"
+"PO-Revision-Date: 2026-12-31 00:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -475,6 +475,13 @@ msgid "Dashboards"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_sale_order__i360_sold_date
+msgid ""
+"Date of the first posted invoice of the vehicle. Empty again when credit "
+"notes cancel it completely."
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.res_config_settings_view_form_inherit_vehicle_crm
 msgid ""
 "Days after which an overdue follow-up goes to the branch's Vehicle Manager "
@@ -503,6 +510,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Deals by stage"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Deals confirmed"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -1491,6 +1504,11 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
 msgid "Signatures"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_sale_order__i360_sold_date
+msgid "Sold on"
 msgstr ""
 
 #. module: industry360_vehicle_crm

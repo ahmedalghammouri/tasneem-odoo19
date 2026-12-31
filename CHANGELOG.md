@@ -35,7 +35,7 @@ about vehicles runs in Odoo; repairs and spare parts run in the DMS.
 - T-213 An overdue follow-up on a lead, a vehicle quotation or a test drive goes to the branch's Vehicle Manager once,
   after the days set in Settings (1 by default, 0 = off). Connecting the social platforms is not part of this (D-21).
 - T-314 Dashboards menu: Sales, Leads and Stock, by branch and period, every figure opens its records. Monthly targets per
-  branch or salesperson (Configuration > Sales Targets), first response time of leads, conversion, lost reasons.
+  branch or salesperson (Configuration > Sales Targets). A sale counts at its posted invoice (D-13, proposed); first response time of leads, conversion, lost reasons.
 - T-317 Vehicle Profitability (was Margin by VIN): model, branch, salesperson and month; accessories sold and their stock
   cost, discounts on the whole order, and the profit of the deal. Management report only: accounting entries are unchanged.
 - Fixed: a sold vehicle of the opening stock showed no cost in this report; it now takes the value of its delivery.

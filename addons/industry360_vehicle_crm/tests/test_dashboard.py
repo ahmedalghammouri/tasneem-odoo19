@@ -90,7 +90,7 @@ class TestDashboard(CrmCase):
         self.assertEqual(lead.i360_first_response, first)
 
     # -- T-314 -----------------------------------------------------------------------------------------
-    def _sell(self, price=100000.0, user=None):
+    def _sell(self, price=100000.0, user=None, invoice=True, invoice_date=False):
         lot = self._lot()
         order = self.env['sale.order'].create({
             'partner_id': self.customer.id, 'warehouse_id': self.warehouse.id, 'user_id': (user or self.seller).id,
@@ -99,6 +99,10 @@ class TestDashboard(CrmCase):
         self.env['industry360.reserve.vin.wizard'].create(
             {'sale_line_id': order.order_line.id, 'lot_id': lot.id}).action_confirm()
         order.action_confirm()
+        if invoice:
+            move = order._create_invoices()
+            move.invoice_date = invoice_date or fields.Date.today()
+            move.action_post()
         return order, lot
 
     def test_sales_dashboard(self):
@@ -110,12 +114,19 @@ class TestDashboard(CrmCase):
                        'target_units': 4, 'target_amount': 400000.0})
         self._sell()
         self._sell()
-        old, _lot = self._sell()
-        old.date_order = fields.Datetime.now() - timedelta(days=400)
+        self._sell(invoice=False)
+        old, _lot = self._sell(invoice_date=fields.Date.today() - timedelta(days=400))
+        returned, _lot = self._sell()
+        self.assertTrue(returned.i360_sold_date)
+        self.env['account.move.reversal'].with_context(
+            active_model='account.move', active_ids=returned.invoice_ids.ids).create({
+                'journal_id': returned.invoice_ids.journal_id.id}).refund_moves()
+        returned.invoice_ids.filtered(lambda m: m.state == 'draft').action_post()
+        self.assertFalse(returned.i360_sold_date, 'a fully credited sale is not a sale')
         self.env.flush_all()
         board = self._board()
         tile = self._tile(board, 'units')
-        self.assertEqual(int(tile['value']), before + 2, 'the sale of last year is outside the period')
+        self.assertEqual(int(tile['value']), before + 2, 'only the sales invoiced in the period count')
         self.assertEqual(self.env['sale.order'].with_user(self.manager).search_count(tile['domain']), before + 2)
         self.assertIn('4', tile['note'])
         row = next(r for r in self._table(board, 'user')['rows'] if r['label'] == self.seller.display_name)

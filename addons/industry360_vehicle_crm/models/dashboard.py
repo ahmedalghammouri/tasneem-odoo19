@@ -86,6 +86,11 @@ class VehicleDashboard(models.AbstractModel):
     def _i360_pct(self, part, whole):
         return '%s%%' % round(100.0 * part / whole) if whole else '-'
 
+    @api.model
+    def _i360_handed(self, ctx):
+        return [('state', '=', 'done'), ('sale_order_id.company_id', 'in', ctx['companies'].ids),
+                ('handover_datetime', '>=', ctx['utc_from']), ('handover_datetime', '<', ctx['utc_to'])]
+
     # -- sales --------------------------------------------------------------------------------
     @api.model
     def _i360_section_sales(self, ctx):
@@ -93,7 +98,9 @@ class VehicleDashboard(models.AbstractModel):
         companies = ctx['companies']
         base = [('i360_has_vehicle', '=', True), ('i360_internal_transfer', '=', False),
                 ('company_id', 'in', companies.ids)]
-        sold = base + [('state', '=', 'sale'), ('date_order', '>=', ctx['utc_from']), ('date_order', '<', ctx['utc_to'])]
+        # D-13 (proposed): a sale counts at its posted invoice; confirmed deals and handovers are shown on their own.
+        sold = base + [('i360_sold_date', '>=', fields.Date.to_string(ctx['from'])),
+                       ('i360_sold_date', '<=', fields.Date.to_string(ctx['to']))]
         cars = [('product_id.product_tmpl_id.is_vehicle', '=', True), ('order_id', 'any', sold)]
         amount, deals, discount = Order._read_group(sold, [], ['amount_untaxed:sum', '__count', 'i360_disc_amount:sum'])[0]
         units = Line._read_group(cars, [], ['product_uom_qty:sum'])[0][0] or 0
@@ -110,6 +117,14 @@ class VehicleDashboard(models.AbstractModel):
             self._i360_tile('discount', _('Discounts given'), self._i360_money(discount), 'sale.order',
                             sold + [('i360_disc_amount', '>', 0)], icon='fa-percent'),
         ]
+        confirmed = base + [('state', '=', 'sale'), ('date_order', '>=', ctx['utc_from']),
+                            ('date_order', '<', ctx['utc_to'])]
+        tiles.append(self._i360_tile('confirmed', _('Deals confirmed'), Order.search_count(confirmed), 'sale.order',
+                                     confirmed, icon='fa-check-circle'))
+        handed = self._i360_handed(ctx)
+        tiles.append(self._i360_tile('handed', _('Handed over in the period'),
+                                     self.env['industry360.vehicle.handover'].search_count(handed),
+                                     'industry360.vehicle.handover', handed, icon='fa-key'))
         to_invoice = base + [('state', '=', 'sale'), ('invoice_status', '=', 'to invoice')]
         tiles.append(self._i360_tile('to_invoice', _('Deals to invoice'), Order.search_count(to_invoice), 'sale.order',
                                      to_invoice, _('All periods'), 'fa-file-text-o'))
@@ -297,8 +312,7 @@ class VehicleDashboard(models.AbstractModel):
                         ('date', '<', ctx['utc_to'])]
             tiles.append(self._i360_tile('received', _('Received in the period'), MoveLine.search_count(received),
                                          'stock.move.line', received, icon='fa-download'))
-        handed = [('state', '=', 'done'), ('sale_order_id.company_id', 'in', ids),
-                  ('handover_datetime', '>=', ctx['utc_from']), ('handover_datetime', '<', ctx['utc_to'])]
+        handed = self._i360_handed(ctx)
         tiles.append(self._i360_tile('handed', _('Handed over in the period'),
                                      self.env['industry360.vehicle.handover'].search_count(handed),
                                      'industry360.vehicle.handover', handed, icon='fa-key'))
