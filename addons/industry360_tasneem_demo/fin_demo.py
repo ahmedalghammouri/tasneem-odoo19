@@ -95,5 +95,10 @@ class ResCompanyFin(models.Model):
         action = po.with_context(allowed_company_ids=po.company_id.ids).action_i360_register_prepayment()
         payment = env['account.payment'].sudo().browse(action['res_id'])
         payment.write({'amount': amount, 'memo': 'Prepayment %s (synthetic)' % po.name})
-        payment.with_user(user).with_context(allowed_company_ids=po.company_id.ids).action_post()
+        approver = payment.with_user(user).with_context(allowed_company_ids=po.company_id.ids)
+        if 'i360_fin_state' in payment._fields and payment._i360_fin_needs_approval():
+            payment.action_i360_fin_request()
+            approver.action_i360_fin_approve()  # approving posts the payment
+        else:
+            approver.action_post()
         return payment

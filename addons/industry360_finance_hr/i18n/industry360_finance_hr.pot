@@ -49,6 +49,8 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__company_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__company_id
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
 msgid "Branch"
 msgstr ""
 
@@ -60,11 +62,13 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_finance_reason_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
 msgid "Cancel"
 msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__close_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_reopen_wizard__close_id
 msgid "Close"
 msgstr ""
 
@@ -193,6 +197,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__currency_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__currency_id
 msgid "Currency"
 msgstr ""
 
@@ -640,6 +645,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__reason
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_reopen_wizard__reason
 msgid "Reason"
 msgstr ""
 
@@ -700,6 +706,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:hr.payslip.input.type,name:industry360_finance_hr.input_type_sales_commission
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360comm
 msgid "Sales Commission"
 msgstr ""
 
@@ -798,6 +805,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.purchase_order_form_inherit_prepayment
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_list
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_supplier_prepayment_list
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_list
 msgid "Total"
 msgstr ""
 
@@ -959,6 +967,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model,name:industry360_finance_hr.model_industry360_payroll_variance
+#: model:ir.actions.act_window,name:industry360_finance_hr.action_payroll_variance
 msgid "Payroll Variance between Months"
 msgstr ""
 
@@ -974,6 +983,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__date_to
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
 msgid "Period End"
 msgstr ""
 
@@ -1009,6 +1019,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_payroll_variance__kind__new
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
 msgid "First Payslip"
 msgstr ""
 
@@ -1059,21 +1070,25 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_payroll_inputs_required
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
 msgid "A payslip is computed only after the payroll inputs of its month are closed."
 msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_payroll_inputs_required
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__i360_payroll_inputs_required
 msgid "Payslips Need Closed Inputs"
 msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_payroll_second_person
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
 msgid "Whoever computed a payslip does not validate it."
 msgstr ""
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_payroll_second_person
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__i360_payroll_second_person
 msgid "Payslips Need a Second Person"
 msgstr ""
 
@@ -1203,6 +1218,7 @@ msgstr ""
 #. module: industry360_finance_hr
 #. odoo-python
 #: code:addons/industry360_finance_hr/models/month_close.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
 msgid "Reopen the Month"
 msgstr ""
 
@@ -1261,6 +1277,7 @@ msgstr ""
 
 #. module: industry360_finance_hr
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
 msgid "Reopen"
 msgstr ""
 

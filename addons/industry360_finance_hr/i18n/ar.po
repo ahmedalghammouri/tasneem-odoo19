@@ -50,6 +50,8 @@ msgstr "تسوية بنكية لكل دفتر بنك في الفروع"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__company_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__company_id
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
 msgid "Branch"
 msgstr "الفرع"
 
@@ -61,11 +63,13 @@ msgstr "الفرع %s ليس له دفتر بنك."
 
 #. module: industry360_finance_hr
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_finance_reason_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
 msgid "Cancel"
 msgstr "إلغاء"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_close_task__close_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_reopen_wizard__close_id
 msgid "Close"
 msgstr "إغلاق"
 
@@ -194,6 +198,7 @@ msgstr "أنشئ في"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_commission_report__currency_id
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -641,6 +646,7 @@ msgstr "التقييمات"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_finance_reason_wizard__reason
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_month_reopen_wizard__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -701,6 +707,7 @@ msgstr "خطأ في إرسال الرسائل النصية"
 
 #. module: industry360_finance_hr
 #: model:hr.payslip.input.type,name:industry360_finance_hr.input_type_sales_commission
+#: model:hr.salary.rule,name:industry360_finance_hr.rule_i360comm
 msgid "Sales Commission"
 msgstr "عمولة المبيعات"
 
@@ -799,6 +806,7 @@ msgstr "توجد قائمة لهذا الشهر بالفعل."
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.purchase_order_form_inherit_prepayment
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_commission_report_list
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_supplier_prepayment_list
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_list
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -960,6 +968,7 @@ msgstr "احتسبها"
 
 #. module: industry360_finance_hr
 #: model:ir.model,name:industry360_finance_hr.model_industry360_payroll_variance
+#: model:ir.actions.act_window,name:industry360_finance_hr.action_payroll_variance
 msgid "Payroll Variance between Months"
 msgstr "فروق الرواتب بين الشهور"
 
@@ -975,6 +984,7 @@ msgstr "قسيمة الراتب"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_industry360_payroll_variance__date_to
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
 msgid "Period End"
 msgstr "نهاية الفترة"
 
@@ -1010,6 +1020,7 @@ msgstr "التغيير"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields.selection,name:industry360_finance_hr.selection__industry360_payroll_variance__kind__new
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_payroll_variance_search
 msgid "First Payslip"
 msgstr "أول قسيمة"
 
@@ -1060,21 +1071,25 @@ msgstr "لم يُحدد نموذج أصل سيارات استخدام الشرك
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_payroll_inputs_required
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
 msgid "A payslip is computed only after the payroll inputs of its month are closed."
 msgstr "لا تُحتسب القسيمة إلا بعد إغلاق مدخلات رواتب شهرها."
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_payroll_inputs_required
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__i360_payroll_inputs_required
 msgid "Payslips Need Closed Inputs"
 msgstr "القسائم تتطلب مدخلات مغلقة"
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,help:industry360_finance_hr.field_res_company__i360_payroll_second_person
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.res_config_settings_view_form_inherit_finance_hr
 msgid "Whoever computed a payslip does not validate it."
 msgstr "من احتسب القسيمة لا يعتمدها."
 
 #. module: industry360_finance_hr
 #: model:ir.model.fields,field_description:industry360_finance_hr.field_res_company__i360_payroll_second_person
+#: model:ir.model.fields,field_description:industry360_finance_hr.field_res_config_settings__i360_payroll_second_person
 msgid "Payslips Need a Second Person"
 msgstr "القسائم تتطلب شخصًا ثانيًا"
 
@@ -1204,6 +1219,7 @@ msgstr "%s غير مغلق."
 #. module: industry360_finance_hr
 #. odoo-python
 #: code:addons/industry360_finance_hr/models/month_close.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
 msgid "Reopen the Month"
 msgstr "إعادة فتح الشهر"
 
@@ -1262,6 +1278,7 @@ msgstr "يعود تاريخ القفل إلى نهاية الشهر السابق
 
 #. module: industry360_finance_hr
 #: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_reopen_wizard_form
+#: model_terms:ir.ui.view,arch_db:industry360_finance_hr.view_month_close_form
 msgid "Reopen"
 msgstr "إعادة فتح"
 
