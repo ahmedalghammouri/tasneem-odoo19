@@ -939,7 +939,7 @@ msgstr "الخارجية"
 #. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_pdi_form
 msgid "Fail"
-msgstr "رسوب"
+msgstr "لم يجتز"
 
 #. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_pdi__state__failed
@@ -1883,7 +1883,7 @@ msgstr "محصّل جزئيًا"
 #. module: industry360_automotive
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_pdi_form
 msgid "Pass"
-msgstr "نجاح"
+msgstr "اجتاز"
 
 #. module: industry360_automotive
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_pdi__state__passed

@@ -218,3 +218,4 @@ AR.update({k: v for k, v in STANDARDS.items() if k not in AR})
 # The same English word has another meaning in these modules.
 OVERRIDES['industry360_hr_controls'] = {"Settlement": "التسوية"}
 OVERRIDES['industry360_tasneem_migration'] = {"Check": "فحص"}
+OVERRIDES['industry360_automotive'] = {**OVERRIDES.get('industry360_automotive', {}), "Pass": "اجتاز", "Fail": "لم يجتز"}
