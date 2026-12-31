@@ -1,4 +1,4 @@
-"""T-201: issuing a vehicle quotation reserves its VIN automatically (2 days by default)."""
+"""T-201: issuing a vehicle quotation reserves its VIN automatically (3 days by default)."""
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 

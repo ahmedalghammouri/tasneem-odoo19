@@ -8,7 +8,7 @@ stays editable; an update never overwrites a change.
 |---|---|---|---|
 | D-05 Deposit | Down payment with its tax invoice | VAT is due on an advance payment | Settings > Vehicle Management |
 | Retained deposit | Account 500013 Other Income | Saudi chart of accounts | Settings > Vehicle Management |
-| D-12 Reservation | Two days, released automatically | Blueprint | Settings > Vehicle Management |
+| D-12 Reservation | Three days, released automatically | Blueprint | Settings > Vehicle Management |
 | D-13 Sale counts at | Posted invoice; handover is its own figure | Blueprint | - |
 | D-19 Discount limits | Advisor 2% and 2,000 SAR; Vehicle Manager 5% and 5,000 SAR; above it the General Manager | Industry360 proposal | Settings > Vehicle Management |
 | D-19 Offers | One offer per deal; a second one needs the General Manager | Industry360 proposal | Settings > Vehicle Management |

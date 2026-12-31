@@ -23,7 +23,7 @@ class TestBlueprintControls(DealCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company.write({'i360_quote_reserve': True, 'i360_receipt_inspection': True,
-                           'i360_bank_po_required': True, 'i360_bill_variance_check': True, 'reservation_days': 2})
+                           'i360_bank_po_required': True, 'i360_bill_variance_check': True, 'reservation_days': 3})
         cls.buyer = new_test_user(cls.env, login='i360_bc_buyer', company_id=cls.company.id,
                                   groups='purchase.group_purchase_user,account.group_account_invoice,'
                                          'stock.group_stock_user')
@@ -47,15 +47,15 @@ class TestBlueprintControls(DealCase):
                                            'i360_vin_id': lot.id, 'tax_ids': [Command.clear()]})]}), lot
 
     # -- T-201 ----------------------------------------------------------------------------------
-    def test_bc_01_issuing_reserves_two_days(self):
-        """T-201: issuing the quotation reserves the VIN for two days; it is released if not confirmed."""
+    def test_bc_01_issuing_reserves_three_days(self):
+        """T-201: issuing the quotation reserves the VIN for three days; it is released if not confirmed."""
         order, lot = self._draft()
         self.assertEqual(lot.commercial_state, 'available', 'a draft reserves nothing')
         order.action_quotation_sent()
         self.assertEqual(lot.commercial_state, 'reserved')
         reservation = order.i360_reservation_ids
         self.assertEqual(reservation.state, 'active')
-        self.assertAlmostEqual(reservation.date_expiry, fields.Datetime.now() + timedelta(days=2),
+        self.assertAlmostEqual(reservation.date_expiry, fields.Datetime.now() + timedelta(days=3),
                                delta=timedelta(minutes=2))
         reservation.with_context(i360_reservation_engine=True).sudo().date_expiry = \
             fields.Datetime.now() - timedelta(minutes=1)

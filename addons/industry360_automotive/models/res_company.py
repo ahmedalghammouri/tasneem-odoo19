@@ -10,7 +10,7 @@ class ResCompany(models.Model):
         help='When enabled, vehicle sales orders are confirmed in the dealer management system; '
              'Odoo refuses to confirm them unless a Vehicle Manager flags the order as a standalone channel.')
     reservation_days = fields.Integer(
-        string='Vehicle Reservation Validity (days)', default=2,
+        string='Vehicle Reservation Validity (days)', default=3,
         help='Default number of days a vehicle reservation stays active.')
 
     i360_quote_reserve = fields.Boolean(

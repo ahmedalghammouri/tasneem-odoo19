@@ -5,6 +5,8 @@ Pushed to the private GitHub repository since 2026-12-23. Synthetic data only. T
 ## v0.11.0 (2026-12-31)
 Gap closure, second batch: the partial items are completed with the standard (Blueprint proposal, Odoo standard or the
 published Saudi rules). Every value stays editable.
+- A quotation reserves its vehicle for three days (two in 0.10.0). An update moves both databases to three; reservations
+  already running keep their date.
 - Dashboards rebuilt in OWL and QWeb with Odoo's own Chart.js; the Website app is not used. One screen with tabs: Overview
   (opens with the app and from the menu), Management, Sales, Leads, Stock, Maintenance and Parts, Finance, HR. Tabs follow
   the user's rights. Change against the previous period, targets, monthly charts, dark mode, phone layout.

@@ -56,7 +56,7 @@ class VehicleReservation(models.Model):
 
     @api.model
     def _default_date_expiry(self):
-        days = self.env.company.reservation_days or 2
+        days = self.env.company.reservation_days or 3
         return fields.Datetime.now() + timedelta(days=days)
 
     # ------------------------------------------------------------------

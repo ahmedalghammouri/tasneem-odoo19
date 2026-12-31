@@ -30,7 +30,7 @@ E-invoice steps need the ZATCA test environment (one-time password entered by Ta
 | # | الدور | الخطوات | النتيجة المتوقعة | ناجح / راسب |
 |---|---|---|---|---|
 | 2.1 | مستشار مبيعات | إنشاء عميل بجوال مسجل من قبل | يُرفض ويفتح العميل الموجود | ☐ |
-| 2.2 | مستشار مبيعات | عرض سعر برقم هيكل ثم إصداره | المركبة محجوزة يومين | ☐ |
+| 2.2 | مستشار مبيعات | عرض سعر برقم هيكل ثم إصداره | المركبة محجوزة ثلاثة أيام | ☐ |
 | 2.3 | مستشار مبيعات | عرض ثانٍ لنفس العميل والمركبة | يُرفض | ☐ |
 | 2.4 | مستخدمان معًا | حجز نفس رقم الهيكل في اللحظة نفسها | ينجح حجز واحد فقط | ☐ |
 | 2.5 | مدير النظام | جعل انتهاء الحجز في الماضي وتشغيل مهمة إنهاء الحجوزات | المركبة متاحة تلقائيًا | ☐ |
@@ -145,7 +145,7 @@ E-invoice steps need the ZATCA test environment (one-time password entered by Ta
 | # | Role | Steps | Expected result | Pass / Fail | Automated test |
 |---|---|---|---|---|---|
 | 2.1 | Sales Advisor | Create a customer with a phone that is registered | Refused; the existing customer opens | ☐ | BC |
-| 2.2 | Sales Advisor | Quotation with a VIN, then issue it | The vehicle is reserved for two days | ☐ | BC |
+| 2.2 | Sales Advisor | Quotation with a VIN, then issue it | The vehicle is reserved for three days | ☐ | BC |
 | 2.3 | Sales Advisor | A second quotation for the same customer and vehicle | Refused | ☐ | BC |
 | 2.4 | Two users together | Reserve the same VIN at the same moment | One reservation succeeds | ☐ | TC-RES |
 | 2.5 | Administrator | Set the expiry in the past and run the expiry job | The vehicle is available again | ☐ | TC-RES-03 |
