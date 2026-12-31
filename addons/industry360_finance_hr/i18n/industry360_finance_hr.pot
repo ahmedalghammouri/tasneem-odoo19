@@ -900,7 +900,7 @@ msgstr ""
 #. module: industry360_finance_hr
 #. odoo-python
 #: code:addons/industry360_finance_hr/models/month_close.py:0
-msgid "unexplained difference between VIN valuation and the stock account. Explained by timing: received without a bill %(bills)s, invoiced and not delivered %(sold)s, between branches %(transit)s"
+msgid "unexplained difference between VIN valuation and the stock account. Explained by timing: received without a bill %(unbilled)s, billed and not received %(unreceived)s, invoiced and not delivered %(undelivered)s, delivered without an invoice %(uninvoiced)s"
 msgstr ""
 
 #. module: industry360_finance_hr
