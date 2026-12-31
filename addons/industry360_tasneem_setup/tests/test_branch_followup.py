@@ -130,6 +130,8 @@ class TestBranchFollowup(TasneemBranchCase):
         bill = self.env['account.move'].search([('company_id', '=', self.ahsa.id), ('move_type', '=', 'in_invoice'),
                                                  ('auto_invoice_id', '=', transfer_invoice.id)])
         obs['3_ahs_bill'] = (bill.name, bill.state, bill.journal_id.code, bill.amount_untaxed, bill.amount_tax)
+        with self.assertRaises(UserError):
+            transfer_invoice.button_draft()  # a second bill would follow
         transfer_in.button_validate()
         obs['4_branch_receipt_value'] = transfer_in.move_ids.value
         obs['4_after_branch_receipt'] = self._lot_cost(lot)

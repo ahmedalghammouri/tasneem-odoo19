@@ -11,6 +11,9 @@ Found while the user manual was photographed on Enterprise.
 - The customer invoice of a vehicle books the cost of its own VIN as cost of sales. Odoo books the average cost of the
   variant, which is wrong when two cars of one variant were bought at different prices.
 - Month close: the VIN valuation task shows only the unexplained difference, and lists what timing explains.
+- An invoice between branches is not reset to draft while the other branch still has its bill; Odoo would create a
+  second bill.
+- A credit note takes back a landed cost that arrived after the invoice of the vehicle.
 - The entry of a landed cost is posted in the branch of the cost.
 - The bill of a traded-in car goes to the stock account, not to the cost of sales.
 

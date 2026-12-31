@@ -99,6 +99,7 @@ FIN = {
     "VINs in transit": "أرقام هياكل قيد النقل",
     "Vehicle %s is in company use: it cannot be reserved or sold.": "السيارة %s في الاستخدام الداخلي: لا يمكن حجزها أو بيعها.",
     "Vehicles in company use: outside the saleable stock of the branch.": "سيارات الاستخدام الداخلي: خارج مخزون البيع في الفرع.",
+    "Branch %(branch)s already has bill %(bill)s from this invoice. Cancel that bill first, otherwise posting again creates a second one.": "لدى فرع %(branch)s الفاتورة %(bill)s الناتجة عن هذه الفاتورة. ألغِ تلك الفاتورة أولًا، وإلا فإن الترحيل مرة أخرى ينشئ فاتورة ثانية.",
     "unexplained difference between VIN valuation and the stock account. Explained by timing: received without a bill %(unbilled)s, billed and not received %(unreceived)s, invoiced and not delivered %(undelivered)s, delivered without an invoice %(uninvoiced)s": "فرق غير مفسَّر بين تقييم أرقام الهياكل وحساب المخزون. والمفسَّر بالتوقيت: مستلم بلا فاتورة %(unbilled)s، ومفوتر من المورد لم يُستلم %(unreceived)s، ومفوتر للعميل لم يُسلّم %(undelivered)s، ومُسلّم بلا فاتورة %(uninvoiced)s",
     "i360_purchase_order_id": "أمر الشراء", "is_vehicle": "سيارة",
     "open deposits": "عرابين مفتوحة",

@@ -43,6 +43,22 @@ class SaleOrder(models.Model):
         return vals
 
 
+class AccountMove(models.Model):
+    _inherit = 'account.move'
+
+    def button_draft(self):
+        """Odoo makes a new vendor bill in the other branch each time an inter-branch invoice is posted."""
+        invoices = self.filtered(lambda m: m.journal_id.i360_inter_branch and m.is_sale_document())
+        if invoices and 'auto_invoice_id' in self._fields:
+            bill = self.env['account.move'].sudo().search([
+                ('auto_invoice_id', 'in', invoices.ids), ('state', '!=', 'cancel')], limit=1)
+            if bill:
+                raise UserError(_(
+                    'Branch %(branch)s already has bill %(bill)s from this invoice. Cancel that bill first, otherwise '
+                    'posting again creates a second one.', branch=bill.company_id.name, bill=bill.display_name))
+        return super().button_draft()
+
+
 class StockLot(models.Model):
     _inherit = 'stock.lot'
 

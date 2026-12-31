@@ -1,6 +1,6 @@
 {
     'name': 'Industry360: Tasneem Co. Setup',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
     'summary': 'Company, branches, warehouses, catalogue, CRM, HR and analytic setup for Tasneem Co.',
     'description': """
 Configuration as code for Tasneem Co. for Vehicle Trading.

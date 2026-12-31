@@ -442,3 +442,9 @@ msgstr "أبيض"
 #: model:hr.job,name:industry360_tasneem_setup.job_warehouse_keeper
 msgid "Yard / Warehouse Keeper"
 msgstr "أمين الساحة / المستودع"
+
+#. module: industry360_tasneem_setup
+#. odoo-python
+#: code:addons/industry360_tasneem_setup/models/inter_branch.py:0
+msgid "Branch %(branch)s already has bill %(bill)s from this invoice. Cancel that bill first, otherwise posting again creates a second one."
+msgstr "لدى فرع %(branch)s الفاتورة %(bill)s الناتجة عن هذه الفاتورة. ألغِ تلك الفاتورة أولًا، وإلا فإن الترحيل مرة أخرى ينشئ فاتورة ثانية."
