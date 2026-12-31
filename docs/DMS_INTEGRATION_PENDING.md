@@ -1,12 +1,12 @@
 # Chery DMS integration: what is needed before building the connector
 
-Status: **skeleton only** (`industry360_chery_dms`). The module adds a company switch
-(off by default), brands with a "sales owned by DMS" flag (decision S-01), read-only
-reference fields (DMS vehicle ID on the VIN, DMS order reference on sales), an empty
-field mapping table, a sync log and an adapter whose methods raise
-"DMS integration not configured: waiting for Chery DMS specification".
-It makes no network request and nothing is scheduled. No API path, field name or
-authentication scheme is assumed anywhere in the code.
+Status (2026-12-31): the Odoo side is built and tested with a simulator (`industry360_chery_dms`, see
+[DMS_MESSAGES.md](DMS_MESSAGES.md)): queue, exceptions, invoices, parts quantities, maintenance order references, customers and
+vehicles received from the DMS. The connection to Chery is not built. The module makes no network request, and no API path,
+field name or authentication scheme is assumed anywhere in the code.
+
+Vehicle sales of every brand run in Odoo; maintenance and spare parts run in the DMS (GEMY, 2026-12-31). The older
+"sales owned by DMS" flag (S-01) is no longer offered.
 
 ## Needed from Chery
 
@@ -43,4 +43,4 @@ Development and tests use no credentials and make no external calls.
 1. Fill the field mapping table (`Inventory > Vehicles > Chery DMS > Field Mapping`) with the
    confirmed fields; status moves from Pending to Confirmed.
 2. Implement the adapter methods against the sandbox, with tests that mock the transport.
-3. Add logging to the sync log, then scheduling only after Tasneem approves the flows.
+3. Hand each answer to `_i360_receive`; schedule the calls only after Tasneem approves the flows.

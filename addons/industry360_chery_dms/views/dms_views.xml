@@ -63,7 +63,7 @@
         <field name="view_mode">list</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_empty_folder">No synchronisation has run</p>
-            <p>The Chery DMS integration is not built yet.</p>
+            <p>Each received DMS message leaves a line here.</p>
         </field>
     </record>
 
@@ -107,8 +107,24 @@
         <field name="arch" type="xml">
             <block name="i360_vehicles_setting_container" position="inside">
                 <setting id="i360_dms_integration" company_dependent="1"
-                         help="Off until Chery's DMS specification is received. No connector exists yet.">
+                         help="Receive maintenance and spare parts invoices, parts quantities and maintenance orders from the DMS.">
                     <field name="i360_dms_integration_enabled"/>
+                    <div class="content-group mt-3" invisible="not i360_dms_integration_enabled">
+                        <div class="row mt-2"><label for="i360_dms_branch_code" class="col-lg-6 o_light_label"/><field name="i360_dms_branch_code"/></div>
+                        <div class="row mt-2"><label for="i360_dms_parts_account_id" class="col-lg-6 o_light_label"/><field name="i360_dms_parts_account_id" options="{'no_create': True}"/></div>
+                        <div class="row mt-2"><label for="i360_dms_labour_account_id" class="col-lg-6 o_light_label"/><field name="i360_dms_labour_account_id" options="{'no_create': True}"/></div>
+                        <div class="row mt-2"><label for="i360_dms_journal_id" class="col-lg-6 o_light_label"/><field name="i360_dms_journal_id" options="{'no_create': True}"/></div>
+                        <div class="row mt-2"><label for="i360_dms_tolerance" class="col-lg-6 o_light_label"/><field name="i360_dms_tolerance"/></div>
+                        <div class="row mt-2"><label for="i360_dms_auto_post" class="col-lg-6 o_light_label"/><field name="i360_dms_auto_post"/></div>
+                        <div class="row mt-2"><label for="i360_dms_create_customer" class="col-lg-6 o_light_label"/><field name="i360_dms_create_customer"/></div>
+                        <div class="row mt-2"><label for="i360_dms_finance_user_id" class="col-lg-6 o_light_label"/><field name="i360_dms_finance_user_id" options="{'no_create': True}"/></div>
+                        <div class="row mt-2"><label for="i360_dms_parts_user_id" class="col-lg-6 o_light_label"/><field name="i360_dms_parts_user_id" options="{'no_create': True}"/></div>
+                        <div class="row mt-2"><label for="i360_dms_support_user_id" class="col-lg-6 o_light_label"/><field name="i360_dms_support_user_id" options="{'no_create': True}"/></div>
+                    </div>
+                </setting>
+                <setting id="i360_dms_simulator" groups="base.group_system"
+                         help="Test databases only: administrators can send made-up DMS messages.">
+                    <field name="group_i360_dms_simulator"/>
                 </setting>
             </block>
         </field>

@@ -15,8 +15,26 @@ class ResCompany(models.Model):
 
     i360_dms_integration_enabled = fields.Boolean(
         string='Chery DMS Integration', default=False,
-        help='Off until the Chery DMS specification is received and the connector is built. '
-             'Turning it on does not start any synchronisation: no connector exists yet.')
+        help='On: messages of this branch are accepted and processed. The connection to Chery itself is added once '
+             'their API documentation and sandbox are received; until then only the simulator sends messages.')
+    i360_dms_branch_code = fields.Char(string='DMS Branch Code')
+    i360_dms_parts_account_id = fields.Many2one('account.account', string='DMS Parts Revenue Account', check_company=True)
+    i360_dms_labour_account_id = fields.Many2one('account.account', string='DMS Labour Revenue Account', check_company=True)
+    i360_dms_journal_id = fields.Many2one('account.journal', string='DMS Invoices Journal', check_company=True,
+                                          domain="[('type', '=', 'sale')]")
+    i360_dms_tolerance = fields.Float(
+        string='Accepted Difference per Total', digits=(16, 2),
+        help='Rounding difference accepted between Odoo and the DMS. 0: the totals must be equal.')
+    i360_dms_auto_post = fields.Boolean(string='Post DMS Invoices Automatically', default=True)
+    i360_dms_create_customer = fields.Boolean(
+        string='Create Customers from DMS Invoices',
+        help='Off: an invoice of an unknown customer waits until the customer is received from the DMS.')
+    i360_dms_finance_user_id = fields.Many2one('res.users', string='Responsible for DMS Invoices')
+    i360_dms_parts_user_id = fields.Many2one('res.users', string='Responsible for DMS Parts')
+    i360_dms_support_user_id = fields.Many2one('res.users', string='Responsible for the Integration')
+
+    _i360_dms_branch_unique = models.UniqueIndex(
+        '(i360_dms_branch_code) WHERE i360_dms_branch_code IS NOT NULL', 'This DMS branch code is already used.')
 
 
 class ResConfigSettings(models.TransientModel):
@@ -24,6 +42,19 @@ class ResConfigSettings(models.TransientModel):
 
     i360_dms_integration_enabled = fields.Boolean(
         related='company_id.i360_dms_integration_enabled', readonly=False)
+    i360_dms_branch_code = fields.Char(related='company_id.i360_dms_branch_code', readonly=False)
+    i360_dms_parts_account_id = fields.Many2one(related='company_id.i360_dms_parts_account_id', readonly=False)
+    i360_dms_labour_account_id = fields.Many2one(related='company_id.i360_dms_labour_account_id', readonly=False)
+    i360_dms_journal_id = fields.Many2one(related='company_id.i360_dms_journal_id', readonly=False)
+    i360_dms_tolerance = fields.Float(related='company_id.i360_dms_tolerance', readonly=False)
+    i360_dms_auto_post = fields.Boolean(related='company_id.i360_dms_auto_post', readonly=False)
+    i360_dms_create_customer = fields.Boolean(related='company_id.i360_dms_create_customer', readonly=False)
+    i360_dms_finance_user_id = fields.Many2one(related='company_id.i360_dms_finance_user_id', readonly=False)
+    i360_dms_parts_user_id = fields.Many2one(related='company_id.i360_dms_parts_user_id', readonly=False)
+    i360_dms_support_user_id = fields.Many2one(related='company_id.i360_dms_support_user_id', readonly=False)
+    group_i360_dms_simulator = fields.Boolean(
+        string='DMS Simulator', implied_group='industry360_chery_dms.group_dms_simulator', group='base.group_system',
+        help='Test databases only: administrators can send made-up DMS messages.')
 
 
 class VehicleBrand(models.Model):
@@ -129,7 +160,7 @@ class DmsSyncLog(models.Model):
 
     @api.model
     def _i360_log(self, direction, record=None, status='pending', message=''):
-        """For the future connector. Nothing writes here yet."""
+        """One line per message outcome."""
         return self.sudo().create({
             'direction': direction,
             'res_model': record._name if record else False,

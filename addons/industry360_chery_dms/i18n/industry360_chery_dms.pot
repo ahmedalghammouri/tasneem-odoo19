@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:28+0000\n"
-"PO-Revision-Date: 2026-12-31 00:28+0000\n"
+"POT-Creation-Date: 2026-12-31 00:40+0000\n"
+"PO-Revision-Date: 2026-12-31 00:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,8 +16,102 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "%(field)s is not a date: %(value)s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "%(field)s is not a number: %(value)s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"%(name)s is already linked to DMS customer %(old)s; the message says "
+"%(new)s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "%(what)s: Odoo %(odoo)s, DMS %(dms)s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "A DMS message needs its unique reference."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_records.py:0
+msgid ""
+"A DMS warehouse that already has quantities cannot move to another branch."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "A newer quantity of this part was already received."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "A newer status of this order was already received."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_tolerance
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_tolerance
+msgid "Accepted Difference per Total"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__active
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__active
 msgid "Active"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_messages
+msgid "All Messages"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/account_move.py:0
+msgid "An invoice received from the DMS cannot be deleted."
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -26,13 +120,62 @@ msgid "As named in the Chery DMS specification (not available yet)."
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__attempts
+msgid "Attempts"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__date
+msgid "Balance Date"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__both
 msgid "Both ways"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__company_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__company_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__company_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__company_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__company_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__company_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__company_id
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
+msgid "Branch"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Branch code \"%s\" is not set on any branch."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__brand
+msgid "Brand"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_root
 msgid "Brands and Chery DMS"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order_status__stage__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__check_id
+msgid "Check"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -47,8 +190,56 @@ msgid "Chery DMS Integration"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_message
+msgid "Chery DMS Message"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model,name:industry360_chery_dms.model_industry360_dms_sync_log
 msgid "Chery DMS Sync Log"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.server,name:industry360_chery_dms.ir_cron_dms_process_ir_actions_server
+msgid "Chery DMS: process waiting messages"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_simulator_form
+msgid "Close"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order_status__stage__closed
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
+msgid "Closed"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_order_invoice_missing
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_missing
+msgid "Closed Orders without Invoice"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_order__invoice_missing
+msgid ""
+"Closed and paid by the customer, but no invoice was received from the DMS."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__date_close
+msgid "Closed on"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__warranty
+msgid "Closed warranty order"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__color
+msgid "Colour"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -67,17 +258,95 @@ msgid "Confirmed"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+msgid "Content"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_create_customer
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_create_customer
+msgid "Create Customers from DMS Invoices"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_warehouse__location_id
+msgid "Created automatically. Users cannot move or sell stock from it."
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__create_uid
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__create_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__create_uid
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_product_product__i360_dms_review
+#: model:ir.model.fields,help:industry360_chery_dms.field_product_template__i360_dms_review
+msgid "Created from a DMS stock message; check its name and unit."
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__create_date
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__create_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__create_date
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__credit
+msgid "Credit note for the last DMS invoice"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__partner_id
+msgid "Current Owner"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__partner_id
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order__pay_type__customer
+msgid "Customer"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Customer %s has no mobile, ID, commercial registration or VAT number."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Customer %s is not registered in Odoo yet."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__message_type__customer
+msgid "Customer (IF-01)"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -87,6 +356,28 @@ msgid ""
 "Customer sales of %(brands)s vehicles are owned by the Chery DMS (decision "
 "S-01). Confirm this sale in the DMS; order %(order)s cannot be confirmed in "
 "Odoo."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_move_form_inherit_i360_dms
+msgid "DMS"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_branch_code
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_branch_code
+msgid "DMS Branch Code"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_partner__i360_dms_customer_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_users__i360_dms_customer_id
+msgid "DMS Customer ID"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_exception
+msgid "DMS Exceptions"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -101,8 +392,136 @@ msgid "DMS Field Name"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_invoice_no
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_invoice_no
+msgid "DMS Invoice Number"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_invoice
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_invoices
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_invoice_list
+msgid "DMS Invoices"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_journal_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_journal_id
+msgid "DMS Invoices Journal"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_labour_account_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_labour_account_id
+msgid "DMS Labour Revenue Account"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_order
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_order_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_order_id
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_form
+msgid "DMS Maintenance Order"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_order
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__i360_dms_order_ids
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_list
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_pivot
+msgid "DMS Maintenance Orders"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+msgid "DMS Message"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_message
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_list
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_pivot
+msgid "DMS Messages"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__record_key
+msgid "DMS Number"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__name
+msgid "DMS Order Number"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order__i360_dms_order_ref
 msgid "DMS Order Reference"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_order_status
+msgid "DMS Order Status Code"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_order_status
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_order_status
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_status_list
+msgid "DMS Order Statuses"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_part_stock
+msgid "DMS Part Quantity"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_part_stock_list
+msgid "DMS Parts"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_part_stock
+msgid "DMS Parts Quantities"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_parts_account_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_parts_account_id
+msgid "DMS Parts Revenue Account"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_warehouse
+msgid "DMS Parts Warehouse"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__dms_quantity
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__dms_quantity
+msgid "DMS Quantity"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_simulator
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_simulator
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__group_i360_dms_simulator
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_simulator
+#: model:res.groups,name:industry360_chery_dms.group_dms_simulator
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_simulator_form
+msgid "DMS Simulator"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_product__i360_dms_part
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__i360_dms_part
+msgid "DMS Spare Part"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__code
+msgid "DMS Status Code"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -112,8 +531,53 @@ msgid "DMS Sync Log"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_total
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_total
+msgid "DMS Total"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_untaxed
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_untaxed
+msgid "DMS Total before VAT"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_vehicle
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_vehicle_form
+msgid "DMS Vehicle"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__dms_vehicle_id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__i360_dms_vehicle_id
 msgid "DMS Vehicle ID"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_vehicle
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_vehicle_list
+msgid "DMS Vehicles"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__code
+msgid "DMS Warehouse Code"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_warehouse
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_warehouse
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_warehouse_list
+msgid "DMS Warehouses"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"DMS customer %(ref)s matches several customers: %(names)s. Merge them, or "
+"enter the DMS customer ID on the right one."
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -125,6 +589,26 @@ msgstr ""
 
 #. module: industry360_chery_dms
 #. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "DMS invoice %(number)s is already in Odoo as %(move)s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"DMS merged customer %(ref)s into %(target)s. Merge the two customers in "
+"Odoo, then set this message aside."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_stock.py:0
+msgid "DMS quantity (%s)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
 #: code:addons/industry360_chery_dms/models/dms_models.py:0
 msgid ""
 "DMS reference fields can only be changed by an administrator or the DMS "
@@ -132,9 +616,45 @@ msgid ""
 msgstr ""
 
 #. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "DMS status code \"%s\" is not mapped."
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__dms_to_odoo
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__direction__dms_to_odoo
 msgid "DMS to Odoo"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "DMS warehouse \"%s\" is not registered in Odoo."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__message_type__stock_balance
+msgid "Daily Parts Balance (IF-02)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.actions.act_window,name:industry360_chery_dms.action_dms_stock_check
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_stock_check
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_check
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_stock_check_form
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_stock_check_list
+msgid "Daily Parts Reconciliation"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_stock_check_line
+msgid "Daily Parts Reconciliation Difference"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__balance
+msgid "Daily parts balance"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -146,21 +666,78 @@ msgid ""
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_part_stock__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__error
+msgid "Details"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__difference
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__difference
+msgid "Difference"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__difference_count
+msgid "Difference Count"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_difference
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_difference
+msgid "Difference from DMS"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__line_ids
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_stock_check_form
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_stock_check_list
+msgid "Differences Corrected"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__direction
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__direction
 msgid "Direction"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_readonly__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_purchase_order_line__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_partner__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_location__display_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_move__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_quant__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_sync_log
+msgid "Each received DMS message leaves a line here."
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -169,34 +746,266 @@ msgid "Error"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_order_invoice_missing
+msgid "Every closed customer order has its invoice"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__held
+msgid "Exception"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__hold_code
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Exception Reason"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_exceptions
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Exceptions"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_field_mapping
 msgid "Field Mapping"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__i360_dms_order_count
+msgid "I360 Dms Order Count"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_readonly__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_purchase_order_line__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_partner__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_sale_order_line__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_location__id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_lot__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_move__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_move_line__id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_quant__id
 msgid "ID"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__message_has_error
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order_status__stage__progress
+msgid "In Progress"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_part_stock_search
+msgid "In Stock"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Inactive in the DMS and not registered in Odoo."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__data
+msgid "Incomplete or wrong data"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order__pay_type__internal
+msgid "Internal"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_stock_location
+msgid "Inventory Locations"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/account_move.py:0
+msgid ""
+"Invoice %(number)s differs from the DMS by %(difference)s and cannot be "
+"posted."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/account_move.py:0
+msgid ""
+"Invoice %s comes from the DMS. A change of amounts needs a credit note from "
+"the DMS."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__invoice_count
+msgid "Invoice Count"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__invoice_missing
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
+msgid "Invoice Missing"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__unknown_customer
+msgid "Invoice of a customer not received yet"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__message_type__invoice
+msgid "Invoice or Credit Note (IF-04)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__wrong_total
+msgid "Invoice whose total differs"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__invoice_ids
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_form
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_list
+msgid "Invoices"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_exception
+msgid ""
+"Invoices, quantities and orders that Odoo could not accept wait here until "
+"they are settled."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_date
+msgid "Issued in DMS"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__write_uid
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__write_uid
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__write_uid
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__write_date
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__write_date
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__write_date
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Line \"%s\" has a negative or zero quantity, or a negative price."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Line \"%s\" has no VAT rate or VAT amount."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_stock.py:0
+msgid ""
+"Location %s mirrors a DMS warehouse. Stock cannot be moved in it from Odoo."
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -205,8 +1014,93 @@ msgid "Lot/Serial"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.stock_lot_form_inherit_i360_dms_orders
+msgid "Maintenance"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__message_type__order
+msgid "Maintenance Order (IF-03)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__order_ids
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_orders
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_vehicle_form
+msgid "Maintenance Orders"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms
+msgid "Maintenance and Parts (DMS)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_invoice
+msgid ""
+"Maintenance and spare parts invoices come from the DMS; Odoo issues the "
+"legal invoice."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Maintenance order %s is not registered in Odoo yet."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__visit
+msgid "Maintenance visit: customer, vehicle, order, parts issued, invoice"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__message
 msgid "Message"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "Message %s was received again and not processed twice."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__external_ref
+msgid "Message Reference"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_mileage
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_mileage
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__mileage
+msgid "Mileage (km)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__location_id
+msgid "Mirrored Location"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_stock_location__i360_dms_mirror
+msgid "Mirrored from the DMS"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Missing in the message: %s"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -215,8 +1109,66 @@ msgid "Model"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__model_year
+msgid "Model Year"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__name
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_warehouse__name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_vehicle_brand__name
 msgid "Name"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_part_stock_search
+msgid "New Parts to Review"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Newer data of this vehicle was already received."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__next_try
+msgid "Next Try"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_message
+msgid "No DMS messages"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_exception
+msgid "No exceptions"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -225,8 +1177,84 @@ msgid "No field mapping yet"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_invoice
+msgid "No invoices received"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_order
+msgid "No maintenance orders received"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_part_stock
+msgid "No parts received"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "No single sales tax of %(rate)s%% is set up for %(company)s."
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_sync_log
 msgid "No synchronisation has run"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
+msgid "Not Closed"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__ignored
+msgid "Not Needed"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_stock_check_line__note__missing
+msgid "Not in the DMS balance"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"Not posted, the amounts differ:\n"
+"%s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__note
+msgid "Note"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_partner__i360_dms_customer_id
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_users__i360_dms_customer_id
+msgid ""
+"Number of this customer in the Chery DMS, received with the customer record."
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -240,24 +1268,178 @@ msgid "Odoo Model"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__odoo_quantity
+msgid "Odoo Quantity"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__odoo_quantity
+msgid "Odoo Quantity Before"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_invoice_list
+msgid "Odoo Total"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_field_mapping__direction__odoo_to_dms
 #: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_sync_log__direction__odoo_to_dms
 msgid "Odoo to DMS"
 msgstr ""
 
 #. module: industry360_chery_dms
-#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.res_config_settings_view_form_inherit_i360_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_company__i360_dms_create_customer
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_config_settings__i360_dms_create_customer
 msgid ""
-"Off until Chery's DMS specification is received. No connector exists yet."
+"Off: an invoice of an unknown customer waits until the customer is received "
+"from the DMS."
 msgstr ""
 
 #. module: industry360_chery_dms
 #: model:ir.model.fields,help:industry360_chery_dms.field_res_company__i360_dms_integration_enabled
 #: model:ir.model.fields,help:industry360_chery_dms.field_res_config_settings__i360_dms_integration_enabled
 msgid ""
-"Off until the Chery DMS specification is received and the connector is "
-"built. Turning it on does not start any synchronisation: no connector exists"
-" yet."
+"On: messages of this branch are accepted and processed. The connection to "
+"Chery itself is added once their API documentation and sandbox are received;"
+" until then only the simulator sends messages."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_dms_part_stock_part_unique
+msgid "One quantity per part and warehouse."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid ""
+"Only a manager of vehicles, finance or the system can settle DMS messages."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/wizard/dms_simulator.py:0
+msgid "Only an administrator can use the DMS simulator."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "Only an exception or a failed message can be set aside."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order_status__stage__open
+msgid "Open"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+msgid "Open Record"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__date_open
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
+msgid "Opened"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Order %(order)s is not paid by the customer in Odoo."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__order_type
+msgid "Order Type"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_order
+msgid ""
+"Orders are opened, changed and closed in the DMS. Odoo keeps this reference "
+"only."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__original
+msgid "Original invoice not found"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__product_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check_line__product_id
+msgid "Part"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Part %(part)s has a negative quantity in the DMS: %(qty)s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_stock.py:0
+msgid ""
+"Part %s is managed in the DMS. Buy, sell, move or count it there; Odoo only "
+"shows its quantity."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Part %s is twice in the daily balance."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__message_type__stock
+msgid "Part Quantity (IF-02)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.product_template_form_inherit_i360_dms_part
+msgid "Part Reviewed"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Parts"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__part_count
+msgid "Parts Compared"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_parts
+msgid "Parts Quantities"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_part_stock
+msgid ""
+"Parts are bought, sold and issued in the DMS. Odoo shows the same "
+"quantities."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__parts_sale
+msgid "Parts sale at the counter"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__pay_type
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
+msgid "Pay Type"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__payload
+msgid "Payload"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -267,11 +1449,79 @@ msgid "Pending"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__plate
+msgid "Plate Number"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_auto_post
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_auto_post
+msgid "Post DMS Invoices Automatically"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_part_stock__retail_price
+msgid "Price at which the product is sold to customers."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_list
+msgid "Process Now"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__done
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Processed"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__date_done
+msgid "Processed on"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model,name:industry360_chery_dms.model_product_template
 msgid "Product"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_stock_check_line__note__changed
+msgid "Quantity differs"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.res_config_settings_view_form_inherit_i360_dms
+msgid ""
+"Receive maintenance and spare parts invoices, parts quantities and "
+"maintenance orders from the DMS."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_list
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Received on"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__record_name
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__record_name
 msgid "Record"
 msgstr ""
@@ -279,6 +1529,11 @@ msgstr ""
 #. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__res_id
 msgid "Record ID"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_industry360_dms_readonly
+msgid "Record Owned by the DMS"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -296,8 +1551,102 @@ msgid ""
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__superseded
+msgid "Replaced"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.product_template_form_inherit_i360_dms_part
+msgid "Replaced by"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_product__i360_dms_replaced_by_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__i360_dms_replaced_by_id
+msgid "Replaced by Part"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "Replaced by message %s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__res_id
+msgid "Res"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_list
+msgid "Responsible"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_finance_user_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_finance_user_id
+msgid "Responsible for DMS Invoices"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_parts_user_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_parts_user_id
+msgid "Responsible for DMS Parts"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_company__i360_dms_support_user_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_res_config_settings__i360_dms_support_user_id
+msgid "Responsible for the Integration"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__retail_price
+msgid "Retail Price"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_company__i360_dms_tolerance
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_config_settings__i360_dms_tolerance
+msgid ""
+"Rounding difference accepted between Odoo and the DMS. 0: the totals must be"
+" equal."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/wizard/dms_simulator.py:0
+msgid "Run the maintenance visit or the parts sale first."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model,name:industry360_chery_dms.model_sale_order
 msgid "Sales Order"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_sale_order_line
+msgid "Sales Order Line"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -306,14 +1655,112 @@ msgid "Sales Owned by DMS"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_simulator__scenario
+msgid "Scenario"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_simulator_form
+msgid "Send"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__sequence
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__sequence
 msgid "Sequence"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_bank_statement_line__i360_dms_vehicle_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_account_move__i360_dms_vehicle_id
+msgid "Serviced Vehicle"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.ui.menu,name:industry360_chery_dms.menu_vm_dms_vehicles
+msgid "Serviced Vehicles"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+msgid "Set Aside"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "Set aside by %(user)s. It was: %(error)s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"Set the revenue account of DMS parts and labour for %s in the Vehicle "
+"Management settings."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__setup
+msgid "Setting missing"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "Settle the DMS exception %s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__customer_many
+msgid "Several customers match"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__name
+msgid "Shown in Odoo"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__simulated
+msgid "Simulated"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.product_template_form_inherit_i360_dms_part
+msgid ""
+"Spare part of the DMS: it is bought, sold and issued there. Odoo only shows "
+"its quantity."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__stage
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order_status__stage
+msgid "Stage"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__status
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__state
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__status_id
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_sync_log__status
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_search
 msgid "Status"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model,name:industry360_chery_dms.model_stock_move
+msgid "Stock Move"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -322,13 +1769,65 @@ msgid "Success"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:res.groups,comment:industry360_chery_dms.group_dms_simulator
+msgid ""
+"Switched on and off by the Vehicle Management settings. Test databases only."
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_dms_sync_log
 msgid "Sync Log"
 msgstr ""
 
 #. module: industry360_chery_dms
-#: model_terms:ir.actions.act_window,help:industry360_chery_dms.action_dms_sync_log
-msgid "The Chery DMS integration is not built yet."
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_simulator_form
+msgid ""
+"Test databases only. Made-up messages are sent to Odoo as the DMS would send"
+" them."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_res_config_settings__group_i360_dms_simulator
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.res_config_settings_view_form_inherit_i360_dms
+msgid "Test databases only: administrators can send made-up DMS messages."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "The DMS integration is switched off for %s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/wizard/dms_simulator.py:0
+msgid "The DMS simulator is switched off. It is for test databases only."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"The credit notes of %(move)s would be %(credit)s, more than its total "
+"%(total)s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "The daily balance of %s is empty."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid ""
+"The invoice is for %(invoice)s, but order %(order)s is for %(customer)s."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_simulator__scenario__repeat
+msgid "The last invoice sent again under a new message"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -337,8 +1836,103 @@ msgid "The mapping is filled once Chery's DMS specification is received."
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_form
+msgid "The message will not be processed. Continue?"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "The original invoice %s belongs to another customer."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "The original invoice %s is not posted in Odoo."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "The owner of %s is not registered in Odoo yet."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_res_company_i360_dms_branch_unique
+msgid "This DMS branch code is already used."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_res_partner_i360_dms_customer_unique
+msgid "This DMS customer ID is already linked."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_account_move_i360_dms_invoice_unique
+msgid "This DMS invoice was already received."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_dms_message_ref_unique
+msgid "This DMS message was already received."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_dms_order_name_unique
+msgid "This DMS order is already registered."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_dms_order_status_code_unique
+msgid "This DMS status code is already mapped."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_dms_warehouse_code_unique
+msgid "This DMS warehouse code is already used."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_dms_vehicle_vin_unique
+msgid "This VIN is already registered."
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.constraint,message:industry360_chery_dms.constraint_industry360_vehicle_brand_name_unique
 msgid "This brand already exists."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/wizard/dms_simulator.py:0
+msgid ""
+"This database sends invoices to ZATCA. The DMS simulator cannot be used "
+"here."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "This message has no record in Odoo."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_order_form
+msgid ""
+"This order is closed and paid by the customer, but its invoice was not "
+"received from the DMS."
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_records.py:0
+msgid "This record belongs to the DMS. It can only be changed in the DMS."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__repeat_count
+msgid "Times Repeated"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -347,8 +1941,127 @@ msgid "Timestamp"
 msgstr ""
 
 #. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_product__i360_dms_review
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_product_template__i360_dms_review
+msgid "To Review"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_invoice_list
+msgid "Total"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Total before VAT"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__totals
+msgid "Totals differ"
+msgstr ""
+
+#. module: industry360_chery_dms
 #: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_field_mapping__transform_note
 msgid "Transformation Note"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__message_type
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Type"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_message.py:0
+msgid "Unknown DMS message type: %s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__vehicle
+msgid "Unknown VIN"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__customer
+msgid "Unknown customer"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Unknown document type: %s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Unknown line type \"%s\": it must be part or labour."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__order
+msgid "Unknown order"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Unknown pay type: %s"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__status
+msgid "Unknown status code"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__hold_code__warehouse
+msgid "Unknown warehouse or branch"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__dms_updated_at
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__dms_updated_at
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__dms_updated_at
+msgid "Updated in DMS"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "VAT of \"%s\""
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__vehicle_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__vin
+msgid "VIN"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Vehicle %s is not registered in Odoo yet."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__message_type__vehicle
+msgid "Vehicle (IF-05)"
 msgstr ""
 
 #. module: industry360_chery_dms
@@ -363,4 +2076,69 @@ msgstr ""
 #: model:ir.ui.menu,name:industry360_chery_dms.menu_i360_vehicle_brand
 #: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_vehicle_brand_list
 msgid "Vehicle Brands"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__model
+msgid "Vehicle Model"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_order__lot_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__lot_id
+msgid "Vehicle in Odoo"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__pending
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_message_search
+msgid "Waiting"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_part_stock__warehouse_id
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_stock_check__warehouse_id
+#: model_terms:ir.ui.view,arch_db:industry360_chery_dms.view_dms_part_stock_search
+msgid "Warehouse"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_order__pay_type__warranty
+msgid "Warranty"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__warranty_end
+msgid "Warranty End"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__warranty_km
+msgid "Warranty Kilometre Limit"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_vehicle__warranty_start
+msgid "Warranty Start"
+msgstr ""
+
+#. module: industry360_chery_dms
+#. odoo-python
+#: code:addons/industry360_chery_dms/models/dms_handlers.py:0
+msgid "Warranty and internal invoices stay in the DMS."
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,field_description:industry360_chery_dms.field_industry360_dms_message__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields,help:industry360_chery_dms.field_industry360_dms_message__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: industry360_chery_dms
+#: model:ir.model.fields.selection,name:industry360_chery_dms.selection__industry360_dms_message__state__retry
+msgid "Will Be Retried"
 msgstr ""

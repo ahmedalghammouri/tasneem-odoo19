@@ -27,6 +27,11 @@ about vehicles runs in Odoo; repairs and spare parts run in the DMS.
 - T-223 A vendor bill that differs from its order in price or quantity needs the approval of a purchase manager.
 - T-250 Hidden for the first go-live: trade-ins and used cars, repair orders in Odoo, and the "vehicle sales in the DMS" switch. The first two
   return from Settings > Vehicle Management.
+- T-301 to T-307, T-309, T-310 DMS link, Odoo side (`industry360_chery_dms` 19.0.1.0.0): maintenance and spare parts invoices
+  and credit notes received once, compared with the DMS and posted without stock moves; parts quantities set equal to the DMS
+  in locked locations with a daily reconciliation; read-only maintenance orders; customers and vehicles received; a queue with
+  retries and exceptions; a simulator for test databases. Off by default. No connection to Chery yet: see
+  docs/DMS_MESSAGES.md. What Odoo would send to the DMS is not built.
 - Fixed: a Vehicle Manager without accounting rights could not cancel a deal.
 - The controls of T-201, T-207, T-220 and T-223 can each be switched off per company in Settings.
 - Upgrade: `-u industry360_automotive`. New Odoo dependency: `sale_loyalty` (standard).

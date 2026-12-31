@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dms_message_list" model="ir.ui.view">
+        <field name="name">industry360.dms.message.list</field>
+        <field name="model">industry360.dms.message</field>
+        <field name="arch" type="xml">
+            <list string="DMS Messages" create="false" edit="false" delete="false"
+                  decoration-danger="state in ('held', 'failed')" decoration-muted="state in ('ignored', 'superseded', 'rejected')">
+                <header>
+                    <button name="action_process" type="object" string="Process Now"/>
+                </header>
+                <field name="create_date" string="Received on"/>
+                <field name="message_type"/>
+                <field name="record_key"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state in ('held', 'failed')"
+                       decoration-warning="state in ('pending', 'retry')"/>
+                <field name="hold_code"/>
+                <field name="error"/>
+                <field name="record_name"/>
+                <field name="activity_user_id" string="Responsible" optional="show" widget="many2one_avatar_user"/>
+                <field name="external_ref" optional="hide"/>
+                <field name="simulated" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_dms_message_form" model="ir.ui.view">
+        <field name="name">industry360.dms.message.form</field>
+        <field name="model">industry360.dms.message</field>
+        <field name="arch" type="xml">
+            <form string="DMS Message" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_process" type="object" string="Process Now" class="btn-primary"
+                            invisible="state not in ('pending', 'retry', 'held', 'failed')"/>
+                    <button name="action_ignore" type="object" string="Set Aside" invisible="state not in ('held', 'failed')"
+                            confirm="The message will not be processed. Continue?"/>
+                    <button name="action_open_record" type="object" string="Open Record" invisible="not res_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
+                </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="state not in ('held', 'failed', 'retry')">
+                    <strong><field name="hold_code" nolabel="1" readonly="1"/></strong>
+                    <field name="error" nolabel="1" readonly="1"/>
+                </div>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="message_type"/>
+                            <field name="record_key"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="record_name" invisible="not record_name"/>
+                            <field name="error" invisible="not error or state in ('held', 'failed', 'retry')"/>
+                        </group>
+                        <group>
+                            <field name="external_ref"/>
+                            <field name="create_date" string="Received on"/>
+                            <field name="date_done"/>
+                            <field name="attempts" invisible="not attempts"/>
+                            <field name="next_try" invisible="not next_try"/>
+                            <field name="repeat_count" invisible="not repeat_count"/>
+                            <field name="simulated" invisible="not simulated"/>
+                            <field name="res_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Content" name="payload"><field name="payload" readonly="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_dms_message_search" model="ir.ui.view">
+        <field name="name">industry360.dms.message.search</field>
+        <field name="model">industry360.dms.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="record_key"/>
+                <field name="external_ref"/>
+                <field name="record_name"/>
+                <filter name="exceptions" string="Exceptions" domain="[('state', 'in', ('held', 'failed'))]"/>
+                <filter name="waiting" string="Waiting" domain="[('state', 'in', ('pending', 'retry'))]"/>
+                <filter name="done" string="Processed" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="invoices" string="Invoices" domain="[('message_type', '=', 'invoice')]"/>
+                <filter name="parts" string="Parts" domain="[('message_type', 'in', ('stock', 'stock_balance'))]"/>
+                <filter name="orders" string="Maintenance Orders" domain="[('message_type', '=', 'order')]"/>
+                <separator/>
+                <filter name="received" string="Received on" date="create_date"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'message_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_hold" string="Exception Reason" context="{'group_by': 'hold_code'}"/>
+                    <filter name="group_company" string="Branch" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_day" string="Received on" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_dms_message_pivot" model="ir.ui.view">
+        <field name="name">industry360.dms.message.pivot</field>
+        <field name="model">industry360.dms.message</field>
+        <field name="arch" type="xml">
+            <pivot string="DMS Messages">
+                <field name="message_type" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_dms_message" model="ir.actions.act_window">
+        <field name="name">DMS Messages</field>
+        <field name="res_model">industry360.dms.message</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_empty_folder">No DMS messages</p></field>
+    </record>
+    <record id="action_dms_exception" model="ir.actions.act_window">
+        <field name="name">DMS Exceptions</field>
+        <field name="res_model">industry360.dms.message</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'search_default_exceptions': 1, 'search_default_group_type': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No exceptions</p>
+            <p>Invoices, quantities and orders that Odoo could not accept wait here until they are settled.</p>
+        </field>
+    </record>
+
+    <record id="view_dms_simulator_form" model="ir.ui.view">
+        <field name="name">industry360.dms.simulator.form</field>
+        <field name="model">industry360.dms.simulator</field>
+        <field name="arch" type="xml">
+            <form string="DMS Simulator">
+                <div class="alert alert-info" role="alert">Test databases only. Made-up messages are sent to Odoo as the DMS would send them.</div>
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="scenario" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Send" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_dms_simulator" model="ir.actions.act_window">
+        <field name="name">DMS Simulator</field>
+        <field name="res_model">industry360.dms.simulator</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="location_dms_parts" model="stock.location">
+        <field name="name">Chery DMS Parts</field>
+        <field name="usage">view</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="product_category_dms_parts" model="product.category">
+        <field name="name">DMS Spare Parts</field>
+    </record>
+    <data noupdate="1">
+        <record id="ir_cron_dms_process" model="ir.cron">
+            <field name="name">Chery DMS: process waiting messages</field>
+            <field name="model_id" ref="model_industry360_dms_message"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_process()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+        </record>
+    </data>
+</odoo>

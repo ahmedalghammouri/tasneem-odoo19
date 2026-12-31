@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_dms_message_company" model="ir.rule">
+        <field name="name">DMS message: own branches</field>
+        <field name="model_id" ref="model_industry360_dms_message"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_dms_warehouse_company" model="ir.rule">
+        <field name="name">DMS warehouse: own branches</field>
+        <field name="model_id" ref="model_industry360_dms_warehouse"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dms_order_company" model="ir.rule">
+        <field name="name">DMS order: own branches</field>
+        <field name="model_id" ref="model_industry360_dms_order"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dms_part_stock_company" model="ir.rule">
+        <field name="name">DMS part quantity: own branches</field>
+        <field name="model_id" ref="model_industry360_dms_part_stock"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dms_stock_check_company" model="ir.rule">
+        <field name="name">DMS reconciliation: own branches</field>
+        <field name="model_id" ref="model_industry360_dms_stock_check"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dms_stock_check_line_company" model="ir.rule">
+        <field name="name">DMS reconciliation line: own branches</field>
+        <field name="model_id" ref="model_industry360_dms_stock_check_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="group_dms_simulator" model="res.groups">
+        <field name="name">DMS Simulator</field>
+        <field name="comment">Switched on and off by the Vehicle Management settings. Test databases only.</field>
+    </record>
+</odoo>

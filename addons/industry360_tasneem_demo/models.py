@@ -34,6 +34,7 @@ class ResCompany(models.Model):
         self._i360_demo_deals()
         self._i360_demo_crm()
         self._i360_demo_finance_hr()
+        self._i360_demo_dms()
         self._i360_demo_arabic_chatter()
         return True
 

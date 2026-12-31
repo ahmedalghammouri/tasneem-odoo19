@@ -40,9 +40,9 @@ class TestDmsSkeleton(Industry360DealCase):
         self.assertFalse(self.env['res.config.settings'].create({}).i360_dms_integration_enabled)
         self.assertFalse(self.env['industry360.dms.field.mapping'].search_count([]))
         self.assertFalse(self.env['industry360.dms.sync.log'].search_count([]))
-        crons = self.env['ir.cron'].with_context(active_test=False).search([
-            ('model_id.model', 'like', 'industry360.dms%')])
-        self.assertFalse(crons, 'nothing is scheduled')
+        self.assertFalse(self.env['industry360.dms.message'].search_count([]), 'nothing was received')
+        self.assertNotIn(self.env.ref('industry360_chery_dms.group_dms_simulator'),
+                         self.env.ref('base.group_system').all_implied_ids, 'the simulator is off')
 
     def test_dms_02_adapter_raises_without_network(self):
         """DMS-02: every adapter method raises 'not configured' and makes no network call."""
