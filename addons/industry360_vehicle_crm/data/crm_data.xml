@@ -21,6 +21,14 @@
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
         </record>
+        <record id="cron_escalate_overdue" model="ir.cron">
+            <field name="name">Vehicles: escalate overdue follow-ups</field>
+            <field name="model_id" ref="mail.model_mail_activity"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_i360_escalate_overdue()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
     </data>
     <!-- v0.8.1: the age bucket is a selection now; refresh the stored values on every update. -->
     <function model="stock.lot" name="_cron_i360_ageing"/>

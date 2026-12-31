@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Test Drives and Overview',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'summary': 'Test drives without overlap, vehicle interest on leads, app overview, interactive stock ageing',
     'description': """
 Vehicle Management Phase 3 (Arabic: إدارة السيارات)
@@ -10,6 +10,8 @@ Vehicle Management Phase 3 (Arabic: إدارة السيارات)
 - CRM-01: vehicle interest, payment preference, budget, trade-in and preferred branch on leads,
   with Book Test Drive, New Deal (VIN suggestions) and Trade-in Evaluation.
 - Overview home screen (OWL) with figures from one server method.
+- Sales, Leads and Stock dashboards with branch and period filters, monthly sales targets.
+- Overdue follow-ups escalated to the branch's Vehicle Manager; first response time of leads.
 - Interactive stock ageing by branch, model, spec and configurable age buckets.
 """,
     'category': 'Inventory/Vehicles',
@@ -25,6 +27,7 @@ Vehicle Management Phase 3 (Arabic: إدارة السيارات)
         'views/stock_lot_views.xml',
         'views/res_config_settings_views.xml',
         'views/overview_views.xml',
+        'views/dashboard_views.xml',
         'wizard/new_deal_wizard_views.xml',
         'report/test_drive_report.xml',
         'views/crm_menus.xml',
@@ -32,6 +35,7 @@ Vehicle Management Phase 3 (Arabic: إدارة السيارات)
     'assets': {
         'web.assets_backend': [
             'industry360_vehicle_crm/static/src/overview/*',
+            'industry360_vehicle_crm/static/src/dashboard/*',
         ],
     },
     'post_init_hook': 'post_init_hook',

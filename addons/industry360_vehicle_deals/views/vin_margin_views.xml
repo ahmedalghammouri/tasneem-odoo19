@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vin_margin_report_list_deals" model="ir.ui.view">
+        <field name="name">industry360.vin.margin.report.list.deals</field>
+        <field name="model">industry360.vin.margin.report</field>
+        <field name="inherit_id" ref="industry360_automotive.view_vin_margin_report_list"/>
+        <field name="arch" type="xml">
+            <field name="margin_percent" position="after">
+                <field name="accessory_revenue" sum="Total" optional="show"/>
+                <field name="accessory_cost" sum="Total" optional="show"/>
+                <field name="order_discount" sum="Total" optional="show"/>
+                <field name="deal_profit" sum="Total" decoration-bf="1" decoration-danger="deal_profit &lt; 0"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_vin_margin_report_pivot_deals" model="ir.ui.view">
+        <field name="name">industry360.vin.margin.report.pivot.deals</field>
+        <field name="model">industry360.vin.margin.report</field>
+        <field name="inherit_id" ref="industry360_automotive.view_vin_margin_report_pivot"/>
+        <field name="arch" type="xml">
+            <field name="margin" position="after">
+                <field name="deal_profit" type="measure"/>
+            </field>
+        </field>
+    </record>
+</odoo>

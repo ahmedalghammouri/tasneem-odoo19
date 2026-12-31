@@ -29,6 +29,7 @@ Native-first: a deal is a sale.order with a vehicle line, a vehicle is a stock.l
         'data/deals_data.xml',
         'views/sale_order_views.xml',
         'views/deal_control_views.xml',
+        'views/vin_margin_views.xml',
         'views/checklist_views.xml',
         'views/tradein_views.xml',
         'views/accessory_views.xml',

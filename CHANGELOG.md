@@ -32,6 +32,13 @@ about vehicles runs in Odoo; repairs and spare parts run in the DMS.
   in locked locations with a daily reconciliation; read-only maintenance orders; customers and vehicles received; a queue with
   retries and exceptions; a simulator for test databases. Off by default. No connection to Chery yet: see
   docs/DMS_MESSAGES.md. What Odoo would send to the DMS is not built.
+- T-213 An overdue follow-up on a lead, a vehicle quotation or a test drive goes to the branch's Vehicle Manager once,
+  after the days set in Settings (1 by default, 0 = off). Connecting the social platforms is not part of this (D-21).
+- T-314 Dashboards menu: Sales, Leads and Stock, by branch and period, every figure opens its records. Monthly targets per
+  branch or salesperson (Configuration > Sales Targets), first response time of leads, conversion, lost reasons.
+- T-317 Vehicle Profitability (was Margin by VIN): model, branch, salesperson and month; accessories sold and their stock
+  cost, discounts on the whole order, and the profit of the deal. Management report only: accounting entries are unchanged.
+- Fixed: a sold vehicle of the opening stock showed no cost in this report; it now takes the value of its delivery.
 - Fixed: a Vehicle Manager without accounting rights could not cancel a deal.
 - The controls of T-201, T-207, T-220 and T-223 can each be switched off per company in Settings.
 - Upgrade: `-u industry360_automotive`. New Odoo dependency: `sale_loyalty` (standard).

@@ -14,4 +14,8 @@
               parent="industry360_vehicle_management.menu_vm_reporting" action="action_test_drive_outcomes" sequence="6"/>
     <menuitem id="menu_vm_leads_report" name="Vehicle Leads" parent="industry360_vehicle_management.menu_vm_reporting"
               action="action_vehicle_leads_report" sequence="3"/>
+    <menuitem id="menu_vm_dashboards" name="Dashboards" parent="industry360_vehicle_management.menu_vm_root"
+              action="action_vehicle_dashboard" sequence="5" groups="industry360_automotive.group_vehicle_user"/>
+    <menuitem id="menu_vm_sales_targets" name="Sales Targets" parent="industry360_vehicle_management.menu_vm_config"
+              action="action_sales_targets" sequence="30"/>
 </odoo>

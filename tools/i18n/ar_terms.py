@@ -208,3 +208,5 @@ AR.update({k: v for k, v in CONTROLS.items() if k not in AR})
 # DMS link (v0.10.0).
 from ar_terms_dms import DMS  # noqa: E402
 AR.update({k: v for k, v in DMS.items() if k not in AR})
+from ar_terms_dashboards import DASHBOARDS  # noqa: E402
+AR.update({k: v for k, v in DASHBOARDS.items() if k not in AR})

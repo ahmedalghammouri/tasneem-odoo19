@@ -59,7 +59,7 @@
 
     <!-- Reporting -->
     <menuitem id="menu_vm_reporting" name="Reporting" parent="menu_vm_root" sequence="80"/>
-    <menuitem id="menu_vm_margin" name="Margin by VIN" parent="menu_vm_reporting"
+    <menuitem id="menu_vm_margin" name="Vehicle Profitability" parent="menu_vm_reporting"
               action="industry360_automotive.action_vin_margin_report" sequence="10"
               groups="industry360_automotive.group_vehicle_manager"/>
     <menuitem id="menu_vm_ageing" name="Stock Ageing" parent="menu_vm_reporting"

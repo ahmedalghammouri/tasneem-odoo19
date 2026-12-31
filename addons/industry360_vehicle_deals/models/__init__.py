@@ -7,3 +7,4 @@ from . import deal_control
 from . import vehicle_return
 from . import stock_lot
 from . import handover
+from . import vin_margin_report

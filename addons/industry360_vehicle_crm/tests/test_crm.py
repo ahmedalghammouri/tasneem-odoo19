@@ -9,9 +9,8 @@ from odoo.addons.industry360_automotive.tests.common import make_vin
 from odoo.addons.industry360_automotive.tests.test_handover_cost import Industry360DealCase
 
 
-@tagged('post_install', '-at_install', 'industry360')
-class TestVehicleCrm(Industry360DealCase):
-    """Vehicle Management Phase 3. Synthetic data only."""
+class CrmCase(Industry360DealCase):
+    """Users and helpers of the CRM tests."""
 
     @classmethod
     def setUpClass(cls):
@@ -22,11 +21,11 @@ class TestVehicleCrm(Industry360DealCase):
         cls.manager = new_test_user(cls.env, login='i360_crm_manager', company_id=cls.company.id,
                                     groups='sales_team.group_sale_salesman_all_leads,'
                                            'industry360_automotive.group_vehicle_manager,stock.group_stock_user')
-        cls.n = 0
+        CrmCase.n = 0
 
     def _lot(self, company=None):
-        TestVehicleCrm.n += 1
-        lot = self._make_lot(make_vin(660 + TestVehicleCrm.n, 'TSTCR'), company=False)
+        CrmCase.n += 1
+        lot = self._make_lot(make_vin(660 + CrmCase.n, 'TSTCR'), company=False)
         self.env['stock.quant']._update_available_quantity(self.vehicle, self.stock_location, 1, lot_id=lot)
         return lot
 
@@ -41,6 +40,11 @@ class TestVehicleCrm(Industry360DealCase):
             'date_start': start, 'date_end': start + timedelta(hours=hours),
             'licence_number': 'LIC-0001', 'licence_expiry': fields.Date.today() + timedelta(days=200),
             'licence_attachment': base64.b64encode(b'%PDF synthetic licence')}, **vals))
+
+
+@tagged('post_install', '-at_install', 'industry360')
+class TestVehicleCrm(CrmCase):
+    """Vehicle Management Phase 3. Synthetic data only."""
 
     # -- demo cars --------------------------------------------------------------------
     def test_crm_01_demo_car(self):

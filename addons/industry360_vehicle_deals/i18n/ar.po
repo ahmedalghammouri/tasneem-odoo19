@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:28+0000\n"
-"PO-Revision-Date: 2026-12-31 00:28+0000\n"
+"POT-Creation-Date: 2026-12-31 00:55+0000\n"
+"PO-Revision-Date: 2026-12-31 00:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -186,6 +186,11 @@ msgid "Accessories (list price)"
 msgstr "الإكسسوارات (سعر القائمة)"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vin_margin_report__accessory_cost
+msgid "Accessories Cost"
+msgstr "تكلفة الإكسسوارات"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_lot__i360_fitted_accessory_ids
 msgid "Accessories Fitted"
 msgstr "الإكسسوارات المركّبة"
@@ -194,6 +199,11 @@ msgstr "الإكسسوارات المركّبة"
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_warehouse__i360_accessories_location_id
 msgid "Accessories Location"
 msgstr "موقع الإكسسوارات"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vin_margin_report__accessory_revenue
+msgid "Accessories Sold"
+msgstr "الإكسسوارات المباعة"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_warehouse__i360_accessories_location_id
@@ -784,6 +794,11 @@ msgid "Deal Line"
 msgstr "سطر الصفقة"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vin_margin_report__deal_profit
+msgid "Deal Profit"
+msgstr "ربح الصفقة"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_stage
 msgid "Deal Stage"
 msgstr "مرحلة الصفقة"
@@ -976,6 +991,12 @@ msgid "Discounts"
 msgstr "الخصومات"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vin_margin_report__order_discount
+msgid ""
+"Discounts, promotions and coupons on the whole order, as a negative amount."
+msgstr "الخصومات والعروض والكوبونات على الطلب بالكامل، بقيمة سالبة."
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_line__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_deal_checklist_template_item__display_name
@@ -987,6 +1008,7 @@ msgstr "الخصومات"
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vin_margin_report__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_category__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__display_name
@@ -1400,6 +1422,7 @@ msgstr "عدد طلبات الإرجاع"
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein_condition__id
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vin_margin_report__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_category__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_product_template__id
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__id
@@ -2035,6 +2058,11 @@ msgid "Order %s is delivered and cannot be cancelled. Use a return request."
 msgstr "الطلب %s تم تسليمه ولا يمكن إلغاؤه. استخدم طلب إرجاع."
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vin_margin_report__order_discount
+msgid "Order Discounts"
+msgstr "خصومات الطلب"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_handover_override_on
 msgid "Overridden on"
 msgstr "تاريخ التجاوز"
@@ -2660,6 +2688,11 @@ msgid "Stock Move"
 msgstr "حركة المخزون"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vin_margin_report__accessory_cost
+msgid "Stock value of the accessories delivered with the deal."
+msgstr "القيمة المخزنية للإكسسوارات المسلمة مع الصفقة."
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__price_subtotal
 msgid "Subtotal"
 msgstr "الإجمالي الفرعي"
@@ -2807,6 +2840,7 @@ msgstr "يحتاج هذا الخصم إلى %s."
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version__amount_total
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.report_vehicle_proforma_document_financing
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_tradein_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vin_margin_report_list_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_list
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_discount_list
 msgid "Total"
@@ -3144,6 +3178,11 @@ msgid "Vehicle Manager Discount Limit (SR)"
 msgstr "حد خصم مدير السيارات (ريال)"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model,name:industry360_vehicle_deals.model_industry360_vin_margin_report
+msgid "Vehicle Margin by VIN"
+msgstr "هامش السيارات حسب رقم الهيكل"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_deal_image
 msgid "Vehicle Photo"
 msgstr "صورة السيارة"
@@ -3172,6 +3211,12 @@ msgstr "السيارة والدفع"
 #: model:industry360.deal.checklist.template,name:industry360_vehicle_deals.checklist_handover
 msgid "Vehicle handover (draft, to be confirmed by Tasneem)"
 msgstr "تسليم السيارة (مسودة، بانتظار تأكيد تسنيم)"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_industry360_vin_margin_report__deal_profit
+msgid ""
+"Vehicle margin + accessories sold - accessories cost + order discounts."
+msgstr "هامش السيارة + الإكسسوارات المباعة - تكلفة الإكسسوارات + خصومات الطلب."
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_fitted_accessory__source__phase1

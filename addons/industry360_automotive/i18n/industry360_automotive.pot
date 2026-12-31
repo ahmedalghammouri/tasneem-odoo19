@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:28+0000\n"
-"PO-Revision-Date: 2026-12-31 00:28+0000\n"
+"POT-Creation-Date: 2026-12-31 00:55+0000\n"
+"PO-Revision-Date: 2026-12-31 00:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -390,6 +390,11 @@ msgstr ""
 #. module: industry360_automotive
 #: model:industry360.pdi.template.item,name:industry360_automotive.pdi_item_body
 msgid "Body panels and paint free of damage"
+msgstr ""
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
+msgid "Branch"
 msgstr ""
 
 #. module: industry360_automotive
@@ -1230,6 +1235,17 @@ msgid "Invoice %s is not yet cleared/reported by ZATCA."
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__invoice_date
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
+msgid "Invoice Date"
+msgstr ""
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
+msgid "Invoice Month"
+msgstr ""
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_invoiced_amount
 msgid "Invoiced"
 msgstr ""
@@ -1355,7 +1371,6 @@ msgid "Margin %"
 msgstr ""
 
 #. module: industry360_automotive
-#: model:ir.actions.act_window,name:industry360_automotive.action_vin_margin_report
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_list
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_pivot
 msgid "Margin by VIN"
@@ -1386,6 +1401,12 @@ msgstr ""
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__missing_checks
 msgid "Missing Checks"
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
+msgid "Model"
 msgstr ""
 
 #. module: industry360_automotive
@@ -2160,7 +2181,9 @@ msgstr ""
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_reservation__user_id
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__user_id
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_reservation_search
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
 msgid "Salesperson"
 msgstr ""
 
@@ -2234,6 +2257,11 @@ msgstr ""
 #. module: industry360_automotive
 #: model:industry360.pdi.template.item,name:industry360_automotive.pdi_item_road_test
 msgid "Short road test: brakes, steering, noises"
+msgstr ""
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
+msgid "Sold at a Loss"
 msgstr ""
 
 #. module: industry360_automotive
@@ -2833,6 +2861,13 @@ msgstr ""
 #. module: industry360_automotive
 #: model:ir.model,name:industry360_automotive.model_industry360_vehicle_pdi
 msgid "Vehicle Pre-Delivery Inspection"
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.actions.act_window,name:industry360_automotive.action_vin_margin_report
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_graph
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
+msgid "Vehicle Profitability"
 msgstr ""
 
 #. module: industry360_automotive

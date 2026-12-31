@@ -1,0 +1,40 @@
+.o_i360_dashboard {
+    background-color: $o-view-background-color;
+
+    .o_i360_tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 12px;
+    }
+
+    .o_i360_kpi:hover {
+        border-color: $o-brand-primary;
+    }
+
+    .o_i360_tables {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 560px)"}, 1fr));
+        gap: 12px;
+        align-items: start;
+    }
+
+    td {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_i360_row_label {
+        min-width: 130px;
+    }
+
+    .o_i360_bar {
+        height: 4px;
+        margin-top: 3px;
+
+        > div {
+            height: 100%;
+            border-start-end-radius: 4px;
+            border-end-end-radius: 4px;
+            background-color: $o-brand-primary;
+        }
+    }
+}

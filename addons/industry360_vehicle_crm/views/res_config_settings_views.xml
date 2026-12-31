@@ -10,6 +10,10 @@
                          help="Upper limits in days, separated by commas (default 30,60,90,180).">
                     <field name="i360_age_buckets"/>
                 </setting>
+                <setting id="i360_escalation_days" company_dependent="1" string="Escalate Overdue Follow-ups"
+                         help="Days after which an overdue follow-up goes to the branch's Vehicle Manager (0 switches it off).">
+                    <field name="i360_escalation_days"/>
+                </setting>
             </block>
         </field>
     </record>

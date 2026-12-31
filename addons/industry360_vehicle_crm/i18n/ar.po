@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:28+0000\n"
-"PO-Revision-Date: 2026-12-31 00:28+0000\n"
+"POT-Creation-Date: 2026-12-31 00:55+0000\n"
+"PO-Revision-Date: 2026-12-31 00:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,6 +15,54 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/follow_up.py:0
+msgid "\"%(what)s\" of %(seller)s was due on %(due)s and is still open."
+msgstr "متابعة «%(what)s» المسندة إلى %(seller)s كان موعدها %(due)s وما زالت مفتوحة."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%(done)s of %(all)s leads answered"
+msgstr "تم الرد على %(done)s من %(all)s"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%(low)s to %(high)s days"
+msgstr "من %(low)s إلى %(high)s يوم"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%(pct)s of the target %(target)s"
+msgstr "%(pct)s من المستهدف %(target)s"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%s deals"
+msgstr "%s صفقة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%s hours"
+msgstr "%s ساعة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%s invoices, all periods"
+msgstr "%s فاتورة، كل الفترات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "%s vehicles have no recorded cost"
+msgstr "%s سيارة بدون تكلفة مسجلة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.actions.report,print_report_name:industry360_vehicle_crm.action_report_test_drive
@@ -57,9 +105,21 @@ msgstr "لا يمكن تعديل تجربة قيادة منتهية."
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/sales_target.py:0
+msgid "A target cannot be negative."
+msgstr "لا يمكن أن يكون المستهدف سالبًا."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/test_drive.py:0
 msgid "A test drive starts as Booked."
 msgstr "تبدأ تجربة القيادة بحالة «محجوزة»."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Achieved"
+msgstr "المحقق"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_needaction
@@ -70,6 +130,11 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_mail_activity
+msgid "Activity"
+msgstr "نشاط"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_exception_decoration
@@ -106,6 +171,26 @@ msgid ""
 msgstr "يجب أن تكون فئات العمر أعدادًا صحيحة متزايدة من الأيام، مثل 30,60,90,180."
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "All branches"
+msgstr "كل الفروع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "All periods"
+msgstr "كل الفترات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_res_company__i360_escalation_days
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_res_config_settings__i360_escalation_days
+msgid ""
+"An overdue follow-up on a lead, a vehicle quotation or a test drive goes to "
+"the Vehicle Manager of the branch after this many days. 0 switches it off."
+msgstr "المتابعة المتأخرة على عميل محتمل أو عرض سعر سيارة أو تجربة قيادة تصل إلى مدير سيارات الفرع بعد هذا العدد من الأيام. القيمة 0 توقفها."
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/test_drive.py:0
 msgid "Attach a copy of the driving licence before the car goes out."
@@ -115,6 +200,12 @@ msgstr "أرفق صورة رخصة القيادة قبل خروج السيارة
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Available"
+msgstr "متاحة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__suggested_lot_ids
@@ -136,6 +227,12 @@ msgstr "المخزون المتاح"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
 msgid "Average"
 msgstr "المتوسط"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Average first response"
+msgstr "متوسط زمن أول رد"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
@@ -167,16 +264,68 @@ msgid "Booking"
 msgstr "الحجز"
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__company_id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__company_id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__company_id
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_sales_target_search
 msgid "Branch"
 msgstr "الفرع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Branch transfers in the period"
+msgstr "التحويلات بين الفروع في الفترة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_budget
 msgid "Budget"
 msgstr "الميزانية"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By age in days"
+msgstr "حسب العمر بالأيام"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By branch"
+msgstr "حسب الفرع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By branch and status"
+msgstr "حسب الفرع والحالة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By location"
+msgstr "حسب الموقع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By model"
+msgstr "حسب الموديل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By salesperson"
+msgstr "حسب مستشار المبيعات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "By source"
+msgstr "حسب المصدر"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
@@ -219,6 +368,12 @@ msgstr "نقدي"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Choose a start date and an end date after it."
+msgstr "اختر تاريخ بداية وتاريخ نهاية بعده."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
 msgid "Choose the model (and if known the spec) of interest first."
 msgstr "اختر الطراز (والمواصفات إن عُرفت) أولًا."
@@ -232,6 +387,18 @@ msgstr "الشركات"
 #: model:ir.model,name:industry360_vehicle_crm.model_res_config_settings
 msgid "Config Settings"
 msgstr "إعدادات التهيئة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Conversion of the leads of the period"
+msgstr "تحويل عملاء الفترة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Conversion to sale"
+msgstr "التحويل إلى بيع"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_converted
@@ -251,15 +418,28 @@ msgstr "إنشاء عرض سعر"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__create_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__create_date
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__create_date
 msgid "Created on"
 msgstr "أنشئ في"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "Custom dates"
+msgstr "تواريخ محددة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__partner_id
@@ -290,6 +470,19 @@ msgid "Damage or remarks on return"
 msgstr "الأضرار أو الملاحظات عند العودة"
 
 #. module: industry360_vehicle_crm
+#: model:ir.actions.client,name:industry360_vehicle_crm.action_vehicle_dashboard
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_dashboards
+msgid "Dashboards"
+msgstr "لوحات المعلومات"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.res_config_settings_view_form_inherit_vehicle_crm
+msgid ""
+"Days after which an overdue follow-up goes to the branch's Vehicle Manager "
+"(0 switches it off)."
+msgstr "عدد الأيام التي تصل بعدها المتابعة المتأخرة إلى مدير سيارات الفرع (القيمة 0 توقفها)."
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__sale_order_id
 msgid "Deal"
 msgstr "الصفقة"
@@ -301,6 +494,8 @@ msgid "Deal %s created."
 msgstr "تم إنشاء الصفقة %s."
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_deal_count
 msgid "Deals"
 msgstr "الصفقات"
@@ -310,6 +505,18 @@ msgstr "الصفقات"
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Deals by stage"
 msgstr "الصفقات حسب المرحلة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Deals of the period by stage"
+msgstr "صفقات الفترة حسب المرحلة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Deals to invoice"
+msgstr "صفقات بانتظار الفوترة"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
@@ -394,13 +601,22 @@ msgid "Discount approvals pending"
 msgstr "اعتمادات خصم معلّقة"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Discounts given"
+msgstr "الخصومات الممنوحة"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_dashboard__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_overview__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_photo__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_reservation__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_tradein__display_name
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_mail_activity__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_company__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_sale_order__display_name
@@ -431,6 +647,11 @@ msgid "Empty"
 msgstr "فارغ"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_sales_target__user_id
+msgid "Empty: the target of the whole branch."
+msgstr "فارغ: مستهدف الفرع بالكامل."
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__date_end
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
 msgid "End"
@@ -454,16 +675,67 @@ msgid "Enter the driving licence number and expiry before the car goes out."
 msgstr "أدخل رقم رخصة القيادة وتاريخ انتهائها قبل خروج السيارة."
 
 #. module: industry360_vehicle_crm
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_crm.action_sales_targets
+msgid "Enter the monthly target of each branch or salesperson"
+msgstr "أدخل المستهدف الشهري لكل فرع أو مستشار مبيعات"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.res_config_settings_view_form_inherit_vehicle_crm
+msgid "Escalate Overdue Follow-ups"
+msgstr "تصعيد المتابعات المتأخرة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_company__i360_escalation_days
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_config_settings__i360_escalation_days
+msgid "Escalate Overdue Follow-ups after (days)"
+msgstr "تصعيد المتابعات المتأخرة بعد (أيام)"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_mail_activity__i360_escalated_on
+msgid "Escalated on"
+msgstr "تاريخ التصعيد"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Expected value"
+msgstr "القيمة المتوقعة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Expected value %s"
+msgstr "القيمة المتوقعة %s"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__crm_lead__i360_payment_pref__finance
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
 msgid "Finance"
 msgstr "تمويل"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_first_response
+msgid "First Response"
+msgstr "أول رد"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,help:industry360_vehicle_crm.field_crm_lead__i360_first_response
+msgid ""
+"First message to the customer, completed follow-up, test drive or quotation "
+"after the lead arrived."
+msgstr "أول رسالة للعميل أو متابعة منجزة أو تجربة قيادة أو عرض سعر بعد وصول العميل المحتمل."
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/test_drive.py:0
 msgid "Follow up test drive %(ref)s"
 msgstr "متابعة تجربة القيادة %(ref)s"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/follow_up.py:0
+msgid "Follow-up"
+msgstr "متابعة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_follower_ids
@@ -479,6 +751,24 @@ msgstr "المتابعون (الشركاء)"
 #: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "From"
+msgstr "من"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "From quotation to sale"
+msgstr "من عرض السعر إلى البيع"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "From test drive to sale"
+msgstr "من تجربة القيادة إلى البيع"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__fuel_in
@@ -507,6 +797,12 @@ msgid "Full"
 msgstr "ممتلئ"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Handed over in the period"
+msgstr "سُلمت في الفترة"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
@@ -530,11 +826,14 @@ msgstr "عدد سيارات الاستبدال"
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_dashboard__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_overview__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_photo__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_reservation__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_vehicle_tradein__id
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_mail_activity__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_company__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_res_config_settings__id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_sale_order__id
@@ -565,6 +864,12 @@ msgid "If checked, some messages have a delivery error."
 msgstr "عند التحديد، توجد رسائل بها خطأ في التسليم."
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "In stock"
+msgstr "في المخزون"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_stock_lot__i360_age_since
 msgid "In the Company Since"
 msgstr "في الفرع منذ"
@@ -575,21 +880,40 @@ msgid "Interested, Call Back"
 msgstr "مهتم، يُعاد الاتصال به"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Invoiced in the period"
+msgstr "المفوتر في الفترة"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_mail_activity__i360_is_escalation
+msgid "Is an Escalation"
+msgstr "تصعيد"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__write_uid
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_new_deal_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__write_date
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "Last month"
+msgstr "الشهر الماضي"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model,name:industry360_vehicle_crm.model_crm_lead
@@ -600,9 +924,20 @@ msgid "Lead"
 msgstr "العميل المحتمل"
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
 #: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_leads
 msgid "Leads"
 msgstr "العملاء المحتملون"
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.actions.act_window,help:industry360_vehicle_crm.action_sales_targets
+msgid ""
+"Leave the salesperson empty for the target of the whole branch. Without it, the branch has the sum of its\n"
+"            salespeople's targets."
+msgstr "اترك مستشار المبيعات فارغًا لمستهدف الفرع بالكامل. وبدونه يكون مستهدف الفرع مجموع مستهدفات مستشاريه."
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__licence_attachment
@@ -623,6 +958,18 @@ msgstr "اسم ملف الرخصة"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
 msgid "Licence expiry"
 msgstr "انتهاء الرخصة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Lost"
+msgstr "مفقود"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Lost reasons"
+msgstr "أسباب الفقد"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model,name:industry360_vehicle_crm.model_stock_lot
@@ -669,6 +1016,23 @@ msgid "Model of Interest"
 msgstr "الطراز المطلوب"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__month
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_sales_target_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_sales_target
+msgid "Monthly Sales Target"
+msgstr "مستهدف المبيعات الشهري"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "More than %s days"
+msgstr "أكثر من %s يوم"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "موعد نشاطي النهائي"
@@ -698,6 +1062,12 @@ msgid "New Deal from a Lead"
 msgstr "صفقة جديدة من عميل محتمل"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "New leads"
+msgstr "عملاء محتملون جدد"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "فعالية النشاط التالي في التقويم"
@@ -716,6 +1086,12 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "No target for this period"
+msgstr "لا يوجد مستهدف لهذه الفترة"
 
 #. module: industry360_vehicle_crm
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_crm.action_test_drives
@@ -737,6 +1113,18 @@ msgstr "ليست سيارات تجربة"
 #: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__outcome__not_interested
 msgid "Not Interested"
 msgstr "غير مهتم"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Not set"
+msgstr "غير محدد"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Nothing in this period."
+msgstr "لا توجد بيانات في هذه الفترة."
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_needaction_counter
@@ -790,6 +1178,12 @@ msgstr "معلّقة"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "On the way from suppliers"
+msgstr "في الطريق من الموردين"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
 msgid "Only a Vehicle Manager can end the demo use of a vehicle."
 msgstr "لا ينهي استخدام التجربة إلا مدير السيارات."
@@ -811,6 +1205,24 @@ msgstr "لا تصبح سيارة تجربة إلا سيارة جديدة متا�
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Open deposits"
 msgstr "العرابين المفتوحة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Open leads"
+msgstr "عملاء محتملون مفتوحون"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Open leads by age"
+msgstr "العملاء المفتوحون حسب العمر"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Open leads without a follow-up"
+msgstr "عملاء مفتوحون بدون متابعة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_new_deal_wizard__lot_id
@@ -853,6 +1265,24 @@ msgid "Over 90 days in stock"
 msgstr "أكثر من 90 يومًا في المخزون"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/follow_up.py:0
+msgid "Overdue follow-up: %(ref)s"
+msgstr "متابعة متأخرة: %(ref)s"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Overdue follow-ups"
+msgstr "متابعات متأخرة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Overdue follow-ups by salesperson"
+msgstr "المتابعات المتأخرة حسب المستشار"
+
+#. module: industry360_vehicle_crm
 #. odoo-javascript
 #: code:addons/industry360_vehicle_crm/static/src/overview/overview.xml:0
 #: model:ir.actions.client,name:industry360_vehicle_crm.action_vm_overview
@@ -864,6 +1294,12 @@ msgstr "نظرة عامة"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.crm_lead_view_search_inherit_vehicle
 msgid "Payment Preference"
 msgstr "طريقة الدفع المفضلة"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Period"
+msgstr "الفترة"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_branch_id
@@ -883,9 +1319,45 @@ msgstr "طباعة النموذج"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Profit"
+msgstr "الربح"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Profit by model"
+msgstr "الربح حسب الموديل"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Profit of invoiced vehicles"
+msgstr "ربح السيارات المفوترة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Quotation"
+msgstr "عرض سعر"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Rate"
+msgstr "النسبة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Ready for handover"
 msgstr "جاهزة للتسليم"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Received in the period"
+msgstr "استُلمت في الفترة"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
@@ -900,15 +1372,27 @@ msgstr "المرجع"
 
 #. module: industry360_vehicle_crm
 #. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
 #: code:addons/industry360_vehicle_crm/static/src/overview/overview.xml:0
 msgid "Refresh"
 msgstr "تحديث"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Reservations ending within 24 hours"
+msgstr "حجوزات تنتهي خلال 24 ساعة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Reserved"
 msgstr "محجوزة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_crm_lead__i360_response_hours
+msgid "Response Time (hours)"
+msgstr "زمن الرد (ساعات)"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__activity_user_id
@@ -936,9 +1420,29 @@ msgid "Returned at"
 msgstr "وقت العودة"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Revenue"
+msgstr "الإيراد"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في إرسال الرسائل النصية"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Sale"
+msgstr "بيع"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "Sales"
+msgstr "المبيعات"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model,name:industry360_vehicle_crm.model_sale_order
@@ -946,6 +1450,27 @@ msgid "Sales Order"
 msgstr "أمر البيع"
 
 #. module: industry360_vehicle_crm
+#: model:ir.actions.act_window,name:industry360_vehicle_crm.action_sales_targets
+#: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_sales_targets
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_sales_target_list
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_sales_target_search
+msgid "Sales Targets"
+msgstr "مستهدفات المبيعات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Sales before VAT"
+msgstr "المبيعات قبل الضريبة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Sales target"
+msgstr "مستهدف المبيعات"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__user_id
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__user_id
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
@@ -957,6 +1482,12 @@ msgstr "مندوب المبيعات"
 #: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
 msgid "Set the customer of the lead first."
 msgstr "حدد عميل الفرصة أولًا."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Share"
+msgstr "النسبة"
 
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
@@ -1002,6 +1533,18 @@ msgid ""
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط اليوم\nمخطط: أنشطة مستقبلية."
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Still to collect"
+msgstr "المتبقي للتحصيل"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "Stock"
+msgstr "المخزون"
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_graph
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_pivot
@@ -1021,9 +1564,26 @@ msgstr "فئات أعمار المخزون (أيام)"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Stock at cost"
 msgstr "المخزون بالتكلفة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Target"
+msgstr "المستهدف"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__target_amount
+msgid "Target Sales (before VAT)"
+msgstr "مستهدف المبيعات (قبل الضريبة)"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_sales_target__target_units
+msgid "Target Vehicles"
+msgstr "مستهدف السيارات"
 
 #. module: industry360_vehicle_crm
 #: model:ir.model,name:industry360_vehicle_crm.model_industry360_test_drive
@@ -1086,6 +1646,12 @@ msgid ""
 msgstr "عادت تجربة القيادة %(ref)s: %(car)s، %(km)s كم. النتيجة: %(outcome)s. %(note)s"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Test drive done"
+msgstr "تمت تجربة القيادة"
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
 msgid "Test drive terms to be provided by Tasneem (placeholder)."
 msgstr "شروط تجربة القيادة تقدمها تسنيم (نص مؤقت)."
@@ -1115,6 +1681,40 @@ msgid "The odometer on return cannot be lower than when the car went out."
 msgstr "لا يمكن أن يكون العداد عند العودة أقل منه عند الخروج."
 
 #. module: industry360_vehicle_crm
+#: model:ir.model.constraint,message:industry360_vehicle_crm.constraint_industry360_sales_target_branch_unique
+msgid "This branch already has a target for this month."
+msgstr "لهذا الفرع مستهدف مسجل لهذا الشهر."
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "This month"
+msgstr "هذا الشهر"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "This quarter"
+msgstr "هذا الربع"
+
+#. module: industry360_vehicle_crm
+#: model:ir.model.constraint,message:industry360_vehicle_crm.constraint_industry360_sales_target_user_unique
+msgid "This salesperson already has a target for this month in this branch."
+msgstr "لهذا المستشار مستهدف مسجل لهذا الشهر في هذا الفرع."
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "This year"
+msgstr "هذه السنة"
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "To"
+msgstr "إلى"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model.fields,field_description:industry360_vehicle_crm.field_industry360_test_drive__is_today
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_search
 msgid "Today"
@@ -1127,6 +1727,9 @@ msgid "Today's Test Drives"
 msgstr "تجارب القيادة اليوم"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_sales_target_list
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
 msgid "Total"
 msgstr "الإجمالي"
@@ -1160,6 +1763,12 @@ msgstr "سيارات استبدال قيد التقييم"
 #: model:ir.model.fields,help:industry360_vehicle_crm.field_industry360_test_drive__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Unknown dashboard."
+msgstr "لوحة غير معروفة."
 
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.res_config_settings_view_form_inherit_vehicle_crm
@@ -1209,6 +1818,12 @@ msgstr "رقم الهيكل للحجز"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Value"
+msgstr "القيمة"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
 msgid "Vehicle %s has open test drives; cancel or finish them first."
 msgstr "للسيارة %s تجارب قيادة مفتوحة؛ ألغها أو أنهها أولًا."
@@ -1253,6 +1868,11 @@ msgid "Vehicle Leads"
 msgstr "عملاء السيارات المحتملون"
 
 #. module: industry360_vehicle_crm
+#: model:ir.model,name:industry360_vehicle_crm.model_industry360_vehicle_dashboard
+msgid "Vehicle Management Dashboards"
+msgstr "لوحات إدارة السيارات"
+
+#. module: industry360_vehicle_crm
 #: model:ir.model,name:industry360_vehicle_crm.model_industry360_vehicle_overview
 msgid "Vehicle Management Overview"
 msgstr "نظرة عامة على إدارة السيارات"
@@ -1268,12 +1888,42 @@ msgid "Vehicle Reservation"
 msgstr "حجز سيارة"
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Vehicles"
+msgstr "السيارات"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Vehicles in stock"
+msgstr "سيارات في المخزون"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Vehicles sold"
+msgstr "سيارات مباعة"
+
+#. module: industry360_vehicle_crm
+#: model:ir.actions.server,name:industry360_vehicle_crm.cron_escalate_overdue_ir_actions_server
+msgid "Vehicles: escalate overdue follow-ups"
+msgstr "السيارات: تصعيد المتابعات المتأخرة"
+
+#. module: industry360_vehicle_crm
 #: model:ir.actions.server,name:industry360_vehicle_crm.cron_vehicle_ageing_ir_actions_server
 msgid "Vehicles: refresh stock ageing"
 msgstr "السيارات: تحديث أعمار المخزون"
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Waiting for a first response"
+msgstr "بانتظار أول رد"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Waiting for receipt inspection"
 msgstr "بانتظار فحص الاستلام"
@@ -1315,6 +1965,11 @@ msgid "What the customer said about the car"
 msgstr "ما قاله العميل عن السيارة"
 
 #. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_sales_target_list
+msgid "Whole branch"
+msgstr "الفرع بالكامل"
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "company_id"
@@ -1337,3 +1992,9 @@ msgstr "العميل المحتمل"
 #: code:addons/industry360_vehicle_crm/models/stock_lot.py:0
 msgid "lot_id"
 msgstr "lot_id"
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "manager"
+msgstr "مدير"

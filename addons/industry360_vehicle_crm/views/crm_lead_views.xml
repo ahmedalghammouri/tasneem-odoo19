@@ -38,6 +38,8 @@
                             <field name="i360_budget"/>
                             <field name="i360_has_tradein" groups="industry360_vehicle_deals.group_used_cars"/>
                             <field name="i360_converted" readonly="1"/>
+                            <field name="i360_first_response"/>
+                            <field name="i360_response_hours" widget="float_time" invisible="not i360_first_response"/>
                         </group>
                     </group>
                 </page>
