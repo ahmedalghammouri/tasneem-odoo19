@@ -142,7 +142,8 @@ class PayrollInput(models.Model):
         if not attendances:
             exceptions.append(_('no attendance recorded'))
         if absent:
-            exceptions.append(_('%s days without attendance or leave', int(absent)))
+            exceptions.append(_('one day without attendance or leave') if absent == 1
+                              else _('%s days without attendance or leave', int(absent)))
         if attendances.filtered(lambda a: not a.check_out):
             exceptions.append(_('missing check out'))
         if waiting:

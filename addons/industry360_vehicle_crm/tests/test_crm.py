@@ -207,6 +207,28 @@ class TestVehicleCrm(CrmCase):
         with self.assertRaises(AccessError):
             lot.with_user(self.seller).read(['i360_age_cost'])
 
+    def test_crm_07b_ageing_on_receipt(self):
+        """CRM-07: a vehicle is in the ageing figures as soon as its receipt is validated."""
+        self.vehicle.standard_price = 50000
+        lot = self._make_lot(make_vin(980, 'TSTCR'), company=False)
+        move = self.env['stock.move'].create({
+            'product_id': self.vehicle.id, 'product_uom_qty': 1, 'price_unit': 50000,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': self.stock_location.id, 'company_id': self.company.id})
+        move._action_confirm()
+        move.move_line_ids.unlink()
+        self.env['stock.move.line'].create({'move_id': move.id, 'lot_id': lot.id, 'quantity': 1,
+                                            'product_id': self.vehicle.id, 'location_id': move.location_id.id,
+                                            'location_dest_id': move.location_dest_id.id})
+        move.picked = True
+        move._action_done()
+        self.assertEqual(lot.i360_age_bucket, '000-030')
+        overview = self.env['industry360.vehicle.overview'].with_user(self.manager).get_overview()
+        cost = {t['key']: t for t in overview['tiles']}['cost']['amount']
+        self.assertEqual(cost, sum(self.env['stock.lot'].search([
+            ('is_vehicle', '=', True), ('i360_age_bucket', '!=', False),
+            ('i360_vm_company_id', '=', self.company.id)]).mapped('total_value')))
+
     def test_crm_08_multi_company(self):
         """CRM-08: test drives of another branch are not visible."""
         other = self.env['res.company'].create({'name': 'Synthetic Branch TD'})

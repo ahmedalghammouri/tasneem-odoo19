@@ -128,8 +128,21 @@ class StockLot(models.Model):
 
     @api.model
     def _cron_i360_ageing(self):
+        return self.sudo().search([('is_vehicle', '=', True)])._i360_refresh_ageing(with_cost=True)
+
+    def _i360_live_cost(self):
+        """Cost of these vehicles now, each in the company that owns it."""
+        total = 0.0
+        for company, lots in self.sudo().grouped('i360_vm_company_id').items():
+            for lot in lots.with_company(company or self.env.company):
+                total += lot.total_value if lot.product_id.lot_valuated else lot.product_id.standard_price
+        return total
+
+    def _i360_refresh_ageing(self, with_cost=False):
+        """Store age and bucket of these vehicles: every night with the cost, and at once when a vehicle moves.
+        The cost is not read during a move: its value is not final until the move is done."""
         today = fields.Date.context_today(self)
-        lots = self.sudo().search([('is_vehicle', '=', True)])
+        lots = self.sudo()
         in_stock = lots.filtered(lambda l: l.i360_vm_stage not in ('delivered', False) and l.i360_vm_company_id
                                  and l.quant_ids.filtered(lambda q: q.quantity > 0
                                                           and q.location_id.usage == 'internal'))
@@ -140,11 +153,20 @@ class StockLot(models.Model):
             limits = parse_buckets(company.i360_age_buckets)
             since = lot._i360_first_receipt_date(company) or lot.i360_vm_in_stock_since or today
             days = max((today - since).days, 0)
-            lot_c = lot.with_company(company)
-            cost = lot_c.total_value if lot.product_id.lot_valuated else lot_c.product_id.standard_price
-            lot.write({'i360_age_since': since, 'i360_age_days': days, 'i360_age_bucket': bucket_for(days, limits),
-                       'i360_age_cost': cost})
+            vals = {'i360_age_since': since, 'i360_age_days': days, 'i360_age_bucket': bucket_for(days, limits)}
+            if with_cost:
+                vals['i360_age_cost'] = lot._i360_live_cost()
+            lot.write(vals)
         return True
+
+
+class StockMove(models.Model):
+    _inherit = 'stock.move'
+
+    def _action_done(self, cancel_backorder=False):
+        moves = super()._action_done(cancel_backorder=cancel_backorder)
+        moves.move_line_ids.lot_id.filtered('is_vehicle')._i360_refresh_ageing()
+        return moves
 
 
 class VehicleReservation(models.Model):

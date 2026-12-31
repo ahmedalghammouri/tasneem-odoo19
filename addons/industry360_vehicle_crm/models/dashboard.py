@@ -576,8 +576,8 @@ class VehicleDashboard(models.AbstractModel):
                                       key=lambda i: -i[1])], 'stock.lot'))
         buckets = dict(Lot._fields['i360_age_bucket']._description_selection(self.env))
         aged = in_stock + [('i360_age_bucket', '!=', False)]
-        measures = ['__count'] + (['i360_age_cost:sum'] if ctx['manager'] else [])
-        ages = {row[0]: row[1:] for row in Lot._read_group(aged, ['i360_age_bucket'], measures)}
+        ages = {bucket: (len(lots), lots._i360_live_cost() if ctx['manager'] else 0.0)
+                for bucket, lots in Lot.search(aged).grouped('i360_age_bucket').items()}
         tables.append(self._i360_table(
             'age', _('By age in days'), [_('Vehicles')] + ([_('Stock at cost')] if ctx['manager'] else []), [
                 (label, [ages[key][0]] + ([self._i360_money(ages[key][1])] if ctx['manager'] else []), ages[key][0],

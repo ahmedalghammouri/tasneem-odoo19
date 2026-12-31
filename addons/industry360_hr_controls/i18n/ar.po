@@ -42,6 +42,12 @@ msgstr "%s يوم بلا حضور ولا إجازة"
 
 #. module: industry360_hr_controls
 #. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "one day without attendance or leave"
+msgstr "يوم واحد بدون حضور أو إجازة"
+
+#. module: industry360_hr_controls
+#. odoo-python
 #: code:addons/industry360_hr_controls/models/vacancy.py:0
 msgid ""
 "%s has no approved vacancy. Request one and get it approved before hiring."

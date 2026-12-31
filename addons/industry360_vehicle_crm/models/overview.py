@@ -80,7 +80,7 @@ class VehicleOverview(models.AbstractModel):
         tile('aged', _('Over 90 days in stock'), 'stock.lot', aged, icon='fa-hourglass-half')
         if is_manager:
             in_stock = new_cars + [('i360_age_bucket', '!=', False)]
-            cost = sum(Lot.search(in_stock).mapped('i360_age_cost'))
+            cost = Lot.search(in_stock)._i360_live_cost()
             currency = self.env.company.currency_id
             tile('cost', _('Stock at cost'), 'stock.lot', in_stock, value=currency.format(cost),
                  amount=cost, icon='fa-bar-chart')
