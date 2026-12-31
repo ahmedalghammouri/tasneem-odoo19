@@ -139,8 +139,7 @@ class StockLot(models.Model):
         return total
 
     def _i360_refresh_ageing(self, with_cost=False):
-        """Store age and bucket of these vehicles: every night with the cost, and at once when a vehicle moves.
-        The cost is not read during a move: its value is not final until the move is done."""
+        """Store age and bucket of these vehicles, and their cost: every night, and at once when a vehicle moves."""
         today = fields.Date.context_today(self)
         lots = self.sudo()
         in_stock = lots.filtered(lambda l: l.i360_vm_stage not in ('delivered', False) and l.i360_vm_company_id
@@ -165,8 +164,21 @@ class StockMove(models.Model):
 
     def _action_done(self, cancel_backorder=False):
         moves = super()._action_done(cancel_backorder=cancel_backorder)
-        moves.move_line_ids.lot_id.filtered('is_vehicle')._i360_refresh_ageing()
+        lots = moves.move_line_ids.lot_id.filtered('is_vehicle')
+        lots._i360_refresh_ageing(with_cost=True)
+        lots.invalidate_recordset(['total_value', 'avg_cost'])
         return moves
+
+    def _set_value(self, correction_quantity=None):
+        # A vendor bill or a landed cost changes the cost of a vehicle that is already in stock.
+        res = super()._set_value(correction_quantity=correction_quantity)
+        lots = self.sudo().move_line_ids.lot_id.filtered(lambda lot: lot.is_vehicle and lot.i360_age_bucket)
+        lots.invalidate_recordset(['total_value', 'avg_cost'])
+        for lot in lots:
+            lot.i360_age_cost = lot._i360_live_cost()
+        # Not kept in cache: Odoo does not refresh this value when the stock changes later in the transaction.
+        lots.invalidate_recordset(['total_value', 'avg_cost'])
+        return res
 
 
 class VehicleReservation(models.Model):

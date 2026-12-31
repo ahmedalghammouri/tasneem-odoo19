@@ -223,6 +223,7 @@ class TestVehicleCrm(CrmCase):
         move.picked = True
         move._action_done()
         self.assertEqual(lot.i360_age_bucket, '000-030')
+        self.assertEqual(lot.i360_age_cost, lot.with_company(self.company).total_value)
         overview = self.env['industry360.vehicle.overview'].with_user(self.manager).get_overview()
         cost = {t['key']: t for t in overview['tiles']}['cost']['amount']
         self.assertEqual(cost, sum(self.env['stock.lot'].search([

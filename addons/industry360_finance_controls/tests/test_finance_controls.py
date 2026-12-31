@@ -196,6 +196,7 @@ class TestFinanceControls(Industry360DealCase):
             self.assertEqual((cost.state, cost.account_move_id.company_id), ('done', self.company))
             lot.invalidate_recordset()
             self.assertEqual(lot.with_company(self.company).total_value, 50900)
+            self.assertEqual(lot.i360_age_cost, 50900)
             sale, _none = self._sale(lot, invoice=False)
             invoice = sale.with_user(user)._create_invoices()
             invoice.action_post()
