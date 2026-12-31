@@ -251,11 +251,13 @@ class MonthCloseTask(models.Model):
             return len(payments), _('open supplier prepayments'), 'account.payment', [('id', 'in', payments.ids)]
         if self.code == 'vin_valuation':
             value, balance = self._i360_vin_valuation(companies)
-            billed_later, invoiced, transit = self._i360_vin_timing(companies)
-            difference = value - billed_later - invoiced + transit - balance
+            unbilled, unreceived, undelivered, uninvoiced = self._i360_vin_timing(companies)
+            difference = value - unbilled + unreceived - undelivered + uninvoiced - balance
             label = _('unexplained difference between VIN valuation and the stock account. Explained by timing: '
-                      'received without a bill %(bills)s, invoiced and not delivered %(sold)s, between branches '
-                      '%(transit)s', bills=f'{billed_later:,.2f}', sold=f'{invoiced:,.2f}', transit=f'{transit:,.2f}')
+                      'received without a bill %(unbilled)s, billed and not received %(unreceived)s, invoiced and '
+                      'not delivered %(undelivered)s, delivered without an invoice %(uninvoiced)s',
+                      unbilled=f'{unbilled:,.2f}', unreceived=f'{unreceived:,.2f}',
+                      undelivered=f'{undelivered:,.2f}', uninvoiced=f'{uninvoiced:,.2f}')
             return self.company_id.currency_id.round(difference), label, 'stock.lot', \
                 [('is_vehicle', '=', True), ('i360_vm_company_id', 'in', companies.ids)]
         if self.code == 'payroll':
@@ -321,47 +323,54 @@ class MonthCloseTask(models.Model):
         return value, lines[0][0] or 0.0
 
     def _i360_vin_timing(self, companies):
-        """What may differ between the vehicles in stock and the stock account without any mistake:
-        vehicles received and not billed (the account waits for the bill), vehicles invoiced and not delivered
-        (the account is credited by the invoice) and vehicles between two branches (in the account, in no branch)."""
-        billed_later = invoiced = transit = 0.0
-        lines = self.env['purchase.order.line'].sudo().search([
-            ('company_id', 'in', companies.ids), ('product_id.is_vehicle', '=', True), ('qty_received', '>', 0)])
-        for line in lines:
-            billed = sum((-1 if inv.move_id.move_type == 'in_refund' else 1) * inv.quantity
-                         for inv in line.invoice_lines if inv.parent_state == 'posted')
-            missing = line.qty_received - billed
-            supplier = line.order_id.partner_id.commercial_partner_id.ref_company_ids \
-                | line.order_id.partner_id.ref_company_ids
-            if supplier & companies:
-                # From another branch: the cost left the account only if that branch issued its invoice.
-                lots = line.move_ids.filtered(lambda m: m.state == 'done').move_line_ids.lot_id
-                missing = min(missing, len(lots.filtered(lambda l: self._i360_transfer_invoiced(l, supplier))) - billed)
-            if missing > 0:
-                billed_later += line.currency_id._convert(
-                    line.price_subtotal / (line.product_qty or 1.0) * missing, line.company_id.currency_id,
-                    line.company_id, fields.Date.context_today(self))
-        Lot = self.env['stock.lot'].sudo()
-        for company in companies:
-            for lot in Lot.search([('is_vehicle', '=', True), ('i360_vm_company_id', '=', company.id)]):
-                moves = lot.reservation_ids.filtered(
-                    lambda r: r.state in ('active', 'converted')).sale_line_id.invoice_lines.move_id.filtered(
-                        lambda m: m.state == 'posted' and m.company_id == company)
-                if len(moves.filtered(lambda m: m.move_type == 'out_invoice')) > len(
-                        moves.filtered(lambda m: m.move_type == 'out_refund')):
-                    invoiced += lot.with_company(company).total_value
-        for lot in Lot.search([('is_vehicle', '=', True), ('i360_vm_location_id.usage', '=', 'transit')]):
-            move = self.env['stock.move.line'].sudo().search([
-                ('lot_id', '=', lot.id), ('state', '=', 'done')], order='date desc, id desc', limit=1).move_id
-            if move.company_id in companies and not self._i360_transfer_invoiced(lot, move.company_id):
-                transit += abs(move.value) or lot.with_company(move.company_id).standard_price
-        return billed_later, invoiced, transit
+        """What may differ between the vehicles in stock and the stock account without any mistake.
 
-    def _i360_transfer_invoiced(self, lot, sellers):
-        """Did the sending branch already issue its invoice for this vehicle?"""
-        orders = lot.reservation_ids.filtered(lambda r: r.state in ('active', 'converted')).sale_line_id.filtered(
-            lambda l: l.order_id.i360_internal_transfer and l.company_id in sellers)
-        return any(m.state == 'posted' and m.move_type == 'out_invoice' for m in orders.invoice_lines.move_id)
+        The bill debits the account and the invoice credits it; the receipt and the delivery move the vehicle. So
+        the four gaps are: received and not billed, billed and not received (also a vehicle on its way from
+        another branch), invoiced and not delivered, delivered and not invoiced.
+        """
+        unbilled = unreceived = undelivered = uninvoiced = 0.0
+        today = fields.Date.context_today(self)
+        for line in self.env['purchase.order.line'].sudo().search([
+                ('company_id', 'in', companies.ids), ('product_id.is_vehicle', '=', True), ('state', '=', 'purchase')]):
+            gap = line.qty_received - self._i360_billed_quantity(line)
+            if not gap:
+                continue
+            amount = abs(gap) * line.currency_id._convert(
+                line.price_subtotal / (line.product_qty or 1.0), line.company_id.currency_id, line.company_id, today)
+            if gap > 0:
+                unbilled += amount
+            else:
+                unreceived += amount
+        for line in self.env['sale.order.line'].sudo().search([
+                ('company_id', 'in', companies.ids), ('product_id.is_vehicle', '=', True), ('state', '=', 'sale')]):
+            invoiced = sum((-1 if inv.move_id.move_type == 'out_refund' else 1) * inv.quantity
+                           for inv in line.invoice_lines if inv.parent_state == 'posted')
+            gap = invoiced - line.qty_delivered
+            if gap > 0:
+                lots = line.i360_reservation_ids.filtered(lambda r: r.state in ('active', 'converted')).lot_id \
+                    or line.move_ids.move_line_ids.lot_id
+                costs = lots.with_company(line.company_id).mapped('standard_price')
+                undelivered += gap * (sum(costs) / len(costs) if costs else 0.0)
+            elif gap < 0:
+                moves = line.move_ids.filtered(
+                    lambda m: m.state == 'done' and m.location_dest_id.usage in ('customer', 'transit'))
+                uninvoiced -= gap * sum(moves.mapped('value')) / (sum(moves.mapped('quantity')) or 1.0)
+        return unbilled, unreceived, undelivered, uninvoiced
+
+    def _i360_billed_quantity(self, line):
+        def quantity(lines):
+            return sum((-1 if inv.move_id.move_type == 'in_refund' else 1) * inv.quantity
+                       for inv in lines if inv.parent_state == 'posted')
+        billed = quantity(line.invoice_lines)
+        order = line.order_id
+        if not billed and 'auto_sale_order_id' in order._fields and order.auto_sale_order_id:
+            # The bill made from the invoice of the other branch is not linked to the purchase order.
+            bills = self.env['account.move'].sudo().search([
+                ('auto_invoice_id', 'in', order.auto_sale_order_id.invoice_ids.ids), ('state', '=', 'posted'),
+                ('company_id', '=', line.company_id.id)])
+            billed = quantity(bills.invoice_line_ids.filtered(lambda l: l.product_id == line.product_id))
+        return billed
 
     def _compute_live(self):
         for task in self:
