@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Deals',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'summary': 'Deals pipeline, discount approval, accessories, document and handover checklists, '
                'trade-ins and financing match for the Vehicle Management app',
     'description': """

@@ -207,8 +207,8 @@
                     <field name="reason"/>
                 </group>
                 <p class="text-muted">Draft documents are prepared for the accountant: a refund payment (and a credit note
-                    for a down-payment invoice), or a retention entry to the retained deposits account. Tax treatment
-                    of retention is pending the accountant's decision (FR-06).</p>
+                    for a down-payment invoice), or a retention entry to the retained deposits account. Keeping a
+                    deposit received with a down-payment tax invoice leaves that invoice and its VAT as they are.</p>
                 <footer>
                     <button name="action_confirm" type="object" string="Approve" class="btn-primary"/>
                     <button special="cancel" string="Discard"/>

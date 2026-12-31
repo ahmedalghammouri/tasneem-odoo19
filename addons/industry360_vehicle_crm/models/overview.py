@@ -33,10 +33,12 @@ class VehicleOverview(models.AbstractModel):
         day_start = self._i360_utc(today)
         tiles = []
 
-        def tile(key, label, model, domain, count=None, group=None, value=None, icon='fa-car'):
+        def tile(key, label, model, domain, count=None, group=None, value=None, icon='fa-car', amount=None):
+            if not self.env[model].has_access('read'):
+                return
             tiles.append({'key': key, 'label': label, 'model': model, 'domain': domain, 'icon': icon,
                           'count': self.env[model].search_count(domain) if count is None else count,
-                          'group': group or [], 'value': value})
+                          'group': group or [], 'value': value, 'amount': amount})
 
         available = new_cars + [('i360_vm_stage', '=', 'available'), ('i360_is_demo_car', '=', False)]
         by_model = Lot._read_group(available, ['i360_spec_tmpl_id'], ['__count'])
@@ -56,7 +58,7 @@ class VehicleOverview(models.AbstractModel):
              deposits + [('state', '=', 'decision')], icon='fa-exclamation-triangle')
         deals = [('i360_has_vehicle', '=', True), ('i360_internal_transfer', '=', False), ('state', '!=', 'cancel'),
                  ('company_id', 'in', companies.ids)]
-        counts = dict(SO._read_group(deals, ['i360_deal_stage'], ['__count']))
+        counts = dict(SO._read_group(deals, ['i360_deal_stage'], ['__count'])) if SO.has_access('read') else {}
         tile('deals', _('Deals by stage'), 'sale.order', deals, count=sum(counts.values()),
              group=[{'label': label, 'count': counts.get(key, 0), 'domain': deals + [('i360_deal_stage', '=', key)]}
                     for key, label in SO._fields['i360_deal_stage']._description_selection(self.env)
@@ -79,6 +81,7 @@ class VehicleOverview(models.AbstractModel):
             in_stock = new_cars + [('i360_age_bucket', '!=', False)]
             cost = sum(Lot.search(in_stock).mapped('i360_age_cost'))
             currency = self.env.company.currency_id
-            tile('cost', _('Stock at cost'), 'stock.lot', in_stock, value=currency.format(cost), icon='fa-bar-chart')
+            tile('cost', _('Stock at cost'), 'stock.lot', in_stock, value=currency.format(cost),
+                 amount=cost, icon='fa-bar-chart')
         return {'tiles': tiles, 'is_manager': is_manager, 'companies': companies.mapped('name'),
                 'generated': fields.Datetime.to_string(fields.Datetime.now())}

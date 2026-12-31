@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:56+0000\n"
-"PO-Revision-Date: 2026-12-31 00:56+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -92,10 +92,8 @@ msgstr "<strong>المبلغ المتبقي</strong>"
 
 #. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
-msgid ""
-"<strong>Terms:</strong> PLACEHOLDER - Deposit terms to be provided by "
-"Tasneem."
-msgstr "<strong>الشروط:</strong> مؤقت - شروط العربون ستقدمها تسنيم."
+msgid "<strong>Terms and conditions</strong>"
+msgstr "<strong>الشروط والأحكام</strong>"
 
 #. module: industry360_vehicle_management
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_closing
@@ -226,6 +224,13 @@ msgstr "أضف صورة واحدة على الأقل للضرر."
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__res_company__i360_dep_mode__advance
 msgid "Advance payment (no VAT)"
 msgstr "دفعة مقدمة (بدون ضريبة)"
+
+#. module: industry360_vehicle_management
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
+msgid ""
+"Advance payment: customer payment, no VAT. Down-payment tax invoice: Odoo's "
+"standard down-payment invoice with the order's taxes."
+msgstr "دفعة مقدمة: دفعة عميل بلا ضريبة. فاتورة ضريبية للدفعة المقدمة: فاتورة أودو القياسية للدفعة المقدمة بضرائب الأمر."
 
 #. module: industry360_vehicle_management
 #: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_vehicles
@@ -791,9 +796,9 @@ msgstr "مسودة"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.view_deposit_decision_wizard_form
 msgid ""
 "Draft documents are prepared for the accountant: a refund payment (and a credit note\n"
-"                    for a down-payment invoice), or a retention entry to the retained deposits account. Tax treatment\n"
-"                    of retention is pending the accountant's decision (FR-06)."
-msgstr "تُجهَّز مستندات مسودة للمحاسب: دفعة استرداد (وإشعار دائن لفاتورة الدفعة المقدمة)، أو قيد احتفاظ إلى حساب العرابين المحتفظ بها. المعالجة الضريبية للاحتفاظ بانتظار قرار المحاسب (FR-06)."
+"                    for a down-payment invoice), or a retention entry to the retained deposits account. Keeping a\n"
+"                    deposit received with a down-payment tax invoice leaves that invoice and its VAT as they are."
+msgstr "تُجهّز مستندات مسودة للمحاسب: دفعة استرداد (مع إشعار دائن لفاتورة الدفعة المقدمة)، أو قيد احتفاظ على حساب العرابين المحتفظ بها. والاحتفاظ بعربون صدرت له فاتورة ضريبية للدفعة المقدمة يُبقي الفاتورة وضريبتها كما هي."
 
 #. module: industry360_vehicle_management
 #. odoo-javascript
@@ -907,6 +912,14 @@ msgstr "نوع الإيقاف"
 #: code:addons/industry360_vehicle_management/models/stock_lot.py:0
 msgid "Hold: %s"
 msgstr "إيقاف: %s"
+
+#. module: industry360_vehicle_management
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_dep_mode
+#: model:ir.model.fields,help:industry360_vehicle_management.field_res_config_settings__i360_dep_mode
+msgid ""
+"How a received deposit is recorded: a customer payment without VAT, or a "
+"down-payment tax invoice."
+msgstr "طريقة تسجيل العربون المستلم: دفعة عميل بلا ضريبة، أو فاتورة ضريبية للدفعة المقدمة."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_currency_id
@@ -1028,10 +1041,8 @@ msgstr "في المخزون منذ"
 #: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_dep_retained_account_id
 #: model:ir.model.fields,help:industry360_vehicle_management.field_res_config_settings__i360_dep_retained_account_id
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
-msgid ""
-"Income account for retained deposits. Pending the accountant's decision "
-"(FR-06)."
-msgstr "حساب إيراد العرابين المحتفظ بها. بانتظار قرار المحاسب (FR-06)."
+msgid "Income account credited when an approved decision keeps a deposit."
+msgstr "حساب الإيراد الذي يُقيد فيه العربون عند اعتماد الاحتفاظ به."
 
 #. module: industry360_vehicle_management
 #: model:ir.model.fields.selection,name:industry360_vehicle_management.selection__stock_lot__i360_vm_stage__incoming
@@ -1517,20 +1528,6 @@ msgid "Payments"
 msgstr "الدفعات"
 
 #. module: industry360_vehicle_management
-#: model:ir.model.fields,help:industry360_vehicle_management.field_res_company__i360_dep_mode
-#: model:ir.model.fields,help:industry360_vehicle_management.field_res_config_settings__i360_dep_mode
-msgid "Pending the accountant's decision (FR-06)."
-msgstr "بانتظار قرار المحاسب (FR-06)."
-
-#. module: industry360_vehicle_management
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.res_config_settings_view_form_inherit_vm
-msgid ""
-"Pending the accountant's decision (FR-06). Advance payment: customer "
-"payment, no VAT. Down-payment tax invoice: Odoo's standard down-payment "
-"invoice with the order's taxes."
-msgstr "بانتظار قرار المحاسب (FR-06). دفعة مقدمة: دفعة عميل بدون ضريبة. فاتورة ضريبية للدفعة المقدمة: فاتورة الدفعة المقدمة القياسية في أودو بضرائب الطلب."
-
-#. module: industry360_vehicle_management
 #. odoo-javascript
 #: code:addons/industry360_vehicle_management/static/src/photo_gallery/photo_gallery.js:0
 msgid "Photo %s"
@@ -2004,8 +2001,8 @@ msgstr "تعيين كصورة رئيسية"
 #: code:addons/industry360_vehicle_management/models/deposit.py:0
 msgid ""
 "Set the \"Retained Deposits Account\" in Vehicle Management settings for %s "
-"before retaining a deposit (pending the accountant's decision, FR-06)."
-msgstr "حدّد «حساب العرابين المحتفظ بها» في إعدادات إدارة السيارات لـ %s قبل الاحتفاظ بعربون (بانتظار قرار المحاسب، FR-06)."
+"before retaining a deposit."
+msgstr "حدد «حساب العرابين المحتفظ بها» في إعدادات إدارة السيارات لـ %s قبل الاحتفاظ بعربون."
 
 #. module: industry360_vehicle_management
 #: model:ir.actions.act_window,name:industry360_vehicle_management.action_vm_settings
@@ -2077,6 +2074,11 @@ msgstr "حركات المخزون"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_management.report_vehicle_deposit_document
 msgid "Tax invoice"
 msgstr "الفاتورة الضريبية"
+
+#. module: industry360_vehicle_management
+#: model:ir.ui.menu,name:industry360_vehicle_management.menu_vm_document_terms
+msgid "Terms of the Printed Forms"
+msgstr "شروط النماذج المطبوعة"
 
 #. module: industry360_vehicle_management
 #. odoo-python

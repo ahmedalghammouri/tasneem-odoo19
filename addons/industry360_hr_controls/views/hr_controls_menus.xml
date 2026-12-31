@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HR opens the dashboards too: each user sees only the sections their rights allow. -->
+    <record id="industry360_vehicle_management.menu_vm_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+    <menuitem id="menu_hr_controls" name="HR Operations" parent="hr.menu_hr_root" sequence="20" groups="base.group_user"/>
+    <menuitem id="menu_correction" name="Attendance Corrections" parent="menu_hr_controls" action="action_correction" sequence="10"/>
+    <menuitem id="menu_vacancy" name="Vacancy Requests" parent="menu_hr_controls" action="action_vacancy" sequence="20"/>
+    <menuitem id="menu_documents" name="Employee Documents" parent="menu_hr_controls" action="action_hr_document" sequence="30" groups="hr.group_hr_user"/>
+    <menuitem id="menu_import" name="Import Attendance File" parent="menu_hr_controls" action="action_attendance_import" sequence="40" groups="hr.group_hr_user"/>
+    <menuitem id="menu_payroll_input" name="Monthly Payroll Inputs" parent="menu_hr_controls" action="action_payroll_input" sequence="50" groups="hr.group_hr_user"/>
+    <menuitem id="menu_offboarding" name="Offboarding and Settlements" parent="menu_hr_controls" action="action_offboarding" sequence="60" groups="hr.group_hr_manager"/>
+    <menuitem id="menu_doc_types" name="Document Types" parent="menu_hr_controls" action="action_hr_document_type" sequence="90" groups="hr.group_hr_manager"/>
+</odoo>

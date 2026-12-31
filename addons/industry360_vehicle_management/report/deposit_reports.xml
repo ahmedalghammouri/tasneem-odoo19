@@ -25,7 +25,8 @@
                     <tr><th>Received by</th><td><span dir="auto" t-field="deposit.received_by_id.name"/></td></tr>
                 </table>
                 <p>This deposit is an advance on the vehicle price; it is deducted from the final invoice.</p>
-                <div class="i360_box"><strong>Terms:</strong> PLACEHOLDER - Deposit terms to be provided by Tasneem.</div>
+                <t t-set="terms" t-value="deposit.env['industry360.document.terms']._i360_text('deposit', deposit.company_id, deposit.partner_id.lang)"/>
+                <div class="i360_terms" t-if="terms"><strong>Terms and conditions</strong><div t-out="terms"/></div>
                 <t t-call="industry360_automotive_reports.i360_signatures">
                     <t t-set="customer_signature" t-value="False"/>
                     <t t-set="staff_signature" t-value="False"/>

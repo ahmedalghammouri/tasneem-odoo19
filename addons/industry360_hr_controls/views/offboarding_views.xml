@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_offboarding_list" model="ir.ui.view">
+        <field name="name">industry360.hr.offboarding.view_offboarding_list</field>
+        <field name="model">industry360.hr.offboarding</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="employee_id"/><field name="reason"/><field name="last_day"/><field name="due_date"/><field name="total" sum="Total"/><field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'approved'"/></list>
+        </field>
+    </record>
+    <record id="view_offboarding_form" model="ir.ui.view">
+        <field name="name">industry360.hr.offboarding.view_offboarding_form</field>
+        <field name="model">industry360.hr.offboarding</field>
+        <field name="arch" type="xml">
+            <form><header>
+                <button name="action_start" type="object" string="Start Clearance" class="btn-primary" invisible="state != 'draft'"/>
+                <button name="action_review" type="object" string="Clearance Done" class="btn-primary" invisible="state != 'clearance'"/>
+                <button name="action_approve" type="object" string="Approve Settlement" class="btn-primary" invisible="state != 'review'"/>
+                <button name="action_paid" type="object" string="Paid" class="btn-primary" invisible="state != 'approved'"/>
+                <button name="%(action_report_settlement)d" type="action" string="Print Statement" invisible="state not in ('review', 'approved', 'done')"/>
+                <button name="action_back" type="object" string="Back to Clearance" invisible="state != 'review'"/>
+                <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancel')"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,clearance,review,approved,done"/></header>
+            <sheet><div class="oe_title"><h1><field name="name"/></h1></div>
+                <div class="alert alert-warning" role="alert" invisible="not notice_warning"><field name="notice_warning"/></div>
+                <group><group><field name="employee_id"/><field name="reason"/><field name="notice_date"/><field name="last_day"/><field name="due_date"/></group>
+                    <group><field name="company_id" groups="base.group_multi_company"/><field name="reviewed_by_id"/><field name="approved_by_id"/><field name="payment_reference" invisible="state not in ('approved', 'done')"/></group></group>
+                <notebook><page string="Clearance" name="clearance"><field name="task_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="note"/><field name="done"/><field name="done_by_id"/><field name="done_on"/>
+                        <button name="action_done" type="object" string="Done" icon="fa-check" invisible="done"/></list></field></page>
+                    <page string="Settlement" name="settlement"><group><group><field name="service_start"/><field name="years"/><field name="wage"/><field name="leave_days"/></group>
+                        <group><field name="award"/><field name="leave_amount"/><field name="addition"/><field name="deduction"/><field name="adjustment_note"/><field name="total" class="fw-bold"/><field name="currency_id" invisible="1"/></group></group></page>
+                    <page string="Details" name="details"><field name="note"/></page></notebook>
+            </sheet><chatter/></form>
+        </field>
+    </record>
+    <record id="action_offboarding" model="ir.actions.act_window">
+        <field name="name">Offboarding and Settlements</field>
+        <field name="res_model">industry360.hr.offboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record the notice of an employee who leaves, finish the clearance, then approve the settlement.</p></field>
+    </record>
+</odoo>

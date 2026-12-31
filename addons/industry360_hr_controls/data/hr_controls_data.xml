@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+    <record id="doc_type_national_id" model="industry360.hr.document.type">
+        <field name="name">National ID / Iqama</field>
+        <field name="sequence">10</field>
+        <field name="alert_days">60</field>
+        <field name="mandatory" eval="True"/>
+    </record>
+    <record id="doc_type_passport" model="industry360.hr.document.type">
+        <field name="name">Passport</field>
+        <field name="sequence">20</field>
+        <field name="alert_days">90</field>
+        <field name="mandatory" eval="False"/>
+    </record>
+    <record id="doc_type_work_permit" model="industry360.hr.document.type">
+        <field name="name">Work Permit</field>
+        <field name="sequence">30</field>
+        <field name="alert_days">60</field>
+        <field name="mandatory" eval="False"/>
+    </record>
+    <record id="doc_type_contract" model="industry360.hr.document.type">
+        <field name="name">Employment Contract</field>
+        <field name="sequence">40</field>
+        <field name="alert_days">60</field>
+        <field name="mandatory" eval="True"/>
+    </record>
+    <record id="doc_type_driving" model="industry360.hr.document.type">
+        <field name="name">Driving Licence</field>
+        <field name="sequence">50</field>
+        <field name="alert_days">30</field>
+        <field name="mandatory" eval="False"/>
+    </record>
+    <record id="doc_type_medical" model="industry360.hr.document.type">
+        <field name="name">Medical Insurance</field>
+        <field name="sequence">60</field>
+        <field name="alert_days">30</field>
+        <field name="mandatory" eval="True"/>
+    </record>
+    <record id="doc_type_health" model="industry360.hr.document.type">
+        <field name="name">Health Certificate</field>
+        <field name="sequence">70</field>
+        <field name="alert_days">30</field>
+        <field name="mandatory" eval="False"/>
+    </record>
+    <record id="doc_type_other" model="industry360.hr.document.type">
+        <field name="name">Other</field>
+        <field name="sequence">80</field>
+        <field name="alert_days">30</field>
+        <field name="mandatory" eval="False"/>
+    </record>
+    <record id="seq_vacancy_request" model="ir.sequence">
+        <field name="name">Vacancy Request</field>
+        <field name="code">industry360.vacancy.request</field>
+        <field name="prefix">VAC/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_hr_offboarding" model="ir.sequence">
+        <field name="name">Offboarding</field>
+        <field name="code">industry360.hr.offboarding</field>
+        <field name="prefix">OFF/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="cron_expiry" model="ir.cron">
+        <field name="name">HR: document expiry alerts</field>
+        <field name="model_id" ref="model_industry360_hr_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_i360_expiry_alerts()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_leave" model="ir.cron">
+        <field name="name">HR: annual leave of new employees</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_i360_annual_leave()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <!-- HR-05: Saudi labour law, Article 109: 21 days a year, 30 days after five years; accrued monthly. -->
+    <record id="accrual_annual_leave" model="hr.leave.accrual.plan">
+        <field name="name">Annual leave: 21 days, 30 days after 5 years</field>
+        <field name="time_off_type_id" ref="hr_holidays.leave_type_paid_time_off"/>
+        <field name="accrued_gain_time">end</field>
+        <field name="carryover_date">year_start</field>
+        <field name="can_be_carryover" eval="True"/>
+        <field name="added_value_type">day</field>
+    </record>
+    <record id="accrual_annual_leave_level_0" model="hr.leave.accrual.level">
+        <field name="accrual_plan_id" ref="accrual_annual_leave"/>
+        <field name="milestone_date">creation</field>
+        <field name="start_count">0</field>
+        <field name="start_type">day</field>
+        <field name="added_value">1.75</field>
+        <field name="frequency">monthly</field>
+        <field name="first_day">1</field>
+        <field name="action_with_unused_accruals">all</field>
+    </record>
+    <record id="accrual_annual_leave_level_1" model="hr.leave.accrual.level">
+        <field name="accrual_plan_id" ref="accrual_annual_leave"/>
+        <field name="milestone_date">after</field>
+        <field name="start_count">5</field>
+        <field name="start_type">year</field>
+        <field name="added_value">2.5</field>
+        <field name="frequency">monthly</field>
+        <field name="first_day">1</field>
+        <field name="action_with_unused_accruals">all</field>
+    </record>
+    <record id="plan_onboarding" model="mail.activity.plan">
+        <field name="name">Onboarding: documents, access and assets</field>
+        <field name="res_model">hr.employee</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="plan_onboarding_0" model="mail.activity.plan.template">
+        <field name="plan_id" ref="plan_onboarding"/>
+        <field name="activity_type_id" ref="mail.mail_activity_data_todo"/>
+        <field name="summary">Collect ID, passport, qualification and bank IBAN</field>
+        <field name="responsible_type">on_demand</field>
+        <field name="delay_count">0</field>
+        <field name="delay_unit">days</field>
+        <field name="delay_from">after_plan_date</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="plan_onboarding_1" model="mail.activity.plan.template">
+        <field name="plan_id" ref="plan_onboarding"/>
+        <field name="activity_type_id" ref="mail.mail_activity_data_todo"/>
+        <field name="summary">Sign the contract and register it in Qiwa and GOSI</field>
+        <field name="responsible_type">on_demand</field>
+        <field name="delay_count">0</field>
+        <field name="delay_unit">days</field>
+        <field name="delay_from">after_plan_date</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="plan_onboarding_2" model="mail.activity.plan.template">
+        <field name="plan_id" ref="plan_onboarding"/>
+        <field name="activity_type_id" ref="mail.mail_activity_data_todo"/>
+        <field name="summary">Create the system user and email</field>
+        <field name="responsible_type">on_demand</field>
+        <field name="delay_count">0</field>
+        <field name="delay_unit">days</field>
+        <field name="delay_from">after_plan_date</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="plan_onboarding_3" model="mail.activity.plan.template">
+        <field name="plan_id" ref="plan_onboarding"/>
+        <field name="activity_type_id" ref="mail.mail_activity_data_todo"/>
+        <field name="summary">Hand over the laptop, phone and SIM</field>
+        <field name="responsible_type">on_demand</field>
+        <field name="delay_count">1</field>
+        <field name="delay_unit">days</field>
+        <field name="delay_from">after_plan_date</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="plan_onboarding_4" model="mail.activity.plan.template">
+        <field name="plan_id" ref="plan_onboarding"/>
+        <field name="activity_type_id" ref="mail.mail_activity_data_todo"/>
+        <field name="summary">Job and safety training</field>
+        <field name="responsible_type">on_demand</field>
+        <field name="delay_count">7</field>
+        <field name="delay_unit">days</field>
+        <field name="delay_from">after_plan_date</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="plan_onboarding_5" model="mail.activity.plan.template">
+        <field name="plan_id" ref="plan_onboarding"/>
+        <field name="activity_type_id" ref="mail.mail_activity_data_todo"/>
+        <field name="summary">Review before the probation period ends</field>
+        <field name="responsible_type">on_demand</field>
+        <field name="delay_count">80</field>
+        <field name="delay_unit">days</field>
+        <field name="delay_from">after_plan_date</field>
+        <field name="sequence">60</field>
+    </record>
+</data>
+</odoo>

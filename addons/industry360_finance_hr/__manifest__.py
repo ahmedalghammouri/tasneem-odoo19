@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Finance and HR Gaps',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Supplier prepayments, company-use vehicles, month-end close, recruitment and appraisals, '
                'sales commission input',
     'description': """
@@ -17,7 +17,7 @@ Every account, asset model and value stays empty, pending the accountant.
     'category': 'Accounting',
     'author': 'Industry360',
     'license': 'Other proprietary',
-    'depends': ['industry360_vehicle_deals', 'purchase', 'account_asset', 'hr_recruitment', 'hr_appraisal',
+    'depends': ['industry360_finance_controls', 'industry360_hr_controls', 'purchase', 'account_asset', 'hr_recruitment', 'hr_appraisal',
                 'l10n_sa_hr_payroll'],
     'data': [
         'security/finance_hr_security.xml',

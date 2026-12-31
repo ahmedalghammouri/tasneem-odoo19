@@ -11,6 +11,10 @@ from odoo.addons.industry360_automotive.tests.common import make_vin
 from .test_deals import DealCase
 
 
+# a real 1x1 picture: the customer's signature is an image field
+PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+
+
 @tagged('post_install', '-at_install', 'industry360')
 class TestBlueprintControls(DealCase):
     """Final Blueprint controls (v0.10.0), with the settings on as delivered. Synthetic data only."""
@@ -422,3 +426,83 @@ class TestBlueprintControls(DealCase):
         self.assertEqual(order.order_line.i360_vin_id, lot)
         action = lot.with_user(self.seller).action_i360_vm_new_quotation()
         self.assertEqual(action['context']['default_order_line'][0][2]['i360_vin_id'], lot.id)
+
+    # -- D-04, D-19, T-206 ----------------------------------------------------------------------
+    def _offer(self, code, scope='order'):
+        return self.env['loyalty.program'].create({
+            'name': 'Synthetic Offer %s' % code, 'program_type': 'promo_code', 'trigger': 'with_code',
+            'applies_on': 'current', 'company_id': self.company.id,
+            'rule_ids': [Command.create({'mode': 'with_code', 'code': code})],
+            'reward_ids': [Command.create({'reward_type': 'discount', 'discount': 1, 'discount_mode': 'percent',
+                                           'discount_applicability': scope,
+                                           'discount_product_ids': [Command.set(self.vehicle.ids)]})]})
+
+    def _use_offer(self, order, code, scope='order'):
+        self._offer(code, scope)
+        coupon, rewards = next(iter(order._try_apply_code(code).items()))
+        order._apply_program_reward(rewards, coupon)
+
+    def test_bc_23_one_offer_per_deal(self):
+        """D-19: one offer needs no approval, a second one on the same deal needs the General Manager."""
+        order, _lot = self._draft(price=self.vehicle.lst_price)
+        order = order.with_user(self.env.user)
+        self._use_offer(order, 'I360ONE')
+        self.assertEqual((order.i360_offer_count, order.i360_disc_level_required), (1, 'none'))
+        self._use_offer(order, 'I360TWO', 'specific')
+        self.assertEqual(order.i360_offer_count, 2)
+        self.assertEqual(order.i360_disc_level_required, 'gm')
+        with self.assertRaises(UserError):
+            order.with_user(self.seller).action_quotation_send()
+        self.company.i360_single_offer = False
+        order.invalidate_recordset()
+        self.assertEqual(order._i360_disc_required_level(), 'none')
+
+    def test_bc_24_discount_settled_before_sending(self):
+        """SAL-01: a salesperson cannot send a discount above the limit; the manager approves it by sending."""
+        self.company.write({'i360_disc_sales_pct': 2.0, 'i360_disc_sales_amount': 2000.0,
+                            'i360_disc_manager_pct': 5.0, 'i360_disc_manager_amount': 5000.0})
+        order, _lot = self._draft(price=97000.0)
+        with self.assertRaises(UserError):
+            order.action_quotation_send()
+        order.with_user(self.manager).action_quotation_send()
+        self.assertEqual((order.i360_disc_state, order.i360_disc_approver_id), ('approved', self.manager))
+
+    def test_bc_25_invoice_to_the_provider(self):
+        """D-04: the final invoice goes to the provider named in the approval; a deposit invoiced to the customer
+        stops it."""
+        bank = self.env['res.partner'].create({'name': 'Synthetic Finance Company', 'is_company': True})
+        self.company.i360_bank_po_required = False
+        order, _lot = self._draft(price=self.vehicle.lst_price)
+        order = order.with_user(self.env.user)
+        order.action_confirm()
+        financing = self.env['industry360.vehicle.financing'].create({
+            'sale_order_id': order.id, 'provider_id': bank.id, 'application_number': 'APP-BC25', 'approved_amount': 90000.0,
+            'i360_invoice_to': 'provider'})
+        self.assertFalse(order._i360_invoice_provider(), 'not before the approval')
+        financing.action_submit()
+        financing.action_approve()
+        self.assertEqual(order._i360_invoice_provider(), bank)
+        down = self.env['sale.advance.payment.inv'].with_context(active_ids=order.ids, active_model='sale.order').create(
+            {'advance_payment_method': 'fixed', 'fixed_amount': 1000.0})
+        deposit_invoice = down._create_invoices(order)
+        self.assertEqual(deposit_invoice.partner_id, self.customer, 'the deposit is invoiced to who paid it')
+        deposit_invoice.action_post()
+        with self.assertBlocked('deposit was invoiced'):
+            order._create_invoices(final=True)
+        deposit_invoice._reverse_moves(cancel=True)
+        invoice = order._create_invoices()
+        self.assertEqual(invoice.partner_id, bank)
+        self.assertEqual(order.partner_id, self.customer)
+
+    def test_bc_26_online_signature_files_the_agreement(self):
+        """T-206: a quotation signed online is filed as the signed agreement and its checklist item is done."""
+        order, _lot = self._draft(price=self.vehicle.lst_price)
+        order = order.with_user(self.env.user)
+        order.action_quotation_sent()
+        order.write({'signature': PIXEL, 'signed_by': 'Synthetic Customer', 'signed_on': fields.Datetime.now()})
+        order.action_confirm()
+        item = self.env.ref('industry360_vehicle_deals.checklist_doc_agreement')
+        line = order.i360_checklist_line_ids.filtered(lambda l: l.item_id == item)
+        self.assertTrue(line.done)
+        self.assertEqual(line.attachment_ids.mimetype, 'application/pdf')
+        self.assertIn('Synthetic Customer', line.note)

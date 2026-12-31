@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:56+0000\n"
-"PO-Revision-Date: 2026-12-31 00:56+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -183,6 +183,7 @@ msgid "Action Needed"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__active
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__active
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_reservation__state__active
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vehicle_reservation_search
@@ -291,6 +292,12 @@ msgid "Approved Amount"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__body_ar
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_form
+msgid "Arabic Text"
+msgstr ""
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_purchase_order__i360_port
 msgid "Arrival Port"
 msgstr ""
@@ -393,8 +400,14 @@ msgid "Body panels and paint free of damage"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__company_id
 #: model_terms:ir.ui.view,arch_db:industry360_automotive.view_vin_margin_report_search
 msgid "Branch"
+msgstr ""
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_list
+msgid "By"
 msgstr ""
 
 #. module: industry360_automotive
@@ -598,6 +611,7 @@ msgid "Corrected By"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__create_uid
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__create_uid
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__create_uid
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__create_uid
@@ -614,6 +628,7 @@ msgid "Created by"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__create_date
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__create_date
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__create_date
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__create_date
@@ -645,6 +660,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__partner_id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_reservation__partner_id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vin_margin_report__partner_id
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_invoice_to__customer
 #: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_handover__capacity__customer
 msgid "Customer"
 msgstr ""
@@ -725,6 +741,11 @@ msgid "Deposit Decision Date"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_document_terms__code__deposit
+msgid "Deposit Receipt"
+msgstr ""
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/sale_order.py:0
 msgid ""
@@ -791,6 +812,7 @@ msgstr ""
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_account_move__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_account_payment__display_name
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__display_name
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__display_name
@@ -849,14 +871,31 @@ msgid "Employee Signature"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_industry360_document_terms__company_id
+msgid "Empty: used by every branch without its own text."
+msgstr ""
+
+#. module: industry360_automotive
 #: model:industry360.pdi.template.item,name:industry360_automotive.pdi_item_fluids
 msgid "Engine oil, coolant, brake and washer fluid levels"
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__body_en
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_form
+msgid "English Text"
 msgstr ""
 
 #. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_financing.py:0
 msgid "Enter the approved amount before approving."
+msgstr ""
+
+#. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_form
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_list
+msgid "Every branch"
 msgstr ""
 
 #. module: industry360_automotive
@@ -921,6 +960,7 @@ msgstr ""
 
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__provider_id
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_vehicle_financing__i360_invoice_to__provider
 msgid "Finance Provider"
 msgstr ""
 
@@ -1006,6 +1046,11 @@ msgid "Handover Appointment"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_document_terms__code__handover
+msgid "Handover Record"
+msgstr ""
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid ""
@@ -1079,6 +1124,7 @@ msgstr ""
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_account_move__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_account_payment__id
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__id
@@ -1246,6 +1292,11 @@ msgid "Invoice Month"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_invoice_to
+msgid "Invoice to"
+msgstr ""
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__i360_invoiced_amount
 msgid "Invoiced"
 msgstr ""
@@ -1288,11 +1339,17 @@ msgid "Keys Handed Over"
 msgstr ""
 
 #. module: industry360_automotive
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_list
+msgid "Last Change"
+msgstr ""
+
+#. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_stock_lot__i360_last_return_date
 msgid "Last Return"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__write_uid
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__write_uid
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__write_uid
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__write_uid
@@ -1309,6 +1366,7 @@ msgid "Last Updated by"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__write_date
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_handover_override_wizard__write_date
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template__write_date
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_pdi_template_item__write_date
@@ -1883,6 +1941,11 @@ msgid "Pre-Delivery Inspections"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields,field_description:industry360_automotive.field_industry360_document_terms__code
+msgid "Printed Form"
+msgstr ""
+
+#. module: industry360_automotive
 #: model:ir.model,name:industry360_automotive.model_product_template
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_reserve_vin_wizard__product_id
 msgid "Product"
@@ -2159,6 +2222,11 @@ msgid ""
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_document_terms__code__agreement
+msgid "Sales Agreement"
+msgstr ""
+
+#. module: industry360_automotive
 #: model:ir.model,name:industry360_automotive.model_sale_order
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__sale_order_id
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_handover__sale_order_id
@@ -2349,6 +2417,19 @@ msgid "Template"
 msgstr ""
 
 #. module: industry360_automotive
+#: model:ir.actions.act_window,name:industry360_automotive.action_document_terms
+#: model:ir.model,name:industry360_automotive.model_industry360_document_terms
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_form
+#: model_terms:ir.ui.view,arch_db:industry360_automotive.view_document_terms_list
+msgid "Terms of the Printed Forms"
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_document_terms__code__test_drive
+msgid "Test Drive Form"
+msgstr ""
+
+#. module: industry360_automotive
 #. odoo-python
 #: code:addons/industry360_automotive/models/quotation_reserve.py:0
 msgid "The VIN of a confirmed order cannot be changed."
@@ -2376,6 +2457,14 @@ msgstr ""
 msgid ""
 "The commercial and clearance status of a vehicle cannot be set directly; "
 "they follow receipts, reservations and deliveries."
+msgstr ""
+
+#. module: industry360_automotive
+#. odoo-python
+#: code:addons/industry360_automotive/models/vehicle_financing.py:0
+msgid ""
+"The deal is already invoiced: the invoiced party changes only through a "
+"credit note."
 msgstr ""
 
 #. module: industry360_automotive
@@ -2411,6 +2500,14 @@ msgstr ""
 
 #. module: industry360_automotive
 #. odoo-python
+#: code:addons/industry360_automotive/models/sale_order.py:0
+msgid ""
+"The invoice goes to %(provider)s, but the deposit was invoiced to the "
+"customer (%(invoice)s). Refund the deposit first, then create the invoice."
+msgstr ""
+
+#. module: industry360_automotive
+#. odoo-python
 #: code:addons/industry360_automotive/models/stock_lot.py:0
 msgid ""
 "The invoice is not fully paid and there is no released financing with an "
@@ -2421,6 +2518,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_automotive/wizard/vin_correction_wizard.py:0
 msgid "The new VIN is the same as the current one."
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.model.fields,help:industry360_automotive.field_industry360_vehicle_financing__i360_invoice_to
+msgid ""
+"The party named in the finance approval (D-04). The final invoice is issued "
+"to it; the vehicle is still delivered to the customer."
 msgstr ""
 
 #. module: industry360_automotive
@@ -2512,6 +2616,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_automotive/models/vehicle_financing.py:0
 msgid "This action is not possible in the current status."
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.model.constraint,message:industry360_automotive.constraint_industry360_document_terms_code_company_unique
+msgid "This form already has its text for this branch."
 msgstr ""
 
 #. module: industry360_automotive
@@ -2878,6 +2987,11 @@ msgstr ""
 #. module: industry360_automotive
 #: model:ir.model.fields,field_description:industry360_automotive.field_industry360_vehicle_financing__purchase_order_id
 msgid "Vehicle Purchase Order"
+msgstr ""
+
+#. module: industry360_automotive
+#: model:ir.model.fields.selection,name:industry360_automotive.selection__industry360_document_terms__code__quotation
+msgid "Vehicle Quotation"
 msgstr ""
 
 #. module: industry360_automotive

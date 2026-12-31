@@ -2,6 +2,23 @@
 
 Pushed to the private GitHub repository since 2026-12-23. Synthetic data only. Test counts are the full suite on `tasneem_test`.
 
+## v0.11.0 (2026-12-31)
+Gap closure, second batch: the partial items are completed with the standard (Blueprint proposal, Odoo standard or the
+published Saudi rules). Every value stays editable.
+- Dashboards rebuilt in OWL and QWeb with Odoo's own Chart.js; the Website app is not used. One screen with tabs: Overview
+  (opens with the app and from the menu), Management, Sales, Leads, Stock, Maintenance and Parts, Finance, HR. Tabs follow
+  the user's rights. Change against the previous period, targets, monthly charts, dark mode, phone layout.
+- New `industry360_finance_controls`: vendor payments, refunds, credit notes and manual entries are approved by a second
+  person (one setting each); periods are locked and reopened with a reason and a log; the cost of a vehicle that arrives
+  after its sale moves to cost of sales; landed cost by vehicle report.
+- New `industry360_hr_controls`: employee documents with expiry alerts, approved vacancies before hiring, attendance
+  corrections and CSV import, monthly payroll inputs with exceptions, annual leave accrual (21 then 30 days), offboarding
+  with clearance and an end-of-service award by articles 80 to 88.
+- D-04 The final invoice of a financed deal goes to the customer or the finance provider, as the approval says.
+- D-19 One offer per deal; a second one needs the General Manager. A discount is settled before the quotation is sent.
+- T-206 A quotation signed online is filed as the signed sales agreement on the deal.
+- The conditions printed on the forms are records per form and branch, in Arabic and English.
+
 ## v0.10.0 (2026-12-31)
 Final Blueprint controls, first batch of the gap closure plan (T-2xx). Scope rule set by GEMY on 2026-12-31: everything
 about vehicles runs in Odoo; repairs and spare parts run in the DMS.

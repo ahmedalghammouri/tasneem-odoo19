@@ -26,6 +26,8 @@
                             <field name="sale_order_id" readonly="state != 'draft'"/>
                             <field name="partner_id"/>
                             <field name="provider_id" readonly="state in ('released', 'rejected')"/>
+                            <field name="i360_invoice_to" widget="radio" options="{'horizontal': true}"
+                                   readonly="state in ('released', 'rejected')"/>
                             <field name="bank_po_number"/>
                             <field name="purchase_order_id"/>
                         </group>

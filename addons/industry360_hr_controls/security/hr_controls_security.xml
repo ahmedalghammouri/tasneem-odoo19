@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_hr_document_company" model="ir.rule">
+        <field name="name">Employee document: company</field>
+        <field name="model_id" ref="model_industry360_hr_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_vacancy_company" model="ir.rule">
+        <field name="name">Vacancy request: company</field>
+        <field name="model_id" ref="model_industry360_vacancy_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_vacancy_own" model="ir.rule">
+        <field name="name">Vacancy request: own requests</field>
+        <field name="model_id" ref="model_industry360_vacancy_request"/>
+        <field name="domain_force">[('requested_by_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_vacancy_hr" model="ir.rule">
+        <field name="name">Vacancy request: HR sees all</field>
+        <field name="model_id" ref="model_industry360_vacancy_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+    <record id="rule_correction_company" model="ir.rule">
+        <field name="name">Attendance correction: company</field>
+        <field name="model_id" ref="model_industry360_attendance_correction"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_correction_own" model="ir.rule">
+        <field name="name">Attendance correction: own and team</field>
+        <field name="model_id" ref="model_industry360_attendance_correction"/>
+        <field name="domain_force">['|', '|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.attendance_manager_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_correction_hr" model="ir.rule">
+        <field name="name">Attendance correction: HR sees all</field>
+        <field name="model_id" ref="model_industry360_attendance_correction"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+    <record id="rule_payroll_input_company" model="ir.rule">
+        <field name="name">Payroll inputs: company</field>
+        <field name="model_id" ref="model_industry360_payroll_input"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_payroll_input_line_company" model="ir.rule">
+        <field name="name">Payroll input lines: company</field>
+        <field name="model_id" ref="model_industry360_payroll_input_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_offboarding_company" model="ir.rule">
+        <field name="name">Offboarding: company</field>
+        <field name="model_id" ref="model_industry360_hr_offboarding"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_offboarding_task_company" model="ir.rule">
+        <field name="name">Clearance task: company</field>
+        <field name="model_id" ref="model_industry360_hr_offboarding_task"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

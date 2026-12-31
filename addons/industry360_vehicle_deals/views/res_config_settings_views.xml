@@ -8,7 +8,7 @@
             <block name="i360_vehicles_setting_container" position="after">
                 <block title="Deals" name="i360_deals_setting_container">
                     <setting id="i360_disc_limits" company_dependent="1" string="Discount Approval (SAL-01)"
-                             help="Pending Tasneem: with 0 every discount needs a Vehicle Manager. Above the Vehicle Manager limit a General Manager approves (0 = no upper limit).">
+                             help="With 0 every discount needs a Vehicle Manager. Above the Vehicle Manager limit a General Manager approves (0 = no upper limit).">
                         <div class="row mt8">
                             <label for="i360_disc_sales_pct" class="col-lg-6 o_light_label"/>
                             <field name="i360_disc_sales_pct" class="col-lg-3"/>
@@ -25,6 +25,10 @@
                             <label for="i360_disc_manager_amount" class="col-lg-6 o_light_label"/>
                             <field name="i360_disc_manager_amount" class="col-lg-3"/>
                         </div>
+                    </setting>
+                    <setting id="i360_single_offer" company_dependent="1"
+                             help="A second promotion or coupon on the same deal needs the General Manager. A manual discount follows the discount limits.">
+                        <field name="i360_single_offer"/>
                     </setting>
                     <setting id="i360_used_cars"
                              help="Off for the first go-live. On: trade-ins, used cars and their settings appear for everyone.">

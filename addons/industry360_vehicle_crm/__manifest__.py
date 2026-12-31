@@ -1,6 +1,6 @@
 {
     'name': 'Vehicle Management: Test Drives and Overview',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'summary': 'Test drives without overlap, vehicle interest on leads, app overview, interactive stock ageing',
     'description': """
 Vehicle Management Phase 3 (Arabic: إدارة السيارات)
@@ -34,8 +34,10 @@ Vehicle Management Phase 3 (Arabic: إدارة السيارات)
     ],
     'assets': {
         'web.assets_backend': [
-            'industry360_vehicle_crm/static/src/overview/*',
             'industry360_vehicle_crm/static/src/dashboard/*',
+        ],
+        'web.assets_web_dark': [
+            'industry360_vehicle_crm/static/src/dashboard_dark/*',
         ],
     },
     'post_init_hook': 'post_init_hook',

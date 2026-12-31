@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:58+0000\n"
-"PO-Revision-Date: 2026-12-31 00:58+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -94,6 +94,11 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
 msgid "<strong>Damage note:</strong>"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
+msgid "<strong>Terms and conditions</strong>"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -223,6 +228,12 @@ msgid "Available stock"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Available stock by model"
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_list
 msgid "Average"
 msgstr ""
@@ -260,6 +271,12 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_test_drive_form
 msgid "Booking"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Bought"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -366,6 +383,12 @@ msgid "Cash"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Change compared with:"
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Choose a start date and an end date after it."
@@ -469,6 +492,8 @@ msgid "Damage or remarks on return"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
 #: model:ir.actions.client,name:industry360_vehicle_crm.action_vehicle_dashboard
 #: model:ir.ui.menu,name:industry360_vehicle_crm.menu_vm_dashboards
 msgid "Dashboards"
@@ -785,6 +810,12 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "From %(start)s to %(end)s"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "From quotation to sale"
 msgstr ""
 
@@ -818,6 +849,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_in__full
 #: model:ir.model.fields.selection,name:industry360_vehicle_crm.selection__industry360_test_drive__fuel_out__full
 msgid "Full"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Handed over"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -955,6 +992,18 @@ msgid "Leads"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Leads by month"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Leads that bought"
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.actions.act_window,help:industry360_vehicle_crm.action_sales_targets
 msgid ""
 "Leave the salesperson empty for the target of the whole branch. Without it, the branch has the sum of its\n"
@@ -1005,6 +1054,12 @@ msgid "Made a demo car by %s."
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Main figures"
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_vehicle_form_inherit_crm
 msgid "Make Demo Car"
 msgstr ""
@@ -1049,6 +1104,12 @@ msgid "Monthly Sales Target"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "More figures"
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "More than %s days"
@@ -1065,8 +1126,16 @@ msgid "My Test Drives"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Needs attention"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/test_drive.py:0
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.view_vm_ageing_search
 msgid "New"
 msgstr ""
@@ -1110,6 +1179,12 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.js:0
+msgid "No change"
+msgstr ""
+
+#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "No target for this period"
@@ -1145,7 +1220,13 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-javascript
 #: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
-msgid "Nothing in this period."
+msgid "Nothing in this period:"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Now"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -1305,8 +1386,8 @@ msgid "Overdue follow-ups by salesperson"
 msgstr ""
 
 #. module: industry360_vehicle_crm
-#. odoo-javascript
-#: code:addons/industry360_vehicle_crm/static/src/overview/overview.xml:0
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 #: model:ir.actions.client,name:industry360_vehicle_crm.action_vm_overview
 msgid "Overview"
 msgstr ""
@@ -1378,6 +1459,12 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Received"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Received in the period"
 msgstr ""
 
@@ -1395,7 +1482,6 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-javascript
 #: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
-#: code:addons/industry360_vehicle_crm/static/src/overview/overview.xml:0
 msgid "Refresh"
 msgstr ""
 
@@ -1486,6 +1572,12 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Sales by month"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Sales target"
 msgstr ""
 
@@ -1507,6 +1599,24 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Share"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Show all"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Show the chart"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Show the details"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -1597,6 +1707,12 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Stock by status"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Target"
 msgstr ""
 
@@ -1677,11 +1793,6 @@ msgid "Test drive done"
 msgstr ""
 
 #. module: industry360_vehicle_crm
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_crm.report_test_drive_document
-msgid "Test drive terms to be provided by Tasneem (placeholder)."
-msgstr ""
-
-#. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Test drives today"
@@ -1697,6 +1808,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/test_drive.py:0
 msgid "The end of a test drive must be after its start."
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "The figures could not be loaded."
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -1782,6 +1899,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "Trade-ins in evaluation"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-javascript
+#: code:addons/industry360_vehicle_crm/static/src/dashboard/dashboard.xml:0
+msgid "Try again"
 msgstr ""
 
 #. module: industry360_vehicle_crm
@@ -1921,6 +2044,12 @@ msgstr ""
 #. module: industry360_vehicle_crm
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "Vehicles in and out by month"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
 msgid "Vehicles in stock"
 msgstr ""
 
@@ -1996,6 +2125,18 @@ msgstr ""
 
 #. module: industry360_vehicle_crm
 #. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "You have no access to the dashboards."
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "You have no access to this dashboard."
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
 #: code:addons/industry360_vehicle_crm/models/overview.py:0
 msgid "company_id"
 msgstr ""
@@ -2004,6 +2145,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/industry360_vehicle_crm/models/crm_lead.py:0
 msgid "i360_lead_id"
+msgstr ""
+
+#. module: industry360_vehicle_crm
+#. odoo-python
+#: code:addons/industry360_vehicle_crm/models/dashboard.py:0
+msgid "label"
 msgstr ""
 
 #. module: industry360_vehicle_crm

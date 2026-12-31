@@ -86,4 +86,6 @@
               action="action_vehicle_accessory" sequence="30"/>
     <menuitem id="menu_vm_pdi_templates" name="PDI Checklists" parent="menu_vm_config"
               action="industry360_automotive.action_pdi_template" sequence="40"/>
+    <menuitem id="menu_vm_document_terms" name="Terms of the Printed Forms" parent="menu_vm_config"
+              action="industry360_automotive.action_document_terms" sequence="45"/>
 </odoo>

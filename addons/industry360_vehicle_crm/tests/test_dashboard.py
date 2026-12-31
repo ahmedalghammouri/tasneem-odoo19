@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from freezegun import freeze_time
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
@@ -139,6 +141,57 @@ class TestDashboard(CrmCase):
         idle = next(r for r in self._table(self._board(), 'user')['rows'] if r['label'] == self.manager.display_name)
         self.assertEqual(idle['values'][:2], ['0', '2'], 'a target without a sale is shown')
         self.assertTrue(self._table(board, 'profit') is not None)
+
+    def test_overview_and_payload(self):
+        """The Overview comes first; every figure, row and month opens exactly what it counts."""
+        self._sell()
+        self._sell(price=50000.0, invoice_date=fields.Date.today().replace(day=1) - timedelta(days=1))
+        self._lead()
+        self.env.flush_all()
+        first = self._board(None)
+        self.assertEqual(first['section'], 'overview')
+        self.assertEqual(first['sections'][0]['key'], 'overview')
+        for section in ('overview', 'sales', 'crm', 'stock'):
+            board = self._board(section)
+            self.assertTrue([t for t in board['tiles'] if t['kind'] == 'kpi'], section)
+            for tile in board['tiles']:
+                found = self.env[tile['model']].with_user(self.manager).search_count(tile['domain'])
+                if str(tile['value']).isdigit() and tile['key'] not in ('units', 'coming'):
+                    self.assertEqual(int(tile['value']), found, tile['key'])
+            for table in board['tables']:
+                self.assertIn(table['view'], ('bars', 'steps', 'funnel', 'share', 'table'))
+                for row in table['rows']:
+                    self.env[table['model']].with_user(self.manager).search_count(row['domain'])
+            for chart in board['charts']:
+                self.assertEqual({len(chart['labels']), len(chart['domains'])}, {12})
+                for series in chart['series']:
+                    self.assertEqual(len(series['values']), 12)
+        chart = self._board('sales')['charts'][0]
+        for index in (10, 11):
+            orders = self.env['sale.order'].with_user(self.manager).search(chart['domains'][index])
+            self.assertAlmostEqual(sum(orders.mapped('amount_untaxed')), chart['series'][0]['values'][index], 2)
+        self.assertGreaterEqual(chart['series'][0]['values'][10], 50000)
+        amount = self._tile(self._board('sales', period='last_month'), 'amount')
+        self.assertEqual(amount['number'] + ' ' + amount['unit'], amount['value'])
+        self.assertIn('change', amount)
+
+    def test_previous_period(self):
+        """A running month is compared with the same days of the month before; a finished one with all of it."""
+        Dashboard = self.env['industry360.vehicle.dashboard']
+        with freeze_time('2026-03-31 09:00:00'):
+            before = Dashboard._i360_before(Dashboard._i360_range({}, *Dashboard._i360_period('month')))
+            self.assertEqual((str(before['from']), str(before['to'])), ('2026-02-01', '2026-02-28'))
+        with freeze_time('2026-03-10 09:00:00'):
+            before = Dashboard._i360_before(Dashboard._i360_range({}, *Dashboard._i360_period('month')))
+            self.assertEqual((str(before['from']), str(before['to'])), ('2026-02-01', '2026-02-10'))
+            before = Dashboard._i360_before(Dashboard._i360_range({}, *Dashboard._i360_period('last_month')))
+            self.assertEqual((str(before['from']), str(before['to'])), ('2026-01-01', '2026-01-31'))
+            before = Dashboard._i360_before(Dashboard._i360_range(
+                {}, *Dashboard._i360_period('custom', '2026-02-10', '2026-02-19')))
+            self.assertEqual((str(before['from']), str(before['to'])), ('2026-01-31', '2026-02-09'))
+        good = Dashboard._i360_tile('x', 'x', 5, now=5, before=10, lower_is_better=True)
+        self.assertEqual((good['change']['pct'], good['change']['good']), (-50, True))
+        self.assertIsNone(Dashboard._i360_tile('x', 'x', 5, now=5, before=0)['change']['pct'])
 
     def test_dashboard_rights(self):
         """A salesperson sees no profit and no cost, and cannot set targets."""

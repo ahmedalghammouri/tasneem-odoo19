@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:28+0000\n"
-"PO-Revision-Date: 2026-12-31 00:28+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -159,13 +159,6 @@ msgstr "<strong>توقيع الفاحص</strong>"
 
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
-msgid ""
-"<strong>PLACEHOLDER - Terms to be provided by Tasneem legal</strong><br/>\n"
-"                    <span>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</span>"
-msgstr "<strong>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</strong><br/>\n                    <span>PLACEHOLDER - Terms to be provided by Tasneem legal</span>"
-
-#. module: industry360_automotive_reports
-#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
 msgid "<strong>Payment:</strong> Cash or bank transfer before handover."
 msgstr "<strong>الدفع:</strong> نقداً أو بتحويل بنكي قبل التسليم."
 
@@ -193,6 +186,12 @@ msgstr "<strong>توقيع الموظف</strong>"
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
 msgid "<strong>Supervisor signature</strong>"
 msgstr "<strong>توقيع المشرف</strong>"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Terms and conditions</strong>"
+msgstr "<strong>الشروط والأحكام</strong>"
 
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_stock_aging
@@ -445,13 +444,6 @@ msgid "Pre-Delivery Inspection"
 msgstr "فحص ما قبل التسليم"
 
 #. module: industry360_automotive_reports
-#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
-msgid ""
-"Prices include VAT where shown. The VIN is confirmed once the vehicle is "
-"reserved."
-msgstr "تشمل الأسعار ضريبة القيمة المضافة حيثما ذُكرت. يُثبَّت رقم الهيكل عند حجز السيارة."
-
-#. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
 msgid "Pro Forma"
 msgstr "فاتورة مبدئية"
@@ -533,6 +525,11 @@ msgstr "أمر البيع"
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
 msgid "Section"
 msgstr "القسم"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "Signed online by"
+msgstr "وقعها إلكترونيًا"
 
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.i360_vehicle_table
@@ -646,3 +643,8 @@ msgstr "تكلفة السيارة"
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
 msgid "Warranty booklet"
 msgstr "كتيب الضمان"
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "on"
+msgstr "في"

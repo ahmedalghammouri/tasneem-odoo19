@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vacancy_list" model="ir.ui.view">
+        <field name="name">industry360.vacancy.request.view_vacancy_list</field>
+        <field name="model">industry360.vacancy.request</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="job_id"/><field name="department_id"/><field name="headcount"/><field name="hired_count"/>
+                <field name="requested_by_id" widget="many2one_avatar_user"/><field name="expected_date"/>
+                <field name="state" widget="badge" decoration-success="state in ('approved', 'filled')" decoration-warning="state == 'requested'" decoration-danger="state == 'rejected'"/></list>
+        </field>
+    </record>
+    <record id="view_vacancy_form" model="ir.ui.view">
+        <field name="name">industry360.vacancy.request.view_vacancy_form</field>
+        <field name="model">industry360.vacancy.request</field>
+        <field name="arch" type="xml">
+            <form><header>
+                <button name="action_request" type="object" string="Request Approval" class="btn-primary" invisible="state not in ('draft', 'rejected')"/>
+                <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'requested'" groups="hr.group_hr_manager"/>
+                <button name="action_reject" type="object" string="Reject" invisible="state != 'requested'" groups="hr.group_hr_manager"/>
+                <button name="action_cancel" type="object" string="Cancel" invisible="state in ('filled', 'cancel')"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,requested,approved,filled"/></header>
+            <sheet><div class="oe_title"><h1><field name="name"/></h1></div>
+                <group><group><field name="department_id"/><field name="job_id"/><field name="headcount"/><field name="kind"/><field name="expected_date"/></group>
+                    <group><field name="requested_by_id"/><field name="approver_id"/><field name="decided_on"/><field name="decision_note"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                <group><field name="reason"/></group>
+                <field name="hired_ids" invisible="not hired_ids" groups="hr_recruitment.group_hr_recruitment_interviewer"><list><field name="partner_name"/><field name="stage_id"/></list></field>
+            </sheet><chatter/></form>
+        </field>
+    </record>
+    <record id="view_vacancy_search" model="ir.ui.view">
+        <field name="name">industry360.vacancy.request.view_vacancy_search</field>
+        <field name="model">industry360.vacancy.request</field>
+        <field name="arch" type="xml">
+            <search><field name="job_id"/><field name="department_id"/><filter name="waiting" string="Waiting for Approval" domain="[('state', '=', 'requested')]"/><filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/></search>
+        </field>
+    </record>
+    <record id="action_vacancy" model="ir.actions.act_window">
+        <field name="name">Vacancy Requests</field>
+        <field name="res_model">industry360.vacancy.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Ask for a vacancy: position, number of people and the reason.</p></field>
+    </record>
+</odoo>

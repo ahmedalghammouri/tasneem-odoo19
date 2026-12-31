@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_reason_wizard" model="ir.ui.view">
+        <field name="name">industry360.hr.reason.wizard.view_hr_reason_wizard</field>
+        <field name="model">industry360.hr.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form><group><field name="reason"/></group><footer><button name="action_confirm" type="object" string="Confirm" class="btn-primary"/><button string="Cancel" special="cancel"/></footer></form>
+        </field>
+    </record>
+    <record id="view_attendance_import" model="ir.ui.view">
+        <field name="name">industry360.attendance.import.view_attendance_import</field>
+        <field name="model">industry360.attendance.import</field>
+        <field name="arch" type="xml">
+            <form><p>One line per attendance: badge ID, check in, check out. Times as 2026-01-31 08:00, in the employee's time zone. Lines already recorded are skipped.</p>
+                <group><field name="company_id" groups="base.group_multi_company"/><field name="file" filename="file_name"/><field name="file_name" invisible="1"/><field name="result" invisible="not result"/></group>
+                <footer><button name="action_import" type="object" string="Import" class="btn-primary" invisible="result"/><button string="Close" special="cancel"/></footer></form>
+        </field>
+    </record>
+    <record id="action_attendance_import" model="ir.actions.act_window">
+        <field name="name">Import Attendance File</field>
+        <field name="res_model">industry360.attendance.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_i360_hr" model="ir.ui.view">
+        <field name="name">res.config.settings.res_config_settings_view_form_i360_hr</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="industry360_vehicle_deals.res_config_settings_view_form_inherit_deals"/>
+        <field name="arch" type="xml">
+            <block name="i360_deals_setting_container" position="after">
+                <block title="HR and Payroll" name="i360_hr_container">
+                    <setting id="i360_payroll_cutoff_day" company_dependent="1" help="Attendance after this day is paid in the next month. 0 uses the calendar month."><field name="i360_payroll_cutoff_day"/></setting>
+                    <setting id="i360_late_grace" company_dependent="1" help="Minutes after the start of the shift that are not counted as late."><field name="i360_late_grace"/></setting>
+                    <setting id="i360_vacancy_approval" company_dependent="1" help="A candidate becomes an employee only while the position has an approved vacancy."><field name="i360_vacancy_approval"/></setting>
+                </block></block>
+        </field>
+    </record>
+</odoo>

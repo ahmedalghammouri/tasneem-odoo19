@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_document_type_user,hr.document.type.user,model_industry360_hr_document_type,hr.group_hr_user,1,0,0,0
+access_hr_document_type_manager,hr.document.type.manager,model_industry360_hr_document_type,hr.group_hr_manager,1,1,1,1
+access_hr_document_user,hr.document.user,model_industry360_hr_document,hr.group_hr_user,1,1,1,0
+access_hr_document_manager,hr.document.manager,model_industry360_hr_document,hr.group_hr_manager,1,1,1,1
+access_vacancy_employee,vacancy.employee,model_industry360_vacancy_request,base.group_user,1,1,1,0
+access_vacancy_manager,vacancy.manager,model_industry360_vacancy_request,hr.group_hr_manager,1,1,1,1
+access_correction_employee,correction.employee,model_industry360_attendance_correction,base.group_user,1,1,1,0
+access_correction_hr,correction.hr,model_industry360_attendance_correction,hr.group_hr_user,1,1,1,0
+access_payroll_input_hr,payroll.input.hr,model_industry360_payroll_input,hr.group_hr_user,1,1,1,1
+access_payroll_input_line_hr,payroll.input.line.hr,model_industry360_payroll_input_line,hr.group_hr_user,1,1,1,1
+access_offboarding_hr,offboarding.hr,model_industry360_hr_offboarding,hr.group_hr_manager,1,1,1,0
+access_offboarding_task_hr,offboarding.task.hr,model_industry360_hr_offboarding_task,hr.group_hr_manager,1,1,1,1
+access_hr_reason_wizard,hr.reason.wizard,model_industry360_hr_reason_wizard,hr.group_hr_user,1,1,1,1
+access_attendance_import,attendance.import,model_industry360_attendance_import,hr.group_hr_user,1,1,1,1

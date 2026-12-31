@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_finance_controls" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.finance.controls</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="industry360_vehicle_deals.res_config_settings_view_form_inherit_deals"/>
+        <field name="arch" type="xml">
+            <block name="i360_deals_setting_container" position="after">
+                <block title="Finance Controls" name="i360_finance_controls_container">
+                    <setting id="i360_payment_approval" company_dependent="1"
+                             help="Vendor payments and customer refunds are prepared by one person and approved by another.">
+                        <field name="i360_payment_approval"/>
+                    </setting>
+                    <setting id="i360_credit_note_approval" company_dependent="1"
+                             help="Not asked again when the credit note carries out an approved return, cancellation or deposit refund.">
+                        <field name="i360_credit_note_approval"/>
+                    </setting>
+                    <setting id="i360_entry_approval" company_dependent="1"
+                             help="Journal entries written by hand are approved by a second person before they are posted.">
+                        <field name="i360_entry_approval"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

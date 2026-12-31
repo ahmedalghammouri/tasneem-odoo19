@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_period_lock_log,period lock log,model_industry360_period_lock_log,account.group_account_readonly,1,0,0,0
+access_period_lock_log_inv,period lock log billing,model_industry360_period_lock_log,account.group_account_invoice,1,0,0,0
+access_period_lock_wizard,period lock wizard,model_industry360_period_lock_wizard,account.group_account_manager,1,1,1,1
+access_approval_wizard,finance approval wizard,model_industry360_finance_reject_wizard,account.group_account_invoice,1,1,1,1
+access_landed_report,landed cost report,model_industry360_landed_cost_report,account.group_account_invoice,1,0,0,0
+access_landed_report_ro,landed cost report readonly,model_industry360_landed_cost_report,account.group_account_readonly,1,0,0,0
+access_landed_report_vm,landed cost report vehicle manager,model_industry360_landed_cost_report,industry360_automotive.group_vehicle_manager,1,0,0,0
+access_vin_margin_finance,vin margin report finance,industry360_automotive.model_industry360_vin_margin_report,account.group_account_manager,1,0,0,0

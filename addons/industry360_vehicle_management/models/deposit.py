@@ -66,12 +66,12 @@ class ResCompany(models.Model):
 
     i360_dep_mode = fields.Selection(
         MODES, string='Deposit Accounting', default='advance', required=True,
-        help='Pending the accountant\'s decision (FR-06).')
+        help='How a received deposit is recorded: a customer payment without VAT, or a down-payment tax invoice.')
     i360_dep_required = fields.Boolean(string='Deposit Required to Reserve')
     i360_dep_min_amount = fields.Monetary(string='Minimum Deposit', currency_field='currency_id')
     i360_dep_retained_account_id = fields.Many2one(
         'account.account', string='Retained Deposits Account',
-        help='Income account for retained deposits. Pending the accountant\'s decision (FR-06).')
+        help='Income account credited when an approved decision keeps a deposit.')
 
 
 class ResConfigSettings(models.TransientModel):
@@ -493,7 +493,7 @@ class VehicleDeposit(models.Model):
             if not account:
                 raise UserError(_(
                     'Set the "Retained Deposits Account" in Vehicle Management settings for %s before retaining '
-                    'a deposit (pending the accountant\'s decision, FR-06).', deposit.company_id.name))
+                    'a deposit.', deposit.company_id.name))
             move = deposit._i360_draft_retention(amount, account, reason)
             vals = {'state': 'retain_approved', 'retain_move_id': move.id}
         else:

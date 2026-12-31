@@ -32,7 +32,8 @@
                     <tr><th>Branch</th><td colspan="3"><span dir="auto" t-field="doc.company_id.name"/></td></tr>
                 </table>
                 <div class="i360_box" t-if="doc.damage_note"><strong>Damage note:</strong> <span dir="auto" t-field="doc.damage_note"/></div>
-                <div class="i360_placeholder">Test drive terms to be provided by Tasneem (placeholder).</div>
+                <t t-set="terms" t-value="doc.env['industry360.document.terms']._i360_text('test_drive', doc.company_id, doc.partner_id.lang)"/>
+                <div class="i360_terms" t-if="terms"><strong>Terms and conditions</strong><div t-out="terms"/></div>
                 <t t-call="industry360_automotive_reports.i360_signatures">
                     <t t-set="customer_signature" t-value="doc.customer_signature"/>
                     <t t-set="staff_signature" t-value="doc.staff_signature"/>

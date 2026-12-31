@@ -7,7 +7,7 @@ account_inter_company_rules, 19.0):
 - validating the delivery copies the VIN to the receipt (lots without company keep the same lot);
 - posting the invoice creates the other branch's vendor bill.
 Here we only: price the sale at the VIN's current cost, keep it off VAT through the
-'Inter-Branch' fiscal position (pending the accountant), and post it in the inter-branch journals.
+'Inter-Branch' fiscal position (one taxable person, FR-05), and post it in the inter-branch journals.
 """
 from odoo import _, fields, models
 from odoo.exceptions import UserError

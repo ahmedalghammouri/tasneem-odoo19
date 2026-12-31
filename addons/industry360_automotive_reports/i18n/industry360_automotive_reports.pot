@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:28+0000\n"
-"PO-Revision-Date: 2026-12-31 00:28+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -158,13 +158,6 @@ msgstr ""
 
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
-msgid ""
-"<strong>PLACEHOLDER - Terms to be provided by Tasneem legal</strong><br/>\n"
-"                    <span>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</span>"
-msgstr ""
-
-#. module: industry360_automotive_reports
-#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
 msgid "<strong>Payment:</strong> Cash or bank transfer before handover."
 msgstr ""
 
@@ -191,6 +184,12 @@ msgstr ""
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
 msgid "<strong>Supervisor signature</strong>"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
+msgid "<strong>Terms and conditions</strong>"
 msgstr ""
 
 #. module: industry360_automotive_reports
@@ -444,13 +443,6 @@ msgid "Pre-Delivery Inspection"
 msgstr ""
 
 #. module: industry360_automotive_reports
-#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_quotation_document
-msgid ""
-"Prices include VAT where shown. The VIN is confirmed once the vehicle is "
-"reserved."
-msgstr ""
-
-#. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_vehicle_proforma_document
 msgid "Pro Forma"
 msgstr ""
@@ -531,6 +523,11 @@ msgstr ""
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_pdi_sheet_document
 msgid "Section"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "Signed online by"
 msgstr ""
 
 #. module: industry360_automotive_reports
@@ -644,4 +641,9 @@ msgstr ""
 #. module: industry360_automotive_reports
 #: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_handover_record_document
 msgid "Warranty booklet"
+msgstr ""
+
+#. module: industry360_automotive_reports
+#: model_terms:ir.ui.view,arch_db:industry360_automotive_reports.report_sales_agreement_document
+msgid "on"
 msgstr ""

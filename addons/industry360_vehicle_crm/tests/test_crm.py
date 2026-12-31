@@ -121,7 +121,7 @@ class TestVehicleCrm(CrmCase):
         html = self.env['ir.actions.report']._render_qweb_html(
             'industry360_vehicle_crm.report_test_drive', drive.ids)[0].decode()
         self.assertIn(car.name, html)
-        self.assertIn('placeholder', html)
+        self.assertIn('traffic regulations', html)
         drive2 = self._drive(car, fields.Datetime.now().replace(microsecond=0) + timedelta(days=3))
         drive2.action_no_show()
         self.assertEqual(drive2.state, 'no_show')

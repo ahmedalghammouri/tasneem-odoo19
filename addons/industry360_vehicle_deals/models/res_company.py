@@ -42,16 +42,20 @@ class ResCompany(models.Model):
         self.sudo().search([])._activate_or_create_pricelists()
         return True
 
-    # SAL-01. Pending Tasneem: until values are given, every discount needs a Vehicle Manager.
+    i360_single_offer = fields.Boolean(
+        string='One Offer per Deal', default=True,
+        help='A vehicle deal takes one promotion or coupon. A second one on the same deal needs the General Manager. '
+             'A manual discount on top of an offer follows the discount limits.')
+    # SAL-01: with 0, every discount needs a Vehicle Manager.
     i360_disc_sales_pct = fields.Float(
         string='Salesperson Discount Limit (%)', default=0.0,
         help='A salesperson can confirm a deal without approval only within both salesperson limits. '
-             '0 = no discount without approval (pending Tasneem).')
+             '0 = no discount without approval.')
     i360_disc_sales_amount = fields.Monetary(
         string='Salesperson Discount Limit (SR)', currency_field='currency_id', default=0.0)
     i360_disc_manager_pct = fields.Float(
         string='Vehicle Manager Discount Limit (%)', default=0.0,
-        help='Above this limit a General Manager approves. 0 = no upper limit (pending Tasneem).')
+        help='Above this limit a General Manager approves. 0 = no upper limit.')
     i360_disc_manager_amount = fields.Monetary(
         string='Vehicle Manager Discount Limit (SR)', currency_field='currency_id', default=0.0)
     # Trade-ins.
@@ -80,6 +84,7 @@ class ResCompany(models.Model):
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
+    i360_single_offer = fields.Boolean(related='company_id.i360_single_offer', readonly=False)
     group_i360_used_cars = fields.Boolean(
         string='Trade-ins and Used Cars', implied_group='industry360_vehicle_deals.group_used_cars')
 

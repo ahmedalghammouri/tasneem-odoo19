@@ -225,7 +225,34 @@ class SaleOrder(models.Model):
         vals = super()._prepare_invoice()
         if self.bank_po_number:
             vals['bank_po_number'] = self.bank_po_number
+        provider = self._i360_invoice_provider() if self.env.context.get('i360_final_invoice') else False
+        if provider:
+            vals['partner_id'] = provider.id
         return vals
+
+    def _i360_invoice_provider(self):
+        """D-04: the finance provider when the approval names it as the party to invoice."""
+        self.ensure_one()
+        return self.env['industry360.vehicle.financing'].sudo().search([
+            ('sale_order_id', '=', self.id), ('state', 'in', ('approved', 'released')),
+            ('i360_invoice_to', '=', 'provider')], limit=1).provider_id
+
+    def _create_invoices(self, grouped=False, final=False, date=None):
+        # Not used by down-payment invoices: a deposit is always invoiced to the customer who paid it.
+        for order in self:
+            provider = order._i360_invoice_provider()
+            if not provider:
+                continue
+            taken = order.order_line.filtered('is_downpayment').invoice_lines.move_id.filtered(
+                lambda m: m.state == 'posted' and m.move_type == 'out_invoice'
+                and m.payment_state != 'reversed' and m.commercial_partner_id != provider.commercial_partner_id)
+            if taken:
+                raise UserError(_(
+                    'The invoice goes to %(provider)s, but the deposit was invoiced to the customer (%(invoice)s). '
+                    'Refund the deposit first, then create the invoice.', provider=provider.name,
+                    invoice=', '.join(taken.mapped('name'))))
+        return super(SaleOrder, self.with_context(i360_final_invoice=True))._create_invoices(
+            grouped=grouped, final=final, date=date)
 
 
 class SaleOrderLine(models.Model):

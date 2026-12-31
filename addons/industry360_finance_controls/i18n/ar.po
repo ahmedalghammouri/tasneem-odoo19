@@ -1,0 +1,1037 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_finance_controls
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid ""
+"%(document)s needs the approval of a second person before it is posted. Use "
+"\"Request Approval\"."
+msgstr "يحتاج %(document)s إلى اعتماد شخص ثانٍ قبل ترحيله. استخدم «طلب الاعتماد»."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "%(low)s to %(high)s days"
+msgstr "من %(low)s إلى %(high)s يوم"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "%s changed after the request. Ask for the approval again."
+msgstr "تغيّر %s بعد الطلب. اطلب الاعتماد مرة أخرى."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "%s does not need an approval."
+msgstr "%s لا يحتاج إلى اعتماد."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "%s is not waiting for an approval."
+msgstr "%s لا ينتظر اعتمادًا."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/account_move.py:0
+msgid ""
+"A credit note always refers to its invoice. Open the invoice and use "
+"\"Credit Note\"."
+msgstr "إشعار الدائن يرتبط دائمًا بفاتورته. افتح الفاتورة واستخدم «إشعار دائن»."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,help:industry360_finance_controls.field_res_company__i360_credit_note_approval
+#: model:ir.model.fields,help:industry360_finance_controls.field_res_config_settings__i360_credit_note_approval
+msgid ""
+"A customer credit note refers to its invoice and is approved by a second "
+"person, unless it carries out an approved vehicle return, cancellation or "
+"deposit refund."
+msgstr "يرتبط إشعار دائن العميل بفاتورته ويعتمده شخص ثانٍ، إلا إذا كان تنفيذًا لإرجاع سيارة أو إلغاء أو رد عربون معتمد."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,help:industry360_finance_controls.field_res_company__i360_entry_approval
+#: model:ir.model.fields,help:industry360_finance_controls.field_res_config_settings__i360_entry_approval
+msgid ""
+"A journal entry written by hand is approved by a second person before it is "
+"posted."
+msgstr "القيد اليدوي يعتمده شخص ثانٍ قبل ترحيله."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_wizard_form
+msgid ""
+"A mistake in a locked period is corrected with a reversing entry in the open"
+" period."
+msgstr "الخطأ في فترة مقفلة يُصحح بقيد عكسي في الفترة المفتوحة."
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_account_lock_exception
+msgid "Account Lock Exception"
+msgstr "استثناء قفل الحسابات"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__action
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__amount
+msgid "Added Cost"
+msgstr "التكلفة المضافة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__new_date
+msgid "After"
+msgstr "بعد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__late
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "After the Sale"
+msgstr "بعد البيع"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__lock_field__fiscalyear_lock_date
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_wizard__lock_field__fiscalyear_lock_date
+msgid "All Entries"
+msgstr "كل القيود"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "All periods"
+msgstr "كل الفترات"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/period_lock.py:0
+msgid "An exception to a locked period needs a reason."
+msgstr "الاستثناء من فترة مقفلة يحتاج إلى سبب."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_wizard_form
+msgid "Apply"
+msgstr "تطبيق"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_required
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_required
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_required
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_required
+msgid "Approval Needed"
+msgstr "الاعتماد المطلوب"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_requested_by_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_requested_by_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_requested_by_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_requested_by_id
+msgid "Approval Requested by"
+msgstr "طلب الاعتماد بواسطة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_requested_on
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_requested_on
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_requested_on
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_requested_on
+msgid "Approval Requested on"
+msgstr "تاريخ طلب الاعتماد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Approval requested by %(user)s: %(amount)s."
+msgstr "طلب %(user)s الاعتماد: %(amount)s."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_form_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Approve %(document)s"
+msgstr "اعتماد %(document)s"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_move__i360_fin_state__approved
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_payment__i360_fin_state__approved
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_finance_approval_mixin__i360_fin_state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Approved by %(user)s: %(amount)s."
+msgstr "اعتمده %(user)s: %(amount)s."
+
+#. module: industry360_finance_controls
+#: model:res.groups,comment:industry360_finance_controls.group_entry_approver
+msgid ""
+"Approves customer credit notes and manual journal entries prepared by "
+"another user."
+msgstr "يعتمد إشعارات دائن العملاء والقيود اليدوية التي أعدها مستخدم آخر."
+
+#. module: industry360_finance_controls
+#: model:res.groups,comment:industry360_finance_controls.group_payment_approver
+msgid "Approves vendor payments and refunds prepared by another user."
+msgstr "يعتمد مدفوعات الموردين والمبالغ المستردة التي أعدها مستخدم آخر."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Bank and cash balances"
+msgstr "أرصدة البنوك والنقدية"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__old_date
+msgid "Before"
+msgstr "قبل"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__i360_bill_amount
+msgid "Billed"
+msgstr "المفوتر"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Branches side by side"
+msgstr "مقارنة الفروع"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__user_id
+msgid "By"
+msgstr "بواسطة"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_finance_reject_wizard
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Collected"
+msgstr "محصّل"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Collected and paid by month"
+msgstr "المحصل والمدفوع شهريًا"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Collected from customers"
+msgstr "المحصل من العملاء"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__company_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__company_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__company_id
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "Company"
+msgstr "الشركة"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__cost_product_id
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "Cost Type"
+msgstr "نوع التكلفة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__purchase_cost
+msgid "Cost before"
+msgstr "التكلفة قبل"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__i360_late_move_id
+msgid "Cost of Sales Entry"
+msgstr "قيد تكلفة المبيعات"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/landed_cost.py:0
+msgid "Cost of vehicles already sold moved to cost of sales: %s"
+msgstr "نُقلت تكلفة السيارات المباعة إلى تكلفة المبيعات: %s"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,help:industry360_finance_controls.field_stock_landed_cost__i360_late_move_id
+msgid "Cost that arrived after these vehicles were sold."
+msgstr "تكلفة وصلت بعد بيع هذه السيارات."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__create_uid
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__create_date
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: industry360_finance_controls
+#: model:res.groups,name:industry360_finance_controls.group_entry_approver
+msgid "Credit Note and Entry Approver"
+msgstr "معتمد إشعارات الدائن والقيود"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_company__i360_credit_note_approval
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_config_settings__i360_credit_note_approval
+msgid "Credit Notes Need a Second Person"
+msgstr "إشعارات الدائن تحتاج شخصًا ثانيًا"
+
+#. module: industry360_finance_controls
+#: model:ir.actions.act_window,name:industry360_finance_controls.action_entries_to_approve
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_entries_to_approve
+msgid "Credit Notes and Entries to Approve"
+msgstr "إشعارات دائن وقيود للاعتماد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Credit notes and entries waiting for approval"
+msgstr "إشعارات دائن وقيود بانتظار الاعتماد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__date
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_approver_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_approver_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_approver_id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_approver_id
+msgid "Decided by"
+msgstr "صاحب القرار"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_decided_on
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_decided_on
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_decided_on
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_decided_on
+msgid "Decided on"
+msgstr "تاريخ القرار"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__i360_bill_difference
+msgid "Difference from the Bill"
+msgstr "الفرق عن الفاتورة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_lock_exception__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_vehicle_dashboard__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__display_name
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_validate_account_move__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "E-invoices rejected"
+msgstr "فواتير إلكترونية مرفوضة"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "E-invoices waiting to be sent"
+msgstr "فواتير إلكترونية بانتظار الإرسال"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__lock_field__hard_lock_date
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_wizard__lock_field__hard_lock_date
+msgid "Final Lock (cannot be reopened)"
+msgstr "قفل نهائي (لا يُعاد فتحه)"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Finance"
+msgstr "المالية"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_state
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_state
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_state
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_state
+msgid "Finance Approval"
+msgstr "الاعتماد المالي"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.res_config_settings_view_form_inherit_finance_controls
+msgid "Finance Controls"
+msgstr "الضوابط المالية"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_can_decide
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_can_decide
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_can_decide
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_can_decide
+msgid "I360 Fin Can Decide"
+msgstr "يمكنه الاعتماد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_key
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_key
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_key
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_key
+msgid "I360 Fin Key"
+msgstr "مفتاح الاعتماد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_lock_exception__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment_register__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_vehicle_dashboard__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_config_settings__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__id
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_validate_account_move__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "In stock"
+msgstr "في المخزون"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "In stock more than 90 days"
+msgstr "في المخزون أكثر من 90 يومًا"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Items"
+msgstr "البنود"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_account_move
+msgid "Journal Entry"
+msgstr "القيد المحاسبي"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.res_config_settings_view_form_inherit_finance_controls
+msgid ""
+"Journal entries written by hand are approved by a second person before they "
+"are posted."
+msgstr "القيود اليدوية يعتمدها شخص ثانٍ قبل ترحيلها."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__cost_id
+msgid "Landed Cost"
+msgstr "التكلفة الإضافية"
+
+#. module: industry360_finance_controls
+#: model:ir.actions.act_window,name:industry360_finance_controls.action_landed_cost_reconciliation
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_landed_cost_reconciliation
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_stock_landed_cost_list_finance
+msgid "Landed Cost Reconciliation"
+msgstr "مطابقة التكاليف الإضافية"
+
+#. module: industry360_finance_controls
+#: model:ir.actions.act_window,name:industry360_finance_controls.action_landed_cost_report
+#: model:ir.model,name:industry360_finance_controls.model_industry360_landed_cost_report
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_vm_landed_cost
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_list
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_pivot
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "Landed Cost by Vehicle"
+msgstr "التكاليف الإضافية حسب السيارة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__write_uid
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__write_date
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/landed_cost.py:0
+msgid "Late cost %(cost)s, VIN %(vin)s"
+msgstr "تكلفة متأخرة %(cost)s، هيكل %(vin)s"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/landed_cost.py:0
+msgid "Late cost %s to cost of sales"
+msgstr "تكلفة متأخرة %s إلى تكلفة المبيعات"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__new_date
+msgid "Lock Until"
+msgstr "القفل حتى"
+
+#. module: industry360_finance_controls
+#: model:ir.actions.act_window,name:industry360_finance_controls.action_period_lock_wizard
+#: model:ir.model,name:industry360_finance_controls.model_industry360_period_lock_wizard
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_period_lock
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_wizard_form
+msgid "Lock or Reopen a Period"
+msgstr "قفل فترة أو إعادة فتحها"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__lock_field
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__action__lock
+msgid "Locked"
+msgstr "مقفلة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__current_date
+msgid "Locked Until"
+msgstr "مقفلة حتى"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/res_company.py:0
+msgid "Locked without a note"
+msgstr "قُفلت بلا ملاحظة"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Management"
+msgstr "الإدارة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_company__i360_entry_approval
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_config_settings__i360_entry_approval
+msgid "Manual Entries Need a Second Person"
+msgstr "القيود اليدوية تحتاج شخصًا ثانيًا"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "More than %s days"
+msgstr "أكثر من %s يوم"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.actions.act_window,help:industry360_finance_controls.action_payments_to_approve
+msgid "No payment is waiting for approval"
+msgstr "لا توجد مدفوعات بانتظار الاعتماد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_move__i360_fin_state__none
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_payment__i360_fin_state__none
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_finance_approval_mixin__i360_fin_state__none
+msgid "Not Requested"
+msgstr "لم يُطلب"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.res_config_settings_view_form_inherit_finance_controls
+msgid ""
+"Not asked again when the credit note carries out an approved return, "
+"cancellation or deposit refund."
+msgstr "لا يُطلب مرة أخرى إذا كان إشعار الدائن تنفيذًا لإرجاع أو إلغاء أو رد عربون معتمد."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,help:industry360_finance_controls.field_industry360_period_lock_wizard__new_date
+msgid ""
+"Nothing dated on or before this day can be posted or changed. Empty: no "
+"lock."
+msgstr "لا يمكن ترحيل أو تعديل ما تاريخه في هذا اليوم أو قبله. فارغ: بلا قفل."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.actions.act_window,help:industry360_finance_controls.action_entries_to_approve
+msgid "Nothing is waiting for approval"
+msgstr "لا يوجد ما ينتظر الاعتماد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Nothing to reject."
+msgstr "لا يوجد ما يُرفض."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_log_list
+msgid "On"
+msgstr "في"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/period_lock.py:0
+#: code:addons/industry360_finance_controls/models/res_company.py:0
+msgid "Only the finance manager can lock or reopen a period."
+msgstr "المدير المالي فقط يقفل الفترة أو يعيد فتحها."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Overdue from customers"
+msgstr "متأخرات على العملاء"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Overdue from customers by age"
+msgstr "متأخرات العملاء حسب العمر"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Owed"
+msgstr "المستحق"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Owed by customers"
+msgstr "مستحق على العملاء"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Owed to suppliers"
+msgstr "مستحق للموردين"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Paid to suppliers and customers"
+msgstr "المدفوع للموردين والعملاء"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_account_payment_register
+msgid "Pay"
+msgstr "دفع"
+
+#. module: industry360_finance_controls
+#: model:res.groups,name:industry360_finance_controls.group_payment_approver
+msgid "Payment Approver"
+msgstr "معتمد المدفوعات"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_company__i360_payment_approval
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_res_config_settings__i360_payment_approval
+msgid "Payments Need a Second Person"
+msgstr "المدفوعات تحتاج شخصًا ثانيًا"
+
+#. module: industry360_finance_controls
+#: model:ir.actions.act_window,name:industry360_finance_controls.action_payments_to_approve
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_payments_to_approve
+msgid "Payments to Approve"
+msgstr "مدفوعات للاعتماد"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Payments waiting for approval"
+msgstr "مدفوعات بانتظار الاعتماد"
+
+#. module: industry360_finance_controls
+#: model:ir.actions.act_window,name:industry360_finance_controls.action_period_lock_log
+#: model:ir.model,name:industry360_finance_controls.model_industry360_period_lock_log
+#: model:ir.ui.menu,name:industry360_finance_controls.menu_period_lock_log
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_log_list
+msgid "Period Lock Log"
+msgstr "سجل قفل الفترات"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/period_lock.py:0
+msgid "Please give a reason."
+msgstr "يرجى ذكر السبب."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Prepared by %(who)s: %(document)s, %(amount)s."
+msgstr "أعده %(who)s: %(document)s، %(amount)s."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Profit"
+msgstr "الربح"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Profit %"
+msgstr "نسبة الربح"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__purchase_id
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__lock_field__purchase_lock_date
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_wizard__lock_field__purchase_lock_date
+msgid "Purchases"
+msgstr "المشتريات"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__reason
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_log__reason
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_form_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_finance_reject_wizard
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
+msgid "Reject"
+msgstr "رفض"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_industry360_finance_reject_wizard
+msgid "Reject a Finance Document"
+msgstr "رفض مستند مالي"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_move__i360_fin_state__rejected
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_payment__i360_fin_state__rejected
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_finance_approval_mixin__i360_fin_state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_form_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
+msgid "Rejected by"
+msgstr "رفضه"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Rejected by %(user)s: %(reason)s"
+msgstr "رفضها %(user)s: %(reason)s"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_bank_statement_line__i360_fin_reason
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_move__i360_fin_reason
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_account_payment__i360_fin_reason
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_approval_mixin__i360_fin_reason
+msgid "Rejection Reason"
+msgstr "سبب الرفض"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__action__reopen
+msgid "Reopened"
+msgstr "أعيد فتحها"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/res_company.py:0
+msgid ""
+"Reopening a period needs a reason. Use Accounting > Lock or Reopen a Period."
+msgstr "إعادة فتح الفترة تحتاج إلى سبب. استخدم المحاسبة > قفل فترة أو إعادة فتحها."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_form_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
+msgid "Request Approval"
+msgstr "طلب الاعتماد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__res_ids
+msgid "Res"
+msgstr "السجل"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_finance_reject_wizard__res_model
+msgid "Res Model"
+msgstr "نموذج السجل"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__lock_field__sale_lock_date
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_wizard__lock_field__sale_lock_date
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Sales and profit by month"
+msgstr "المبيعات والربح شهريًا"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__shipment
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__i360_shipment
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "Shipment"
+msgstr "الشحنة"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_stock_landed_cost__i360_late_vins
+msgid "Sold before this Cost"
+msgstr "بيعت قبل هذه التكلفة"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_stock_landed_cost_list_finance
+msgid "Spread over Vehicles"
+msgstr "موزعة على السيارات"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_stock_landed_cost
+msgid "Stock Landed Cost"
+msgstr "التكاليف الإضافية للمخزون"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Stock value"
+msgstr "قيمة المخزون"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__partner_id
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__lock_field__tax_lock_date
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_wizard__lock_field__tax_lock_date
+msgid "Tax Return"
+msgstr "الإقرار الضريبي"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_period_lock_log__action__exception
+msgid "Temporary Exception"
+msgstr "استثناء مؤقت"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/account_payment.py:0
+msgid "The payment changed: it needs the approval again."
+msgstr "تغيّرت الدفعة وتحتاج إلى اعتماد جديد."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/period_lock.py:0
+msgid "The period lock log cannot be deleted."
+msgstr "لا يمكن حذف سجل قفل الفترات."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "The person who prepared %s cannot approve it."
+msgstr "من أعد %s لا يمكنه اعتماده."
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_industry360_finance_approval_mixin
+msgid "Two-person Finance Approval"
+msgstr "اعتماد مالي من شخصين"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "Use the approval buttons."
+msgstr "استخدم أزرار الاعتماد."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__lot_id
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_landed_cost_report_search
+msgid "VIN"
+msgstr "رقم الهيكل"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_validate_account_move
+msgid "Validate Account Move"
+msgstr "ترحيل القيد"
+
+#. module: industry360_finance_controls
+#: model:ir.model,name:industry360_finance_controls.model_industry360_vehicle_dashboard
+msgid "Vehicle Management Dashboards"
+msgstr "لوحات إدارة السيارات"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__product_id
+msgid "Vehicle Model"
+msgstr "طراز السيارة"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Vehicle profit"
+msgstr "ربح السيارات"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Vehicle profitability by model"
+msgstr "ربحية السيارات حسب الموديل"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Vehicles"
+msgstr "السيارات"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/dashboard.py:0
+msgid "Vehicles in stock"
+msgstr "سيارات في المخزون"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_landed_cost_report__vendor_bill_id
+msgid "Vendor Bill"
+msgstr "فاتورة المورد"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,help:industry360_finance_controls.field_res_company__i360_payment_approval
+#: model:ir.model.fields,help:industry360_finance_controls.field_res_config_settings__i360_payment_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.res_config_settings_view_form_inherit_finance_controls
+msgid ""
+"Vendor payments and customer refunds are prepared by one person and approved"
+" by another."
+msgstr "مدفوعات الموردين والمبالغ المستردة للعملاء يعدها شخص ويعتمدها آخر."
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_move__i360_fin_state__requested
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__account_payment__i360_fin_state__requested
+#: model:ir.model.fields.selection,name:industry360_finance_controls.selection__industry360_finance_approval_mixin__i360_fin_state__requested
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_search_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_filter_approval
+msgid "Waiting for Approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_form_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
+msgid "Waiting for a second person. Requested by"
+msgstr "بانتظار شخص ثانٍ. طلبها"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_finance_reject_wizard
+msgid "What should be corrected?"
+msgstr "ما المطلوب تصحيحه؟"
+
+#. module: industry360_finance_controls
+#: model:ir.model.fields,field_description:industry360_finance_controls.field_industry360_period_lock_wizard__lock_field
+msgid "What to Lock"
+msgstr "ما الذي يُقفل"
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_period_lock_wizard_form
+msgid "Why is the period locked or reopened?"
+msgstr "لماذا تُقفل الفترة أو يُعاد فتحها؟"
+
+#. module: industry360_finance_controls
+#. odoo-python
+#: code:addons/industry360_finance_controls/models/approval.py:0
+msgid "You are not allowed to approve this document."
+msgstr "ليست لديك صلاحية اعتماد هذا المستند."
+
+#. module: industry360_finance_controls
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_account_payment_form_approval
+#: model_terms:ir.ui.view,arch_db:industry360_finance_controls.view_move_form_approval
+msgid "on"
+msgstr "في"

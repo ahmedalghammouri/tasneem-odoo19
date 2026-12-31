@@ -1,80 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
+    <t t-name="industry360_vehicle_crm.DashboardCanvas">
+        <canvas t-ref="canvas" role="img" t-att-aria-label="label"/>
+    </t>
+
     <t t-name="industry360_vehicle_crm.VehicleDashboard">
-        <div class="o_action o_i360_dashboard h-100 overflow-auto">
-            <div class="container-fluid py-3">
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <div class="btn-group" role="group">
-                        <button t-foreach="state.data.sections" t-as="section" t-key="section.key" type="button"
-                                t-attf-class="btn {{state.section === section.key ? 'btn-primary' : 'btn-secondary'}}"
-                                t-att-aria-pressed="state.section === section.key ? 'true' : 'false'"
-                                t-att-data-section="section.key"
-                                t-on-click="() => this.setSection(section.key)" t-out="section.label"/>
-                    </div>
-                    <select class="form-select w-auto o_i360_period" aria-label="Period" t-on-change="(ev) => this.setPeriod(ev)">
+        <div class="o_action o_i360_dashboard h-100 overflow-auto" t-ref="root" t-att-aria-busy="state.loading ? 'true' : 'false'">
+            <div class="i360-progress" t-if="state.loading"/>
+            <header class="i360-head">
+                <nav class="i360-tabs" aria-label="Dashboards">
+                    <button t-foreach="state.data.sections" t-as="section" t-key="section.key" type="button"
+                            t-attf-class="i360-tab {{state.section === section.key ? 'active' : ''}}"
+                            t-att-aria-pressed="state.section === section.key ? 'true' : 'false'"
+                            t-att-data-section="section.key"
+                            t-on-click="() => this.setSection(section.key)">
+                        <i t-attf-class="fa {{icons[section.key] or 'fa-bar-chart'}}" aria-hidden="true"/>
+                        <span t-out="section.label"/>
+                    </button>
+                </nav>
+                <div class="i360-filters">
+                    <select class="form-select o_i360_period" aria-label="Period" t-on-change="(ev) => this.setPeriod(ev)">
                         <option t-foreach="periods" t-as="period" t-key="period.key" t-att-value="period.key"
                                 t-att-selected="state.period === period.key" t-out="period.label"/>
                     </select>
                     <t t-if="state.period === 'custom'">
-                        <input type="date" class="form-control w-auto" aria-label="From" t-att-value="state.dateFrom"
+                        <input type="date" class="form-control" aria-label="From" t-att-value="state.dateFrom"
                                t-on-change="(ev) => this.setDate('dateFrom', ev)"/>
-                        <input type="date" class="form-control w-auto" aria-label="To" t-att-value="state.dateTo"
+                        <input type="date" class="form-control" aria-label="To" t-att-value="state.dateTo"
                                t-on-change="(ev) => this.setDate('dateTo', ev)"/>
                     </t>
-                    <select t-if="state.data.branches.length gt 1" class="form-select w-auto o_i360_branch" aria-label="Branch"
+                    <select t-if="state.data.branches.length gt 1" class="form-select o_i360_branch" aria-label="Branch"
                             t-on-change="(ev) => this.setBranch(ev)">
                         <option value="0" t-att-selected="!state.companyId">All branches</option>
                         <option t-foreach="state.data.branches" t-as="branch" t-key="branch.id" t-att-value="branch.id"
                                 t-att-selected="state.companyId === branch.id" t-out="branch.name"/>
                     </select>
-                    <span class="text-muted small"><bdi t-out="state.data.date_from"/> / <bdi t-out="state.data.date_to"/></span>
-                    <button class="btn btn-secondary ms-auto" t-on-click="() => this.load()">
-                        <i class="fa fa-refresh me-1"/>Refresh
+                    <button type="button" class="btn btn-secondary" title="Refresh" aria-label="Refresh"
+                            t-on-click="() => this.load()">
+                        <i t-attf-class="fa fa-refresh {{state.loading ? 'fa-spin' : ''}}"/>
                     </button>
                 </div>
-                <div class="o_i360_tiles mb-3">
-                    <a t-foreach="state.data.tiles" t-as="tile" t-key="tile.key" href="#"
-                       t-attf-class="card text-reset text-decoration-none o_i360_kpi o_i360_kpi_{{tile.key}}"
-                       t-on-click.prevent="() => this.open(tile.label, tile.model, tile.domain)">
-                        <div class="card-body p-3">
-                            <div class="small text-muted">
-                                <i t-attf-class="fa {{tile.icon}} me-1 {{tile.alert ? 'text-danger' : 'text-primary'}}"/>
-                                <span t-out="tile.label"/>
-                            </div>
-                            <div class="fs-2 fw-bold"><bdi t-out="tile.value"/></div>
-                            <div class="small text-muted" t-out="tile.note"/>
-                        </div>
-                    </a>
-                </div>
-                <div class="o_i360_tables">
-                    <div t-foreach="state.data.tables" t-as="table" t-key="table.key" class="card">
-                        <div class="card-body p-3 overflow-auto">
-                            <h5 class="mb-2" t-out="table.title"/>
-                            <p t-if="!table.rows.length" class="text-muted mb-0">Nothing in this period.</p>
-                            <table t-else="" class="table table-sm mb-0">
-                                <thead><tr>
-                                    <th/>
-                                    <th t-foreach="table.columns" t-as="column" t-key="column_index" class="text-end small text-muted"
-                                        t-out="column"/>
-                                </tr></thead>
-                                <tbody>
-                                    <tr t-foreach="table.rows" t-as="row" t-key="row_index">
-                                        <td class="o_i360_row_label">
-                                            <a href="#" class="text-reset"
-                                               t-on-click.prevent="() => this.open(table.title + ': ' + row.label, table.model, row.domain)"
-                                               t-out="row.label"/>
-                                            <div class="o_i360_bar" aria-hidden="true"><div t-attf-style="width: {{row.bar}}%"/></div>
-                                        </td>
-                                        <td t-foreach="row.values" t-as="value" t-key="value_index" class="text-end text-nowrap">
-                                            <bdi t-out="value"/>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+            </header>
+
+            <div t-if="state.failed" class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+                The figures could not be loaded.
+                <button type="button" class="btn btn-sm btn-danger" t-on-click="() => this.load()">Try again</button>
             </div>
+
+            <main t-attf-class="i360-body {{state.loading ? 'i360-busy' : ''}}">
+                <p class="i360-period">
+                    <span t-out="state.data.period_label"/>
+                    <span class="i360-soft">Change compared with: <t t-out="state.data.previous"/></span>
+                </p>
+
+                <section class="i360-kpis" aria-label="Main figures">
+                    <a t-foreach="tiles('kpi')" t-as="tile" t-key="tile.key" href="#"
+                       t-attf-class="i360-card i360-kpi o_i360_kpi o_i360_kpi_{{tile.key}}"
+                       t-on-click.prevent="() => this.open(tile.label, tile.model, tile.domain)">
+                        <span class="i360-kpi-label"><i t-attf-class="fa {{tile.icon}}" aria-hidden="true"/><t t-out="tile.label"/></span>
+                        <span class="i360-kpi-value"><bdi><t t-out="tile.number"/><small t-if="tile.unit" t-out="' ' + tile.unit"/></bdi></span>
+                        <span class="i360-kpi-foot">
+                            <bdi t-if="tile.change" t-attf-class="i360-change {{tile.change.same ? '' : (tile.change.good ? 'up' : 'down')}}"
+                                 t-out="changeText(tile.change)"/>
+                            <span t-attf-class="{{tile.alert ? 'i360-warn' : 'i360-soft'}}">
+                                <i t-if="tile.alert" class="fa fa-exclamation-triangle me-1" aria-hidden="true"/><t t-out="tile.note"/>
+                            </span>
+                        </span>
+                        <span t-if="tile.goal !== false" class="i360-goal" aria-hidden="true">
+                            <span t-attf-style="width: {{Math.min(tile.goal, 100)}}%"/>
+                        </span>
+                    </a>
+                </section>
+
+                <section t-if="tiles('todo').length" class="i360-card i360-todo" aria-label="Needs attention">
+                    <h2>Needs attention</h2>
+                    <div class="i360-todo-list">
+                        <a t-foreach="tiles('todo')" t-as="tile" t-key="tile.key" href="#"
+                           t-attf-class="o_i360_kpi o_i360_kpi_{{tile.key}} {{tile.alert ? 'on' : ''}}"
+                           t-on-click.prevent="() => this.open(tile.label, tile.model, tile.domain)">
+                            <i t-attf-class="fa {{tile.alert ? tile.icon : 'fa-check'}}" aria-hidden="true"/>
+                            <span t-out="tile.label"/>
+                            <bdi t-out="tile.value"/>
+                        </a>
+                    </div>
+                </section>
+
+                <section t-if="tiles('info').length" class="i360-card i360-info" aria-label="More figures">
+                    <a t-foreach="tiles('info')" t-as="tile" t-key="tile.key" href="#"
+                       t-attf-class="o_i360_kpi o_i360_kpi_{{tile.key}}"
+                       t-on-click.prevent="() => this.open(tile.label, tile.model, tile.domain)">
+                        <span t-out="tile.label"/>
+                        <strong><bdi t-out="tile.value"/></strong>
+                        <small class="i360-soft" t-out="tile.note"/>
+                    </a>
+                </section>
+
+                <section class="i360-grid">
+                    <article t-foreach="charts" t-as="chart" t-key="chart.key" class="i360-card i360-wide">
+                        <div class="i360-title">
+                            <h2 t-out="chart.title"/>
+                            <ul t-if="chart.series.length gt 1" class="i360-legend">
+                                <li t-foreach="chart.series" t-as="serie" t-key="serie.role">
+                                    <i t-attf-class="i360-key {{serie.role}}" aria-hidden="true"/><t t-out="serie.label"/>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="i360-plot">
+                            <DashboardColumns chart="chart" onSelect="(index) => this.openMonth(chart, index)"/>
+                        </div>
+                    </article>
+
+                    <article t-foreach="cards" t-as="table" t-key="table.key" t-attf-class="i360-card i360-view-{{table.view}}"
+                             t-att-data-table="table.key">
+                        <div class="i360-title">
+                            <h2 t-out="table.title"/>
+                            <button t-if="table.view !== 'table'" type="button" class="btn btn-link btn-sm p-0"
+                                    t-on-click="() => this.toggle(table)">
+                                <t t-if="showsTable(table)">Show the chart</t>
+                                <t t-else="">Show the details</t>
+                            </button>
+                        </div>
+                        <t t-if="showsTable(table)" t-call="industry360_vehicle_crm.DashboardTable"/>
+                        <div t-elif="table.view === 'share'" class="i360-share">
+                            <div class="i360-ring">
+                                <DashboardShare table="table" onSelect="(index) => this.openRow(table, table.rows[index])"/>
+                                <strong t-out="total(table)"/>
+                            </div>
+                            <ul>
+                                <li t-foreach="table.rows" t-as="row" t-key="row_index">
+                                    <a href="#" t-on-click.prevent="() => this.openRow(table, row)">
+                                        <i t-attf-class="i360-key c{{row.color + 1}}" aria-hidden="true"/>
+                                        <span t-out="row.label"/><bdi t-out="main(table, row)"/>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <ul t-else="" t-attf-class="i360-bars {{table.view}}">
+                            <li t-foreach="rows(table)" t-as="row" t-key="row_index">
+                                <a href="#" t-att-title="table.columns.map((c, i) => c + ': ' + row.values[i]).join('\n')"
+                                   t-on-click.prevent="() => this.openRow(table, row)">
+                                    <span class="i360-bar-label" t-out="row.label"/>
+                                    <bdi t-out="main(table, row)"/>
+                                    <span class="i360-bar" aria-hidden="true">
+                                        <span t-attf-class="{{row.measure lt 0 ? 'neg' : ''}}" t-attf-style="width: {{row.measure ? Math.max(row.bar, 1) : 0}}%"/>
+                                    </span>
+                                </a>
+                            </li>
+                            <li t-if="table.rows.length gt rows(table).length">
+                                <button type="button" class="btn btn-link btn-sm p-0" t-on-click="() => this.toggle(table)">
+                                    Show all <t t-out="table.rows.length"/>
+                                </button>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article t-foreach="wide" t-as="table" t-key="table.key" class="i360-card i360-full" t-att-data-table="table.key">
+                        <div class="i360-title"><h2 t-out="table.title"/></div>
+                        <t t-call="industry360_vehicle_crm.DashboardTable"/>
+                    </article>
+                </section>
+                <p t-if="emptyTitles" class="i360-empty">Nothing in this period: <t t-out="emptyTitles"/></p>
+            </main>
+        </div>
+    </t>
+
+    <t t-name="industry360_vehicle_crm.DashboardTable">
+        <div class="overflow-auto">
+            <table class="table table-sm mb-0">
+                <thead><tr>
+                    <th/>
+                    <th t-foreach="table.columns" t-as="column" t-key="column_index" class="text-end" t-out="column"/>
+                </tr></thead>
+                <tbody>
+                    <tr t-foreach="table.rows" t-as="row" t-key="row_index">
+                        <td><a href="#" t-on-click.prevent="() => this.openRow(table, row)" t-out="row.label"/></td>
+                        <td t-foreach="row.values" t-as="value" t-key="value_index" class="text-end text-nowrap"><bdi t-out="value"/></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </t>
 </templates>

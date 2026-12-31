@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Accountants open the dashboards too: each user sees only the sections their rights allow. -->
+    <record id="industry360_vehicle_management.menu_vm_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+    <menuitem id="menu_vm_landed_cost" name="Landed Cost by Vehicle" parent="industry360_vehicle_management.menu_vm_reporting"
+              action="action_landed_cost_report" sequence="12"
+              groups="industry360_automotive.group_vehicle_manager,account.group_account_invoice"/>
+    <menuitem id="menu_landed_cost_reconciliation" name="Landed Cost Reconciliation" parent="account.menu_finance_entries"
+              action="action_landed_cost_reconciliation" sequence="60" groups="account.group_account_invoice"/>
+    <menuitem id="menu_payments_to_approve" name="Payments to Approve" parent="account.menu_finance_entries"
+              action="action_payments_to_approve" sequence="40" groups="group_payment_approver"/>
+    <menuitem id="menu_entries_to_approve" name="Credit Notes and Entries to Approve" parent="account.menu_finance_entries"
+              action="action_entries_to_approve" sequence="41" groups="group_entry_approver"/>
+    <menuitem id="menu_period_lock" name="Lock or Reopen a Period" parent="account.menu_finance_entries"
+              action="action_period_lock_wizard" sequence="50" groups="account.group_account_manager"/>
+    <menuitem id="menu_period_lock_log" name="Period Lock Log" parent="account.menu_finance_entries"
+              action="action_period_lock_log" sequence="51" groups="account.group_account_readonly"/>
+</odoo>

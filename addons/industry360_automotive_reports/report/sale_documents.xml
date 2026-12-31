@@ -20,7 +20,8 @@
                     <t t-set="lines" t-value="order.order_line.filtered(lambda l: not l.display_type)"/>
                 </t>
                 <t t-call="industry360_automotive_reports.i360_totals"/>
-                <p>Prices include VAT where shown. The VIN is confirmed once the vehicle is reserved.</p>
+                <t t-set="terms" t-value="order.env['industry360.document.terms']._i360_text('quotation', order.company_id, order.partner_id.lang)"/>
+                <div class="i360_terms" t-if="terms"><strong>Terms and conditions</strong><div t-out="terms"/></div>
             </div>
         </t>
     </template>
@@ -76,14 +77,14 @@
                     <strong>Delivery conditions:</strong>
                     The vehicle is handed over after full payment or released financing, a passed pre-delivery inspection and signature of the handover record.
                 </div>
-                <div class="i360_placeholder">
-                    <strong>PLACEHOLDER - Terms to be provided by Tasneem legal</strong><br/>
-                    <span>عنصر نائب - الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم</span>
-                </div>
+                <t t-set="terms" t-value="order.env['industry360.document.terms']._i360_text('agreement', order.company_id, order.partner_id.lang)"/>
+                <div class="i360_terms" t-if="terms"><strong>Terms and conditions</strong><div t-out="terms"/></div>
                 <t t-call="industry360_automotive_reports.i360_signatures">
-                    <t t-set="customer_signature" t-value="False"/>
+                    <t t-set="customer_signature" t-value="order.signature"/>
                     <t t-set="staff_signature" t-value="False"/>
                 </t>
+                <p t-if="order.signature">Signed online by <span dir="auto" t-field="order.signed_by"/> on
+                    <span dir="ltr" t-field="order.signed_on" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></p>
             </div>
         </t>
     </template>

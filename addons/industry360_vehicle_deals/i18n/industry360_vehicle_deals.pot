@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:56+0000\n"
-"PO-Revision-Date: 2026-12-31 00:56+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -137,7 +137,14 @@ msgstr ""
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_sales_pct
 msgid ""
 "A salesperson can confirm a deal without approval only within both "
-"salesperson limits. 0 = no discount without approval (pending Tasneem)."
+"salesperson limits. 0 = no discount without approval."
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"A second promotion or coupon on the same deal needs the General Manager. A "
+"manual discount follows the discount limits."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -160,6 +167,15 @@ msgid "A used (trade-in) vehicle. Kept out of the new-vehicle screens."
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_single_offer
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_single_offer
+msgid ""
+"A vehicle deal takes one promotion or coupon. A second one on the same deal "
+"needs the General Manager. A manual discount on top of an offer follows the "
+"discount limits."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
 msgid ""
 "Above the threshold a General Manager also approves the value (0 = no second"
@@ -169,9 +185,7 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_disc_manager_pct
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_manager_pct
-msgid ""
-"Above this limit a General Manager approves. 0 = no upper limit (pending "
-"Tasneem)."
+msgid "Above this limit a General Manager approves. 0 = no upper limit."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -1296,6 +1310,13 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid ""
+"Free accessories are part of the vehicle's price: VAT is calculated on the "
+"total the customer pays."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_fuel
 msgid "Fuel level"
 msgstr ""
@@ -1957,6 +1978,17 @@ msgid "Offered Value"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_offer_count
+msgid "Offers Used"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_single_offer
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_single_offer
+msgid "One Offer per Deal"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
 msgid "Only a Used Car Evaluator can evaluate a trade-in."
@@ -2099,13 +2131,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_payment_type
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "Payment"
-msgstr ""
-
-#. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
-msgid ""
-"Pending Tasneem: with 0 every discount needs a Vehicle Manager. Above the "
-"Vehicle Manager limit a General Manager approves (0 = no upper limit)."
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -2541,6 +2566,12 @@ msgid "SMS Delivery error"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/offers_agreement.py:0
+msgid "Sales Agreement %s.pdf"
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model:ir.model,name:industry360_vehicle_deals.model_sale_order
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__sale_order_id
 msgid "Sales Order"
@@ -2626,6 +2657,12 @@ msgstr ""
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Settlement"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/offers_agreement.py:0
+msgid "Signed online by %s"
 msgstr ""
 
 #. module: industry360_vehicle_deals
@@ -3094,11 +3131,6 @@ msgid "VAT"
 msgstr ""
 
 #. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
-msgid "VAT on complimentary accessories pending the accountant (FR-08)."
-msgstr ""
-
-#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__vin
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__vin
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
@@ -3322,8 +3354,21 @@ msgid "Why?"
 msgstr ""
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"With 0 every discount needs a Vehicle Manager. Above the Vehicle Manager "
+"limit a General Manager approves (0 = no upper limit)."
+msgstr ""
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "With Discount"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/offers_agreement.py:0
+msgid "Within the limit of the person who sent the quotation"
 msgstr ""
 
 #. module: industry360_vehicle_deals

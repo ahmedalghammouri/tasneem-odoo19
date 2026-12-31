@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_settlement"><t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><div class="page">
+        <h2>Final Settlement Statement <span t-field="o.name"/></h2>
+        <table class="table table-sm"><tbody>
+            <tr><td>Employee</td><td><span t-field="o.employee_id.name"/></td></tr>
+            <tr><td>Reason</td><td><span t-field="o.reason"/></td></tr>
+<tr><td>Service start</td><td class="text-end"><span dir="ltr" t-field="o.service_start"/></td></tr>
+<tr><td>Last working day</td><td class="text-end"><span dir="ltr" t-field="o.last_day"/></td></tr>
+<tr><td>Years of service</td><td class="text-end"><span dir="ltr" t-field="o.years"/></td></tr>
+<tr><td>Actual wage (basic and fixed allowances)</td><td class="text-end"><span dir="ltr" t-field="o.wage"/></td></tr>
+        </tbody></table>
+        <table class="table table-sm"><tbody>
+<tr><td>End-of-service award</td><td class="text-end"><span dir="ltr" t-field="o.award"/></td></tr>
+<tr><td>Unused annual leave (days)</td><td class="text-end"><span dir="ltr" t-field="o.leave_days"/></td></tr>
+<tr><td>Leave payout</td><td class="text-end"><span dir="ltr" t-field="o.leave_amount"/></td></tr>
+<tr t-if="o.addition"><td>Other additions</td><td class="text-end"><span dir="ltr" t-field="o.addition"/></td></tr>
+<tr t-if="o.deduction"><td>Deductions</td><td class="text-end"><span dir="ltr" t-field="o.deduction"/></td></tr>
+            <tr class="fw-bold"><td>Settlement</td><td class="text-end"><span dir="ltr" t-field="o.total"/></td></tr>
+        </tbody></table>
+        <p t-if="o.adjustment_note">Additions and deductions: <span t-field="o.adjustment_note"/></p>
+        <p>The salary up to the last working day is paid on the last payslip.</p>
+        <p t-if="o.state in ('review', 'clearance')"><strong>Draft, not approved yet.</strong></p>
+        <table class="table table-borderless" style="margin-top: 40px;"><tr><td>Employee: ____________________</td><td>Reviewed by: <span t-field="o.reviewed_by_id.name"/></td><td>Approved by: <span t-field="o.approved_by_id.name"/></td></tr></table>
+    </div></t></t></t></template>
+    <record id="action_report_settlement" model="ir.actions.report">
+        <field name="name">Final Settlement Statement</field>
+        <field name="model">industry360.hr.offboarding</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">industry360_hr_controls.report_settlement</field>
+        <field name="report_file">industry360_hr_controls.report_settlement</field>
+        <field name="print_report_name">'Settlement %s' % object.name</field>
+        <field name="binding_model_id" ref="model_industry360_hr_offboarding"/>
+    </record>
+</odoo>

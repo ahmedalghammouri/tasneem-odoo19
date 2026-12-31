@@ -1,15 +1,13 @@
 {
     'name': 'Industry360: Tasneem Co. Setup',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Company, branches, warehouses, catalogue, CRM, HR and analytic setup for Tasneem Co.',
     'description': """
 Configuration as code for Tasneem Co. for Vehicle Trading.
 
-Pending client decisions are kept easy to change:
-- E-01: one company with two branches (child companies) Al Khobar and Al Ahsa.
-- Purchase double validation threshold: PLACEHOLDER value (see PLACEHOLDER_PO_APPROVAL_AMOUNT in hooks.py).
-- Working schedules per branch: PLACEHOLDER.
-Legal values (VAT, CR, IBAN, GOSI, WPS, end-of-service) are intentionally left empty.
+One company with two branches (child companies), Al Khobar and Al Ahsa.
+Standard values for approvals, deposits, banks, HR and lead sources: industry360_tasneem_standards.
+Company identifiers (VAT, CR, IBAN, establishment numbers) are entered by the company.
 """,
     'category': 'Industries',
     'author': 'Industry360',

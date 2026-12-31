@@ -6,10 +6,12 @@ from . import stock_landed_cost
 from . import vin_correction_log
 from . import vehicle_reservation
 from . import vehicle_financing
+from . import document_terms
 from . import vehicle_pdi
 from . import vehicle_handover
 from . import sale_order
 from . import account
+from . import document_terms
 from . import quotation_reserve
 from . import customer_identity
 from . import purchase_control

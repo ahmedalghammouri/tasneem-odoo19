@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251208\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:56+0000\n"
-"PO-Revision-Date: 2026-12-31 00:56+0000\n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -138,8 +138,15 @@ msgstr "يبدأ طلب الإرجاع كمسودة."
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_sales_pct
 msgid ""
 "A salesperson can confirm a deal without approval only within both "
-"salesperson limits. 0 = no discount without approval (pending Tasneem)."
-msgstr "يؤكد مندوب المبيعات الصفقة دون اعتماد فقط ضمن حدّي المندوب. 0 = لا خصم دون اعتماد (بانتظار تسنيم)."
+"salesperson limits. 0 = no discount without approval."
+msgstr "يؤكد مستشار المبيعات الصفقة بلا اعتماد فقط ضمن حدّيه معًا. 0 = لا خصم بلا اعتماد."
+
+#. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"A second promotion or coupon on the same deal needs the General Manager. A "
+"manual discount follows the discount limits."
+msgstr "العرض أو القسيمة الثانية على الصفقة نفسها تحتاج المدير العام. والخصم اليدوي يتبع حدود الخصم."
 
 #. module: industry360_vehicle_deals
 #. odoo-python
@@ -161,6 +168,15 @@ msgid "A used (trade-in) vehicle. Kept out of the new-vehicle screens."
 msgstr "سيارة مستعملة (استبدال). لا تظهر في شاشات السيارات الجديدة."
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_single_offer
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_single_offer
+msgid ""
+"A vehicle deal takes one promotion or coupon. A second one on the same deal "
+"needs the General Manager. A manual discount on top of an offer follows the "
+"discount limits."
+msgstr "صفقة السيارة تأخذ عرضًا أو قسيمة واحدة. والثانية على الصفقة نفسها تحتاج المدير العام. والخصم اليدوي فوق العرض يتبع حدود الخصم."
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
 msgid ""
 "Above the threshold a General Manager also approves the value (0 = no second"
@@ -170,10 +186,8 @@ msgstr "فوق الحد يعتمد المدير العام القيمة أيضً
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_company__i360_disc_manager_pct
 #: model:ir.model.fields,help:industry360_vehicle_deals.field_res_config_settings__i360_disc_manager_pct
-msgid ""
-"Above this limit a General Manager approves. 0 = no upper limit (pending "
-"Tasneem)."
-msgstr "فوق هذا الحد يعتمد المدير العام. 0 = بلا حد أعلى (بانتظار تسنيم)."
+msgid "Above this limit a General Manager approves. 0 = no upper limit."
+msgstr "ما فوق هذا الحد يعتمده المدير العام. 0 = بلا حد أعلى."
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields.selection,name:industry360_vehicle_deals.selection__industry360_vehicle_tradein__state__accepted
@@ -1297,6 +1311,13 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "أيقونة Font Awesome مثل fa-tasks"
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
+msgid ""
+"Free accessories are part of the vehicle's price: VAT is calculated on the "
+"total the customer pays."
+msgstr "الإكسسوارات المجانية جزء من سعر السيارة، والضريبة تُحسب على إجمالي ما يدفعه العميل."
+
+#. module: industry360_vehicle_deals
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_hnd_fuel
 msgid "Fuel level"
 msgstr "مستوى الوقود"
@@ -1958,6 +1979,17 @@ msgid "Offered Value"
 msgstr "القيمة المعروضة"
 
 #. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_sale_order__i360_offer_count
+msgid "Offers Used"
+msgstr "العروض المستخدمة"
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_company__i360_single_offer
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_res_config_settings__i360_single_offer
+msgid "One Offer per Deal"
+msgstr "عرض واحد لكل صفقة"
+
+#. module: industry360_vehicle_deals
 #. odoo-python
 #: code:addons/industry360_vehicle_deals/models/tradein.py:0
 msgid "Only a Used Car Evaluator can evaluate a trade-in."
@@ -2101,13 +2133,6 @@ msgstr "مدفوع"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "Payment"
 msgstr "الدفع"
-
-#. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
-msgid ""
-"Pending Tasneem: with 0 every discount needs a Vehicle Manager. Above the "
-"Vehicle Manager limit a General Manager approves (0 = no upper limit)."
-msgstr "بانتظار تسنيم: مع القيمة 0 يحتاج كل خصم إلى مدير السيارات. فوق حد مدير السيارات يعتمد المدير العام (0 = بلا حد أعلى)."
 
 #. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
@@ -2542,6 +2567,12 @@ msgid "SMS Delivery error"
 msgstr "خطأ في إرسال الرسائل النصية"
 
 #. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/offers_agreement.py:0
+msgid "Sales Agreement %s.pdf"
+msgstr "اتفاقية البيع %s.pdf"
+
+#. module: industry360_vehicle_deals
 #: model:ir.model,name:industry360_vehicle_deals.model_sale_order
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_return__sale_order_id
 msgid "Sales Order"
@@ -2628,6 +2659,12 @@ msgstr "إعادة إلى عرض سعر"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
 msgid "Settlement"
 msgstr "السداد"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/offers_agreement.py:0
+msgid "Signed online by %s"
+msgstr "وقعها إلكترونيًا %s"
 
 #. module: industry360_vehicle_deals
 #: model:industry360.deal.checklist.template.item,name:industry360_vehicle_deals.checklist_doc_agreement
@@ -3095,11 +3132,6 @@ msgid "VAT"
 msgstr "ضريبة القيمة المضافة"
 
 #. module: industry360_vehicle_deals
-#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_form
-msgid "VAT on complimentary accessories pending the accountant (FR-08)."
-msgstr "ضريبة القيمة المضافة على الإكسسوارات المجانية بانتظار المحاسب (FR-08)."
-
-#. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_quotation_version_line__vin
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__vin
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
@@ -3323,9 +3355,22 @@ msgid "Why?"
 msgstr "لماذا؟"
 
 #. module: industry360_vehicle_deals
+#: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.res_config_settings_view_form_inherit_deals
+msgid ""
+"With 0 every discount needs a Vehicle Manager. Above the Vehicle Manager "
+"limit a General Manager approves (0 = no upper limit)."
+msgstr "مع 0 يحتاج كل خصم إلى مدير السيارات. وما فوق حد مدير السيارات يعتمده المدير العام (0 = بلا حد أعلى)."
+
+#. module: industry360_vehicle_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_deal_search
 msgid "With Discount"
 msgstr "بخصم"
+
+#. module: industry360_vehicle_deals
+#. odoo-python
+#: code:addons/industry360_vehicle_deals/models/offers_agreement.py:0
+msgid "Within the limit of the person who sent the quotation"
+msgstr "ضمن حد من أرسل عرض السعر"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model.fields,field_description:industry360_vehicle_deals.field_industry360_vehicle_tradein__year

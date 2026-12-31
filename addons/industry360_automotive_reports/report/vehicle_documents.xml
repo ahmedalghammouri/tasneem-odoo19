@@ -113,6 +113,8 @@
                     </tbody>
                 </table>
                 <div class="i360_box"><strong>Accessories:</strong> <span dir="auto" t-field="handover.accessories"/></div>
+                <t t-set="terms" t-value="handover.env['industry360.document.terms']._i360_text('handover', handover.warehouse_id.company_id, handover.partner_id.lang)"/>
+                <div class="i360_terms" t-if="terms"><div t-out="terms"/></div>
                 <t t-call="industry360_automotive_reports.i360_signatures">
                     <t t-set="customer_signature" t-value="handover.customer_signature"/>
                     <t t-set="staff_signature" t-value="handover.employee_signature"/>

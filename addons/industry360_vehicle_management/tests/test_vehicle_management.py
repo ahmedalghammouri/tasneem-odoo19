@@ -364,7 +364,9 @@ class TestVehicleManagement(Industry360VehicleCase):
                       'industry360_automotive.action_vin_margin_report',
                       'industry360_automotive.action_pdi_template'):
             self.assertIn(self.env.ref(xmlid), app_actions, xmlid)
-        actions = [menu.action for menu in self.env['ir.ui.menu'].search([('action', '!=', False)])]
+        # The app itself opens its Dashboards menu.
+        actions = [menu.action for menu in self.env['ir.ui.menu'].search(
+            [('action', '!=', False), ('parent_id', '!=', False)])]
         for action in [a for a in app_actions if a and getattr(a, 'res_model', '') != 'res.config.settings']:
             self.assertEqual(actions.count(action), 1, f'{action.name} has exactly one menu')
 

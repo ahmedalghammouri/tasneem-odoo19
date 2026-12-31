@@ -94,15 +94,15 @@ class TestReports(Industry360DealCase):
             self.assertIn('السيارة محجوزة حتى' if lang == 'ar_001' else 'Vehicle reserved until', html)
 
     def test_rpt_02_sales_agreement(self):
-        """RPT-02: sales agreement with deposit, financing, Bank PO and the legal placeholder in both languages."""
+        """RPT-02: sales agreement with deposit, financing, Bank PO and the company's terms in both languages."""
         order, _deposit, _fin = self._deal()
         order.action_confirm()
         for lang in LANGS:
             html = self._render('report_sales_agreement', order, lang)
             self.assertIn(self.lot.name, html)
             self.assertIn('BPO-RPT-0001', html)
-            self.assertIn('Terms to be provided by Tasneem legal', html)
-            self.assertIn('الشروط والأحكام تقدمها الإدارة القانونية لشركة تسنيم', html)
+            self.assertIn('انتقال الملكية والمخاطر' if lang == 'ar_001' else 'Ownership and risk', html)
+            self.assertNotIn('PLACEHOLDER', html)
             self.assertIn('10,000.00', html)
 
     def test_rpt_03_proforma(self):

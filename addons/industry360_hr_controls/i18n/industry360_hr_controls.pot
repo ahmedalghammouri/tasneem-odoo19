@@ -1,0 +1,2140 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* industry360_hr_controls
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20251208\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 01:42+0000\n"
+"PO-Revision-Date: 2026-12-31 01:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "%(count)s for %(department)s, asked by %(who)s. Reason: %(reason)s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/hr_document.py:0
+msgid "%(document)s of %(employee)s expires on %(date)s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "%(new)s attendances imported, %(old)s already recorded."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "%s days without attendance or leave"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid ""
+"%s has no approved vacancy. Request one and get it approved before hiring."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "%s has no contract start date: the settlement cannot be calculated."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "%s is already paid."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "%s is closed."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "%s is not approved."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "%s is not in review."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "%s is not waiting for an approval."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.report,print_report_name:industry360_hr_controls.action_report_settlement
+msgid "'Settlement %s' % object.name"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "<strong>Draft, not approved yet.</strong>"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_res_company__i360_vacancy_approval
+#: model:ir.model.fields,help:industry360_hr_controls.field_res_config_settings__i360_vacancy_approval
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.res_config_settings_view_form_i360_hr
+msgid ""
+"A candidate becomes an employee only while the position has an approved "
+"vacancy."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "A closed sheet is kept."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid "A correction is for a time that has passed."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.actions.act_window,help:industry360_hr_controls.action_correction
+msgid ""
+"A missed or wrong punch: write the right times and the reason, and send it "
+"to your manager."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid "A request that was sent does not change."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__absent_days
+msgid "Absent (days)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input_line__excused_days
+msgid "Absent days that are paid after all."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_needaction
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_needaction
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_needaction
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_needaction
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__active
+msgid "Active"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_exception_decoration
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_exception_decoration
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_exception_decoration
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_type_icon
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_type_icon
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_type_icon
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__wage
+msgid "Actual Wage"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Actual wage (basic and fixed allowances)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Additions and deductions:"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__adjustment
+msgid "Adjustment"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__deduction
+msgid "Advances, loans and custody still owed by the employee."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__mutual
+msgid "Agreement of Both Parties"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__alert_days
+msgid "Alert before Expiry (days)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__alerted_for
+msgid "Alerted For"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_payroll_input_line_adjustment_reason
+msgid "An adjustment needs a reason."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "An approved settlement does not change."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "An approved vacancy does not change: cancel it and make a new request."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/annual_leave.py:0
+msgid "Annual leave"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_hr_applicant
+msgid "Applicant"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_correction_form
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_vacancy_form
+msgid "Approve"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Approve Settlement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "Approve the vacancy: %(job)s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_attendance_correction__state__approved
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__approved
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__state__approved
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_vacancy_search
+msgid "Approved"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__approved_on
+msgid "Approved On"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__overtime_hours
+msgid "Approved Overtime (hours)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_applicant__i360_vacancy_id
+msgid "Approved Vacancy"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__approved_by_id
+msgid "Approved by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Approved by:"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input_line__adjustment
+msgid ""
+"Arrears or a correction of an earlier month: positive adds to the salary, "
+"negative deducts."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__due_date
+msgid ""
+"Article 88: within a week when the employer ends the contract, two weeks "
+"when the employee does."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid "Ask for a correction of your own attendance or of your team."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.actions.act_window,help:industry360_hr_controls.action_vacancy
+msgid "Ask for a vacancy: position, number of people and the reason."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_vacancy_request_headcount
+msgid "Ask for at least one person."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_attachment_count
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_attachment_count
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_attachment_count
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_attachment_count
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_hr_attendance
+msgid "Attendance"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_attendance_correction
+msgid "Attendance Correction"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_correction
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_correction
+msgid "Attendance Corrections"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_hr_attendance_overtime_line
+msgid "Attendance Overtime Line"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.res_config_settings_view_form_i360_hr
+msgid ""
+"Attendance after this day is paid in the next month. 0 uses the calendar "
+"month."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Attendance corrections to approve"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__period_from
+msgid "Attendance from"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__period_to
+msgid "Attendance to"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__attendance_id
+msgid "Attendance to Correct"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_res_company__i360_payroll_cutoff_day
+#: model:ir.model.fields,help:industry360_hr_controls.field_res_config_settings__i360_payroll_cutoff_day
+msgid ""
+"Attendance, overtime and corrections up to this day are paid in the month; "
+"later ones move to the next month. 0 uses the calendar month."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Back to Clearance"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__wage
+msgid "Basic salary and fixed allowances of the last contract."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__can_decide
+msgid "Can Decide"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_reason_wizard
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_vacancy_form
+msgid "Cancel"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__cancel
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Cash custody and advances settled"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__check_in
+msgid "Check In"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__check_out
+msgid "Check Out"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__task_ids
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__clearance
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Clearance"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Clearance Done"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_hr_offboarding_task
+msgid "Clearance Task"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_attendance_import
+msgid "Close"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_payroll_input_form
+msgid "Close the Inputs"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_payroll_input__state__closed
+msgid "Closed"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__closed_on
+msgid "Closed On"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__closed_by_id
+msgid "Closed by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__code
+msgid "Code"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__company_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__company_id
+msgid "Company"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Company vehicle and keys returned"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_reason_wizard
+msgid "Confirm"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__attachment_ids
+msgid "Copy"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid ""
+"Corrected on the request of %(employee)s, approved by %(user)s: %(reason)s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__create_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__create_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__currency_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__death
+msgid "Death or Total Disability"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__decided_on
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__decided_on
+msgid "Decided On"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__approver_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__approver_id
+msgid "Decided by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__decision_note
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__decision_note
+msgid "Decision Note"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__deduction
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Deductions"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__department_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__department_id
+msgid "Department"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__note
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Details"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__article_80
+msgid "Dismissal under Article 80"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_attendance__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_attendance_overtime_line__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_leave_allocation__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vehicle_dashboard__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_company__display_name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__waive_late
+msgid "Do Not Deduct Lateness"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__type_id
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_document_search
+msgid "Document"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_hr_document_type
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_doc_types
+msgid "Document Types"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+#: code:addons/industry360_hr_controls/models/res_company.py:0
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_employee__i360_document_ids
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_employee_form_i360
+msgid "Documents"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Documents expiring soon"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Documents expiring soon by type"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__done
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Done"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__done_by_id
+msgid "Done by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__done_on
+msgid "Done on"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_attendance_correction__state__draft
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__draft
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_driving
+msgid "Driving Licence"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__probation
+msgid "During Probation"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_hr_employee
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__employee_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__employee_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__employee_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__employee_id
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_document_search
+msgid "Employee"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_hr_document
+msgid "Employee Document"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_hr_document_type
+msgid "Employee Document Type"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_hr_document
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_documents
+msgid "Employee Documents"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Employee: ____________________"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Employees"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Employees by department"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_contract
+msgid "Employment Contract"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__contract_end
+msgid "End of the Contract Term"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__award
+msgid "End-of-Service Award"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "End-of-service award"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__employer
+msgid "Ended by the Employer"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__exceptions
+msgid "Exceptions"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__exception_count
+msgid "Exceptions to Explain"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__excused_days
+msgid "Excused Absence (days)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_document__state__expired
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_document_form
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_document_search
+msgid "Expired"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Expired documents"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_document__state__soon
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_hr_document_search
+msgid "Expires Soon"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__expiry_date
+msgid "Expires on"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__note
+msgid "Explanation"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__file
+msgid "File (CSV)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__state__filled
+msgid "Filled"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.report,name:industry360_hr_controls.action_report_settlement
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Final Settlement Statement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid ""
+"Finish the clearance first:\n"
+"%s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_follower_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_follower_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_follower_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_follower_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_partner_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_partner_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_partner_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_partner_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__activity_type_icon
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__activity_type_icon
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__activity_type_icon
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__force_majeure
+msgid "Force Majeure (Article 87)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_hr_offboarding_adjusted
+msgid "Give the reason of the additions and deductions."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "HR"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_hr_controls
+msgid "HR Operations"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.res_config_settings_view_form_i360_hr
+msgid "HR and Payroll"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "HR imports the attendance."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "HR prepares the payroll inputs."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.server,name:industry360_hr_controls.cron_leave_ir_actions_server
+msgid "HR: annual leave of new employees"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.server,name:industry360_hr_controls.cron_expiry_ir_actions_server
+msgid "HR: document expiry alerts"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__has_message
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__has_message
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__has_message
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__has_message
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_health
+msgid "Health Certificate"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_company__i360_vacancy_approval
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_config_settings__i360_vacancy_approval
+msgid "Hire on Approved Vacancies Only"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__hired_ids
+msgid "Hired"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__hired_count
+msgid "Hired Count"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_employee__i360_document_count
+msgid "I360 Document Count"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_applicant__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_attendance__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_attendance_overtime_line__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_employee__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_hr_leave_allocation__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vehicle_dashboard__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_company__id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_exception_icon
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_exception_icon
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_exception_icon
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__activity_exception_icon
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__activity_exception_icon
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__activity_exception_icon
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__message_needaction
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__message_needaction
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__message_needaction
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input__message_needaction
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__message_has_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__message_has_sms_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__message_has_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__message_has_sms_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__message_has_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__message_has_sms_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input__message_has_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input__message_has_sms_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__message_has_error
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_attendance_import
+msgid "Import"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_attendance_import
+#: model:ir.model,name:industry360_hr_controls.model_industry360_attendance_import
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_import
+msgid "Import Attendance File"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_payroll_input__state__review
+msgid "In Review"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_is_follower
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_is_follower
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_is_follower
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_is_follower
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__issue_date
+msgid "Issued on"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__kind
+msgid "Kind"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Laptop, phone and SIM returned"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__write_uid
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__write_date
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__last_day
+msgid "Last Working Day"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Last working day"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__late_hours
+msgid "Late (hours)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_company__i360_late_grace
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_config_settings__i360_late_grace
+msgid "Lateness Tolerance (minutes)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__leave_amount
+msgid "Leave Payout"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__attendance_id
+msgid "Leave empty when nothing was recorded on that day."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Leave payout"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Leave to approve"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__worker_81
+msgid "Left for a Reason of Article 81"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "Line %(line)s: no employee with badge ID %(badge)s."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "Line %s: the times are not valid (2026-01-31 08:00)."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "Line %s: write the badge ID, the check in and the check out."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_payroll_input_form
+msgid "Load the Figures"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.actions.act_window,help:industry360_hr_controls.action_payroll_input
+msgid ""
+"Load the attendance, overtime and leave of the month, explain the "
+"exceptions, then close the inputs."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "Load the figures of %s first."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "Make a new sheet for another month or branch."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__family
+msgid "Marriage or Birth (Article 87)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_medical
+msgid "Medical Insurance"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Medical insurance cancelled"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_has_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_has_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_has_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_has_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.res_config_settings_view_form_i360_hr
+msgid "Minutes after the start of the shift that are not counted as late."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__month
+msgid "Month"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_payroll_input
+#: model:ir.model,name:industry360_hr_controls.model_industry360_payroll_input
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_payroll_input
+msgid "Monthly Payroll Inputs"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__my_activity_date_deadline
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__my_activity_date_deadline
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__my_activity_date_deadline
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__name
+msgid "Name"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_national_id
+msgid "National ID / Iqama"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__expected_date
+msgid "Needed by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__kind__new
+msgid "New Position"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_calendar_event_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_calendar_event_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_calendar_event_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_date_deadline
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_date_deadline
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_date_deadline
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_summary
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_summary
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_summary
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_type_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_type_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_type_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid "Nobody approves their own overtime."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__note
+msgid "Note"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "Nothing to do."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid ""
+"Nothing was imported. Correct the file:\n"
+"%s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__notice_date
+msgid "Notice Date"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__notice_warning
+msgid "Notice Warning"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid ""
+"Notice is %(given)s days; the law asks for %(days)s, or pay in lieu (Article"
+" 76)."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__name
+msgid "Number"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_needaction_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_needaction_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_needaction_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_needaction_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_has_error_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_has_error_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_has_error_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_has_error_counter
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__message_needaction_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__message_needaction_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__message_needaction_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input__message_needaction_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__message_has_error_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__message_has_error_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__message_has_error_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input__message_has_error_counter
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__offboarding_id
+msgid "Offboarding"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_hr_offboarding
+msgid "Offboarding and Final Settlement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_offboarding
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_offboarding
+msgid "Offboarding and Settlements"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "On leave today"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_attendance_import
+msgid ""
+"One line per attendance: badge ID, check in, check out. Times as 2026-01-31 "
+"08:00, in the employee's time zone. Lines already recorded are skipped."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_payroll_input_line_employee_unique
+msgid "One line per employee."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Only the HR manager approves a settlement."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Only the HR manager cancels a settlement."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "Only the HR manager cancels the vacancy of another person."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "Only the HR manager closes the payroll inputs."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "Only the HR manager decides on vacancies."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Only the HR manager removes the access of an employee."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "Only the HR manager reopens the payroll inputs."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_payroll_input__state__draft
+msgid "Open"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_other
+msgid "Other"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__addition
+msgid "Other Additions"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Other additions"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__done
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Paid"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__total
+msgid ""
+"Paid with the last salary, which is calculated up to the last working day."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_passport
+msgid "Passport"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__due_date
+msgid "Pay before"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__payment_reference
+msgid "Payment Reference"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_company__i360_payroll_cutoff_day
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_res_config_settings__i360_payroll_cutoff_day
+msgid "Payroll Cut-off Day"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_payroll_input_line
+msgid "Payroll Inputs of an Employee"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__headcount
+msgid "People Needed"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__job_id
+msgid "Position"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__prepared_by_id
+msgid "Prepared by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Print Statement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__leave_days
+msgid "Read from Time Off when the clearance starts."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_hr_reason_wizard
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__reason
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__reason
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__reason
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__reason
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Reason"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__adjustment_note
+msgid "Reason of Additions and Deductions"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__adjustment_reason
+msgid "Reason of the Adjustment"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.actions.act_window,help:industry360_hr_controls.action_hr_document
+msgid ""
+"Record the ID, passport, contract and other documents with their expiry "
+"dates."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.actions.act_window,help:industry360_hr_controls.action_offboarding
+msgid ""
+"Record the notice of an employee who leaves, finish the clearance, then "
+"approve the settlement."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__name
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__name
+msgid "Reference"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_payroll_input_form
+msgid "Refresh"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_correction_form
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_vacancy_form
+msgid "Reject"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_attendance_correction__state__rejected
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Removed from GOSI and Qiwa"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/hr_document.py:0
+msgid "Renew it and record the new number and dates."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/hr_document.py:0
+msgid "Renewed"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_payroll_input_form
+msgid "Reopen"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "Reopened by %(user)s: %(reason)s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__kind__replacement
+msgid "Replacement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_vacancy_form
+msgid "Request Approval"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__requested_by_id
+msgid "Requested by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__mandatory
+msgid "Required for Every Employee"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__res_id
+msgid "Res"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_reason_wizard__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__resignation
+msgid "Resignation (Article 85)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__activity_user_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__activity_user_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__activity_user_id
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_import__result
+msgid "Result"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__reason__retirement
+msgid "Retirement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__reviewed_by_id
+msgid "Reviewed by"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Reviewed by:"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__message_has_sms_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__message_has_sms_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__message_has_sms_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__message_has_sms_error
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/wizard/hr_wizards.py:0
+msgid "Save the file as CSV UTF-8."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_correction_form
+msgid "Send for Approval"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document_type__sequence
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__service_start
+msgid "Service Start"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Service certificate delivered"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Service start"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__total
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Settlement"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_offboarding__state__review
+msgid "Settlement Review"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Settlements in progress"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Settlements past the legal date"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__sheet_id
+msgid "Sheet"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_form
+msgid "Start Clearance"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__state
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__state
+msgid "State"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__state
+msgid "Status"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__activity_state
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__activity_state
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__activity_state
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "System access removed"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding_task__name
+msgid "Task"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid "The check out is after the check in, within 24 hours."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "The clearance is finished."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_res_company_i360_cutoff_range
+msgid "The cut-off day is between 0 and 28."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_hr_document_dates
+msgid "The document expires after it is issued."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_hr_offboarding_last_day
+msgid "The last working day is on or after the notice date."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid "The manager of the employee or HR decides, never the employee."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "The payroll inputs are closed."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+msgid ""
+"The payroll inputs of %(period)s are closed. Record a difference as an "
+"adjustment in the next month."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "The person who asked for %s cannot approve it."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "The salary up to the last working day is paid on the last payslip."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid ""
+"The settlement is approved by a second person, not by the one who reviewed "
+"it."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_payroll_input_month_unique
+msgid "There is already a sheet for this month."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "This position"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_hr_leave_allocation
+msgid "Time Off Allocation"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_offboarding_list
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_payroll_input_form
+msgid "Total"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__activity_exception_decoration
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__activity_exception_decoration
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__activity_exception_decoration
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input_line__unpaid_leave_days
+msgid "Unpaid Leave (days)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__leave_days
+msgid "Unused Annual Leave (days)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Unused annual leave (days)"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Use the Done button."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "Use the approval buttons."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "Use the buttons."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/dashboard.py:0
+msgid "Vacancies to approve"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_vacancy_request
+msgid "Vacancy Request"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.actions.act_window,name:industry360_hr_controls.action_vacancy
+#: model:ir.ui.menu,name:industry360_hr_controls.menu_vacancy
+msgid "Vacancy Requests"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_hr_document__state__valid
+msgid "Valid"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model,name:industry360_hr_controls.model_industry360_vehicle_dashboard
+msgid "Vehicle Management Dashboards"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_attendance_correction__state__requested
+#: model:ir.model.fields.selection,name:industry360_hr_controls.selection__industry360_vacancy_request__state__requested
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_correction_search
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_vacancy_search
+msgid "Waiting for Approval"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_attendance_correction__website_message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_document__website_message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__website_message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_payroll_input__website_message_ids
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_vacancy_request__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_attendance_correction__website_message_ids
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_document__website_message_ids
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_hr_offboarding__website_message_ids
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_payroll_input__website_message_ids
+#: model:ir.model.fields,help:industry360_hr_controls.field_industry360_vacancy_request__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:industry360.hr.document.type,name:industry360_hr_controls.doc_type_work_permit
+msgid "Work Permit"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Work and files handed over"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid ""
+"Write a note on every exception before closing:\n"
+"%s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.constraint,message:industry360_hr_controls.constraint_industry360_hr_offboarding_positive
+msgid "Write additions, deductions and leave as positive numbers."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "Write the payment reference."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/attendance_correction.py:0
+#: code:addons/industry360_hr_controls/models/vacancy.py:0
+msgid "Write the reason in the decision note."
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model:ir.model.fields,field_description:industry360_hr_controls.field_industry360_hr_offboarding__years
+msgid "Years of Service"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.report_settlement
+msgid "Years of service"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "access"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "contract or salary changed"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "correction waiting for approval"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "custody"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "documents"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/res_company.py:0
+msgid "employee_id"
+msgstr ""
+
+#. module: industry360_hr_controls
+#: model_terms:ir.ui.view,arch_db:industry360_hr_controls.view_payroll_input_form
+msgid "exceptions need an explanation before the inputs are closed."
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "gosi"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "it"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "joined on %s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "leave waiting for approval"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "left on %s"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "medical"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "missing check out"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "no attendance recorded"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "no contract start date"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/payroll_input.py:0
+msgid "overtime waiting for approval"
+msgstr ""
+
+#. module: industry360_hr_controls
+#. odoo-python
+#: code:addons/industry360_hr_controls/models/offboarding.py:0
+msgid "vehicle"
+msgstr ""

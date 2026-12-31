@@ -39,6 +39,12 @@ class VehicleFinancing(models.Model):
         'purchase.order', string='Vehicle Purchase Order', index='btree_not_null',
         help='Purchase order of the vehicle for this deal; it receives the Bank PO number.')
 
+    i360_invoice_to = fields.Selection(
+        [('customer', 'Customer'), ('provider', 'Finance Provider')], string='Invoice to', default='customer',
+        required=True, tracking=True,
+        help='The party named in the finance approval (D-04). The final invoice is issued to it; the vehicle is still '
+             'delivered to the customer.')
+
     # T-207: what happened to the invoice of each bank deal
     i360_invoice_names = fields.Char(string='Invoice', compute='_compute_i360_collection')
     i360_invoiced_amount = fields.Monetary(string='Invoiced', compute='_compute_i360_collection')
@@ -113,6 +119,10 @@ class VehicleFinancing(models.Model):
     def write(self, vals):
         if 'state' in vals and not self.env.context.get(FINANCING_CTX):
             raise UserError(_('The financing status changes through its buttons only.'))
+        if 'i360_invoice_to' in vals and any(
+                f.i360_invoice_to != vals['i360_invoice_to'] and f.i360_collection_state not in ('not_invoiced', 'reversed')
+                for f in self):
+            raise UserError(_('The deal is already invoiced: the invoiced party changes only through a credit note.'))
         if 'bank_po_number' in vals:
             vals = dict(vals, bank_po_number=self._i360_clean_po(vals['bank_po_number']))
             if vals['bank_po_number']:

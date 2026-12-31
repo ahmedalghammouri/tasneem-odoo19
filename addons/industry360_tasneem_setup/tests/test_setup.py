@@ -1,7 +1,7 @@
 from odoo import Command
 from odoo.tests import TransactionCase, new_test_user, tagged
 
-from ..hooks import BRANCH_LOCATIONS, PLACEHOLDER_PO_APPROVAL_AMOUNT
+from ..hooks import BRANCH_LOCATIONS, PO_APPROVAL_AMOUNT
 
 M = 'industry360_tasneem_setup'
 
@@ -113,9 +113,9 @@ class TestTasneemSetup(TransactionCase):
         self.assertEqual(lot.commercial_state, 'available')
 
     def test_tc_pur_01_po_approval_threshold(self):
-        """TC-PUR-01: a purchase order above the (PLACEHOLDER) threshold needs a manager's approval."""
+        """TC-PUR-01: a purchase order above the threshold needs a manager's approval."""
         self.assertEqual(self.khobar.po_double_validation, 'two_step')
-        self.assertEqual(self.khobar.po_double_validation_amount, PLACEHOLDER_PO_APPROVAL_AMOUNT)
+        self.assertEqual(self.khobar.po_double_validation_amount, PO_APPROVAL_AMOUNT)
         buyer = new_test_user(self.env, login='tsn_buyer', groups='purchase.group_purchase_user',
                               company_id=self.khobar.id, company_ids=[Command.set(self.all_companies.ids)])
         manager = new_test_user(self.env, login='tsn_buyer_mgr', groups='purchase.group_purchase_manager',
@@ -130,10 +130,10 @@ class TestTasneemSetup(TransactionCase):
                                                'price_unit': price, 'tax_ids': [Command.clear()]})],
             })
 
-        small = make_po(PLACEHOLDER_PO_APPROVAL_AMOUNT - 1000)
+        small = make_po(PO_APPROVAL_AMOUNT - 1000)
         small.button_confirm()
         self.assertEqual(small.state, 'purchase')
-        big = make_po(PLACEHOLDER_PO_APPROVAL_AMOUNT + 1000)
+        big = make_po(PO_APPROVAL_AMOUNT + 1000)
         big.button_confirm()
         self.assertEqual(big.state, 'to approve')
         big.with_user(buyer).button_approve()

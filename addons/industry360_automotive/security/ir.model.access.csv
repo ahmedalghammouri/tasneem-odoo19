@@ -18,3 +18,5 @@ access_vehicle_pdi_line_user,vehicle.pdi.line.user,model_industry360_vehicle_pdi
 access_vehicle_handover_user,vehicle.handover.user,model_industry360_vehicle_handover,group_vehicle_user,1,1,1,0
 access_handover_override_wizard_manager,handover.override.wizard.manager,model_industry360_handover_override_wizard,group_vehicle_manager,1,1,1,0
 access_vin_margin_report_manager,vin.margin.report.manager,model_industry360_vin_margin_report,group_vehicle_manager,1,0,0,0
+access_document_terms_user,document.terms.user,model_industry360_document_terms,base.group_user,1,0,0,0
+access_document_terms_manager,document.terms.manager,model_industry360_document_terms,group_vehicle_manager,1,1,1,1

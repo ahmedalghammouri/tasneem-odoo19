@@ -4,11 +4,11 @@ _logger = logging.getLogger(__name__)
 
 MODULE = 'industry360_tasneem_setup'
 
-# PLACEHOLDER: purchase orders at or above this amount (SAR) need a manager's approval.
-# The client has not confirmed the real threshold.
-PLACEHOLDER_PO_APPROVAL_AMOUNT = 50000.0
+# Standard (D-22): purchase orders at or above this amount (SAR) need a purchase manager's approval, so every
+# vehicle order does and small purchases do not. Editable in Purchase > Settings.
+PO_APPROVAL_AMOUNT = 50000.0
 
-# Pending client decision E-01: branches as child companies, one warehouse each.
+# Branches as child companies, one warehouse each.
 BRANCHES = [
     ('company_branch_khobar', 'KHB', 'Al Khobar'),
     ('company_branch_ahsa', 'AHS', 'Al Ahsa'),
@@ -68,7 +68,7 @@ def _setup_company_dependent(env, companies):
         })
     companies.write({
         'po_double_validation': 'two_step',
-        'po_double_validation_amount': PLACEHOLDER_PO_APPROVAL_AMOUNT,
+        'po_double_validation_amount': PO_APPROVAL_AMOUNT,
     })
 
 
@@ -84,8 +84,8 @@ def _setup_inter_branch(env):
     """Inter-branch vehicle transfers through Odoo Enterprise inter-company rules.
 
     For each branch: dedicated Inter-Branch Sales / Purchases journals (never sent to ZATCA),
-    an 'Inter-Branch' fiscal position without taxes (VAT treatment PENDING the accountant's
-    approval, see docs/FINANCE_REVIEW.md FR-05) applied to the other branch's partner, and the
+    an 'Inter-Branch (outside the scope of VAT)' fiscal position without taxes, because the branches are one
+    taxable person (docs/FINANCE_REVIEW.md FR-05), applied to the other branch's partner, and the
     inter-company rules: a sale order to the other branch creates its purchase order and receipt,
     the delivery passes the VIN to that receipt, and the invoice creates the vendor bill.
     """
@@ -114,10 +114,10 @@ def _setup_inter_branch(env):
         _register_xmlid(env, f'journal_inter_branch_sales_{code.lower()}', sale_journal)
         _register_xmlid(env, f'journal_inter_branch_purchases_{code.lower()}', purchase_journal)
         fiscal_position = env['account.fiscal.position'].search(
-            [('company_id', '=', branch.id), ('name', '=', 'Inter-Branch (no VAT - PENDING ACCOUNTANT)')], limit=1) \
+            [('company_id', '=', branch.id), ('name', '=', 'Inter-Branch (outside the scope of VAT)')], limit=1) \
             or env['account.fiscal.position'].create({
-                'name': 'Inter-Branch (no VAT - PENDING ACCOUNTANT)', 'company_id': branch.id,
-                'note': 'Inter-branch transfer at cost. VAT treatment pending approval by the accountant.',
+                'name': 'Inter-Branch (outside the scope of VAT)', 'company_id': branch.id,
+                'note': 'Transfer at cost between branches of the same taxable person (one VAT registration): not a supply for VAT.',
             })
         _register_xmlid(env, f'fiscal_position_inter_branch_{code.lower()}', fiscal_position)
         warehouse = env.ref(f'{MODULE}.warehouse_{code.lower()}')
@@ -177,3 +177,4 @@ def post_init_hook(env):
         _setup_inter_branch(env)
         env['res.company']._i360_setup_branch_accounting()
         _setup_service_teams(env)
+    
