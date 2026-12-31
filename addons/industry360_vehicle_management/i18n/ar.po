@@ -826,7 +826,7 @@ msgstr "التمويل"
 #. module: industry360_vehicle_management
 #: model:ir.model.fields,field_description:industry360_vehicle_management.field_stock_lot__i360_vm_accessory_ids
 msgid "Fitted Accessories"
-msgstr "الإكسسوارات السيارة"
+msgstr "إكسسوارات السيارة"
 
 #. module: industry360_vehicle_management
 #: model:ir.model,name:industry360_vehicle_management.model_industry360_vehicle_accessory

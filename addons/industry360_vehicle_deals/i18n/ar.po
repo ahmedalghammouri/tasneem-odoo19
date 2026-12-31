@@ -1254,7 +1254,7 @@ msgstr "مركّب"
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vehicle_handover_form_inherit_deals
 #: model_terms:ir.ui.view,arch_db:industry360_vehicle_deals.view_vm_vehicle_form_inherit_deals
 msgid "Fitted Accessories"
-msgstr "الإكسسوارات السيارة"
+msgstr "إكسسوارات السيارة"
 
 #. module: industry360_vehicle_deals
 #: model:ir.model,name:industry360_vehicle_deals.model_industry360_vehicle_fitted_accessory
