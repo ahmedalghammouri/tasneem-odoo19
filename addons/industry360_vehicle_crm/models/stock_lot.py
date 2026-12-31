@@ -166,18 +166,19 @@ class StockMove(models.Model):
         moves = super()._action_done(cancel_backorder=cancel_backorder)
         lots = moves.move_line_ids.lot_id.filtered('is_vehicle')
         lots._i360_refresh_ageing(with_cost=True)
-        lots.invalidate_recordset(['total_value', 'avg_cost'])
+        lots.invalidate_recordset(['total_value'])
         return moves
 
     def _set_value(self, correction_quantity=None):
         # A vendor bill or a landed cost changes the cost of a vehicle that is already in stock.
         res = super()._set_value(correction_quantity=correction_quantity)
         lots = self.sudo().move_line_ids.lot_id.filtered(lambda lot: lot.is_vehicle and lot.i360_age_bucket)
-        lots.invalidate_recordset(['total_value', 'avg_cost'])
+        lots.invalidate_recordset(['total_value'])
         for lot in lots:
             lot.i360_age_cost = lot._i360_live_cost()
+        # total_value only: avg_cost is stored and may still wait to be saved.
         # Not kept in cache: Odoo does not refresh this value when the stock changes later in the transaction.
-        lots.invalidate_recordset(['total_value', 'avg_cost'])
+        lots.invalidate_recordset(['total_value'])
         return res
 
 

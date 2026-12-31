@@ -69,7 +69,7 @@ class AccountMoveLine(models.Model):
                 lambda m: m.move_type == 'out_invoice' and m.state == 'posted')
             booked = invoices.line_ids.filtered(
                 lambda l: l.display_type == 'cogs' and l.price_unit > 0 and l.cogs_origin_id.sale_line_ids & sale_lines)
-            return booked[-1:].price_unit
+            return booked[-1:].price_unit and booked[-1:].price_unit + self._i360_late_vin_cost(booked[-1:].move_id)
         lots = sale_lines.i360_reservation_ids.filtered(lambda r: r.state in ('active', 'converted')).lot_id
         if not lots or len(lots) != sum(sale_lines.mapped('product_uom_qty')):
             return 0.0
@@ -84,6 +84,10 @@ class AccountMoveLine(models.Model):
             else:
                 total += lot.with_company(self.company_id).standard_price
         return total / len(lots)
+
+    def _i360_late_vin_cost(self, invoice):
+        """Cost added to the cost of sales out of the stock account after this invoice, for each vehicle."""
+        return 0.0
 
 
 class PurchaseOrder(models.Model):

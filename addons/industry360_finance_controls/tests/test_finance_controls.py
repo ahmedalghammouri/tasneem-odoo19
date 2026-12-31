@@ -207,10 +207,22 @@ class TestFinanceControls(Industry360DealCase):
     def test_fc_10_cost_after_invoice_before_delivery(self):
         vin = make_vin(903, 'TSTFC')
         picking, lots = self._receive([(vin, 50000)])
-        self._sale(lots[vin])
+        order, invoice = self._sale(lots[vin])
+        # Reset and posted again, as on the screen: one transaction for each step.
+        self.env.flush_all()
+        self.env.invalidate_all()
+        invoice.button_draft()
+        self.env.flush_all()
+        invoice.action_post()
+        self.env.flush_all()
         cost = self._landed_cost(picking, 700)
         credit = cost.i360_late_move_id.line_ids.filtered('credit')
         self.assertEqual((credit.account_id, credit.credit), (self.stock_account, 700))
+        self._deliver(order, lots[vin])
+        refund = invoice._reverse_moves([{'invoice_date': invoice.invoice_date}])
+        refund.action_post()
+        back = refund.line_ids.filtered(lambda l: l.display_type == 'cogs' and l.account_id == self.stock_account)
+        self.assertEqual(back.debit, 50700, 'the invoice and the late cost, as the vehicle left the stock')
         # On time: no entry at all.
         vin = make_vin(904, 'TSTFC')
         picking, lots = self._receive([(vin, 50000)])

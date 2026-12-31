@@ -77,3 +77,19 @@ class ValidateAccountMove(models.TransientModel):
     def validate_move(self):
         self.move_ids.filtered(lambda m: m.move_type == 'entry')._i360_fin_check()
         return super().validate_move()
+
+
+class AccountMoveLine(models.Model):
+    _inherit = 'account.move.line'
+
+    def _i360_late_vin_cost(self, invoice):
+        """A landed cost that arrived between the invoice and the delivery left the stock account with its own
+        entry; the vehicle comes back at the full cost, so the credit note takes that part back too."""
+        lots = self.sale_line_ids.i360_reservation_ids.lot_id
+        stock = self.product_id.product_tmpl_id.with_company(self.company_id).get_product_accounts()['stock_valuation']
+        entries = self.env['stock.landed.cost'].search([
+            ('company_id', '=', self.company_id.id), ('i360_late_move_id', '>', invoice.id)]).i360_late_move_id
+        late = entries.line_ids.filtered(
+            lambda l: l.parent_state == 'posted' and l.credit and l.account_id == stock
+            and any(l.name.endswith(lot.name) for lot in lots))
+        return sum(late.mapped('credit')) / (len(lots) or 1)
