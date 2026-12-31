@@ -14,6 +14,8 @@ stays editable; an update never overwrites a change.
 | D-19 Offers | One offer per deal; a second one needs the General Manager | Industry360 proposal | Settings > Vehicle Management |
 | D-04 Invoice of a financed deal | The party named in the finance approval | Blueprint | On the financing |
 | D-11 Late cost | To the cost of sales of the same VIN | Blueprint | - |
+| Returned vehicles | Received into the Inspection location of the branch, on hold until a new inspection | Blueprint | Inventory > Warehouses |
+| Used cars | VAT on the full price; the profit margin method after registration with ZATCA | ZATCA guideline on used cars | Settings > Vehicle Management |
 | D-22 Purchase approval | From 50,000 SAR | Industry360 proposal | Purchase > Settings |
 | Transfers between branches | At cost, outside the scope of VAT | One taxable person, one VAT registration | Fiscal position "Inter-Branch" |
 | Two-person approval | Payments, refunds, credit notes, manual entries | Blueprint | Settings > Accounting |

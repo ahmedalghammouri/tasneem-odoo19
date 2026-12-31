@@ -249,4 +249,8 @@ STANDARDS = {
         "تُباع المركبة للفرع الآخر بتكلفتها الحالية (خارج نطاق ضريبة القيمة المضافة: شخص خاضع واحد) وتبقى قيد النقل حتى يصادق الفرع المستلم على استلامها.",
     "Order of the files: vendors, customers, employees, vehicles (Import Opening VINs), then the opening\n                    balances. The check tries every row and keeps nothing.":
         "ترتيب الملفات: الموردون ثم العملاء ثم الموظفون ثم المركبات (استيراد أرصدة المركبات الافتتاحية) ثم الأرصدة الافتتاحية. الفحص يجرب كل صف ولا يحفظ شيئًا.",
+    "Location of Returned Vehicles":
+        "موقع المركبات المرتجعة",
+    "A vehicle returned by its customer is received here and stays on hold until a new inspection passes. Empty = the main stock location.":
+        "تُستلم هنا المركبة التي يرجعها العميل وتبقى موقوفة حتى ينجح فحص جديد. فارغ = موقع المخزون الرئيسي.",
 }

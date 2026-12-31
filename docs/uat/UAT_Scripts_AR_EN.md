@@ -189,7 +189,7 @@ E-invoice steps need the ZATCA test environment (one-time password entered by Ta
 | # | Role | Steps | Expected result | Pass / Fail | Automated test |
 |---|---|---|---|---|---|
 | 6.1 | HR Officer | Compute payslips before the inputs are closed | Refused | ☐ | PAY-01 |
-| 6.2 | HR Officer, HR Manager | Load the inputs, resolve the exceptions, close | The preparer cannot close them | ☐ | HC |
+| 6.2 | HR Officer, HR Manager | Load the inputs, resolve the exceptions, close | The preparer cannot close them | ☐ | HR |
 | 6.3 | HR Officer | Compute a normal salary, overtime, absence, leave, a mid-month joiner, an adjustment | Each item is on the payslip and matches the manual calculation | ☐ | PAY-01, PAY-02, PAY-03 |
 | 6.4 | HR Officer, HR Manager | Leaver: clearance, approved settlement, last payslip | The approved award and unused leave are in the net | ☐ | PAY-04 |
 | 6.5 | HR Manager | Review the payroll variance, validate the payslips | Whoever computed them cannot validate | ☐ | PAY-05, PAY-07 |

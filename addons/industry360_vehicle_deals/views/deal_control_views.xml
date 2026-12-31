@@ -255,4 +255,15 @@
             <p>A delivered vehicle comes back only through an approved return request. Start it from the deal.</p>
         </field>
     </record>
+
+    <record id="view_warehouse_form_return_location" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.industry360.returns</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="i360_return_location_id"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

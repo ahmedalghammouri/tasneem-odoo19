@@ -3395,3 +3395,15 @@ msgstr ""
 #: code:addons/industry360_vehicle_deals/models/vehicle_return.py:0
 msgid "the vehicle is not received yet"
 msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,field_description:industry360_vehicle_deals.field_stock_warehouse__i360_return_location_id
+msgid "Location of Returned Vehicles"
+msgstr ""
+
+#. module: industry360_vehicle_deals
+#: model:ir.model.fields,help:industry360_vehicle_deals.field_stock_warehouse__i360_return_location_id
+msgid ""
+"A vehicle returned by its customer is received here and stays on hold until "
+"a new inspection passes. Empty = the main stock location."
+msgstr ""

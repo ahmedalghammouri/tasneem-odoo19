@@ -293,6 +293,10 @@ class TestBlueprintControls(DealCase):
             loose.with_user(self.warehouse_user).with_context(skip_sms=True).button_validate()
         loose.action_cancel()
 
+        inspection = self.env['stock.location'].create({
+            'name': 'Synthetic Inspection', 'usage': 'internal', 'company_id': order.company_id.id,
+            'location_id': order.warehouse_id.lot_stock_id.id})
+        order.warehouse_id.i360_return_location_id = inspection
         request = self.env['industry360.vehicle.return'].with_user(self.seller).create({
             'sale_order_id': order.id, 'lot_id': lot.id, 'reason': 'Synthetic: wrong colour'})
         request.action_request()
@@ -306,6 +310,7 @@ class TestBlueprintControls(DealCase):
         picking.move_ids.picked = True
         picking.with_user(self.warehouse_user).with_context(skip_sms=True).button_validate()
         self.assertEqual((picking.state, lot.commercial_state), ('done', 'on_hold'))
+        self.assertEqual(lot.sudo().quant_ids.filtered(lambda q: q.quantity > 0).location_id, inspection)
         self.assertTrue(request.received)
         action = request.action_credit_note()
         self.assertEqual(action['context']['active_ids'], invoice.ids)

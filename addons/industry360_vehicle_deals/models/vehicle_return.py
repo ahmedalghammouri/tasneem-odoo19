@@ -159,6 +159,11 @@ class VehicleReturn(models.Model):
         wizard.product_return_moves.filtered(lambda m: m.move_id == line.move_id).quantity = 1
         picking = wizard._create_return()
         move = picking.move_ids.filtered(lambda m: m.product_id == self.lot_id.product_id)[:1]
+        inspection = picking.picking_type_id.warehouse_id.i360_return_location_id
+        if inspection:
+            picking.location_dest_id = inspection
+            move.location_dest_id = inspection
+            move.move_line_ids.location_dest_id = inspection
         if move.move_line_ids:
             move.move_line_ids.write({'lot_id': self.lot_id.id, 'quantity': 1})
         else:
@@ -240,6 +245,16 @@ class SaleOrder(models.Model):
     def action_i360_view_returns(self):
         self.ensure_one()
         return self._i360_list_action(_('Returns'), 'industry360.vehicle.return', [('sale_order_id', '=', self.id)])
+
+
+class StockWarehouse(models.Model):
+    _inherit = 'stock.warehouse'
+
+    i360_return_location_id = fields.Many2one(
+        'stock.location', string='Location of Returned Vehicles', check_company=True,
+        domain="[('usage', '=', 'internal'), ('warehouse_id', '=', id)]",
+        help='A vehicle returned by its customer is received here and stays on hold until a new inspection passes. '
+             'Empty = the main stock location.')
 
 
 class StockMove(models.Model):
